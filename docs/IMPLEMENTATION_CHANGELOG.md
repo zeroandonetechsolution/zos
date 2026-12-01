@@ -1,17 +1,11 @@
 # ZERO & ONE — IMPLEMENTATION CHANGELOG
 
-## 2026-12-01 — Phase 3: Production Readiness & Complete Motion Experience
-- **Created:** `docs/PRODUCTION_READINESS.md`
+## 2026-12-01 — Phase 4: Final QA, Glassmorphism, TypewriterText & Security Hardening
+- **Created:** `docs/QUALITY_ASSURANCE_REPORT.md`, `tests/e2e/newsroom-insights.spec.ts`
 - **Modified:**
-  - `src/components/layout/PageTransition.tsx` (wrapped with `<MotionConfig reducedMotion="user">` to eliminate SSR/client hydration mismatch under `prefers-reduced-motion`)
-  - `src/components/motion/CinematicReveal.tsx` (added `SlideIn`, `ImageReveal`, `HoverCard`, `AmbientOrb`, `MiracleLampGrid`, `TechNetworkBackdrop`; removed DOM-branching `useReducedMotion` returns)
-  - `src/components/layout/SiteFooter.tsx` (added `FadeReveal` entrance)
-  - `src/app/(frontend)/products/[slug]/page.tsx` (added `MiracleLampGrid`, `ImageReveal`, `StaggerGroup`/`StaggerItem`)
-  - `src/app/(frontend)/technology/[slug]/page.tsx` (added `TechNetworkBackdrop`)
-  - `src/app/(frontend)/contact/page.tsx` (added `FadeReveal`)
-  - `src/app/(frontend)/page.tsx` (added `AmbientOrb` in Hero, `ImageReveal` in Ecosystem)
-- **Verification:**
-  - Container restarts (`postgres`, `minio`) healthy; Payload `/api/cms/media` upload/retrieve/delete verified against MinIO.
-  - Isolated DB backup/restore verified (`52` tables, `9` pages).
-  - 42-check route/viewport/reduced-motion audit: 0 issues.
-  - `typecheck`, `lint`, `test` (38/38), `test:e2e` (14/14), `build` all passed.
+  - `src/app/(frontend)/globals.css` (added `.glass-panel`, `.glass-card`, `.glass-header`, `.glass-modal` with `@supports` fallbacks)
+  - `src/components/motion/CinematicReveal.tsx` (added `TypewriterText` with `sr-only` accessible text & `CLS = 0`)
+  - `src/components/layout/SiteHeader.tsx`, `src/components/home/WatchStoryButton.tsx`, `src/app/(frontend)/page.tsx`, `src/app/(frontend)/products/[slug]/page.tsx` (applied glassmorphism & `TypewriterText`)
+  - `src/app/(frontend)/contact/page.tsx` (wrapped hero in `<FadeReveal>`, resolving lint warning)
+  - `src/app/api/v1/admin/dashboard-stats/route.ts` (added `payload.auth()` + `isAdminUser()` authorization check returning `401`)
+- **Verification:** `typecheck`, `lint`, `test` (38/38), `test:e2e` (20/20), 7-viewport/a11y/SEO/perf audit (0 issues, `CLS: 0`), `npm run build`.

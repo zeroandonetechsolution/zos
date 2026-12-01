@@ -306,6 +306,53 @@ export function MiracleLampGrid() {
   );
 }
 
+export function TypewriterText({
+  text,
+  speedMs = 34,
+  delayMs = 200,
+  className = '',
+}: {
+  text: string;
+  speedMs?: number;
+  delayMs?: number;
+  className?: string;
+}) {
+  const prefersReduced = useReducedMotion();
+  const [count, setCount] = useState(text.length);
+  const [started, setStarted] = useState(false);
+
+  useEffect(() => {
+    if (prefersReduced) {
+      setCount(text.length);
+      return;
+    }
+    setCount(0);
+    setStarted(false);
+    const startTimer = setTimeout(() => setStarted(true), delayMs);
+    return () => clearTimeout(startTimer);
+  }, [text, delayMs, prefersReduced]);
+
+  useEffect(() => {
+    if (!started || prefersReduced) return;
+    if (count >= text.length) return;
+    const t = setTimeout(() => setCount((c) => c + 1), speedMs);
+    return () => clearTimeout(t);
+  }, [started, count, text.length, speedMs, prefersReduced]);
+
+  return (
+    <span className={`relative inline-block ${className}`}>
+      <span className="sr-only">{text}</span>
+      {/* Invisible full-text sizer prevents any layout shift during typing */}
+      <span aria-hidden="true" className="invisible select-none">
+        {text}
+      </span>
+      <span aria-hidden="true" className="absolute inset-0">
+        {prefersReduced ? text : text.slice(0, count)}
+      </span>
+    </span>
+  );
+}
+
 export function TechNetworkBackdrop() {
   const prefersReduced = useReducedMotion();
 

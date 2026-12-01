@@ -21,7 +21,7 @@ export function WatchStoryButton() {
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-50 bg-black/85 backdrop-blur-md" />
-        <Dialog.Content className="fixed left-1/2 top-1/2 z-50 w-[92vw] max-w-3xl -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-lg border border-gold/35 bg-navy shadow-2xl">
+        <Dialog.Content className="glass-modal fixed left-1/2 top-1/2 z-50 w-[92vw] max-w-3xl -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-lg">
           <div className="relative aspect-video w-full overflow-hidden border-b border-gold/20 bg-midnight">
             <img
               src="/images/who-we-are-rotunda.jpg"

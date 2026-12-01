@@ -126,7 +126,7 @@ export function SiteHeader({ navItems }: { navItems: NavigationItemDTO[] }) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-gold/20 bg-midnight/92 backdrop-blur-md">
+    <header className="glass-header sticky top-0 z-40">
       <nav aria-label="Primary Navigation" className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-4 sm:px-8">
         <div className="flex items-center gap-6">
           <BrandLogo variant="horizontal" size="md" />
@@ -186,7 +186,7 @@ export function SiteHeader({ navItems }: { navItems: NavigationItemDTO[] }) {
                       transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
                       className="absolute left-0 top-full w-72 pt-2"
                     >
-                      <div className="rounded-md border border-gold/25 bg-navy/98 p-2 shadow-2xl backdrop-blur-lg">
+                      <div className="glass-panel rounded-md p-2">
                         {item.children?.map((child) => (
                           <Link
                             key={child.href + child.label}
@@ -226,7 +226,7 @@ export function SiteHeader({ navItems }: { navItems: NavigationItemDTO[] }) {
             </Dialog.Trigger>
             <Dialog.Portal>
               <Dialog.Overlay className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm" />
-              <Dialog.Content className="fixed left-1/2 top-24 z-50 w-[92vw] max-w-2xl -translate-x-1/2 rounded-lg border border-gold/30 bg-navy p-6 shadow-2xl">
+              <Dialog.Content className="glass-modal fixed left-1/2 top-24 z-50 w-[92vw] max-w-2xl -translate-x-1/2 rounded-lg p-6">
                 <div className="flex items-center justify-between border-b border-gold/20 pb-3">
                   <Dialog.Title className="font-heading text-lg text-champagne">
                     Search ZERO &amp; ONE

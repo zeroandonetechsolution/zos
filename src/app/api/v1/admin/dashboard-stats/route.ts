@@ -1,12 +1,22 @@
 import { NextResponse } from 'next/server';
 import { getPayloadClient } from '@/lib/payload';
+import { isAdminUser } from '@/lib/rbac';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
 
-export async function GET(): Promise<NextResponse> {
+export async function GET(request: Request): Promise<NextResponse> {
   try {
     const payload = await getPayloadClient();
+    const authResult = await payload.auth({ headers: request.headers });
+    const user = authResult.user as { role?: string; accountStatus?: string } | null;
+
+    if (!isAdminUser(user)) {
+      return NextResponse.json(
+        { error: 'Authentication required.' },
+        { status: 401 },
+      );
+    }
 
     const [
       products,

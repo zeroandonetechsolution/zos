@@ -25,6 +25,7 @@ import {
   ParallaxBackdrop,
   StaggerGroup,
   StaggerItem,
+  TypewriterText,
 } from '@/components/motion/CinematicReveal';
 import { WatchStoryButton } from '@/components/home/WatchStoryButton';
 import { TechEcosystemIcon } from '@/components/home/TechEcosystemIcon';
@@ -137,7 +138,9 @@ export default async function HomePage() {
         <div className="relative mx-auto flex min-h-[680px] max-w-[1440px] items-center justify-between px-4 py-20 sm:px-8 lg:py-24">
           <div className="max-w-2xl">
             <FadeReveal delay={0.05}>
-              <div className="kicker-line">{settings.slogan}</div>
+              <div className="kicker-line">
+                <TypewriterText text={settings.slogan} speedMs={28} delayMs={150} />
+              </div>
             </FadeReveal>
 
             <FadeReveal delay={0.14}>
@@ -330,7 +333,7 @@ export default async function HomePage() {
               </FadeReveal>
             </div>
 
-            <div className="relative grid grid-cols-1 divide-y divide-gold/25 border-t border-gold/25 bg-midnight/65 backdrop-blur-sm sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+            <div className="glass-surface relative grid grid-cols-1 divide-y divide-gold/25 border-t border-gold/25 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
               <div className="p-6 sm:p-8 text-center">
                 <div className="font-display text-4xl text-champagne">
                   <AnimatedCounter value={1} padZero />

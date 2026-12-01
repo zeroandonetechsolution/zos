@@ -148,7 +148,7 @@ export default async function ProductDetailPage({
         {/* Problem Statement & Vision */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
           {p.problemStatement && (
-            <div className="institutional-panel rounded-lg p-8">
+            <div className="glass-card rounded-lg p-8">
               <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-gold">
                 <Compass className="h-4 w-4" />
                 <span>Problem Statement</span>
@@ -159,7 +159,7 @@ export default async function ProductDetailPage({
             </div>
           )}
           {p.vision && (
-            <div className="institutional-panel rounded-lg p-8">
+            <div className="glass-card rounded-lg p-8">
               <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-teal">
                 <Info className="h-4 w-4" />
                 <span>Product Vision</span>
