@@ -1,0 +1,192 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { ArrowLeft, ArrowRight, Clock } from 'lucide-react';
+import { getPublishedArticleBySlug, getPublishedArticles } from '@/lib/cms-queries';
+import { MarkdownProse } from '@/components/content/MarkdownProse';
+import { FadeReveal, ReadingProgressBar } from '@/components/motion/CinematicReveal';
+import { ShareBar } from '@/components/newsroom/ShareBar';
+
+export const dynamic = 'force-dynamic';
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const article = await getPublishedArticleBySlug(slug);
+  const title = article?.seo?.title || article?.title || 'Insight';
+  const description = article?.seo?.description || article?.summary || undefined;
+
+  return {
+    title,
+    description,
+    alternates: {
+      canonical: article?.seo?.canonicalUrl || `/insights/${slug}`,
+    },
+    openGraph: {
+      title,
+      description,
+      type: 'article',
+      url: `/insights/${slug}`,
+      publishedTime:
+        (article as { publishedAt?: string } | null)?.publishedAt || undefined,
+    },
+  };
+}
+
+export default async function InsightDetailPage({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  const { slug } = await params;
+  const [article, allArticles] = await Promise.all([
+    getPublishedArticleBySlug(slug),
+    getPublishedArticles(4),
+  ]);
+
+  if (!article) notFound();
+
+  const a = (article as unknown) as {
+    slug: string;
+    title: string;
+    summary: string;
+    bodyMarkdown?: string;
+    authorName?: string;
+    readingTimeMinutes?: number;
+    publishedAt?: string;
+    category?: { name?: string } | number | null;
+    featuredImage?: { url?: string | null; alt?: string | null } | number | null;
+  };
+
+  const cat = a.category && typeof a.category === 'object' ? a.category : null;
+  const media =
+    a.featuredImage && typeof a.featuredImage === 'object'
+      ? a.featuredImage
+      : null;
+
+  const related = allArticles
+    .map((doc) => (doc as unknown) as { slug: string; title: string; authorName?: string; readingTimeMinutes?: number })
+    .filter((doc) => doc.slug !== slug)
+    .slice(0, 2);
+
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: a.title,
+    description: a.summary,
+    datePublished: a.publishedAt || undefined,
+    author: {
+      '@type': 'Organization',
+      name: a.authorName || 'ZERO & ONE Editorial',
+    },
+    url: `${baseUrl}/insights/${slug}`,
+    publisher: {
+      '@type': 'Organization',
+      name: 'ZERO & ONE TECH SOLUTION PRIVATE LIMITED',
+    },
+  };
+
+  return (
+    <article className="bg-midnight text-ivory">
+      <ReadingProgressBar />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
+      <section className="border-b border-gold/25 bg-gradient-to-b from-navy/60 to-midnight py-16 sm:py-20">
+        <div className="mx-auto max-w-4xl px-4 sm:px-8">
+          <Link
+            href="/insights"
+            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-gold transition-colors hover:text-champagne"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>Back to Insights</span>
+          </Link>
+
+          <FadeReveal delay={0.05}>
+            <div className="mt-8 flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-wider text-gold">
+              {cat?.name && <span className="text-teal">{cat.name}</span>}
+              <span>{a.authorName || 'ZERO & ONE Editorial'}</span>
+              <span className="inline-flex items-center gap-1 text-muted">
+                <Clock className="h-3.5 w-3.5" />
+                {a.readingTimeMinutes || 5} min read
+              </span>
+            </div>
+            <h1 className="mt-4 font-display text-4xl leading-tight text-ivory sm:text-5xl">
+              {a.title}
+            </h1>
+            <p className="mt-5 text-lg leading-relaxed text-ivory/80">
+              {a.summary}
+            </p>
+          </FadeReveal>
+
+          <div className="mt-8 border-t border-gold/20 pt-6">
+            <ShareBar title={a.title} urlPath={`/insights/${slug}`} />
+          </div>
+        </div>
+      </section>
+
+      {media?.url && (
+        <div className="mx-auto max-w-4xl px-4 pt-10 sm:px-8">
+          <div className="overflow-hidden rounded-xl border border-gold/25 bg-navy/40">
+            <img
+              src={media.url}
+              alt={media.alt || a.title}
+              className="max-h-[460px] w-full object-cover"
+            />
+          </div>
+        </div>
+      )}
+
+      <section className="mx-auto max-w-4xl px-4 py-14 sm:px-8">
+        <FadeReveal>
+          <MarkdownProse content={a.bodyMarkdown} />
+        </FadeReveal>
+      </section>
+
+      {related.length > 0 && (
+        <section className="border-t border-gold/25 bg-navy/30 py-14">
+          <div className="mx-auto max-w-4xl px-4 sm:px-8">
+            <div className="flex items-center justify-between">
+              <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-gold">
+                Continue Reading
+              </h2>
+              <Link
+                href="/insights"
+                className="font-mono text-xs uppercase tracking-wider text-champagne hover:underline"
+              >
+                All Insights &rarr;
+              </Link>
+            </div>
+            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {related.map((rel) => (
+                <Link
+                  key={rel.slug}
+                  href={`/insights/${rel.slug}`}
+                  className="group institutional-panel institutional-panel-interactive rounded-lg p-6"
+                >
+                  <div className="font-mono text-[10px] uppercase tracking-wider text-gold">
+                    {rel.authorName || 'ZERO & ONE'} &middot;{' '}
+                    {rel.readingTimeMinutes || 5} min
+                  </div>
+                  <h3 className="mt-2 font-heading text-lg text-ivory group-hover:text-champagne">
+                    {rel.title}
+                  </h3>
+                  <div className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-champagne">
+                    <span>Read Essay</span>
+                    <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
+                  </div>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+    </article>
+  );
+}

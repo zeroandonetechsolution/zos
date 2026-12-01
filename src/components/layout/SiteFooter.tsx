@@ -1,0 +1,189 @@
+import Link from 'next/link';
+import { BrandLogo } from '@/components/brand/BrandLogo';
+import type { NavigationItemDTO, SiteSettingsDTO } from '@/lib/cms-queries';
+
+interface SiteFooterProps {
+  settings: SiteSettingsDTO;
+  corporateLinks: NavigationItemDTO[];
+  technologyLinks: NavigationItemDTO[];
+  productLinks: NavigationItemDTO[];
+  researchLinks: NavigationItemDTO[];
+  legalLinks: NavigationItemDTO[];
+}
+
+export function SiteFooter({
+  settings,
+  corporateLinks,
+  technologyLinks,
+  productLinks,
+  researchLinks,
+  legalLinks,
+}: SiteFooterProps) {
+  const fallbackCorp: NavigationItemDTO[] = [
+    { label: 'About ZERO & ONE', href: '/about' },
+    { label: 'Our Story', href: '/about/our-story' },
+    { label: 'Vision & Mission', href: '/about/vision-and-mission' },
+    { label: 'Values', href: '/about/values' },
+    { label: 'Company Profile', href: '/about/company-profile' },
+    { label: 'Careers', href: '/careers' },
+    { label: 'Contact', href: '/contact' },
+  ];
+  const fallbackTech: NavigationItemDTO[] = [
+    { label: 'Software Products', href: '/technology/software' },
+    { label: 'Artificial Intelligence', href: '/technology/artificial-intelligence' },
+    { label: 'Large Language Models', href: '/technology/large-language-models' },
+    { label: 'Intelligent Automation', href: '/technology/automation' },
+    { label: 'FinTech & Decision Intelligence', href: '/technology/fintech' },
+    { label: 'Research & Development', href: '/technology/research-and-development' },
+  ];
+  const fallbackProducts: NavigationItemDTO[] = [
+    { label: 'Product Ecosystem', href: '/products' },
+    { label: 'Miracle Lamp', href: '/products/miracle-lamp' },
+  ];
+  const fallbackResearch: NavigationItemDTO[] = [
+    { label: 'Research Publications', href: '/research' },
+    { label: 'Insights', href: '/insights' },
+    { label: 'Newsroom', href: '/newsroom' },
+  ];
+  const fallbackLegal: NavigationItemDTO[] = [
+    { label: 'Privacy Policy', href: '/privacy-policy' },
+    { label: 'Terms & Conditions', href: '/terms-and-conditions' },
+    { label: 'Cookie Policy', href: '/cookie-policy' },
+    { label: 'Sitemap', href: '/sitemap.xml' },
+  ];
+
+  const corp = corporateLinks.length ? corporateLinks : fallbackCorp;
+  const tech = technologyLinks.length ? technologyLinks : fallbackTech;
+  const prod = productLinks.length ? productLinks : fallbackProducts;
+  const res = researchLinks.length ? researchLinks : fallbackResearch;
+  const legal = legalLinks.length ? legalLinks : fallbackLegal;
+
+  return (
+    <footer className="border-t border-gold/25 bg-midnight text-ivory">
+      <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-8">
+        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
+          <div className="lg:col-span-4 space-y-5">
+            <BrandLogo variant="horizontal" size="md" />
+            <p className="font-heading italic text-base text-champagne/90">
+              {settings.slogan}
+            </p>
+            <p className="max-w-sm text-sm leading-relaxed text-muted">
+              {settings.legalName} — an independent multi-product technology institution building foundational software, artificial intelligence, and decision intelligence platforms.
+            </p>
+            {settings.contactEmail && (
+              <p className="font-mono text-xs text-ivory/80">
+                Institutional Desk:{' '}
+                <a
+                  href={`mailto:${settings.contactEmail}`}
+                  className="text-champagne hover:underline"
+                >
+                  {settings.contactEmail}
+                </a>
+              </p>
+            )}
+          </div>
+
+          <div className="lg:col-span-2">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
+              Corporate
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-muted">
+              {corp.map((l) => (
+                <li key={l.href + l.label}>
+                  <Link href={l.href} className="hover:text-champagne transition-colors">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-2">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
+              Technology
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-muted">
+              {tech.map((l) => (
+                <li key={l.href + l.label}>
+                  <Link href={l.href} className="hover:text-champagne transition-colors">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-2">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
+              Products
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-muted">
+              {prod.map((l) => (
+                <li key={l.href + l.label}>
+                  <Link href={l.href} className="hover:text-champagne transition-colors">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="lg:col-span-2">
+            <h3 className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
+              Research &amp; Insights
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-muted">
+              {res.map((l) => (
+                <li key={l.href + l.label}>
+                  <Link href={l.href} className="hover:text-champagne transition-colors">
+                    {l.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      {/* Institutional Signature Bottom Strip (matches Attachment 02) */}
+      <div className="border-t border-gold/20 bg-black/50">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-4 px-4 py-5 sm:flex-row sm:items-center sm:px-8">
+          <div className="flex flex-wrap items-center gap-4 text-xs text-muted">
+            <span>
+              &copy; {new Date().getFullYear()} {settings.legalName}
+            </span>
+            <span className="hidden text-gold/40 sm:inline">|</span>
+            <span className="font-heading italic text-ivory/85">
+              {settings.slogan}
+            </span>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-5 text-xs text-muted">
+            {legal.map((l) => (
+              <Link
+                key={l.href + l.label}
+                href={l.href}
+                className="hover:text-champagne transition-colors"
+              >
+                {l.label}
+              </Link>
+            ))}
+            <span className="text-gold/30">|</span>
+            <Link
+              href="/control-center"
+              className="font-mono text-[11px] text-gold/80 hover:text-champagne transition-colors"
+            >
+              Control Center
+            </Link>
+            <Link
+              href="/admin"
+              className="font-mono text-[11px] text-gold/80 hover:text-champagne transition-colors"
+            >
+              CMS Studio
+            </Link>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}

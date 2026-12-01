@@ -1,0 +1,374 @@
+'use client';
+
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useState, useEffect } from 'react';
+import {
+  ChevronDown,
+  Search,
+  ArrowRight,
+  Menu,
+  X,
+  Loader2,
+} from 'lucide-react';
+import * as Dialog from '@radix-ui/react-dialog';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { BrandLogo } from '@/components/brand/BrandLogo';
+import type { NavigationItemDTO } from '@/lib/cms-queries';
+
+const FALLBACK_NAV: NavigationItemDTO[] = [
+  { label: 'Home', href: '/' },
+  {
+    label: 'About',
+    href: '/about',
+    children: [
+      { label: 'Overview', href: '/about' },
+      { label: 'Our Story', href: '/about/our-story' },
+      { label: 'Vision & Mission', href: '/about/vision-and-mission' },
+      { label: 'Values', href: '/about/values' },
+      { label: 'Leadership', href: '/about/leadership' },
+      { label: 'Company Profile', href: '/about/company-profile' },
+    ],
+  },
+  {
+    label: 'Technology',
+    href: '/technology',
+    children: [
+      { label: 'Ecosystem Overview', href: '/technology' },
+      { label: 'Software Products', href: '/technology/software' },
+      { label: 'Artificial Intelligence', href: '/technology/artificial-intelligence' },
+      { label: 'Large Language Models', href: '/technology/large-language-models' },
+      { label: 'Intelligent Automation', href: '/technology/automation' },
+      { label: 'FinTech & Decision Intelligence', href: '/technology/fintech' },
+      { label: 'Research & Development', href: '/technology/research-and-development' },
+    ],
+  },
+  {
+    label: 'Products',
+    href: '/products',
+    children: [
+      { label: 'Product Ecosystem', href: '/products' },
+      { label: 'Miracle Lamp', href: '/products/miracle-lamp' },
+    ],
+  },
+  {
+    label: 'Research',
+    href: '/research',
+    children: [
+      { label: 'Research Publications', href: '/research' },
+      { label: 'R&D Lab Focus', href: '/technology/research-and-development' },
+    ],
+  },
+  {
+    label: 'Insights',
+    href: '/insights',
+    children: [
+      { label: 'Editorial Insights', href: '/insights' },
+      { label: 'Newsroom', href: '/newsroom' },
+    ],
+  },
+  { label: 'Careers', href: '/careers' },
+  { label: 'Contact', href: '/contact' },
+];
+
+interface SearchResultItem {
+  type: string;
+  title: string;
+  href: string;
+  excerpt?: string;
+}
+
+export function SiteHeader({ navItems }: { navItems: NavigationItemDTO[] }) {
+  const pathname = usePathname();
+  const prefersReduced = useReducedMotion();
+  const items = navItems.length > 0 ? navItems : FALLBACK_NAV;
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchResults, setSearchResults] = useState<SearchResultItem[]>([]);
+  const [searching, setSearching] = useState(false);
+
+  useEffect(() => {
+    setMobileOpen(false);
+    setOpenDropdown(null);
+  }, [pathname]);
+
+  useEffect(() => {
+    if (!searchOpen) return;
+    const trimmed = searchQuery.trim();
+    if (!trimmed) {
+      setSearchResults([]);
+      return;
+    }
+
+    const handle = setTimeout(async () => {
+      setSearching(true);
+      try {
+        const res = await fetch(`/api/v1/search?q=${encodeURIComponent(trimmed)}`);
+        if (res.ok) {
+          const data = (await res.json()) as { results?: SearchResultItem[] };
+          setSearchResults(data.results ?? []);
+        }
+      } catch {
+        setSearchResults([]);
+      } finally {
+        setSearching(false);
+      }
+    }, 240);
+
+    return () => clearTimeout(handle);
+  }, [searchQuery, searchOpen]);
+
+  const isActive = (href: string) => {
+    if (href === '/') return pathname === '/';
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-gold/20 bg-midnight/92 backdrop-blur-md">
+      <nav aria-label="Primary Navigation" className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-4 sm:px-8">
+        <div className="flex items-center gap-6">
+          <BrandLogo variant="horizontal" size="md" />
+          <div className="hidden h-7 w-px bg-gold/25 xl:block" aria-hidden="true" />
+        </div>
+
+        {/* Desktop Navigation Links */}
+        <div className="hidden lg:flex items-center gap-1">
+          {items.map((item) => {
+            const hasChildren = Boolean(item.children && item.children.length > 0);
+            const active = isActive(item.href);
+
+            return (
+              <div
+                key={item.label}
+                className="relative"
+                onMouseEnter={() => hasChildren && setOpenDropdown(item.label)}
+                onMouseLeave={() => hasChildren && setOpenDropdown(null)}
+              >
+                <div className="flex items-center">
+                  <Link
+                    href={item.href}
+                    className={`relative px-3 py-2 text-sm tracking-wide transition-colors ${
+                      active
+                        ? 'text-champagne'
+                        : 'text-ivory/85 hover:text-champagne'
+                    }`}
+                  >
+                    <span className="inline-flex items-center gap-1">
+                      {item.label}
+                      {hasChildren && (
+                        <ChevronDown
+                          className={`h-3.5 w-3.5 text-gold/80 transition-transform duration-200 ${
+                            openDropdown === item.label ? 'rotate-180 text-champagne' : ''
+                          }`}
+                          aria-hidden="true"
+                        />
+                      )}
+                    </span>
+                    {active && (
+                      <motion.span
+                        layoutId={prefersReduced ? undefined : 'nav-active-indicator'}
+                        transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                        aria-hidden="true"
+                        className="absolute inset-x-3 bottom-0 h-px bg-gradient-to-r from-transparent via-gold to-transparent"
+                      />
+                    )}
+                  </Link>
+                </div>
+
+                <AnimatePresence>
+                  {hasChildren && openDropdown === item.label && (
+                    <motion.div
+                      initial={prefersReduced ? false : { opacity: 0, y: 6 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={prefersReduced ? undefined : { opacity: 0, y: 4 }}
+                      transition={{ duration: 0.18, ease: [0.22, 1, 0.36, 1] }}
+                      className="absolute left-0 top-full w-72 pt-2"
+                    >
+                      <div className="rounded-md border border-gold/25 bg-navy/98 p-2 shadow-2xl backdrop-blur-lg">
+                        {item.children?.map((child) => (
+                          <Link
+                            key={child.href + child.label}
+                            href={child.href}
+                            className="block rounded px-3 py-2.5 transition-colors hover:bg-gold/10"
+                          >
+                            <div className="text-sm font-medium text-ivory">
+                              {child.label}
+                            </div>
+                            {child.description && (
+                              <div className="mt-0.5 text-xs text-muted">
+                                {child.description}
+                              </div>
+                            )}
+                          </Link>
+                        ))}
+                      </div>
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Right Controls */}
+        <div className="flex items-center gap-3">
+          <Dialog.Root open={searchOpen} onOpenChange={setSearchOpen}>
+            <Dialog.Trigger asChild>
+              <button
+                type="button"
+                aria-label="Search platform content"
+                className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold/25 text-ivory/85 transition-colors hover:border-gold hover:text-champagne"
+              >
+                <Search className="h-4 w-4" />
+              </button>
+            </Dialog.Trigger>
+            <Dialog.Portal>
+              <Dialog.Overlay className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm" />
+              <Dialog.Content className="fixed left-1/2 top-24 z-50 w-[92vw] max-w-2xl -translate-x-1/2 rounded-lg border border-gold/30 bg-navy p-6 shadow-2xl">
+                <div className="flex items-center justify-between border-b border-gold/20 pb-3">
+                  <Dialog.Title className="font-heading text-lg text-champagne">
+                    Search ZERO &amp; ONE
+                  </Dialog.Title>
+                  <Dialog.Close asChild>
+                    <button
+                      type="button"
+                      aria-label="Close search"
+                      className="rounded p-1 text-muted hover:text-ivory"
+                    >
+                      <X className="h-5 w-5" />
+                    </button>
+                  </Dialog.Close>
+                </div>
+                <div className="mt-4">
+                  <label htmlFor="site-search-input" className="sr-only">
+                    Search pages, products, research, and insights
+                  </label>
+                  <div className="relative">
+                    <Search className="pointer-events-none absolute left-3.5 top-3.5 h-4 w-4 text-gold/80" />
+                    <input
+                      id="site-search-input"
+                      type="search"
+                      autoFocus
+                      value={searchQuery}
+                      onChange={(e) => setSearchQuery(e.target.value)}
+                      placeholder="Search Miracle Lamp, AI research, technologies, insights..."
+                      className="w-full rounded border border-gold/30 bg-midnight py-2.5 pl-10 pr-4 text-sm text-ivory placeholder:text-muted focus:border-champagne focus:outline-none"
+                    />
+                  </div>
+                </div>
+                <div className="mt-4 max-h-80 overflow-y-auto">
+                  {searching && (
+                    <div className="flex items-center gap-2 py-6 text-sm text-muted">
+                      <Loader2 className="h-4 w-4 animate-spin text-gold" />
+                      Searching verified records...
+                    </div>
+                  )}
+                  {!searching && searchQuery.trim() && searchResults.length === 0 && (
+                    <p className="py-6 text-sm text-muted">
+                      No published records matched &ldquo;{searchQuery}&rdquo;.
+                    </p>
+                  )}
+                  {!searching && searchResults.length > 0 && (
+                    <ul className="divide-y divide-gold/15">
+                      {searchResults.map((res) => (
+                        <li key={res.type + res.href}>
+                          <Link
+                            href={res.href}
+                            onClick={() => setSearchOpen(false)}
+                            className="block py-3 px-2 rounded hover:bg-gold/10 transition-colors"
+                          >
+                            <div className="flex items-center justify-between gap-3">
+                              <span className="font-medium text-ivory">{res.title}</span>
+                              <span className="font-mono text-[10px] uppercase tracking-widest text-gold">
+                                {res.type}
+                              </span>
+                            </div>
+                            {res.excerpt && (
+                              <p className="mt-1 line-clamp-2 text-xs text-muted">
+                                {res.excerpt}
+                              </p>
+                            )}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              </Dialog.Content>
+            </Dialog.Portal>
+          </Dialog.Root>
+
+          <Link
+            href="/contact"
+            className="hidden sm:inline-flex items-center gap-2 rounded-full border border-gold/55 bg-midnight/70 px-5 py-2 text-xs font-medium tracking-wider text-champagne transition-all hover:border-champagne hover:bg-gold/15"
+          >
+            <span>Building Tomorrow</span>
+            <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+
+          <button
+            type="button"
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="inline-flex h-10 w-10 items-center justify-center rounded border border-gold/25 text-ivory lg:hidden"
+          >
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
+      </nav>
+
+      {/* Mobile Navigation Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.nav
+            initial={prefersReduced ? false : { opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReduced ? undefined : { opacity: 0, y: -8 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+            aria-label="Mobile Navigation"
+            className="border-t border-gold/20 bg-navy/98 px-6 py-5 lg:hidden max-h-[80vh] overflow-y-auto"
+          >
+          <ul className="space-y-3">
+            {items.map((item) => (
+              <li key={item.label} className="border-b border-gold/10 pb-3">
+                <Link
+                  href={item.href}
+                  className="block font-heading text-base text-ivory hover:text-champagne"
+                >
+                  {item.label}
+                </Link>
+                {item.children && item.children.length > 0 && (
+                  <ul className="mt-2 ml-3 space-y-1.5 border-l border-gold/20 pl-3">
+                    {item.children.map((child) => (
+                      <li key={child.href + child.label}>
+                        <Link
+                          href={child.href}
+                          className="block text-sm text-muted hover:text-champagne"
+                        >
+                          {child.label}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </li>
+            ))}
+          </ul>
+          <div className="mt-5">
+            <Link
+              href="/contact"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-gold/60 px-5 py-2.5 text-sm font-medium text-champagne"
+            >
+              Building Tomorrow
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+          </motion.nav>
+        )}
+      </AnimatePresence>
+    </header>
+  );
+}

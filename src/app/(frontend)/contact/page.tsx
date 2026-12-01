@@ -1,0 +1,131 @@
+import type { Metadata } from 'next';
+import { Mail, Globe2, Linkedin, Youtube } from 'lucide-react';
+import { getSiteSettings } from '@/lib/cms-queries';
+import { ContactForm } from '@/components/contact/ContactForm';
+
+export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: 'Contact ZERO & ONE',
+  description:
+    'Institutional enquiries, product information, research collaboration, and partnership opportunities with ZERO & ONE TECH SOLUTION PRIVATE LIMITED.',
+};
+
+export default async function ContactPage() {
+  const settings = await getSiteSettings();
+
+  return (
+    <div className="bg-midnight text-ivory">
+      <section className="relative overflow-hidden border-b border-gold/25 py-20">
+        <div className="absolute inset-0">
+          <img src="/images/global-horizon.jpg" alt="" className="h-full w-full object-cover opacity-30" />
+          <div className="absolute inset-0 bg-gradient-to-b from-midnight/80 via-midnight/90 to-midnight" />
+        </div>
+        <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8">
+          <div className="max-w-3xl">
+            <div className="kicker-line">Institutional Desk</div>
+            <h1 className="mt-5 font-display text-4xl sm:text-6xl text-ivory" aria-label="Contact ZERO &amp; ONE">
+              Contact — Connect with ZERO &amp; ONE.
+            </h1>
+            <p className="mt-5 text-lg leading-relaxed text-ivory/80">
+              For corporate enquiries, product information, research collaboration, strategic partnerships, and media contacts.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+          {/* Contact Form */}
+          <div className="lg:col-span-8">
+            <div className="mb-8">
+              <h2 className="font-heading text-2xl text-champagne">Submit an Enquiry</h2>
+              <p className="mt-2 text-sm text-muted">
+                All submissions are secured and reviewed by our institutional team. We acknowledge every serious enquiry.
+              </p>
+            </div>
+            <ContactForm />
+          </div>
+
+          {/* Contact Details Sidebar */}
+          <aside className="lg:col-span-4 space-y-6">
+            {settings.contactEmail && (
+              <div className="institutional-panel rounded-lg p-6">
+                <div className="font-mono text-xs uppercase tracking-[0.2em] text-gold">General Contact</div>
+                <a
+                  href={`mailto:${settings.contactEmail}`}
+                  className="mt-3 inline-flex items-center gap-2 text-sm text-champagne hover:underline"
+                >
+                  <Mail className="h-4 w-4" />
+                  {settings.contactEmail}
+                </a>
+              </div>
+            )}
+
+            {settings.pressEmail && (
+              <div className="institutional-panel rounded-lg p-6">
+                <div className="font-mono text-xs uppercase tracking-[0.2em] text-gold">Media &amp; Press</div>
+                <a
+                  href={`mailto:${settings.pressEmail}`}
+                  className="mt-3 inline-flex items-center gap-2 text-sm text-champagne hover:underline"
+                >
+                  <Mail className="h-4 w-4" />
+                  {settings.pressEmail}
+                </a>
+              </div>
+            )}
+
+            {settings.careersEmail && (
+              <div className="institutional-panel rounded-lg p-6">
+                <div className="font-mono text-xs uppercase tracking-[0.2em] text-gold">Careers</div>
+                <a
+                  href={`mailto:${settings.careersEmail}`}
+                  className="mt-3 inline-flex items-center gap-2 text-sm text-champagne hover:underline"
+                >
+                  <Mail className="h-4 w-4" />
+                  {settings.careersEmail}
+                </a>
+              </div>
+            )}
+
+            {settings.headquartersLabel && (
+              <div className="institutional-panel rounded-lg p-6">
+                <div className="font-mono text-xs uppercase tracking-[0.2em] text-gold">Operations</div>
+                <div className="mt-3 inline-flex items-center gap-2 text-sm text-ivory/80">
+                  <Globe2 className="h-4 w-4 text-teal" />
+                  {settings.headquartersLabel}
+                </div>
+              </div>
+            )}
+
+            {settings.socialLinks && settings.socialLinks.length > 0 && (
+              <div className="institutional-panel rounded-lg p-6">
+                <div className="font-mono text-xs uppercase tracking-[0.2em] text-gold">Follow ZERO &amp; ONE</div>
+                <div className="mt-4 flex gap-4">
+                  {settings.socialLinks.map((s) => (
+                    <a
+                      key={s.platform}
+                      href={s.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={s.label || s.platform}
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold/30 text-muted transition-colors hover:border-champagne hover:text-champagne"
+                    >
+                      {s.platform === 'linkedin' && <Linkedin className="h-4 w-4" />}
+                      {s.platform === 'youtube' && <Youtube className="h-4 w-4" />}
+                      {s.platform === 'x' && (
+                        <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                        </svg>
+                      )}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            )}
+          </aside>
+        </div>
+      </section>
+    </div>
+  );
+}

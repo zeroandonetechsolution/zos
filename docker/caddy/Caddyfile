@@ -1,0 +1,29 @@
+# ZERO & ONE Corporate Platform — Caddy Reverse Proxy Configuration
+# Automatic HTTPS via Let's Encrypt for production domains.
+# Replace {$SITE_DOMAIN} with your production domain (e.g., zeroandonetech.com).
+
+{$SITE_DOMAIN:localhost} {
+	encode zstd gzip
+
+	# Security headers (supplementing Next.js headers)
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+		-Server
+	}
+
+	# Block direct public access to internal metrics unless coming from private network
+	@metrics {
+		path /api/metrics
+		not remote_ip 127.0.0.1 10.0.0.0/8 172.16.0.0/12 192.168.0.0/16
+	}
+	respond @metrics 403
+
+	# Reverse proxy to Next.js + Payload CMS container
+	reverse_proxy app:3000 {
+		header_up X-Real-IP {remote_host}
+		header_up X-Forwarded-Proto {scheme}
+	}
+}

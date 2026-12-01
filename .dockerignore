@@ -1,0 +1,13 @@
+.next/
+node_modules/
+.env
+.env.local
+.env.*.local
+media/
+*.log
+dist/
+coverage/
+playwright-report/
+test-results/
+.DS_Store
+Thumbs.db

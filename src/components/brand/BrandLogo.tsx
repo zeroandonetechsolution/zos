@@ -1,0 +1,76 @@
+import Link from 'next/link';
+
+interface BrandLogoProps {
+  variant?: 'horizontal' | 'stacked';
+  href?: string;
+  size?: 'sm' | 'md' | 'lg';
+  className?: string;
+}
+
+export function BrandLogo({
+  variant = 'horizontal',
+  href = '/',
+  size = 'md',
+  className = '',
+}: BrandLogoProps) {
+  const markSizes = {
+    sm: 'h-8 w-auto',
+    md: 'h-10 w-auto',
+    lg: 'h-12 w-auto',
+  };
+
+  const titleSizes = {
+    sm: 'text-base',
+    md: 'text-lg sm:text-xl',
+    lg: 'text-2xl',
+  };
+
+  const inner =
+    variant === 'stacked' ? (
+      <div className={`inline-flex flex-col items-center ${className}`}>
+        <div className="rounded-xl border border-gold/25 bg-ivory/95 p-3 shadow-lg">
+          <img
+            src="/brand/zero-and-one-logo-tight.png"
+            alt="ZERO & ONE Tech Solutions Pvt Ltd Official Logo"
+            width={180}
+            height={166}
+            className="h-28 w-auto object-contain"
+          />
+        </div>
+      </div>
+    ) : (
+      <div className={`inline-flex items-center gap-3 ${className}`}>
+        <img
+          src="/brand/zero-and-one-mark.png"
+          alt="ZERO & ONE Emblem"
+          width={64}
+          height={46}
+          className={`${markSizes[size]} shrink-0 object-contain`}
+        />
+        <div className="flex flex-col leading-none">
+          <span
+            className={`font-heading font-semibold tracking-[0.06em] ${titleSizes[size]}`}
+          >
+            <span className="text-[#2E86C1]">ZERO</span>{' '}
+            <span className="text-gold">&amp;</span>{' '}
+            <span className="text-emerald">ONE</span>
+          </span>
+          <span className="mt-1 font-mono text-[9px] tracking-[0.26em] text-gold/90 uppercase">
+            TECH SOLUTIONS PVT LTD
+          </span>
+        </div>
+      </div>
+    );
+
+  if (!href) return inner;
+
+  return (
+    <Link
+      href={href}
+      aria-label="ZERO & ONE — Home"
+      className="group inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne rounded-sm"
+    >
+      {inner}
+    </Link>
+  );
+}
