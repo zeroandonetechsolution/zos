@@ -8,7 +8,7 @@ import {
 } from '@/lib/cms-queries';
 import { TechEcosystemIcon } from '@/components/home/TechEcosystemIcon';
 import { MarkdownProse } from '@/components/content/MarkdownProse';
-import { FadeReveal } from '@/components/motion/CinematicReveal';
+import { FadeReveal, TechNetworkBackdrop } from '@/components/motion/CinematicReveal';
 
 export const dynamic = 'force-dynamic';
 
@@ -62,6 +62,7 @@ export default async function TechnologyDetailPage({
             className="h-full w-full object-cover opacity-25"
           />
           <div className="absolute inset-0 bg-gradient-to-b from-midnight/80 via-midnight/92 to-midnight" />
+          <TechNetworkBackdrop />
         </div>
 
         <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8">

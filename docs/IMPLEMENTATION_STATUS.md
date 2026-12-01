@@ -8,18 +8,18 @@ Status legend:
 
 ---
 
-## Phase 1 — Infrastructure, Website Upgrade, Newsroom & Control Center
+## Phase 1 & Phase 2
 - [x] PostgreSQL 17.12 migration (`20261130_092028_initial`, 52 tables) & idempotent seeding
-- [x] Unified typography (`Space Grotesk` + `Cormorant Garamond` + `Inter` + `IBM Plex Mono`) & Motion system
-- [x] Newsroom & Insights explorers, `ShareBar`, `ReadingProgressBar`, JSON-LD & canonicals
-- [x] Executive Control Center (`/control-center`) & CMS Studio (`/cms-studio`) stabilization
+- [x] Typography, Newsroom/Insights Explorers, Executive Control Center (`/control-center`), CMS Studio (`/cms-studio`)
+- [x] Docker permissions (`115(docker)`), MinIO S3 (`zeroone-media`, `STORAGE_DRIVER=s3`), Git baseline (`6b0188c`)
 
-## Phase 2 — Infrastructure Closure, Version Control & Product Experience
-- [x] Audit Docker permissions (`rabbit` in `docker` group `115(docker)`, `zeroone_postgres` & `zeroone_minio` healthy)
-- [x] Attach `minio` to `zeroone_public` in `docker-compose.yml` for loopback-only `127.0.0.1:9000-9001`
-- [x] Create `zeroone-media` bucket and verify S3 Put/Get/Delete via `@aws-sdk/client-s3`
-- [x] Enable `STORAGE_DRIVER=s3` in `.env` and document in `docs/STORAGE_ARCHITECTURE.md`
-- [x] Update `.gitignore`, initialize Git (`main`), verify zero secrets in staging, create baseline commit
-- [x] Upgrade `products/[slug]/page.tsx` with `Planned Capabilities` vs `In Development` clarity & canonical/OG metadata
-- [x] Run full QA (`typecheck`, `lint`, `test` 38/38, `test:e2e` 14/14)
-- [x] Update all 4 handover docs (`PROJECT_MASTER_STATUS.md`, `IMPLEMENTATION_STATUS.md`, `IMPLEMENTATION_CHANGELOG.md`, `NEXT_SESSION_HANDOVER.md`)
+## Phase 3 — Production Readiness & Complete Motion Experience
+- [x] Phase 2 acceptance: container restart health (`zeroone_postgres`, `zeroone_minio`) & Payload media upload/retrieve/delete
+- [x] Production architecture, Caddyfile, security headers, rate limiting, and MFA key dependency check (`0` encrypted MFA records)
+- [x] Isolated PostgreSQL backup & restore test (`zeroone_restore_test`, 52 tables verified)
+- [x] Production readiness & secret rotation documentation (`docs/PRODUCTION_READINESS.md`)
+- [x] Global Motion System (`MotionConfig reducedMotion="user"`, `SlideIn`, `ImageReveal`, `HoverCard`, `AmbientOrb`, `MiracleLampGrid`, `TechNetworkBackdrop`, `SiteFooter` `FadeReveal`)
+- [x] Hydration fix for `prefers-reduced-motion: reduce` in `PageTransition.tsx` & `CinematicReveal.tsx`
+- [x] 42-check Playwright route audit (14 routes × Desktop, Mobile, Reduced Motion)
+- [x] `npm run typecheck`, `npm run lint`, `npm test` (38/38), `npm run test:e2e` (14/14), `npm run build`
+- [x] Phase 3 handover docs updated & committed to Git

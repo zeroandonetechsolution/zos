@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { BrandLogo } from '@/components/brand/BrandLogo';
+import { FadeReveal } from '@/components/motion/CinematicReveal';
 import type { NavigationItemDTO, SiteSettingsDTO } from '@/lib/cms-queries';
 
 interface SiteFooterProps {
@@ -60,7 +61,7 @@ export function SiteFooter({
 
   return (
     <footer className="border-t border-gold/25 bg-midnight text-ivory">
-      <div className="mx-auto max-w-[1440px] px-4 py-14 sm:px-8">
+      <FadeReveal y={14} className="mx-auto max-w-[1440px] px-4 py-14 sm:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4 space-y-5">
             <BrandLogo variant="horizontal" size="md" />
@@ -143,7 +144,7 @@ export function SiteFooter({
             </ul>
           </div>
         </div>
-      </div>
+      </FadeReveal>
 
       {/* Institutional Signature Bottom Strip (matches Attachment 02) */}
       <div className="border-t border-gold/20 bg-black/50">

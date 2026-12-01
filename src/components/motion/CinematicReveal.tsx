@@ -10,7 +10,7 @@ import {
 } from 'motion/react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 
-const EASE_INSTITUTIONAL = [0.22, 1, 0.36, 1] as const;
+export const EASE_INSTITUTIONAL = [0.22, 1, 0.36, 1] as const;
 
 interface FadeRevealProps {
   children: ReactNode;
@@ -25,18 +25,88 @@ export function FadeReveal({
   className = '',
   y = 18,
 }: FadeRevealProps) {
-  const prefersReduced = useReducedMotion();
-
-  if (prefersReduced) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
     <motion.div
       initial={{ opacity: 0, y }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-40px' }}
-      transition={{ duration: 0.7, delay, ease: EASE_INSTITUTIONAL }}
+      transition={{ duration: 0.65, delay, ease: EASE_INSTITUTIONAL }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function SlideIn({
+  children,
+  direction = 'up',
+  distance = 24,
+  delay = 0,
+  className = '',
+}: {
+  children: ReactNode;
+  direction?: 'left' | 'right' | 'up' | 'down';
+  distance?: number;
+  delay?: number;
+  className?: string;
+}) {
+  const offset =
+    direction === 'left'
+      ? { x: -distance, y: 0 }
+      : direction === 'right'
+        ? { x: distance, y: 0 }
+        : direction === 'down'
+          ? { x: 0, y: -distance }
+          : { x: 0, y: distance };
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, ...offset }}
+      whileInView={{ opacity: 1, x: 0, y: 0 }}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ duration: 0.65, delay, ease: EASE_INSTITUTIONAL }}
+      className={className}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function ImageReveal({
+  children,
+  delay = 0,
+  className = '',
+}: {
+  children: ReactNode;
+  delay?: number;
+  className?: string;
+}) {
+  return (
+    <motion.div
+      initial={{ opacity: 0, scale: 1.04 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ duration: 0.8, delay, ease: EASE_INSTITUTIONAL }}
+      className={`will-change-transform ${className}`}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function HoverCard({
+  children,
+  className = '',
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <motion.div
+      whileHover={{ y: -3 }}
+      whileTap={{ scale: 0.992 }}
+      transition={{ duration: 0.22, ease: EASE_INSTITUTIONAL }}
       className={className}
     >
       {children}
@@ -55,12 +125,6 @@ export function StaggerGroup({
   className = '',
   staggerDelay = 0.07,
 }: StaggerGroupProps) {
-  const prefersReduced = useReducedMotion();
-
-  if (prefersReduced) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
     <motion.div
       initial="hidden"
@@ -90,12 +154,6 @@ export function StaggerItem({
   className?: string;
   y?: number;
 }) {
-  const prefersReduced = useReducedMotion();
-
-  if (prefersReduced) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
     <motion.div
       variants={{
@@ -203,5 +261,93 @@ export function AnimatedCounter({
       {formatted}
       {suffix}
     </span>
+  );
+}
+
+export function AmbientOrb({ className = '' }: { className?: string }) {
+  const prefersReduced = useReducedMotion();
+
+  if (prefersReduced) {
+    return (
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none rounded-full bg-radial from-gold/12 via-teal/5 to-transparent blur-3xl ${className}`}
+      />
+    );
+  }
+
+  return (
+    <motion.div
+      aria-hidden="true"
+      animate={{ opacity: [0.35, 0.58, 0.35], scale: [1, 1.06, 1] }}
+      transition={{ duration: 9, repeat: Infinity, ease: 'easeInOut' }}
+      className={`pointer-events-none rounded-full bg-radial from-gold/15 via-teal/6 to-transparent blur-3xl ${className}`}
+    />
+  );
+}
+
+export function MiracleLampGrid() {
+  const prefersReduced = useReducedMotion();
+
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-0 overflow-hidden opacity-45"
+    >
+      <div className="gold-grid-backdrop absolute inset-0" />
+      {!prefersReduced && (
+        <motion.div
+          animate={{ x: ['-10%', '110%'] }}
+          transition={{ duration: 14, repeat: Infinity, ease: 'linear' }}
+          className="absolute inset-y-0 w-48 bg-gradient-to-r from-transparent via-teal/10 to-transparent"
+        />
+      )}
+    </div>
+  );
+}
+
+export function TechNetworkBackdrop() {
+  const prefersReduced = useReducedMotion();
+
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 800 320"
+      fill="none"
+      className="pointer-events-none absolute right-0 top-0 h-full w-auto opacity-25"
+    >
+      <motion.path
+        d="M80 260 L240 140 L420 190 L610 70 L760 120"
+        stroke="#C6A15B"
+        strokeWidth="1"
+        initial={prefersReduced ? false : { pathLength: 0, opacity: 0 }}
+        animate={{ pathLength: 1, opacity: 0.7 }}
+        transition={{ duration: 1.4, ease: EASE_INSTITUTIONAL }}
+      />
+      <motion.path
+        d="M140 80 L310 220 L520 110 L710 240"
+        stroke="#00A6A6"
+        strokeWidth="0.9"
+        strokeDasharray="4 6"
+        initial={prefersReduced ? false : { pathLength: 0, opacity: 0 }}
+        animate={{ pathLength: 1, opacity: 0.6 }}
+        transition={{ duration: 1.6, delay: 0.2, ease: EASE_INSTITUTIONAL }}
+      />
+      {[
+        [240, 140],
+        [420, 190],
+        [610, 70],
+        [310, 220],
+        [520, 110],
+      ].map(([cx, cy], idx) => (
+        <circle
+          key={idx}
+          cx={cx}
+          cy={cy}
+          r="3.5"
+          fill={idx % 2 === 0 ? '#E5C47A' : '#00A6A6'}
+        />
+      ))}
+    </svg>
   );
 }

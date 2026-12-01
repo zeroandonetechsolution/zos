@@ -10,7 +10,13 @@ import {
   Info,
 } from 'lucide-react';
 import { getPublishedProductBySlug } from '@/lib/cms-queries';
-import { FadeReveal } from '@/components/motion/CinematicReveal';
+import {
+  FadeReveal,
+  ImageReveal,
+  MiracleLampGrid,
+  StaggerGroup,
+  StaggerItem,
+} from '@/components/motion/CinematicReveal';
 
 export const dynamic = 'force-dynamic';
 
@@ -88,7 +94,8 @@ export default async function ProductDetailPage({
   return (
     <div className="bg-midnight text-ivory">
       <section className="relative overflow-hidden border-b border-gold/25 py-20">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
+        <MiracleLampGrid />
+        <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8">
           <Link
             href="/products"
             className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-gold hover:text-champagne"
@@ -124,13 +131,13 @@ export default async function ProductDetailPage({
             </div>
 
             <div className="lg:col-span-5">
-              <div className="overflow-hidden rounded-lg border border-gold/30 bg-navy">
+              <ImageReveal className="overflow-hidden rounded-lg border border-gold/30 bg-navy">
                 <img
                   src="/images/miracle-lamp-visual.jpg"
                   alt={`${p.name} conceptual geometry`}
                   className="aspect-[4/3] w-full object-cover"
                 />
-              </div>
+              </ImageReveal>
             </div>
           </div>
           </FadeReveal>
@@ -179,16 +186,16 @@ export default async function ProductDetailPage({
                 <span className="text-champagne">{formatStatus(p.developmentStatus)}</span>. Analytical outputs are designed for structured decision support and risk visibility—never as guaranteed returns or financial advice.
               </p>
             )}
-            <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
+            <StaggerGroup staggerDelay={0.07} className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
               {p.features.map((f) => (
-                <div key={f.title} className="institutional-panel rounded-lg p-6">
+                <StaggerItem key={f.title} className="institutional-panel institutional-panel-interactive rounded-lg p-6">
                   <h3 className="font-heading text-xl text-champagne">{f.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted">
                     {f.description}
                   </p>
-                </div>
+                </StaggerItem>
               ))}
-            </div>
+            </StaggerGroup>
           </div>
         )}
 

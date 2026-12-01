@@ -18,8 +18,10 @@ import {
 } from '@/lib/cms-queries';
 import { GeometricAstrolabe } from '@/components/brand/GeometricAstrolabe';
 import {
+  AmbientOrb,
   AnimatedCounter,
   FadeReveal,
+  ImageReveal,
   ParallaxBackdrop,
   StaggerGroup,
   StaggerItem,
@@ -130,6 +132,7 @@ export default async function HomePage() {
         </ParallaxBackdrop>
 
         <GeometricAstrolabe className="pointer-events-none absolute -right-24 top-1/2 hidden h-[680px] w-[680px] -translate-y-1/2 lg:block" />
+        <AmbientOrb className="absolute -left-24 top-20 h-96 w-96" />
 
         <div className="relative mx-auto flex min-h-[680px] max-w-[1440px] items-center justify-between px-4 py-20 sm:px-8 lg:py-24">
           <div className="max-w-2xl">
@@ -202,7 +205,7 @@ export default async function HomePage() {
 
             {/* Luminous Infinity Visual */}
             <div className="lg:col-span-3 flex justify-center">
-              <div className="relative w-full max-w-[300px] overflow-hidden rounded-lg border border-gold/15 bg-midnight">
+              <ImageReveal className="relative w-full max-w-[300px] overflow-hidden rounded-lg border border-gold/15 bg-midnight">
                 <img
                   src="/images/ecosystem-infinity.jpg"
                   alt="Electric teal and antique gold luminous infinity convergence"
@@ -212,7 +215,7 @@ export default async function HomePage() {
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-gradient-to-r from-midnight/70 via-transparent to-midnight/70"
                 />
-              </div>
+              </ImageReveal>
             </div>
 
             {/* 5 Connected Technology Columns */}

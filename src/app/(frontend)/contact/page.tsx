@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { Mail, Globe2, Linkedin, Youtube } from 'lucide-react';
 import { getSiteSettings } from '@/lib/cms-queries';
 import { ContactForm } from '@/components/contact/ContactForm';
+import { FadeReveal } from '@/components/motion/CinematicReveal';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,7 +23,7 @@ export default async function ContactPage() {
           <div className="absolute inset-0 bg-gradient-to-b from-midnight/80 via-midnight/90 to-midnight" />
         </div>
         <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8">
-          <div className="max-w-3xl">
+          <FadeReveal className="max-w-3xl">
             <div className="kicker-line">Institutional Desk</div>
             <h1 className="mt-5 font-display text-4xl sm:text-6xl text-ivory" aria-label="Contact ZERO &amp; ONE">
               Contact — Connect with ZERO &amp; ONE.
@@ -30,7 +31,7 @@ export default async function ContactPage() {
             <p className="mt-5 text-lg leading-relaxed text-ivory/80">
               For corporate enquiries, product information, research collaboration, strategic partnerships, and media contacts.
             </p>
-          </div>
+          </FadeReveal>
         </div>
       </section>
 
