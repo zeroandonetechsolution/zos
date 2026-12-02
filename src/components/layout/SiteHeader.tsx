@@ -10,6 +10,7 @@ import {
   Menu,
   X,
   Loader2,
+  HeartHandshake,
 } from 'lucide-react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
@@ -301,6 +302,19 @@ export function SiteHeader({ navItems }: { navItems: NavigationItemDTO[] }) {
           </Dialog.Root>
 
           <Link
+            href="/donate"
+            aria-current={isActive('/donate') ? 'page' : undefined}
+            className={`hidden md:inline-flex items-center gap-1.5 rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] transition-all ${
+              isActive('/donate')
+                ? 'border-gold bg-gold text-midnight font-semibold shadow-md'
+                : 'border-gold/45 bg-gold/10 text-champagne hover:border-champagne hover:bg-gold/20'
+            }`}
+          >
+            <HeartHandshake className="h-3.5 w-3.5" />
+            <span>Donate</span>
+          </Link>
+
+          <Link
             href="/contact"
             className="hidden sm:inline-flex items-center gap-2 rounded-full border border-gold/55 bg-midnight/70 px-5 py-2 text-xs font-medium tracking-wider text-champagne transition-all hover:border-champagne hover:bg-gold/15"
           >
@@ -357,9 +371,18 @@ export function SiteHeader({ navItems }: { navItems: NavigationItemDTO[] }) {
               </li>
             ))}
           </ul>
-          <div className="mt-5">
+          <div className="mt-5 space-y-3">
+            <Link
+              href="/donate"
+              onClick={() => setMobileOpen(false)}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-gold/55 bg-gold/15 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-champagne transition-colors hover:bg-gold/25"
+            >
+              <HeartHandshake className="h-4 w-4" />
+              <span>Donate</span>
+            </Link>
             <Link
               href="/contact"
+              onClick={() => setMobileOpen(false)}
               className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-gold/60 px-5 py-2.5 text-sm font-medium text-champagne"
             >
               Building Tomorrow

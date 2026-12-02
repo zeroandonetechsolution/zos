@@ -17,6 +17,9 @@ import {
   getSiteSettings,
 } from '@/lib/cms-queries';
 import { GeometricAstrolabe } from '@/components/brand/GeometricAstrolabe';
+import { InfinityLightTrail } from '@/components/brand/InfinityLightTrail';
+import { AtmosphericParticles } from '@/components/motion/AtmosphericParticles';
+import { InteractivePhilosophy } from '@/components/home/InteractivePhilosophy';
 import {
   AmbientOrb,
   AnimatedCounter,
@@ -31,39 +34,6 @@ import { WatchStoryButton } from '@/components/home/WatchStoryButton';
 import { TechEcosystemIcon } from '@/components/home/TechEcosystemIcon';
 
 export const dynamic = 'force-dynamic';
-
-const PHILOSOPHY_PILLARS = [
-  {
-    code: '01',
-    title: 'Build from zero.',
-    description:
-      'Originate foundational software and intelligence architectures without relying on fragile derivative shortcuts.',
-  },
-  {
-    code: '02',
-    title: 'Think independently.',
-    description:
-      'Question conventional orthodoxy through first-principles inquiry, empirical discipline, and intellectual clarity.',
-  },
-  {
-    code: '03',
-    title: 'Engineer intelligently.',
-    description:
-      'Unite modular software systems, verifiable AI, and zero-trust security into cohesive long-lived platforms.',
-  },
-  {
-    code: '04',
-    title: 'Innovate responsibly.',
-    description:
-      'Preserve human accountability, auditability, and epistemic rigor across every automated decision pipeline.',
-  },
-  {
-    code: '05',
-    title: 'Create lasting impact.',
-    description:
-      'Design proprietary technology products built to serve institutions and industries across decades.',
-  },
-];
 
 const RESEARCH_DOMAINS = [
   { label: 'Artificial Intelligence Research', area: 'ai' },
@@ -134,6 +104,7 @@ export default async function HomePage() {
 
         <GeometricAstrolabe className="pointer-events-none absolute -right-24 top-1/2 hidden h-[680px] w-[680px] -translate-y-1/2 lg:block" />
         <AmbientOrb className="absolute -left-24 top-20 h-96 w-96" />
+        <AtmosphericParticles />
 
         <div className="relative mx-auto flex min-h-[680px] max-w-[1440px] items-center justify-between px-4 py-20 sm:px-8 lg:py-24">
           <div className="max-w-2xl">
@@ -206,8 +177,8 @@ export default async function HomePage() {
               </Link>
             </div>
 
-            {/* Luminous Infinity Visual */}
-            <div className="lg:col-span-3 flex justify-center">
+            {/* Luminous Infinity Visual + Travelling Light Trail */}
+            <div className="lg:col-span-3 flex flex-col items-center justify-center gap-3">
               <ImageReveal className="relative w-full max-w-[300px] overflow-hidden rounded-lg border border-gold/15 bg-midnight">
                 <img
                   src="/images/ecosystem-infinity.jpg"
@@ -218,6 +189,9 @@ export default async function HomePage() {
                   aria-hidden="true"
                   className="pointer-events-none absolute inset-0 bg-gradient-to-r from-midnight/70 via-transparent to-midnight/70"
                 />
+                <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                  <InfinityLightTrail size="md" />
+                </div>
               </ImageReveal>
             </div>
 
@@ -364,51 +338,28 @@ export default async function HomePage() {
           SECTION 4 — CORPORATE PHILOSOPHY ("Question. Explore. Discover.")
       ==================================================================== */}
       <section className="border-b border-gold/25 bg-charcoal/40 py-20">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-4">
+        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 space-y-10">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-2xl">
               <div className="kicker-line">Corporate Philosophy</div>
               <h2 className="mt-4 font-display text-4xl sm:text-5xl leading-tight text-ivory">
                 Question. Explore.{' '}
                 <span className="italic text-champagne">Discover.</span>
               </h2>
-              <p className="mt-5 text-sm leading-relaxed text-muted">
-                Intellectual independence is the prerequisite of original engineering. Every ZERO &amp; ONE platform is governed by five enduring commitments.
+              <p className="mt-4 text-sm leading-relaxed text-muted">
+                Intellectual independence is the prerequisite of original engineering. Select any principle below to see how starting from zero guides our platforms.
               </p>
-              <Link
-                href="/about/values"
-                className="mt-6 inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-champagne hover:underline"
-              >
-                <span>Examine Our Values</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
             </div>
-
-            <div className="lg:col-span-8">
-              <StaggerGroup
-                staggerDelay={0.07}
-                className="divide-y divide-gold/20 border-y border-gold/20"
-              >
-                {PHILOSOPHY_PILLARS.map((pillar) => (
-                  <StaggerItem
-                    key={pillar.code}
-                    y={12}
-                    className="grid grid-cols-1 gap-3 px-2 py-5 transition-colors hover:bg-navy/35 sm:grid-cols-12 sm:items-center"
-                  >
-                    <div className="font-mono text-xs text-gold sm:col-span-2">
-                      {pillar.code} / PRINCIPLE
-                    </div>
-                    <div className="font-heading text-xl text-ivory sm:col-span-4">
-                      {pillar.title}
-                    </div>
-                    <p className="text-sm text-muted sm:col-span-6">
-                      {pillar.description}
-                    </p>
-                  </StaggerItem>
-                ))}
-              </StaggerGroup>
-            </div>
+            <Link
+              href="/about/values"
+              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-champagne hover:underline"
+            >
+              <span>Examine Our Values</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
+
+          <InteractivePhilosophy />
         </div>
       </section>
 
@@ -435,7 +386,7 @@ export default async function HomePage() {
 
           {flagshipProduct && (
             <FadeReveal>
-              <div className="group mt-12 grid grid-cols-1 overflow-hidden rounded-lg border border-gold/30 bg-navy/70 transition-colors hover:border-gold/55 lg:grid-cols-12">
+              <div className="glass-card group mt-12 grid grid-cols-1 overflow-hidden rounded-lg lg:grid-cols-12">
                 <div className="relative min-h-[340px] overflow-hidden border-b border-gold/20 bg-midnight lg:col-span-5 lg:border-b-0 lg:border-r">
                   <img
                     src="/images/miracle-lamp-visual.jpg"
@@ -715,6 +666,9 @@ export default async function HomePage() {
         </div>
 
         <FadeReveal className="relative mx-auto max-w-4xl px-4 text-center sm:px-8">
+          <div className="mb-4 flex justify-center">
+            <InfinityLightTrail size="sm" />
+          </div>
           <div className="font-mono text-xs uppercase tracking-[0.26em] text-gold">
             {settings.slogan}
           </div>
@@ -737,6 +691,12 @@ export default async function HomePage() {
               className="inline-flex items-center gap-2 rounded-full border border-gold/45 px-7 py-3.5 text-sm font-medium text-ivory transition-colors hover:border-champagne hover:bg-navy"
             >
               <span>Institutional Enquiries</span>
+            </Link>
+            <Link
+              href="/donate"
+              className="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-gold/10 px-7 py-3.5 text-sm font-medium text-champagne transition-colors hover:border-champagne hover:bg-gold/20"
+            >
+              <span>Support Our Mission</span>
             </Link>
           </div>
         </FadeReveal>

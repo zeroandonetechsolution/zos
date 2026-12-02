@@ -1,0 +1,144 @@
+'use client';
+
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { ArrowRight } from 'lucide-react';
+import Link from 'next/link';
+
+const PILLARS = [
+  {
+    code: '01',
+    title: 'Build from zero.',
+    description:
+      'Originate foundational software and intelligence architectures without relying on fragile derivative shortcuts.',
+    detail:
+      'Starting from zero means owning the core data model, security boundaries, and domain logic—ensuring our platforms remain maintainable, auditable, and independent across decades.',
+    href: '/about/our-story',
+    cta: 'Read Our Story',
+  },
+  {
+    code: '02',
+    title: 'Think independently.',
+    description:
+      'Question conventional orthodoxy through first-principles inquiry, empirical discipline, and intellectual clarity.',
+    detail:
+      'Every product thesis begins by stripping away market noise and evaluating the actual problem structure—from epistemic grounding in AI to risk visibility in decision intelligence.',
+    href: '/research',
+    cta: 'Explore Research',
+  },
+  {
+    code: '03',
+    title: 'Engineer intelligently.',
+    description:
+      'Unite modular software systems, verifiable AI, and zero-trust security into cohesive long-lived platforms.',
+    detail:
+      'Typed contracts, role-enforced access control, isolated compute kernels, and deterministic orchestration are engineered into the foundation rather than bolted on later.',
+    href: '/technology',
+    cta: 'Inspect Technology',
+  },
+  {
+    code: '04',
+    title: 'Innovate responsibly.',
+    description:
+      'Preserve human accountability, auditability, and epistemic rigor across every automated decision pipeline.',
+    detail:
+      'Automation and language intelligence must amplify human judgment—never obscure uncertainty or claim unverified certainty in high-consequence environments.',
+    href: '/about/values',
+    cta: 'Examine Values',
+  },
+  {
+    code: '05',
+    title: 'Create lasting impact.',
+    description:
+      'Design proprietary technology products built to serve institutions and industries across decades.',
+    detail:
+      'From foundational software systems to MIRACLE LAMP (In Development), we build enduring products with long-horizon stewardship.',
+    href: '/products',
+    cta: 'View Product Ecosystem',
+  },
+];
+
+export function InteractivePhilosophy() {
+  const [selected, setSelected] = useState(0);
+  const current = PILLARS[selected];
+
+  return (
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+      <div className="lg:col-span-7">
+        <div
+          role="tablist"
+          aria-label="ZERO & ONE Five Core Principles"
+          className="divide-y divide-gold/20 border-y border-gold/20"
+        >
+          {PILLARS.map((pillar, idx) => {
+            const active = selected === idx;
+            return (
+              <button
+                key={pillar.code}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setSelected(idx)}
+                className={`group grid w-full grid-cols-1 gap-2 px-3 py-5 text-left transition-colors sm:grid-cols-12 sm:items-center ${
+                  active ? 'bg-navy/60' : 'hover:bg-navy/30'
+                }`}
+              >
+                <div
+                  className={`font-mono text-xs sm:col-span-3 ${
+                    active ? 'text-champagne' : 'text-gold/80'
+                  }`}
+                >
+                  {pillar.code} / PRINCIPLE
+                </div>
+                <div
+                  className={`font-heading text-xl transition-colors sm:col-span-4 ${
+                    active ? 'text-champagne' : 'text-ivory group-hover:text-champagne'
+                  }`}
+                >
+                  {pillar.title}
+                </div>
+                <p className="text-sm text-muted sm:col-span-5">
+                  {pillar.description}
+                </p>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      <div className="lg:col-span-5">
+        <div className="glass-card flex h-full flex-col justify-between rounded-xl p-8">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={current.code}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -6 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            >
+              <div className="font-mono text-xs uppercase tracking-[0.22em] text-teal">
+                {current.code} / Starting From Zero
+              </div>
+              <h3 className="mt-3 font-display text-3xl text-ivory">
+                {current.title}
+              </h3>
+              <p className="mt-4 text-base leading-relaxed text-ivory/85">
+                {current.detail}
+              </p>
+            </motion.div>
+          </AnimatePresence>
+
+          <div className="mt-8 border-t border-gold/20 pt-5">
+            <Link
+              href={current.href}
+              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-champagne hover:underline"
+            >
+              <span>{current.cta}</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

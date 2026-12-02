@@ -25,6 +25,7 @@ const STATIC_ROUTES = [
   { loc: '/insights', priority: '0.8', changefreq: 'weekly' },
   { loc: '/newsroom', priority: '0.8', changefreq: 'weekly' },
   { loc: '/careers', priority: '0.7', changefreq: 'weekly' },
+  { loc: '/donate', priority: '0.6', changefreq: 'monthly' },
   { loc: '/contact', priority: '0.7', changefreq: 'monthly' },
   { loc: '/privacy-policy', priority: '0.3', changefreq: 'yearly' },
   { loc: '/terms-and-conditions', priority: '0.3', changefreq: 'yearly' },

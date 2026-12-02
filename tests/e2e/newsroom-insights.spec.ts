@@ -49,4 +49,23 @@ test.describe('Newsroom, Insights & Control Center', () => {
     await expect(page.locator('#cc-email')).toBeVisible();
     await expect(page.locator('#cc-password')).toBeVisible();
   });
+
+  test('donate page is reachable from header and renders amounts, form, and disclosure', async ({ page, isMobile }) => {
+    await page.goto('/');
+    if (isMobile) {
+      await page.getByRole('button', { name: /Open navigation menu/i }).click();
+      await page.getByRole('navigation', { name: /Mobile Navigation/i }).getByRole('link', { name: /Donate/i }).click();
+    } else {
+      await page.getByRole('navigation', { name: /Primary Navigation/i }).getByRole('link', { name: /Donate/i }).click();
+    }
+    await expect(page).toHaveURL(/\/donate/);
+    await expect(
+      page.getByRole('heading', { name: /BE PART OF WHAT WE BUILD/i }),
+    ).toBeVisible();
+    await expect(page.getByRole('button', { name: '₹100', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: '₹250', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: '₹500', exact: true })).toBeVisible();
+    await expect(page.getByRole('button', { name: '₹1,000', exact: true })).toBeVisible();
+    await expect(page.getByText(/not a registered charity/i)).toBeVisible();
+  });
 });

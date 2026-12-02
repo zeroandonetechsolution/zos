@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { BrandLogo } from '@/components/brand/BrandLogo';
+import { InfinityLightTrail } from '@/components/brand/InfinityLightTrail';
 import { FadeReveal } from '@/components/motion/CinematicReveal';
 import type { NavigationItemDTO, SiteSettingsDTO } from '@/lib/cms-queries';
 
@@ -27,6 +28,7 @@ export function SiteFooter({
     { label: 'Values', href: '/about/values' },
     { label: 'Company Profile', href: '/about/company-profile' },
     { label: 'Careers', href: '/careers' },
+    { label: 'Support & Donate', href: '/donate' },
     { label: 'Contact', href: '/contact' },
   ];
   const fallbackTech: NavigationItemDTO[] = [
@@ -60,11 +62,18 @@ export function SiteFooter({
   const legal = legalLinks.length ? legalLinks : fallbackLegal;
 
   return (
-    <footer className="border-t border-gold/25 bg-midnight text-ivory">
+    <footer className="relative overflow-hidden border-t border-gold/25 bg-midnight text-ivory">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-champagne/70 to-transparent"
+      />
       <FadeReveal y={14} className="mx-auto max-w-[1440px] px-4 py-14 sm:px-8">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-4 space-y-5">
             <BrandLogo variant="horizontal" size="md" />
+            <div className="flex items-center gap-3">
+              <InfinityLightTrail size="sm" />
+            </div>
             <p className="font-heading italic text-base text-champagne/90">
               {settings.slogan}
             </p>
@@ -170,6 +179,12 @@ export function SiteFooter({
               </Link>
             ))}
             <span className="text-gold/30">|</span>
+            <Link
+              href="/donate"
+              className="font-mono text-[11px] text-teal hover:text-champagne transition-colors"
+            >
+              Donate
+            </Link>
             <Link
               href="/control-center"
               className="font-mono text-[11px] text-gold/80 hover:text-champagne transition-colors"
