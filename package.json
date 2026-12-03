@@ -28,6 +28,7 @@
     "@radix-ui/react-select": "^2.2.5",
     "@radix-ui/react-switch": "^1.2.5",
     "@radix-ui/react-tabs": "^1.1.12",
+    "@tailwindcss/postcss": "4.1.8",
     "clsx": "^2.1.1",
     "graphql": "^16.8.1",
     "lucide-react": "^0.511.0",
@@ -40,9 +41,8 @@
     "react-dom": "^19.1.0",
     "sharp": "^0.34.1",
     "tailwind-merge": "^3.3.0",
-    "zod": "^3.25.0",
-    "@tailwindcss/postcss": "^4.1.8",
-    "tailwindcss": "^4.1.8"
+    "tailwindcss": "4.1.8",
+    "zod": "^3.25.0"
   },
   "devDependencies": {
     "@playwright/test": "^1.52.0",
