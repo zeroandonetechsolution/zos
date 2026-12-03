@@ -9,6 +9,7 @@ import './globals.css';
 import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { PageTransition } from '@/components/layout/PageTransition';
+import { MotionProvider } from '@/components/motion/MotionProvider';
 import { getNavigationByLocation, getSiteSettings } from '@/lib/cms-queries';
 
 const cormorant = Cormorant_Garamond({
@@ -97,24 +98,26 @@ export default async function FrontendLayout({
       className={`${cormorant.variable} ${spaceGrotesk.variable} ${inter.variable} ${plexMono.variable}`}
     >
       <body className="min-h-screen bg-midnight text-ivory antialiased flex flex-col">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded focus:bg-gold focus:px-4 focus:py-2 focus:text-midnight focus:font-medium"
-        >
-          Skip to main content
-        </a>
-        <SiteHeader navItems={headerNav} />
-        <main id="main-content" className="flex-1">
-          <PageTransition>{children}</PageTransition>
-        </main>
-        <SiteFooter
-          settings={settings}
-          corporateLinks={footerCorporate}
-          technologyLinks={footerTechnology}
-          productLinks={footerProducts}
-          researchLinks={footerResearch}
-          legalLinks={footerLegal}
-        />
+        <MotionProvider>
+          <a
+            href="#main-content"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:rounded focus:bg-gold focus:px-4 focus:py-2 focus:text-midnight focus:font-medium"
+          >
+            Skip to main content
+          </a>
+          <SiteHeader navItems={headerNav} />
+          <main id="main-content" className="flex-1">
+            <PageTransition>{children}</PageTransition>
+          </main>
+          <SiteFooter
+            settings={settings}
+            corporateLinks={footerCorporate}
+            technologyLinks={footerTechnology}
+            productLinks={footerProducts}
+            researchLinks={footerResearch}
+            legalLinks={footerLegal}
+          />
+        </MotionProvider>
       </body>
     </html>
   );

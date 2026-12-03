@@ -16,9 +16,16 @@ import {
   getPublishedTechnologies,
   getSiteSettings,
 } from '@/lib/cms-queries';
+import { CinematicLogoReveal } from '@/components/brand/CinematicLogoReveal';
+import { CosmicGeometry } from '@/components/brand/CosmicGeometry';
 import { GeometricAstrolabe } from '@/components/brand/GeometricAstrolabe';
 import { InfinityLightTrail } from '@/components/brand/InfinityLightTrail';
 import { AtmosphericParticles } from '@/components/motion/AtmosphericParticles';
+import { PageAtmosphere } from '@/components/atmosphere/PageAtmosphere';
+import { CinematicHeadline } from '@/components/motion/CinematicHeadline';
+import { InteractiveCard } from '@/components/motion/InteractiveCard';
+import { MagneticButton } from '@/components/motion/MagneticButton';
+import { ReadingProgressBar } from '@/components/motion/CinematicReveal';
 import { InteractivePhilosophy } from '@/components/home/InteractivePhilosophy';
 import {
   AmbientOrb,
@@ -81,12 +88,14 @@ export default async function HomePage() {
     products[0];
 
   return (
-    <div className="bg-midnight text-ivory">
+    <div className="relative bg-midnight text-ivory">
+      <ReadingProgressBar />
       {/* ====================================================================
           SECTION 1 — CINEMATIC HERO
       ==================================================================== */}
       <section className="relative min-h-[680px] overflow-hidden border-b border-gold/25">
-        <ParallaxBackdrop offset={42} className="absolute inset-0">
+        <PageAtmosphere identity="universe" />
+        <ParallaxBackdrop offset={48} className="absolute inset-0">
           <img
             src="/images/hero-scene.jpg"
             alt="Classical architectural colonnade under geometric orbital night sky"
@@ -103,40 +112,67 @@ export default async function HomePage() {
         </ParallaxBackdrop>
 
         <GeometricAstrolabe className="pointer-events-none absolute -right-24 top-1/2 hidden h-[680px] w-[680px] -translate-y-1/2 lg:block" />
+        <div className="pointer-events-none absolute bottom-[8%] right-[4%] hidden opacity-70 mix-blend-screen lg:block">
+          <InfinityLightTrail size="lg" />
+        </div>
         <AmbientOrb className="absolute -left-24 top-20 h-96 w-96" />
         <AtmosphericParticles />
 
         <div className="relative mx-auto flex min-h-[680px] max-w-[1440px] items-center justify-between px-4 py-20 sm:px-8 lg:py-24">
           <div className="max-w-2xl">
-            <FadeReveal delay={0.05}>
-              <div className="kicker-line">
-                <TypewriterText text={settings.slogan} speedMs={28} delayMs={150} />
+            <FadeReveal delay={0.04} y={16}>
+              <div className="mb-6 flex items-center gap-4 sm:gap-5">
+                <CinematicLogoReveal size="lg" halo />
+                <div className="hidden h-12 w-px bg-gradient-to-b from-transparent via-gold/45 to-transparent sm:block" aria-hidden="true" />
+                <div className="hidden sm:block">
+                  <p className="font-heading text-sm font-semibold tracking-[0.12em] text-ivory/95">
+                    ZERO <span className="text-gold">&amp;</span> ONE
+                  </p>
+                  <p className="mt-1 font-mono text-[10px] tracking-[0.2em] text-gold/80 uppercase">
+                    Technology Institution
+                  </p>
+                </div>
               </div>
             </FadeReveal>
 
-            <FadeReveal delay={0.14}>
-              <h1 className="mt-6 font-display text-5xl font-normal leading-[1.03] tracking-tight text-ivory sm:text-6xl lg:text-[4.4rem]">
-                Engineering the intelligence for a better{' '}
-                <em className="italic font-normal text-champagne">tomorrow.</em>
-              </h1>
+            <FadeReveal delay={0.18} y={24}>
+              <div className="kicker-line">
+                <TypewriterText text={settings.slogan} speedMs={28} delayMs={850} />
+              </div>
             </FadeReveal>
 
-            <FadeReveal delay={0.22}>
+            <CinematicHeadline
+              before="Engineering the intelligence for a better"
+              emphasis="tomorrow."
+              delay={0.32}
+              className="mt-6 font-display text-5xl font-normal leading-[1.03] tracking-tight text-ivory sm:text-6xl lg:text-[4.4rem]"
+            />
+
+            <FadeReveal delay={0.4} y={28}>
               <p className="mt-6 max-w-xl text-base leading-relaxed text-ivory/80 sm:text-lg">
                 {settings.heroSupportingText}
               </p>
             </FadeReveal>
 
-            <FadeReveal delay={0.3}>
+            <FadeReveal delay={0.55} y={20}>
               <div className="mt-9 flex flex-wrap items-center gap-4">
+                <MagneticButton>
                 <Link
                   href="/about/vision-and-mission"
-                  className="inline-flex items-center gap-2.5 rounded-full bg-gold px-7 py-3.5 text-sm font-medium text-midnight shadow-lg transition-all hover:bg-champagne"
+                  className="group inline-flex items-center gap-2.5 rounded-full bg-gold px-7 py-3.5 text-sm font-medium text-midnight shadow-[0_0_0_1px_rgba(198,161,91,0.2),0_12px_28px_rgba(198,161,91,0.18)] transition-all duration-300 hover:bg-champagne hover:shadow-[0_0_0_1px_rgba(229,196,122,0.4),0_16px_36px_rgba(198,161,91,0.28)] active:scale-[0.98]"
                 >
                   <span>Discover Our Vision</span>
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
+                </MagneticButton>
                 <WatchStoryButton />
+              </div>
+            </FadeReveal>
+
+            <FadeReveal delay={0.7} y={12}>
+              <div className="mt-12 flex items-center gap-4 text-gold/60">
+                <InfinityLightTrail size="sm" />
+                <span className="font-mono text-[10px] uppercase tracking-[0.24em]">Foundational Intelligence</span>
               </div>
             </FadeReveal>
           </div>
@@ -156,11 +192,12 @@ export default async function HomePage() {
       {/* ====================================================================
           SECTION 2 — CORPORATE ECOSYSTEM ("A Convergence of Technology.")
       ==================================================================== */}
-      <section className="relative border-b border-gold/25 bg-gradient-to-b from-navy/60 via-midnight to-navy/50">
-        <div className="mx-auto max-w-[1440px] px-4 py-12 sm:px-8 lg:py-16">
+      <section className="relative overflow-hidden border-b border-gold/25 bg-gradient-to-b from-navy/60 via-midnight to-navy/50">
+        <PageAtmosphere identity="universe" intensity="subtle" />
+        <div className="relative mx-auto max-w-[1440px] px-4 py-12 sm:px-8 lg:py-16">
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
             {/* Left Intro */}
-            <div className="lg:col-span-3 space-y-4">
+            <FadeReveal className="lg:col-span-3 space-y-4">
               <div className="kicker-line">Our Ecosystem</div>
               <h2 className="font-display text-3xl sm:text-4xl leading-tight text-ivory">
                 A Convergence of Technology.
@@ -170,12 +207,12 @@ export default async function HomePage() {
               </p>
               <Link
                 href="/technology"
-                className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-champagne hover:underline"
+                className="group inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-champagne transition-colors hover:text-ivory"
               >
                 <span>Explore Our Technologies</span>
-                <ArrowRight className="h-3.5 w-3.5" />
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
-            </div>
+            </FadeReveal>
 
             {/* Luminous Infinity Visual + Travelling Light Trail */}
             <div className="lg:col-span-3 flex flex-col items-center justify-center gap-3">
@@ -252,28 +289,31 @@ export default async function HomePage() {
       <section className="relative overflow-hidden border-b border-gold/25">
         <div className="grid grid-cols-1 lg:grid-cols-12">
           {/* Left Architectural Rotunda Visual + Quote */}
-          <div className="relative min-h-[420px] lg:col-span-5 border-b lg:border-b-0 lg:border-r border-gold/20">
+          <ImageReveal className="relative min-h-[420px] lg:col-span-5 border-b lg:border-b-0 lg:border-r border-gold/20">
             <img
               src="/images/who-we-are-rotunda.jpg"
               alt="Classical marble rotunda with circular glass oculus overlooking skyline"
-              className="h-full w-full object-cover"
+              className="h-full w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03]"
             />
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-gradient-to-r from-midnight/80 via-midnight/35 to-midnight/75"
             />
-            <blockquote className="absolute bottom-8 left-6 right-6 max-w-sm border-l-2 border-gold pl-4 sm:left-8">
-              <p className="font-display italic text-2xl sm:text-3xl leading-snug text-ivory">
-                &ldquo;The more you know, the more you realize what you don&rsquo;t know.&rdquo;
-              </p>
-              <cite className="mt-2 font-mono text-[10px] uppercase tracking-[0.22em] text-gold not-italic">
-                Institutional Inquiry
-              </cite>
-            </blockquote>
-          </div>
+            <FadeReveal delay={0.2} y={20} className="absolute bottom-8 left-6 right-6 max-w-sm sm:left-8">
+              <blockquote className="border-l-2 border-gold pl-4">
+                <p className="font-display italic text-2xl sm:text-3xl leading-snug text-ivory">
+                  &ldquo;The more you know, the more you realize what you don&rsquo;t know.&rdquo;
+                </p>
+                <cite className="mt-2 font-mono text-[10px] uppercase tracking-[0.22em] text-gold not-italic">
+                  Institutional Inquiry
+                </cite>
+              </blockquote>
+            </FadeReveal>
+          </ImageReveal>
 
           {/* Right Identity + Orbital Horizon Metrics */}
           <div className="relative flex flex-col justify-between lg:col-span-7">
+            <PageAtmosphere identity="universe" intensity="subtle" />
             <div
               aria-hidden="true"
               className="pointer-events-none absolute inset-x-0 bottom-0 h-64 opacity-70"
@@ -307,29 +347,29 @@ export default async function HomePage() {
               </FadeReveal>
             </div>
 
-            <div className="glass-surface relative grid grid-cols-1 divide-y divide-gold/25 border-t border-gold/25 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-              <div className="p-6 sm:p-8 text-center">
+            <StaggerGroup staggerDelay={0.12} className="glass-surface relative grid grid-cols-1 divide-y divide-gold/25 border-t border-gold/25 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
+              <StaggerItem className="p-6 sm:p-8 text-center">
                 <div className="font-display text-4xl text-champagne">
                   <AnimatedCounter value={1} padZero />
                 </div>
                 <div className="mt-1 font-heading text-sm text-ivory">Mission</div>
                 <p className="mt-1 text-xs text-muted">To innovate with purpose.</p>
-              </div>
-              <div className="p-6 sm:p-8 text-center">
+              </StaggerItem>
+              <StaggerItem className="p-6 sm:p-8 text-center">
                 <div className="flex justify-center text-champagne">
                   <InfinityIcon className="h-9 w-9" strokeWidth={1.35} />
                 </div>
                 <div className="mt-1 font-heading text-sm text-ivory">Possibilities</div>
                 <p className="mt-1 text-xs text-muted">Without limits.</p>
-              </div>
-              <div className="p-6 sm:p-8 text-center">
+              </StaggerItem>
+              <StaggerItem className="p-6 sm:p-8 text-center">
                 <div className="flex justify-center text-champagne">
                   <Globe2 className="h-9 w-9" strokeWidth={1.35} />
                 </div>
                 <div className="mt-1 font-heading text-sm text-ivory">Global</div>
                 <p className="mt-1 text-xs text-muted">For a smarter world.</p>
-              </div>
-            </div>
+              </StaggerItem>
+            </StaggerGroup>
           </div>
         </div>
       </section>
@@ -337,8 +377,9 @@ export default async function HomePage() {
       {/* ====================================================================
           SECTION 4 — CORPORATE PHILOSOPHY ("Question. Explore. Discover.")
       ==================================================================== */}
-      <section className="border-b border-gold/25 bg-charcoal/40 py-20">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-8 space-y-10">
+      <section className="relative overflow-hidden border-b border-gold/25 bg-charcoal/40 py-20">
+        <PageAtmosphere identity="universe" intensity="subtle" />
+        <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8 space-y-10">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-2xl">
               <div className="kicker-line">Corporate Philosophy</div>
@@ -366,8 +407,9 @@ export default async function HomePage() {
       {/* ====================================================================
           SECTION 5 — PRODUCTS ("Technology Designed to Make a Difference.")
       ==================================================================== */}
-      <section className="border-b border-gold/25 bg-gradient-to-b from-midnight via-navy/45 to-midnight py-20">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
+      <section className="relative overflow-hidden border-b border-gold/25 bg-gradient-to-b from-midnight via-navy/45 to-midnight py-20">
+        <PageAtmosphere identity="universe" intensity="subtle" />
+        <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div>
               <div className="kicker-line">Product Ecosystem</div>
@@ -386,7 +428,8 @@ export default async function HomePage() {
 
           {flagshipProduct && (
             <FadeReveal>
-              <div className="glass-card group mt-12 grid grid-cols-1 overflow-hidden rounded-lg lg:grid-cols-12">
+              <InteractiveCard className="group mt-12">
+              <div className="glass-card grid grid-cols-1 overflow-hidden rounded-lg lg:grid-cols-12">
                 <div className="relative min-h-[340px] overflow-hidden border-b border-gold/20 bg-midnight lg:col-span-5 lg:border-b-0 lg:border-r">
                   <img
                     src="/images/miracle-lamp-visual.jpg"
@@ -443,6 +486,7 @@ export default async function HomePage() {
                 </div>
               </div>
               </div>
+              </InteractiveCard>
             </FadeReveal>
           )}
         </div>
@@ -451,8 +495,9 @@ export default async function HomePage() {
       {/* ====================================================================
           SECTION 6 — RESEARCH & INNOVATION
       ==================================================================== */}
-      <section className="border-b border-gold/25 py-20">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
+      <section className="relative overflow-hidden border-b border-gold/25 py-20">
+        <PageAtmosphere identity="universe" intensity="subtle" />
+        <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <div className="lg:col-span-5">
               <div className="kicker-line">Research &amp; Innovation</div>
@@ -490,41 +535,44 @@ export default async function HomePage() {
               </div>
 
               {researchDocs.length === 0 ? (
-                <div className="institutional-panel rounded-lg p-6 text-sm text-muted">
+                <div className="glass-panel rounded-lg p-6 text-sm text-muted">
                   Published research notes appear here once approved in the CMS.
                 </div>
               ) : (
-                researchDocs.map((doc) => {
-                  const r = (doc as unknown) as {
-                    slug: string;
-                    title: string;
-                    abstract?: string;
-                    researchArea?: string;
-                  };
-                  return (
-                    <Link
-                      key={r.slug}
-                      href={`/research/${r.slug}`}
-                      className="block rounded-lg border border-gold/20 bg-navy/55 p-6 transition-all hover:border-gold/55 hover:bg-navy"
-                    >
-                      <div className="flex items-center justify-between gap-4">
-                        <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-teal">
-                          <FileText className="h-3.5 w-3.5" />
-                          {r.researchArea?.replace(/_/g, ' ')}
-                        </span>
-                        <ArrowRight className="h-4 w-4 text-gold" />
-                      </div>
-                      <h4 className="mt-2 font-heading text-xl text-ivory">
-                        {r.title}
-                      </h4>
-                      {r.abstract && (
-                        <p className="mt-2 line-clamp-2 text-sm text-muted">
-                          {r.abstract}
-                        </p>
-                      )}
-                    </Link>
-                  );
-                })
+                <StaggerGroup staggerDelay={0.1} className="space-y-4">
+                  {researchDocs.map((doc) => {
+                    const r = (doc as unknown) as {
+                      slug: string;
+                      title: string;
+                      abstract?: string;
+                      researchArea?: string;
+                    };
+                    return (
+                      <StaggerItem key={r.slug}>
+                        <Link
+                          href={`/research/${r.slug}`}
+                          className="glass-panel group block rounded-lg p-6 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1"
+                        >
+                          <div className="flex items-center justify-between gap-4">
+                            <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-teal">
+                              <FileText className="h-3.5 w-3.5" />
+                              {r.researchArea?.replace(/_/g, ' ')}
+                            </span>
+                            <ArrowRight className="h-4 w-4 text-gold transition-transform duration-300 group-hover:translate-x-1 group-hover:text-champagne" />
+                          </div>
+                          <h4 className="mt-2 font-heading text-xl text-ivory transition-colors group-hover:text-champagne">
+                            {r.title}
+                          </h4>
+                          {r.abstract && (
+                            <p className="mt-2 line-clamp-2 text-sm text-muted">
+                              {r.abstract}
+                            </p>
+                          )}
+                        </Link>
+                      </StaggerItem>
+                    );
+                  })}
+                </StaggerGroup>
               )}
             </div>
           </div>
@@ -534,8 +582,9 @@ export default async function HomePage() {
       {/* ====================================================================
           SECTION 7 — INSIGHTS & NEWSROOM
       ==================================================================== */}
-      <section className="border-b border-gold/25 bg-charcoal/30 py-20">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
+      <section className="relative overflow-hidden border-b border-gold/25 bg-charcoal/30 py-20">
+        <PageAtmosphere identity="universe" intensity="subtle" />
+        <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8">
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
             {/* Editorial Insights */}
             <div>
@@ -548,12 +597,12 @@ export default async function HomePage() {
                 </div>
                 <Link
                   href="/insights"
-                  className="font-mono text-xs uppercase tracking-wider text-champagne hover:underline"
+                  className="group font-mono text-xs uppercase tracking-wider text-champagne transition-colors hover:text-ivory"
                 >
-                  All Insights &rarr;
+                  <span className="inline-flex items-center gap-1">All Insights <ArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-1" /></span>
                 </Link>
               </div>
-              <div className="mt-6 space-y-5">
+              <StaggerGroup staggerDelay={0.1} className="mt-6 space-y-5">
                 {articles.map((item) => {
                   const a = (item as unknown) as {
                     slug: string;
@@ -563,27 +612,28 @@ export default async function HomePage() {
                     readingTimeMinutes?: number;
                   };
                   return (
-                    <Link
-                      key={a.slug}
-                      href={`/insights/${a.slug}`}
-                      className="block rounded-lg border border-gold/15 bg-midnight/75 p-6 transition-colors hover:border-gold/45"
-                    >
-                      <div className="font-mono text-[11px] uppercase tracking-wider text-gold">
-                        {a.authorName || 'ZERO & ONE Editorial'} &middot;{' '}
-                        {a.readingTimeMinutes || 5} min read
-                      </div>
-                      <h3 className="mt-2 font-heading text-lg text-ivory">
-                        {a.title}
-                      </h3>
-                      {a.summary && (
-                        <p className="mt-2 line-clamp-2 text-sm text-muted">
-                          {a.summary}
-                        </p>
-                      )}
-                    </Link>
+                    <StaggerItem key={a.slug}>
+                      <Link
+                        href={`/insights/${a.slug}`}
+                        className="glass-card group block rounded-lg p-6 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1"
+                      >
+                        <div className="font-mono text-[11px] uppercase tracking-wider text-gold">
+                          {a.authorName || 'ZERO & ONE Editorial'} &middot;{' '}
+                          {a.readingTimeMinutes || 5} min read
+                        </div>
+                        <h3 className="mt-2 font-heading text-lg text-ivory transition-colors group-hover:text-champagne">
+                          {a.title}
+                        </h3>
+                        {a.summary && (
+                          <p className="mt-2 line-clamp-2 text-sm text-muted">
+                            {a.summary}
+                          </p>
+                        )}
+                      </Link>
+                    </StaggerItem>
                   );
                 })}
-              </div>
+              </StaggerGroup>
             </div>
 
             {/* Corporate Newsroom */}
@@ -602,7 +652,7 @@ export default async function HomePage() {
                   All News &rarr;
                 </Link>
               </div>
-              <div className="mt-6 space-y-5">
+              <StaggerGroup staggerDelay={0.1} className="mt-6 space-y-5">
                 {newsItems.map((item) => {
                   const n = (item as unknown) as {
                     slug: string;
@@ -612,38 +662,39 @@ export default async function HomePage() {
                     publishedDate?: string;
                   };
                   return (
-                    <Link
-                      key={n.slug}
-                      href={`/newsroom/${n.slug}`}
-                      className="group block rounded-lg border border-gold/15 bg-midnight/75 p-6 transition-colors hover:border-gold/45"
-                    >
-                      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider">
-                        <span className="inline-flex items-center gap-2 text-teal">
-                          <Newspaper className="h-3.5 w-3.5" />
-                          {n.announcementType?.replace(/_/g, ' ')}
-                        </span>
-                        {n.publishedDate && (
-                          <span className="text-muted">
-                            {new Date(n.publishedDate).toLocaleDateString('en-US', {
-                              year: 'numeric',
-                              month: 'short',
-                              day: 'numeric',
-                            })}
+                    <StaggerItem key={n.slug}>
+                      <Link
+                        href={`/newsroom/${n.slug}`}
+                        className="glass-card group block rounded-lg p-6 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider">
+                          <span className="inline-flex items-center gap-2 text-teal">
+                            <Newspaper className="h-3.5 w-3.5" />
+                            {n.announcementType?.replace(/_/g, ' ')}
                           </span>
+                          {n.publishedDate && (
+                            <span className="text-muted">
+                              {new Date(n.publishedDate).toLocaleDateString('en-US', {
+                                year: 'numeric',
+                                month: 'short',
+                                day: 'numeric',
+                              })}
+                            </span>
+                          )}
+                        </div>
+                        <h3 className="mt-2 font-heading text-lg text-ivory transition-colors group-hover:text-champagne">
+                          {n.title}
+                        </h3>
+                        {n.summary && (
+                          <p className="mt-2 line-clamp-2 text-sm text-muted">
+                            {n.summary}
+                          </p>
                         )}
-                      </div>
-                      <h3 className="mt-2 font-heading text-lg text-ivory transition-colors group-hover:text-champagne">
-                        {n.title}
-                      </h3>
-                      {n.summary && (
-                        <p className="mt-2 line-clamp-2 text-sm text-muted">
-                          {n.summary}
-                        </p>
-                      )}
-                    </Link>
+                      </Link>
+                    </StaggerItem>
                   );
                 })}
-              </div>
+              </StaggerGroup>
             </div>
           </div>
         </div>
@@ -653,6 +704,7 @@ export default async function HomePage() {
           SECTION 8 — CORPORATE CLOSING STATEMENT
       ==================================================================== */}
       <section className="relative overflow-hidden py-24">
+        <PageAtmosphere identity="universe" intensity="subtle" />
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 opacity-45"
@@ -664,6 +716,10 @@ export default async function HomePage() {
           />
           <div className="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/75 to-midnight" />
         </div>
+        <CosmicGeometry
+          variant="architecture"
+          className="pointer-events-none absolute -left-16 bottom-0 hidden h-[420px] w-[520px] opacity-[0.4] lg:block"
+        />
 
         <FadeReveal className="relative mx-auto max-w-4xl px-4 text-center sm:px-8">
           <div className="mb-4 flex justify-center">

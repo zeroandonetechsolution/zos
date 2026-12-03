@@ -7,6 +7,10 @@ import {
   StaggerGroup,
   StaggerItem,
 } from '@/components/motion/CinematicReveal';
+import { InteractiveCard } from '@/components/motion/InteractiveCard';
+import { PageAtmosphere } from '@/components/atmosphere/PageAtmosphere';
+import { CosmicGeometry } from '@/components/brand/CosmicGeometry';
+import { SectionTransition } from '@/components/atmosphere/SectionTransition';
 
 export const dynamic = 'force-dynamic';
 
@@ -35,12 +39,17 @@ export default async function ResearchPage({
   const docs = await getPublishedResearch(30, area || undefined);
 
   return (
-    <div className="bg-midnight text-ivory">
-      <section className="border-b border-gold/25 bg-gradient-to-b from-navy/60 to-midnight py-20">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
+    <div className="bg-midnight text-ivory" data-page-identity="discovery">
+      <section className="relative overflow-hidden border-b border-gold/25 bg-gradient-to-b from-navy/60 to-midnight py-20">
+        <PageAtmosphere identity="discovery" intensity="subtle" geometry={null} />
+        <CosmicGeometry
+          variant="orbital"
+          className="pointer-events-none absolute -right-24 top-1/2 hidden h-[560px] w-[560px] -translate-y-1/2 opacity-[0.4] lg:block"
+        />
+        <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8">
           <FadeReveal>
             <div className="max-w-3xl">
-              <div className="kicker-line">Research &amp; Innovation</div>
+              <div className="kicker-line">The Discovery</div>
               <h1 className="mt-5 font-display text-4xl sm:text-6xl text-ivory">
                 Beyond What Exists. Into What Is Possible.
               </h1>
@@ -71,9 +80,11 @@ export default async function ResearchPage({
         </div>
       </section>
 
+      <SectionTransition tone="teal" />
+
       <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8">
         {docs.length === 0 ? (
-          <div className="institutional-panel rounded-lg p-10 text-center text-muted">
+          <div className="glass-panel rounded-lg p-10 text-center text-muted">
             No published research publications match the selected discipline yet.
           </div>
         ) : (
@@ -92,9 +103,10 @@ export default async function ResearchPage({
               };
               return (
                 <StaggerItem key={r.slug} className="flex">
+                  <InteractiveCard className="flex w-full" intensity={5}>
                   <Link
                     href={`/research/${r.slug}`}
-                    className="group institutional-panel institutional-panel-interactive flex w-full flex-col justify-between rounded-lg p-8"
+                    className="group glass-panel flex w-full flex-col justify-between rounded-lg p-8 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1"
                   >
                   <div>
                     <div className="flex items-center justify-between gap-4">
@@ -126,6 +138,7 @@ export default async function ResearchPage({
                     <ArrowRight className="h-4 w-4 text-champagne transition-transform group-hover:translate-x-1" />
                   </div>
                   </Link>
+                  </InteractiveCard>
                 </StaggerItem>
               );
             })}

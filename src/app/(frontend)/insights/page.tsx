@@ -7,6 +7,8 @@ import {
   type ArticleItemDTO,
 } from '@/components/newsroom/InsightsExplorer';
 import { FadeReveal } from '@/components/motion/CinematicReveal';
+import { PageAtmosphere } from '@/components/atmosphere/PageAtmosphere';
+import { SectionTransition } from '@/components/atmosphere/SectionTransition';
 
 export const dynamic = 'force-dynamic';
 
@@ -64,16 +66,17 @@ export default async function InsightsPage() {
   });
 
   return (
-    <div className="bg-midnight text-ivory">
+    <div className="bg-midnight text-ivory" data-page-identity="perspective">
       <section className="relative overflow-hidden border-b border-gold/25 bg-gradient-to-b from-navy/70 via-navy/35 to-midnight py-20">
+        <PageAtmosphere identity="perspective" intensity="subtle" geometry={null} grid={false} />
         <div
           aria-hidden="true"
-          className="gold-grid-backdrop pointer-events-none absolute inset-0 opacity-40"
+          className="gold-grid-backdrop pointer-events-none absolute inset-0 opacity-30"
         />
         <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8">
           <FadeReveal>
             <div className="max-w-3xl">
-              <div className="kicker-line">Editorial Insights</div>
+              <div className="kicker-line">The Perspective</div>
               <h1 className="mt-5 font-display text-4xl leading-tight text-ivory sm:text-6xl">
                 Engineering &amp; Architecture Perspectives.
               </h1>
@@ -103,6 +106,8 @@ export default async function InsightsPage() {
           </div>
         </div>
       </section>
+
+      <SectionTransition tone="gold" />
 
       <section className="mx-auto max-w-[1440px] px-4 py-14 sm:px-8">
         <InsightsExplorer items={items} />

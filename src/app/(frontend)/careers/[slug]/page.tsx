@@ -4,6 +4,9 @@ import { notFound } from 'next/navigation';
 import { ArrowLeft, MapPin, Briefcase } from 'lucide-react';
 import { getPublishedCareerBySlug } from '@/lib/cms-queries';
 import { MarkdownProse } from '@/components/content/MarkdownProse';
+import { PageAtmosphere } from '@/components/atmosphere/PageAtmosphere';
+import { IlluminatedPath } from '@/components/brand/IlluminatedPath';
+import { SectionTransition } from '@/components/atmosphere/SectionTransition';
 
 export const dynamic = 'force-dynamic';
 
@@ -41,9 +44,11 @@ export default async function CareerDetailPage({
   };
 
   return (
-    <article className="bg-midnight text-ivory">
-      <section className="border-b border-gold/25 bg-navy/40 py-20">
-        <div className="mx-auto max-w-4xl px-4 sm:px-8">
+    <article className="bg-midnight text-ivory" data-page-identity="possibilities">
+      <section className="relative overflow-hidden border-b border-gold/25 bg-navy/40 py-20">
+        <PageAtmosphere identity="possibilities" intensity="subtle" geometry={null} />
+        <IlluminatedPath className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[130px] w-full opacity-50 lg:block" />
+        <div className="relative mx-auto max-w-4xl px-4 sm:px-8">
           <Link
             href="/careers"
             className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-gold hover:text-champagne"
@@ -71,6 +76,8 @@ export default async function CareerDetailPage({
         </div>
       </section>
 
+      <SectionTransition tone="gold" />
+
       <section className="mx-auto max-w-4xl px-4 py-16 sm:px-8 space-y-10">
         {c.responsibilitiesMarkdown && (
           <div>
@@ -89,7 +96,7 @@ export default async function CareerDetailPage({
           </div>
         )}
 
-        <div className="institutional-panel rounded-lg p-8">
+        <div className="glass-panel rounded-lg p-8">
           <h2 className="font-heading text-xl text-ivory">Apply for This Position</h2>
           <p className="mt-3 text-sm text-muted">
             To apply, send your CV and a brief architectural statement to our careers team. We respond to every serious application within our review cycle.

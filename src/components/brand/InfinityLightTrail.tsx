@@ -1,6 +1,7 @@
 'use client';
 
-import { motion, useReducedMotion } from 'motion/react';
+import { motion } from 'motion/react';
+import { usePrefersReducedMotion } from '@/components/motion/usePrefersReducedMotion';
 import { useId } from 'react';
 
 interface InfinityLightTrailProps {
@@ -22,7 +23,7 @@ export function InfinityLightTrail({
   className = '',
   size = 'lg',
 }: InfinityLightTrailProps) {
-  const prefersReduced = useReducedMotion();
+  const prefersReduced = usePrefersReducedMotion();
   const uid = useId().replace(/:/g, '');
   const goldGradId = `infGold-${uid}`;
   const tealGradId = `infTeal-${uid}`;
@@ -36,40 +37,54 @@ export function InfinityLightTrail({
       <svg viewBox="0 0 320 120" fill="none" className="h-full w-full overflow-visible">
         <defs>
           <radialGradient id={glowId} cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stopColor="#E5C47A" stopOpacity="0.24" />
-            <stop offset="55%" stopColor="#0876A8" stopOpacity="0.1" />
+            <stop offset="0%" stopColor="#E5C47A" stopOpacity="0.35" />
+            <stop offset="45%" stopColor="#00A6A6" stopOpacity="0.14" />
             <stop offset="100%" stopColor="#050708" stopOpacity="0" />
           </radialGradient>
           <linearGradient id={goldGradId} x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#C6A15B" stopOpacity="0.15" />
-            <stop offset="50%" stopColor="#E5C47A" stopOpacity="1" />
-            <stop offset="100%" stopColor="#C6A15B" stopOpacity="0.15" />
+            <stop offset="0%" stopColor="#C6A15B" stopOpacity="0" />
+            <stop offset="35%" stopColor="#C6A15B" stopOpacity="0.7" />
+            <stop offset="50%" stopColor="#F0D48A" stopOpacity="1" />
+            <stop offset="65%" stopColor="#C6A15B" stopOpacity="0.7" />
+            <stop offset="100%" stopColor="#C6A15B" stopOpacity="0" />
           </linearGradient>
           <linearGradient id={tealGradId} x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="#0876A8" stopOpacity="0.1" />
-            <stop offset="50%" stopColor="#00A6A6" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="#0876A8" stopOpacity="0.1" />
+            <stop offset="0%" stopColor="#0876A8" stopOpacity="0" />
+            <stop offset="50%" stopColor="#00C2C2" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#0876A8" stopOpacity="0" />
           </linearGradient>
+          <filter id={`${uid}-blur`} x="-20%" y="-40%" width="140%" height="180%">
+            <feGaussianBlur stdDeviation="3" />
+          </filter>
         </defs>
 
-        {/* Subtle crossover illumination */}
-        <ellipse cx="160" cy="60" rx="120" ry="48" fill={`url(#${glowId})`} />
+        {/* Crossover illumination */}
+        <motion.ellipse
+          cx="160"
+          cy="60"
+          rx="120"
+          ry="48"
+          fill={`url(#${glowId})`}
+          animate={prefersReduced ? undefined : { opacity: [0.65, 1, 0.65], scale: [0.98, 1.03, 0.98] }}
+          transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+          style={{ transformOrigin: '160px 60px' }}
+        />
 
-        {/* Base subtle track */}
+        {/* Base track */}
         <path
           d={INFINITY_PATH}
           stroke="#C6A15B"
-          strokeOpacity="0.22"
-          strokeWidth="1.5"
+          strokeOpacity="0.28"
+          strokeWidth="1.6"
           strokeLinecap="round"
         />
 
-        {/* Travelling golden light trail */}
+        {/* Travelling light trails */}
         {prefersReduced ? (
           <path
             d={INFINITY_PATH}
             stroke={`url(#${goldGradId})`}
-            strokeWidth="2.2"
+            strokeWidth="2.6"
             strokeLinecap="round"
           />
         ) : (
@@ -77,26 +92,49 @@ export function InfinityLightTrail({
             <motion.path
               d={INFINITY_PATH}
               stroke={`url(#${goldGradId})`}
-              strokeWidth="2.4"
+              strokeWidth="5"
               strokeLinecap="round"
-              strokeDasharray="76 480"
+              strokeDasharray="90 466"
               animate={{ strokeDashoffset: [0, -556] }}
-              transition={{ duration: 5.5, repeat: Infinity, ease: 'linear' }}
+              transition={{ duration: 4.8, repeat: Infinity, ease: 'linear' }}
+              filter={`url(#${uid}-blur)`}
+              opacity="0.55"
+            />
+            <motion.path
+              d={INFINITY_PATH}
+              stroke={`url(#${goldGradId})`}
+              strokeWidth="2.8"
+              strokeLinecap="round"
+              strokeDasharray="90 466"
+              animate={{ strokeDashoffset: [0, -556] }}
+              transition={{ duration: 4.8, repeat: Infinity, ease: 'linear' }}
             />
             <motion.path
               d={INFINITY_PATH}
               stroke={`url(#${tealGradId})`}
-              strokeWidth="1.8"
+              strokeWidth="2.2"
               strokeLinecap="round"
-              strokeDasharray="44 512"
+              strokeDasharray="56 500"
               animate={{ strokeDashoffset: [-278, -834] }}
-              transition={{ duration: 5.5, repeat: Infinity, ease: 'linear' }}
+              transition={{ duration: 4.8, repeat: Infinity, ease: 'linear' }}
             />
           </>
         )}
 
         {/* Crossover node */}
-        <circle cx="160" cy="60" r="2.5" fill="#E5C47A" fillOpacity="0.8" />
+        {prefersReduced ? (
+          <circle cx="160" cy="60" r="3" fill="#F0D48A" fillOpacity="0.9" />
+        ) : (
+          <motion.circle
+            cx="160"
+            cy="60"
+            r="3.2"
+            fill="#F0D48A"
+            animate={{ opacity: [0.55, 1, 0.55], scale: [0.85, 1.25, 0.85] }}
+            transition={{ duration: 2.4, repeat: Infinity, ease: 'easeInOut' }}
+            style={{ transformOrigin: '160px 60px' }}
+          />
+        )}
       </svg>
     </div>
   );

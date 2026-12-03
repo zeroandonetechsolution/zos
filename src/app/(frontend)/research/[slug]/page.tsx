@@ -6,6 +6,9 @@ import { getPublishedResearchBySlug } from '@/lib/cms-queries';
 import { MarkdownProse } from '@/components/content/MarkdownProse';
 import { FadeReveal, ReadingProgressBar } from '@/components/motion/CinematicReveal';
 import { ShareBar } from '@/components/newsroom/ShareBar';
+import { PageAtmosphere } from '@/components/atmosphere/PageAtmosphere';
+import { CosmicGeometry } from '@/components/brand/CosmicGeometry';
+import { SectionTransition } from '@/components/atmosphere/SectionTransition';
 
 export const dynamic = 'force-dynamic';
 
@@ -43,10 +46,15 @@ export default async function ResearchDetailPage({
   };
 
   return (
-    <article className="bg-midnight text-ivory">
+    <article className="bg-midnight text-ivory" data-page-identity="discovery">
       <ReadingProgressBar />
-      <section className="border-b border-gold/25 bg-navy/40 py-20">
-        <div className="mx-auto max-w-4xl px-4 sm:px-8">
+      <section className="relative overflow-hidden border-b border-gold/25 bg-navy/40 py-20">
+        <PageAtmosphere identity="discovery" intensity="subtle" geometry={null} />
+        <CosmicGeometry
+          variant="orbital"
+          className="pointer-events-none absolute -right-24 top-1/2 hidden h-[480px] w-[480px] -translate-y-1/2 opacity-[0.32] lg:block"
+        />
+        <div className="relative mx-auto max-w-4xl px-4 sm:px-8">
           <Link
             href="/research"
             className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-gold hover:text-champagne"
@@ -95,8 +103,10 @@ export default async function ResearchDetailPage({
         </div>
       </section>
 
+      <SectionTransition tone="teal" />
+
       <section className="mx-auto max-w-4xl px-4 py-16 sm:px-8 space-y-10">
-        <div className="institutional-panel rounded-lg p-6 sm:p-8">
+        <div className="glass-panel rounded-lg p-6 sm:p-8">
           <div className="font-mono text-xs uppercase tracking-[0.2em] text-gold">
             Abstract
           </div>

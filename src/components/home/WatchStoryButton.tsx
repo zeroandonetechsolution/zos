@@ -11,9 +11,9 @@ export function WatchStoryButton() {
       <Dialog.Trigger asChild>
         <button
           type="button"
-          className="inline-flex items-center gap-3 rounded-full border border-gold/45 bg-midnight/70 px-6 py-3.5 text-sm font-medium text-ivory transition-all hover:border-champagne hover:bg-navy"
+          className="group inline-flex items-center gap-3 rounded-full border border-gold/45 bg-midnight/70 px-6 py-3.5 text-sm font-medium text-ivory transition-all duration-300 hover:border-champagne hover:bg-navy hover:shadow-[0_0_0_1px_rgba(229,196,122,0.2)] active:scale-[0.98]"
         >
-          <span className="flex h-6 w-6 items-center justify-center rounded-full border border-gold/70 text-champagne">
+          <span className="flex h-6 w-6 items-center justify-center rounded-full border border-gold/70 text-champagne transition-all duration-300 group-hover:border-champagne group-hover:bg-gold/15 group-hover:scale-110">
             <Play className="h-3 w-3 fill-current ml-0.5" />
           </span>
           <span>Watch Our Story</span>

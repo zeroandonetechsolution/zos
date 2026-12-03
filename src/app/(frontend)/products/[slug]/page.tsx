@@ -2,7 +2,6 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import {
-  ArrowLeft,
   ShieldCheck,
   Layers,
   BookOpen,
@@ -11,12 +10,14 @@ import {
 } from 'lucide-react';
 import { getPublishedProductBySlug } from '@/lib/cms-queries';
 import {
-  FadeReveal,
-  ImageReveal,
   MiracleLampGrid,
   StaggerGroup,
   StaggerItem,
 } from '@/components/motion/CinematicReveal';
+import { CinematicBackground } from '@/components/motion/CinematicBackground';
+import { SectionTransition } from '@/components/atmosphere/SectionTransition';
+import { ProductHero } from '@/components/products/ProductHero';
+import { getProductAtmosphere } from '@/lib/productAtmosphere';
 
 export const dynamic = 'force-dynamic';
 
@@ -91,58 +92,44 @@ export default async function ProductDetailPage({
     relatedTechnology?: { name?: string; slug?: string } | null;
   };
 
+  const atmosphere = getProductAtmosphere(p.slug, p.category);
+  const isMiracleLamp = p.slug.toLowerCase() === 'miracle-lamp';
+
   return (
-    <div className="bg-midnight text-ivory">
+    <div className="bg-midnight text-ivory" data-page-identity="creation-detail">
       <section className="relative overflow-hidden border-b border-gold/25 py-20">
-        <MiracleLampGrid />
-        <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8">
-          <Link
-            href="/products"
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-gold hover:text-champagne"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Back to Product Ecosystem</span>
-          </Link>
+        <CinematicBackground intensity="medium" tone={atmosphere.tone} />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{ backgroundImage: atmosphere.gradient }}
+        />
+        {isMiracleLamp && <MiracleLampGrid />}
 
-          <FadeReveal>
-            <div className="mt-8 grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-            <div className="lg:col-span-7">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="font-mono text-xs uppercase tracking-[0.2em] text-gold">
-                  {p.category}
-                </span>
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-champagne/50 bg-gold/10 px-3.5 py-1 font-mono text-xs uppercase tracking-wider text-champagne">
-                  <ShieldCheck className="h-3.5 w-3.5" />
-                  Status: {formatStatus(p.developmentStatus)}
-                </span>
-              </div>
-
-              <h1 className="mt-5 font-display text-5xl sm:text-6xl text-ivory">
-                {p.name}
-              </h1>
-              {p.tagline && (
-                <p className="mt-2 font-heading italic text-xl text-champagne/90">
-                  {p.tagline}
-                </p>
-              )}
-              <p className="mt-6 text-lg leading-relaxed text-ivory/85">
-                {p.introduction}
-              </p>
-            </div>
-
-            <div className="lg:col-span-5">
-              <ImageReveal className="overflow-hidden rounded-lg border border-gold/30 bg-navy">
-                <img
-                  src="/images/miracle-lamp-visual.jpg"
-                  alt={`${p.name} conceptual geometry`}
-                  className="aspect-[4/3] w-full object-cover"
-                />
-              </ImageReveal>
-            </div>
-          </div>
-          </FadeReveal>
-        </div>
+        <ProductHero
+          atmosphere={atmosphere}
+          backHref="/products"
+          backLabel="Back to Product Ecosystem"
+          kicker={
+            <>
+              <span className="font-mono text-xs uppercase tracking-[0.2em]" style={{ color: atmosphere.accentColor }}>
+                {p.category}
+              </span>
+              <span className="inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1 font-mono text-xs uppercase tracking-wider" style={{ borderColor: atmosphere.accentSoft, color: atmosphere.accentColor, background: atmosphere.accentSoft }}>
+                <ShieldCheck className="h-3.5 w-3.5" />
+                Status: {formatStatus(p.developmentStatus)}
+              </span>
+            </>
+          }
+          title={p.name}
+          subtitle={p.tagline}
+          intro={p.introduction}
+          imageSrc="/images/miracle-lamp-visual.jpg"
+          imageAlt={`${p.name} conceptual geometry`}
+        />
       </section>
+
+      <SectionTransition tone="gold" />
 
       <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8 space-y-16">
         {/* Problem Statement & Vision */}
@@ -188,7 +175,7 @@ export default async function ProductDetailPage({
             )}
             <StaggerGroup staggerDelay={0.07} className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-3">
               {p.features.map((f) => (
-                <StaggerItem key={f.title} className="institutional-panel institutional-panel-interactive rounded-lg p-6">
+                <StaggerItem key={f.title} className="glass-panel rounded-lg p-6">
                   <h3 className="font-heading text-xl text-champagne">{f.title}</h3>
                   <p className="mt-3 text-sm leading-relaxed text-muted">
                     {f.description}
@@ -201,7 +188,7 @@ export default async function ProductDetailPage({
 
         {/* Technology Architecture */}
         {(p.architectureSummary || (p.architectureLayers && p.architectureLayers.length > 0)) && (
-          <div className="institutional-panel rounded-lg p-8 sm:p-10">
+          <div className="glass-panel rounded-lg p-8 sm:p-10">
             <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-gold">
               <Layers className="h-4 w-4" />
               <span>Technology Architecture</span>
@@ -231,7 +218,7 @@ export default async function ProductDetailPage({
 
         {/* Demonstrations, Documentation & Release Info */}
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
-          <div className="institutional-panel rounded-lg p-7">
+          <div className="glass-panel rounded-lg p-7">
             <div className="font-mono text-xs uppercase tracking-[0.2em] text-gold">
               Demonstrations
             </div>
@@ -261,7 +248,7 @@ export default async function ProductDetailPage({
             </div>
           </div>
 
-          <div className="institutional-panel rounded-lg p-7">
+          <div className="glass-panel rounded-lg p-7">
             <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-gold">
               <BookOpen className="h-4 w-4" />
               <span>Documentation</span>
@@ -280,7 +267,7 @@ export default async function ProductDetailPage({
             )}
           </div>
 
-          <div className="institutional-panel rounded-lg p-7">
+          <div className="glass-panel rounded-lg p-7">
             <div className="font-mono text-xs uppercase tracking-[0.2em] text-gold">
               Development Status &amp; Release Info
             </div>

@@ -7,6 +7,9 @@ import {
   type NewsItemDTO,
 } from '@/components/newsroom/NewsroomExplorer';
 import { FadeReveal } from '@/components/motion/CinematicReveal';
+import { PageAtmosphere } from '@/components/atmosphere/PageAtmosphere';
+import { SectionTransition } from '@/components/atmosphere/SectionTransition';
+import { ChronicleTimeline } from '@/components/brand/ChronicleTimeline';
 
 export const dynamic = 'force-dynamic';
 
@@ -58,16 +61,18 @@ export default async function NewsroomPage() {
   });
 
   return (
-    <div className="bg-midnight text-ivory">
+    <div className="bg-midnight text-ivory" data-page-identity="chronicle">
       <section className="relative overflow-hidden border-b border-gold/25 bg-gradient-to-b from-navy/70 via-navy/35 to-midnight py-20">
+        <PageAtmosphere identity="chronicle" intensity="subtle" geometry={null} grid={false} />
         <div
           aria-hidden="true"
-          className="gold-grid-backdrop pointer-events-none absolute inset-0 opacity-40"
+          className="gold-grid-backdrop pointer-events-none absolute inset-0 opacity-30"
         />
+        <ChronicleTimeline className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[110px] w-full opacity-70 sm:block" />
         <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8">
           <FadeReveal>
             <div className="max-w-3xl">
-              <div className="kicker-line">Newsroom &amp; Announcements</div>
+              <div className="kicker-line">The Chronicle</div>
               <h1 className="mt-5 font-display text-4xl leading-tight text-ivory sm:text-6xl">
                 Corporate Announcements &amp; Official Dispatches.
               </h1>
@@ -97,6 +102,8 @@ export default async function NewsroomPage() {
           </div>
         </div>
       </section>
+
+      <SectionTransition tone="teal" />
 
       <section className="mx-auto max-w-[1440px] px-4 py-14 sm:px-8">
         <NewsroomExplorer items={items} />

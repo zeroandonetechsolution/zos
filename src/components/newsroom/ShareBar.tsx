@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Check, Link2, Share2 } from 'lucide-react';
 
 interface ShareBarProps {
@@ -10,12 +10,16 @@ interface ShareBarProps {
 
 export function ShareBar({ title, urlPath }: ShareBarProps) {
   const [copied, setCopied] = useState(false);
+  // origin is unknown during SSR; resolve after mount to avoid hydration mismatch
+  const [origin, setOrigin] = useState('');
+
+  useEffect(() => {
+    setOrigin(window.location.origin);
+  }, []);
 
   const getFullUrl = () => {
-    if (typeof window !== 'undefined') {
-      return `${window.location.origin}${urlPath}`;
-    }
-    return urlPath;
+    const base = origin || (typeof window !== 'undefined' ? window.location.origin : '');
+    return `${base}${urlPath}`;
   };
 
   const handleCopy = async () => {
@@ -28,7 +32,8 @@ export function ShareBar({ title, urlPath }: ShareBarProps) {
     }
   };
 
-  const encodedUrl = encodeURIComponent(getFullUrl());
+  // render-stable URL: server + first client render match; origin added after mount
+  const encodedUrl = encodeURIComponent(origin ? `${origin}${urlPath}` : urlPath);
   const encodedTitle = encodeURIComponent(title);
 
   return (

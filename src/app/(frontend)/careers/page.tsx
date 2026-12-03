@@ -7,6 +7,10 @@ import {
   StaggerGroup,
   StaggerItem,
 } from '@/components/motion/CinematicReveal';
+import { InteractiveCard } from '@/components/motion/InteractiveCard';
+import { PageAtmosphere } from '@/components/atmosphere/PageAtmosphere';
+import { SectionTransition } from '@/components/atmosphere/SectionTransition';
+import { IlluminatedPath } from '@/components/brand/IlluminatedPath';
 
 export const dynamic = 'force-dynamic';
 
@@ -20,12 +24,14 @@ export default async function CareersPage() {
   const careers = await getPublishedCareers(50);
 
   return (
-    <div className="bg-midnight text-ivory">
-      <section className="border-b border-gold/25 bg-gradient-to-b from-navy/60 to-midnight py-20 sm:py-24">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
+    <div className="bg-midnight text-ivory" data-page-identity="possibilities">
+      <section className="relative overflow-hidden border-b border-gold/25 bg-gradient-to-b from-navy/60 to-midnight py-20 sm:py-24">
+        <PageAtmosphere identity="possibilities" intensity="subtle" geometry={null} />
+        <IlluminatedPath className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[150px] w-full opacity-70 lg:block" />
+        <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8">
           <FadeReveal>
             <div className="max-w-3xl">
-              <div className="kicker-line">Careers at ZERO &amp; ONE</div>
+              <div className="kicker-line">The Possibilities</div>
               <h1 className="mt-5 font-display text-4xl sm:text-6xl text-ivory">
                 Build With Us. Engineer What Matters.
               </h1>
@@ -38,9 +44,11 @@ export default async function CareersPage() {
         </div>
       </section>
 
+      <SectionTransition tone="gold" />
+
       <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8">
         {careers.length === 0 ? (
-          <div className="institutional-panel rounded-lg p-10 text-center text-muted">
+          <div className="glass-panel rounded-lg p-10 text-center text-muted">
             <p>No open positions are currently listed. Check back or send a speculative enquiry.</p>
             <Link
               href="/contact"
@@ -63,9 +71,10 @@ export default async function CareersPage() {
               };
               return (
                 <StaggerItem key={c.slug}>
+                  <InteractiveCard intensity={5}>
                   <Link
                     href={`/careers/${c.slug}`}
-                    className="group institutional-panel institutional-panel-interactive flex flex-col justify-between gap-6 rounded-lg p-8 md:flex-row md:items-center"
+                    className="group glass-panel flex flex-col justify-between gap-6 rounded-lg p-8 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 md:flex-row md:items-center"
                   >
                   <div className="max-w-3xl">
                     <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-wider text-gold">
@@ -88,6 +97,7 @@ export default async function CareersPage() {
                   </div>
                   <ArrowRight className="h-5 w-5 shrink-0 text-champagne transition-transform group-hover:translate-x-1" />
                   </Link>
+                  </InteractiveCard>
                 </StaggerItem>
               );
             })}

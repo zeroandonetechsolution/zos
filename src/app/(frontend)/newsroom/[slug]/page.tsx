@@ -6,6 +6,8 @@ import { getPublishedNews, getPublishedNewsBySlug } from '@/lib/cms-queries';
 import { MarkdownProse } from '@/components/content/MarkdownProse';
 import { FadeReveal, ReadingProgressBar } from '@/components/motion/CinematicReveal';
 import { ShareBar } from '@/components/newsroom/ShareBar';
+import { PageAtmosphere } from '@/components/atmosphere/PageAtmosphere';
+import { SectionTransition } from '@/components/atmosphere/SectionTransition';
 
 export const dynamic = 'force-dynamic';
 
@@ -82,15 +84,16 @@ export default async function NewsDetailPage({
   };
 
   return (
-    <article className="bg-midnight text-ivory">
+    <article className="bg-midnight text-ivory" data-page-identity="chronicle">
       <ReadingProgressBar />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
-      <section className="border-b border-gold/25 bg-gradient-to-b from-navy/60 to-midnight py-16 sm:py-20">
-        <div className="mx-auto max-w-4xl px-4 sm:px-8">
+      <section className="relative overflow-hidden border-b border-gold/25 bg-gradient-to-b from-navy/60 to-midnight py-16 sm:py-20">
+        <PageAtmosphere identity="chronicle" intensity="subtle" geometry={null} grid={false} />
+        <div className="relative mx-auto max-w-4xl px-4 sm:px-8">
           <Link
             href="/newsroom"
             className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-gold transition-colors hover:text-champagne"
@@ -143,6 +146,8 @@ export default async function NewsDetailPage({
         </div>
       )}
 
+      <SectionTransition tone="teal" />
+
       <section className="mx-auto max-w-4xl px-4 py-14 sm:px-8">
         <FadeReveal>
           <MarkdownProse content={n.bodyMarkdown} />
@@ -168,7 +173,7 @@ export default async function NewsDetailPage({
                 <Link
                   key={rel.slug}
                   href={`/newsroom/${rel.slug}`}
-                  className="group institutional-panel institutional-panel-interactive rounded-lg p-6"
+                  className="group glass-panel rounded-lg p-6 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1"
                 >
                   <div className="font-mono text-[10px] uppercase tracking-wider text-teal">
                     {rel.announcementType.replace(/_/g, ' ')}

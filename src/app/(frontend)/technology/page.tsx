@@ -8,6 +8,10 @@ import {
   StaggerGroup,
   StaggerItem,
 } from '@/components/motion/CinematicReveal';
+import { InteractiveCard } from '@/components/motion/InteractiveCard';
+import { PageAtmosphere } from '@/components/atmosphere/PageAtmosphere';
+import { NeuralNetwork } from '@/components/brand/NeuralNetwork';
+import { SectionTransition } from '@/components/atmosphere/SectionTransition';
 
 export const dynamic = 'force-dynamic';
 
@@ -21,8 +25,9 @@ export default async function TechnologyPage() {
   const technologies = await getPublishedTechnologies();
 
   return (
-    <div className="bg-midnight text-ivory">
+    <div className="bg-midnight text-ivory" data-page-identity="intelligence">
       <section className="relative overflow-hidden border-b border-gold/25 py-20 sm:py-24">
+        <PageAtmosphere identity="intelligence" />
         <div className="absolute inset-0">
           <img
             src="/images/ecosystem-infinity.jpg"
@@ -31,10 +36,11 @@ export default async function TechnologyPage() {
           />
           <div className="absolute inset-0 bg-gradient-to-b from-midnight/70 via-midnight/88 to-midnight" />
         </div>
+        <NeuralNetwork className="pointer-events-none absolute right-0 top-1/2 hidden h-[420px] w-[560px] -translate-y-1/2 opacity-70 lg:block" />
         <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8">
           <FadeReveal>
             <div className="max-w-3xl">
-              <div className="kicker-line">Our Ecosystem</div>
+              <div className="kicker-line">The Intelligence</div>
               <h1 className="mt-5 font-display text-4xl sm:text-6xl text-ivory">
                 A Convergence of Technology.
               </h1>
@@ -45,6 +51,8 @@ export default async function TechnologyPage() {
           </FadeReveal>
         </div>
       </section>
+
+      <SectionTransition tone="teal" />
 
       <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8">
         <StaggerGroup
@@ -61,9 +69,10 @@ export default async function TechnologyPage() {
             };
             return (
               <StaggerItem key={tech.slug} className="flex">
+                <InteractiveCard className="flex w-full" intensity={5}>
                 <Link
                   href={`/technology/${tech.slug}`}
-                  className="group institutional-panel institutional-panel-interactive flex w-full flex-col justify-between rounded-lg p-8"
+                  className="group glass-panel flex w-full flex-col justify-between rounded-lg p-8 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1"
                 >
                 <div>
                   <div className="flex items-center justify-between">
@@ -88,6 +97,7 @@ export default async function TechnologyPage() {
                   <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
                 </div>
                 </Link>
+                </InteractiveCard>
               </StaggerItem>
             );
           })}

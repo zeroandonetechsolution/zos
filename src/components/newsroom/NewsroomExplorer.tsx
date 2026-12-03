@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { useMemo, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+import { usePrefersReducedMotion } from '@/components/motion/usePrefersReducedMotion';
 import { ArrowRight, Calendar, Newspaper, Search, Sparkles, X } from 'lucide-react';
 
 export interface NewsItemDTO {
@@ -40,7 +41,7 @@ function formatDate(dateStr?: string) {
 }
 
 export function NewsroomExplorer({ items }: { items: NewsItemDTO[] }) {
-  const prefersReduced = useReducedMotion();
+  const prefersReduced = usePrefersReducedMotion();
   const [activeType, setActiveType] = useState<string>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
@@ -88,7 +89,7 @@ export function NewsroomExplorer({ items }: { items: NewsItemDTO[] }) {
           initial={prefersReduced ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="group overflow-hidden rounded-xl border border-gold/30 bg-navy/65 transition-colors hover:border-gold/60"
+          className="glass-card group overflow-hidden rounded-xl"
         >
           <Link
             href={`/newsroom/${featuredItem.slug}`}
@@ -214,7 +215,7 @@ export function NewsroomExplorer({ items }: { items: NewsItemDTO[] }) {
 
       {/* Dispatch Grid */}
       {gridItems.length === 0 && !showSpotlight ? (
-        <div className="institutional-panel rounded-lg p-12 text-center">
+        <div className="glass-panel rounded-lg p-12 text-center">
           <p className="text-base text-muted">
             No published dispatches match the current filter.
           </p>
@@ -244,7 +245,7 @@ export function NewsroomExplorer({ items }: { items: NewsItemDTO[] }) {
                   delay: prefersReduced ? 0 : Math.min(index * 0.05, 0.25),
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group institutional-panel institutional-panel-interactive flex flex-col justify-between overflow-hidden rounded-lg"
+                className="group glass-panel flex flex-col justify-between overflow-hidden rounded-lg transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1"
               >
                 <Link
                   href={`/newsroom/${n.slug}`}

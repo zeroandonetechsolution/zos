@@ -16,6 +16,7 @@ export default async function CookiePolicyPage() {
   const page = await getPublishedPageByPath('/cookie-policy');
   return (
     <CorporatePageView
+      identity="legal"
       backdropImage="/images/global-horizon.jpg"
       page={
         (page as unknown as import('@/components/content/CorporatePageView').CorporatePageData) ?? {

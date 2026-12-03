@@ -4,6 +4,8 @@ import { ArrowRight, Compass, Cpu, Layers, ShieldAlert } from 'lucide-react';
 import { DonateExperience } from '@/components/donate/DonateExperience';
 import { InfinityLightTrail } from '@/components/brand/InfinityLightTrail';
 import { AtmosphericParticles } from '@/components/motion/AtmosphericParticles';
+import { PageAtmosphere } from '@/components/atmosphere/PageAtmosphere';
+import { SectionTransition } from '@/components/atmosphere/SectionTransition';
 import {
   FadeReveal,
   StaggerGroup,
@@ -49,19 +51,25 @@ const DEVELOPMENT_PRIORITIES = [
 
 export default function DonatePage() {
   return (
-    <div className="bg-midnight text-ivory">
+    <div className="bg-midnight text-ivory" data-page-identity="impact">
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-gold/25 bg-gradient-to-b from-navy/70 via-navy/35 to-midnight py-20 sm:py-24">
+        <PageAtmosphere identity="impact" intensity="subtle" geometry={null} grid={false} />
         <div
           aria-hidden="true"
-          className="gold-grid-backdrop pointer-events-none absolute inset-0 opacity-40"
+          className="gold-grid-backdrop pointer-events-none absolute inset-0 opacity-30"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{ background: 'radial-gradient(ellipse at 80% 20%, rgba(229,196,122,0.16), transparent 55%), radial-gradient(ellipse at 15% 85%, rgba(198,161,91,0.10), transparent 55%)' }}
         />
         <AtmosphericParticles />
 
         <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8">
           <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
             <FadeReveal className="lg:col-span-8">
-              <div className="kicker-line">Support Independent Engineering</div>
+              <div className="kicker-line">The Impact</div>
               <h1 className="mt-5 font-display text-4xl leading-tight text-ivory sm:text-6xl">
                 BE PART OF WHAT WE{' '}
                 <em className="italic font-normal text-champagne">BUILD.</em>
@@ -98,7 +106,7 @@ export default function DonatePage() {
               </p>
             </div>
 
-            <div className="institutional-panel rounded-xl p-8">
+            <div className="glass-panel rounded-xl p-8">
               <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.2em] text-teal">
                 <ShieldAlert className="h-4 w-4" />
                 <span>Legal &amp; Handling Disclosure</span>
@@ -118,6 +126,8 @@ export default function DonatePage() {
           </aside>
         </div>
       </section>
+
+      <SectionTransition tone="gold" />
 
       {/* Transparency & Development Priorities */}
       <section className="border-t border-gold/25 bg-charcoal/35 py-16">

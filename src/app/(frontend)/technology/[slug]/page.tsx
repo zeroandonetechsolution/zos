@@ -9,6 +9,9 @@ import {
 import { TechEcosystemIcon } from '@/components/home/TechEcosystemIcon';
 import { MarkdownProse } from '@/components/content/MarkdownProse';
 import { FadeReveal, TechNetworkBackdrop } from '@/components/motion/CinematicReveal';
+import { PageAtmosphere } from '@/components/atmosphere/PageAtmosphere';
+import { NeuralNetwork } from '@/components/brand/NeuralNetwork';
+import { SectionTransition } from '@/components/atmosphere/SectionTransition';
 
 export const dynamic = 'force-dynamic';
 
@@ -53,8 +56,9 @@ export default async function TechnologyDetailPage({
   };
 
   return (
-    <div className="bg-midnight text-ivory">
+    <div className="bg-midnight text-ivory" data-page-identity="intelligence">
       <section className="relative overflow-hidden border-b border-gold/25 py-20">
+        <PageAtmosphere identity="intelligence" intensity="subtle" geometry={null} />
         <div className="absolute inset-0">
           <img
             src="/images/ecosystem-infinity.jpg"
@@ -63,6 +67,7 @@ export default async function TechnologyDetailPage({
           />
           <div className="absolute inset-0 bg-gradient-to-b from-midnight/80 via-midnight/92 to-midnight" />
           <TechNetworkBackdrop />
+          <NeuralNetwork className="pointer-events-none absolute right-0 top-1/2 hidden h-[300px] w-[460px] -translate-y-1/2 opacity-60 lg:block" />
         </div>
 
         <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8">
@@ -96,6 +101,8 @@ export default async function TechnologyDetailPage({
         </div>
       </section>
 
+      <SectionTransition tone="teal" />
+
       <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8">
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
           <div className="lg:col-span-8 space-y-10">
@@ -110,7 +117,7 @@ export default async function TechnologyDetailPage({
                   {typed.capabilities.map((cap) => (
                     <div
                       key={cap.title}
-                      className="institutional-panel rounded-lg p-6"
+                      className="glass-panel rounded-lg p-6"
                     >
                       <h3 className="font-heading text-lg text-ivory">
                         {cap.title}
@@ -127,7 +134,7 @@ export default async function TechnologyDetailPage({
 
           <aside className="lg:col-span-4 space-y-6">
             {typed.researchFocus && (
-              <div className="institutional-panel rounded-lg p-6">
+              <div className="glass-panel rounded-lg p-6">
                 <div className="font-mono text-xs uppercase tracking-[0.2em] text-gold">
                   Active Research Focus
                 </div>
@@ -137,7 +144,7 @@ export default async function TechnologyDetailPage({
               </div>
             )}
 
-            <div className="institutional-panel rounded-lg p-6">
+            <div className="glass-panel rounded-lg p-6">
               <div className="font-mono text-xs uppercase tracking-[0.2em] text-gold">
                 Technology Domains
               </div>

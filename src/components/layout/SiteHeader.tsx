@@ -13,7 +13,8 @@ import {
   HeartHandshake,
 } from 'lucide-react';
 import * as Dialog from '@radix-ui/react-dialog';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
+import { usePrefersReducedMotion } from '@/components/motion/usePrefersReducedMotion';
 import { BrandLogo } from '@/components/brand/BrandLogo';
 import type { NavigationItemDTO } from '@/lib/cms-queries';
 
@@ -132,7 +133,7 @@ interface SearchResultItem {
 
 export function SiteHeader({ navItems }: { navItems: NavigationItemDTO[] }) {
   const pathname = usePathname();
-  const prefersReduced = useReducedMotion();
+  const prefersReduced = usePrefersReducedMotion();
   const items = useMemo(() => reorganizeNavItems(navItems), [navItems]);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -182,15 +183,15 @@ export function SiteHeader({ navItems }: { navItems: NavigationItemDTO[] }) {
     <header className="glass-header sticky top-0 z-40">
       <nav
         aria-label="Primary Navigation"
-        className="mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-8"
+        className="mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-3 px-4 sm:px-8"
       >
-        <div className="flex shrink-0 items-center gap-5">
-          <BrandLogo variant="horizontal" size="md" />
+        <div className="flex min-w-0 shrink-0 items-center gap-4 xl:gap-5">
+          <BrandLogo variant="horizontal" size="md" className="min-w-0" />
           <div className="hidden h-7 w-px bg-gold/25 xl:block" aria-hidden="true" />
         </div>
 
         {/* Desktop Navigation Links */}
-        <div className="hidden lg:flex items-center gap-1">
+        <div className="hidden min-w-0 items-center gap-1 lg:flex xl:gap-1.5">
           {items.map((item) => {
             const hasChildren = Boolean(item.children && item.children.length > 0);
             const active = isActive(item.href);
@@ -234,7 +235,7 @@ export function SiteHeader({ navItems }: { navItems: NavigationItemDTO[] }) {
                   <Link
                     href={item.href}
                     aria-expanded={hasChildren ? openDropdown === item.label : undefined}
-                    className={`relative whitespace-nowrap px-3 py-2 text-sm tracking-wide transition-colors ${
+                    className={`relative whitespace-nowrap px-3 py-2 text-sm tracking-wide transition-colors duration-300 ${
                       active
                         ? 'text-champagne'
                         : 'text-ivory/85 hover:text-champagne'
@@ -277,9 +278,9 @@ export function SiteHeader({ navItems }: { navItems: NavigationItemDTO[] }) {
                             key={child.href + child.label}
                             href={child.href}
                             onClick={() => setOpenDropdown(null)}
-                            className="block rounded px-3 py-2.5 transition-colors hover:bg-gold/10"
+                            className="group block rounded px-3 py-2.5 transition-all duration-200 hover:bg-gold/10 hover:translate-x-0.5"
                           >
-                            <div className="text-sm font-medium text-ivory">
+                            <div className="text-sm font-medium text-ivory transition-colors group-hover:text-champagne">
                               {child.label}
                             </div>
                             {child.description && (
@@ -388,7 +389,7 @@ export function SiteHeader({ navItems }: { navItems: NavigationItemDTO[] }) {
 
           <Link
             href="/contact"
-            className="hidden sm:inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-gold/55 bg-midnight/70 px-5 py-2 text-xs font-medium tracking-wider text-champagne transition-all hover:border-champagne hover:bg-gold/15"
+            className="hidden items-center gap-2 whitespace-nowrap rounded-full border border-gold/55 bg-midnight/70 px-4 py-2 text-xs font-medium tracking-wider text-champagne transition-all hover:border-champagne hover:bg-gold/15 xl:inline-flex xl:px-5"
           >
             <span>Building Tomorrow</span>
             <ArrowRight className="h-3.5 w-3.5" />

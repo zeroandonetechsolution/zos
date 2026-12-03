@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
+import { usePrefersReducedMotion } from '@/components/motion/usePrefersReducedMotion';
 import { ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 
@@ -60,6 +61,7 @@ const PILLARS = [
 
 export function InteractivePhilosophy() {
   const [selected, setSelected] = useState(0);
+  const prefersReduced = usePrefersReducedMotion();
   const current = PILLARS[selected];
 
   return (
@@ -79,19 +81,26 @@ export function InteractivePhilosophy() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelected(idx)}
-                className={`group grid w-full grid-cols-1 gap-2 px-3 py-5 text-left transition-colors sm:grid-cols-12 sm:items-center ${
-                  active ? 'bg-navy/60' : 'hover:bg-navy/30'
+                className={`group relative grid w-full grid-cols-1 gap-2 px-4 py-5 text-left transition-all duration-300 sm:grid-cols-12 sm:items-center ${
+                  active ? 'bg-navy/70' : 'hover:bg-navy/40'
                 }`}
               >
+                {active && (
+                  <motion.span
+                    layoutId="philosophy-indicator"
+                    className="absolute left-0 top-0 h-full w-0.5 bg-champagne"
+                    transition={{ duration: prefersReduced ? 0 : 0.3, ease: [0.22, 1, 0.36, 1] }}
+                  />
+                )}
                 <div
-                  className={`font-mono text-xs sm:col-span-3 ${
+                  className={`font-mono text-xs transition-colors duration-300 sm:col-span-3 ${
                     active ? 'text-champagne' : 'text-gold/80'
                   }`}
                 >
                   {pillar.code} / PRINCIPLE
                 </div>
                 <div
-                  className={`font-heading text-xl transition-colors sm:col-span-4 ${
+                  className={`font-heading text-xl transition-colors duration-300 sm:col-span-4 ${
                     active ? 'text-champagne' : 'text-ivory group-hover:text-champagne'
                   }`}
                 >
@@ -107,14 +116,14 @@ export function InteractivePhilosophy() {
       </div>
 
       <div className="lg:col-span-5">
-        <div className="glass-card flex h-full flex-col justify-between rounded-xl p-8">
+        <div className="glass-panel flex h-full flex-col justify-between rounded-xl p-8">
           <AnimatePresence mode="wait">
             <motion.div
               key={current.code}
-              initial={{ opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -6 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              initial={prefersReduced ? false : { opacity: 0, y: 14, filter: 'blur(3px)' }}
+              animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+              exit={prefersReduced ? undefined : { opacity: 0, y: -10, filter: 'blur(2px)' }}
+              transition={{ duration: prefersReduced ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}
             >
               <div className="font-mono text-xs uppercase tracking-[0.22em] text-teal">
                 {current.code} / Starting From Zero
@@ -131,10 +140,10 @@ export function InteractivePhilosophy() {
           <div className="mt-8 border-t border-gold/20 pt-5">
             <Link
               href={current.href}
-              className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-champagne hover:underline"
+              className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-champagne transition-colors hover:text-ivory"
             >
               <span>{current.cta}</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </div>
         </div>
