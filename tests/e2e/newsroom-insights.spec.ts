@@ -68,4 +68,30 @@ test.describe('Newsroom, Insights & Control Center', () => {
     await expect(page.getByRole('button', { name: '₹1,000', exact: true })).toBeVisible();
     await expect(page.getByText(/not a registered charity/i)).toBeVisible();
   });
+
+  test('header has 2-line logo, About->Contact, and Insights->Careers', async ({ page, isMobile }) => {
+    await page.goto('/');
+    const line2Box = await page.locator('header').getByText('TECH SOLUTIONS PVT LTD').boundingBox();
+    expect(line2Box).not.toBeNull();
+    // Single-line text height should stay compact (< 22px), never wrapping onto a 3rd line
+    expect(line2Box!.height).toBeLessThan(22);
+
+    if (isMobile) {
+      await page.getByRole('button', { name: /Open navigation menu/i }).click();
+      await page.getByRole('button', { name: /Toggle About submenu/i }).click();
+      await expect(
+        page.getByRole('navigation', { name: /Mobile Navigation/i }).getByRole('link', { name: 'Contact', exact: true }),
+      ).toBeVisible();
+      await page.getByRole('button', { name: /Toggle Insights submenu/i }).click();
+      await expect(
+        page.getByRole('navigation', { name: /Mobile Navigation/i }).getByRole('link', { name: 'Careers', exact: true }),
+      ).toBeVisible();
+    } else {
+      const nav = page.getByRole('navigation', { name: /Primary Navigation/i });
+      await nav.getByRole('link', { name: 'About', exact: true }).hover();
+      await expect(nav.getByRole('link', { name: /Contact/i })).toBeVisible();
+      await nav.getByRole('link', { name: 'Insights', exact: true }).hover();
+      await expect(nav.getByRole('link', { name: /Careers/i })).toBeVisible();
+    }
+  });
 });

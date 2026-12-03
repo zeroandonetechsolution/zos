@@ -39,7 +39,7 @@ export function BrandLogo({
         </div>
       </div>
     ) : (
-      <div className={`inline-flex items-center gap-3 ${className}`}>
+      <div className={`inline-flex shrink-0 items-center gap-2.5 sm:gap-3 ${className}`}>
         <img
           src="/brand/zero-and-one-mark.png"
           alt="ZERO & ONE Emblem"
@@ -49,13 +49,13 @@ export function BrandLogo({
         />
         <div className="flex flex-col leading-none">
           <span
-            className={`font-heading font-semibold tracking-[0.06em] ${titleSizes[size]}`}
+            className={`whitespace-nowrap font-heading font-semibold tracking-[0.06em] ${titleSizes[size]}`}
           >
             <span className="text-[#2E86C1]">ZERO</span>{' '}
             <span className="text-gold">&amp;</span>{' '}
             <span className="text-emerald">ONE</span>
           </span>
-          <span className="mt-1 font-mono text-[9px] tracking-[0.26em] text-gold/90 uppercase">
+          <span className="mt-1 whitespace-nowrap font-mono text-[8px] tracking-[0.16em] text-gold/90 uppercase sm:text-[9px] sm:tracking-[0.21em]">
             TECH SOLUTIONS PVT LTD
           </span>
         </div>
@@ -68,7 +68,7 @@ export function BrandLogo({
     <Link
       href={href}
       aria-label="ZERO & ONE — Home"
-      className="group inline-flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne rounded-sm"
+      className="group inline-flex shrink-0 items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne rounded-sm"
     >
       {inner}
     </Link>

@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import {
   ChevronDown,
   Search,
@@ -29,6 +29,7 @@ const FALLBACK_NAV: NavigationItemDTO[] = [
       { label: 'Values', href: '/about/values' },
       { label: 'Leadership', href: '/about/leadership' },
       { label: 'Company Profile', href: '/about/company-profile' },
+      { label: 'Contact', href: '/contact', description: 'Institutional enquiries & desk' },
     ],
   },
   {
@@ -66,11 +67,61 @@ const FALLBACK_NAV: NavigationItemDTO[] = [
     children: [
       { label: 'Editorial Insights', href: '/insights' },
       { label: 'Newsroom', href: '/newsroom' },
+      { label: 'Careers', href: '/careers', description: 'Open engineering & research roles' },
     ],
   },
-  { label: 'Careers', href: '/careers' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'Donate', href: '/donate' },
 ];
+
+function reorganizeNavItems(rawItems: NavigationItemDTO[]): NavigationItemDTO[] {
+  const source = rawItems.length > 0 ? rawItems : FALLBACK_NAV;
+  const filtered = source.filter(
+    (item) =>
+      item.href !== '/contact' &&
+      item.href !== '/careers' &&
+      item.href !== '/donate',
+  );
+
+  const normalized = filtered.map((item) => {
+    if (item.href === '/about') {
+      const existing = item.children ?? [];
+      const hasContact = existing.some((c) => c.href === '/contact');
+      return {
+        ...item,
+        children: hasContact
+          ? existing
+          : [
+              ...existing,
+              {
+                label: 'Contact',
+                href: '/contact',
+                description: 'Institutional enquiries & desk',
+              },
+            ],
+      };
+    }
+    if (item.href === '/insights') {
+      const existing = item.children ?? [];
+      const hasCareers = existing.some((c) => c.href === '/careers');
+      return {
+        ...item,
+        children: hasCareers
+          ? existing
+          : [
+              ...existing,
+              {
+                label: 'Careers',
+                href: '/careers',
+                description: 'Open engineering & research roles',
+              },
+            ],
+      };
+    }
+    return item;
+  });
+
+  return [...normalized, { label: 'Donate', href: '/donate' }];
+}
 
 interface SearchResultItem {
   type: string;
@@ -82,9 +133,10 @@ interface SearchResultItem {
 export function SiteHeader({ navItems }: { navItems: NavigationItemDTO[] }) {
   const pathname = usePathname();
   const prefersReduced = useReducedMotion();
-  const items = navItems.length > 0 ? navItems : FALLBACK_NAV;
+  const items = useMemo(() => reorganizeNavItems(navItems), [navItems]);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [expandedMobile, setExpandedMobile] = useState<Record<string, boolean>>({});
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [searchResults, setSearchResults] = useState<SearchResultItem[]>([]);
@@ -128,8 +180,11 @@ export function SiteHeader({ navItems }: { navItems: NavigationItemDTO[] }) {
 
   return (
     <header className="glass-header sticky top-0 z-40">
-      <nav aria-label="Primary Navigation" className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-4 sm:px-8">
-        <div className="flex items-center gap-6">
+      <nav
+        aria-label="Primary Navigation"
+        className="mx-auto flex h-20 max-w-[1440px] items-center justify-between gap-4 px-4 sm:px-8"
+      >
+        <div className="flex shrink-0 items-center gap-5">
           <BrandLogo variant="horizontal" size="md" />
           <div className="hidden h-7 w-px bg-gold/25 xl:block" aria-hidden="true" />
         </div>
@@ -139,6 +194,25 @@ export function SiteHeader({ navItems }: { navItems: NavigationItemDTO[] }) {
           {items.map((item) => {
             const hasChildren = Boolean(item.children && item.children.length > 0);
             const active = isActive(item.href);
+            const isDonate = item.href === '/donate';
+
+            if (isDonate) {
+              return (
+                <Link
+                  key={item.label}
+                  href="/donate"
+                  aria-current={active ? 'page' : undefined}
+                  className={`ml-1 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] transition-all ${
+                    active
+                      ? 'border-gold bg-gold text-midnight font-semibold shadow-md'
+                      : 'border-gold/45 bg-gold/10 text-champagne hover:border-champagne hover:bg-gold/20'
+                  }`}
+                >
+                  <HeartHandshake className="h-3.5 w-3.5" aria-hidden="true" />
+                  <span>{item.label}</span>
+                </Link>
+              );
+            }
 
             return (
               <div
@@ -146,11 +220,21 @@ export function SiteHeader({ navItems }: { navItems: NavigationItemDTO[] }) {
                 className="relative"
                 onMouseEnter={() => hasChildren && setOpenDropdown(item.label)}
                 onMouseLeave={() => hasChildren && setOpenDropdown(null)}
+                onFocus={() => hasChildren && setOpenDropdown(item.label)}
+                onBlur={(e) => {
+                  if (hasChildren && !e.currentTarget.contains(e.relatedTarget as Node | null)) {
+                    setOpenDropdown(null);
+                  }
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Escape') setOpenDropdown(null);
+                }}
               >
                 <div className="flex items-center">
                   <Link
                     href={item.href}
-                    className={`relative px-3 py-2 text-sm tracking-wide transition-colors ${
+                    aria-expanded={hasChildren ? openDropdown === item.label : undefined}
+                    className={`relative whitespace-nowrap px-3 py-2 text-sm tracking-wide transition-colors ${
                       active
                         ? 'text-champagne'
                         : 'text-ivory/85 hover:text-champagne'
@@ -192,6 +276,7 @@ export function SiteHeader({ navItems }: { navItems: NavigationItemDTO[] }) {
                           <Link
                             key={child.href + child.label}
                             href={child.href}
+                            onClick={() => setOpenDropdown(null)}
                             className="block rounded px-3 py-2.5 transition-colors hover:bg-gold/10"
                           >
                             <div className="text-sm font-medium text-ivory">
@@ -214,7 +299,7 @@ export function SiteHeader({ navItems }: { navItems: NavigationItemDTO[] }) {
         </div>
 
         {/* Right Controls */}
-        <div className="flex items-center gap-3">
+        <div className="flex shrink-0 items-center gap-3">
           <Dialog.Root open={searchOpen} onOpenChange={setSearchOpen}>
             <Dialog.Trigger asChild>
               <button
@@ -302,21 +387,8 @@ export function SiteHeader({ navItems }: { navItems: NavigationItemDTO[] }) {
           </Dialog.Root>
 
           <Link
-            href="/donate"
-            aria-current={isActive('/donate') ? 'page' : undefined}
-            className={`hidden md:inline-flex items-center gap-1.5 rounded-full border px-4 py-2 font-mono text-[11px] uppercase tracking-[0.18em] transition-all ${
-              isActive('/donate')
-                ? 'border-gold bg-gold text-midnight font-semibold shadow-md'
-                : 'border-gold/45 bg-gold/10 text-champagne hover:border-champagne hover:bg-gold/20'
-            }`}
-          >
-            <HeartHandshake className="h-3.5 w-3.5" />
-            <span>Donate</span>
-          </Link>
-
-          <Link
             href="/contact"
-            className="hidden sm:inline-flex items-center gap-2 rounded-full border border-gold/55 bg-midnight/70 px-5 py-2 text-xs font-medium tracking-wider text-champagne transition-all hover:border-champagne hover:bg-gold/15"
+            className="hidden sm:inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-gold/55 bg-midnight/70 px-5 py-2 text-xs font-medium tracking-wider text-champagne transition-all hover:border-champagne hover:bg-gold/15"
           >
             <span>Building Tomorrow</span>
             <ArrowRight className="h-3.5 w-3.5" />
@@ -345,50 +417,97 @@ export function SiteHeader({ navItems }: { navItems: NavigationItemDTO[] }) {
             aria-label="Mobile Navigation"
             className="border-t border-gold/20 bg-navy/98 px-6 py-5 lg:hidden max-h-[80vh] overflow-y-auto"
           >
-          <ul className="space-y-3">
-            {items.map((item) => (
-              <li key={item.label} className="border-b border-gold/10 pb-3">
-                <Link
-                  href={item.href}
-                  className="block font-heading text-base text-ivory hover:text-champagne"
-                >
-                  {item.label}
-                </Link>
-                {item.children && item.children.length > 0 && (
-                  <ul className="mt-2 ml-3 space-y-1.5 border-l border-gold/20 pl-3">
-                    {item.children.map((child) => (
-                      <li key={child.href + child.label}>
-                        <Link
-                          href={child.href}
-                          className="block text-sm text-muted hover:text-champagne"
+            <ul className="space-y-3">
+              {items.map((item) => {
+                const hasChildren = Boolean(item.children && item.children.length > 0);
+                const isDonate = item.href === '/donate';
+                const isExpanded = Boolean(expandedMobile[item.label]);
+
+                if (isDonate) {
+                  return (
+                    <li key={item.label} className="border-b border-gold/10 pb-3">
+                      <Link
+                        href="/donate"
+                        onClick={() => setMobileOpen(false)}
+                        className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-gold/55 bg-gold/15 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-champagne transition-colors hover:bg-gold/25"
+                      >
+                        <HeartHandshake className="h-4 w-4" aria-hidden="true" />
+                        <span>{item.label}</span>
+                      </Link>
+                    </li>
+                  );
+                }
+
+                return (
+                  <li key={item.label} className="border-b border-gold/10 pb-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <Link
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        className="block font-heading text-base text-ivory hover:text-champagne"
+                      >
+                        {item.label}
+                      </Link>
+                      {hasChildren && (
+                        <button
+                          type="button"
+                          aria-expanded={isExpanded}
+                          aria-label={`Toggle ${item.label} submenu`}
+                          onClick={() =>
+                            setExpandedMobile((prev) => ({
+                              ...prev,
+                              [item.label]: !prev[item.label],
+                            }))
+                          }
+                          className="inline-flex h-8 w-8 items-center justify-center rounded border border-gold/20 text-gold hover:border-champagne hover:text-champagne"
                         >
-                          {child.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </li>
-            ))}
-          </ul>
-          <div className="mt-5 space-y-3">
-            <Link
-              href="/donate"
-              onClick={() => setMobileOpen(false)}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-gold/55 bg-gold/15 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-champagne transition-colors hover:bg-gold/25"
-            >
-              <HeartHandshake className="h-4 w-4" />
-              <span>Donate</span>
-            </Link>
-            <Link
-              href="/contact"
-              onClick={() => setMobileOpen(false)}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-gold/60 px-5 py-2.5 text-sm font-medium text-champagne"
-            >
-              Building Tomorrow
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
+                          <ChevronDown
+                            className={`h-4 w-4 transition-transform duration-200 ${
+                              isExpanded ? 'rotate-180' : ''
+                            }`}
+                          />
+                        </button>
+                      )}
+                    </div>
+
+                    <AnimatePresence>
+                      {hasChildren && isExpanded && (
+                        <motion.ul
+                          initial={prefersReduced ? false : { opacity: 0, height: 0 }}
+                          animate={{ opacity: 1, height: 'auto' }}
+                          exit={prefersReduced ? undefined : { opacity: 0, height: 0 }}
+                          transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                          className="mt-2 ml-3 space-y-1.5 overflow-hidden border-l border-gold/20 pl-3"
+                        >
+                          {item.children?.map((child) => (
+                            <li key={child.href + child.label}>
+                              <Link
+                                href={child.href}
+                                onClick={() => setMobileOpen(false)}
+                                className="block py-1 text-sm text-muted hover:text-champagne"
+                              >
+                                {child.label}
+                              </Link>
+                            </li>
+                          ))}
+                        </motion.ul>
+                      )}
+                    </AnimatePresence>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div className="mt-5">
+              <Link
+                href="/contact"
+                onClick={() => setMobileOpen(false)}
+                className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-gold/60 px-5 py-2.5 text-sm font-medium text-champagne"
+              >
+                Building Tomorrow
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
           </motion.nav>
         )}
       </AnimatePresence>
