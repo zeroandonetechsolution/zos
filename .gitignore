@@ -20,3 +20,4 @@ secrets/
 # Environment files - keep secrets out of Git
 .env*
 !.env.example
+!.env.production.example
