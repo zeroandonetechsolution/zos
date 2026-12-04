@@ -14,7 +14,6 @@ project dashboard for production deployment.
 
 | Variable | Environment | Value Source | Notes |
 |----------|-------------|--------------|-------|
-| `NODE_ENV` | Production | `production` | Required |
 | `NEXT_PUBLIC_SITE_URL` | Production | Your Vercel domain or custom domain | No trailing slash. Example: `https://zeroandonetech.example.com` |
 | `NEXT_PUBLIC_APP_NAME` | Production | `"ZERO & ONE"` | Required |
 | `PORT` | Production | `3000` | Vercel sets this automatically; kept for parity |
@@ -37,6 +36,23 @@ project dashboard for production deployment.
 | `RATE_LIMIT_LOGIN_MAX` | Production | `5` | Max login attempts per window |
 | `RATE_LIMIT_API_MAX` | Production | `120` | Max API requests per window |
 
+## Build-Time Dependencies (Important)
+
+Do **not** add `NODE_ENV` as a Vercel project environment variable.
+
+Next.js sets the correct environment (`NODE_ENV=production`) automatically during
+`next build`. If `NODE_ENV=production` is present in the Vercel project environment,
+npm skips `devDependencies` during installation. This project needs those packages at
+build time:
+
+- `eslint` and `eslint-config-next` — Next.js build-time lint validation.
+- `@types/qrcode` — TypeScript declarations for the runtime `qrcode` package.
+- `typescript`, `@types/node`, and the React type packages — type-checking and build.
+
+Leave the Vercel Install Command at its default, because Vercel installs
+`devDependencies` by default. If a custom Install Command is absolutely required, use
+`npm install --include=dev`; never use `--omit=dev` or `--production` for this project.
+
 ## Variable Classification
 
 ### Server-Side Only (not exposed to browser)
@@ -58,7 +74,6 @@ project dashboard for production deployment.
 - `RATE_LIMIT_API_MAX`
 
 ### Public (exposed to browser via `NEXT_PUBLIC_*` prefix)
-- `NODE_ENV`
 - `NEXT_PUBLIC_SITE_URL`
 - `NEXT_PUBLIC_APP_NAME`
 - `PORT`
@@ -88,7 +103,7 @@ The production `DATABASE_URI` has been configured locally in `.env.production`. 
 
 ## Deployment Order
 
-1. Configure all environment variables in Vercel dashboard.
+1. Configure the environment variables above in the Vercel dashboard (do not add `NODE_ENV`).
 2. Connect the GitHub repository: `https://github.com/zeroandonetechsolution/zos.git`
 3. Deploy on Vercel.
 4. After first deploy, run Payload migrations against the production Neon database:

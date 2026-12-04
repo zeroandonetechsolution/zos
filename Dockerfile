@@ -11,8 +11,11 @@ ENV NODE_ENV=production
 FROM base AS deps
 RUN apk add --no-cache libc6-compat python3 make g++
 COPY package.json package-lock.json* ./
-# Install with engine warning override (node 24 is compatible despite semver check)
-RUN npm ci --ignore-scripts 2>&1 | grep -v EBADENGINE || true
+# Install all dependencies, including devDependencies required for linting,
+# type-checking, and the Next.js build. --include=dev overrides the
+# NODE_ENV=production set above, which would otherwise make npm omit devDependencies.
+# Engine warnings are warnings only; do not mask install failures.
+RUN npm ci --include=dev --ignore-scripts
 
 # ── Builder Stage ──────────────────────────────────────────
 FROM base AS builder
