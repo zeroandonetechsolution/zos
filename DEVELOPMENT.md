@@ -38,6 +38,21 @@ npx playwright install chromium   # first time only
 npm run test:e2e
 ```
 
+> `npm test` relies on `vitest.config.ts` to limit collection to `tests/unit/**` and `tests/integration/**`. If that config is absent, Vitest also collects Playwright specs and fails; run `npx vitest run tests/unit tests/integration` or restore the config.
+
+---
+
+## Hydration-Safe Rendering
+
+The cinematic background is server-rendered and must produce identical markup on the server and client:
+
+- `src/components/motion/CinematicBackground.tsx` generates stars with `createSeededRandom`, a fixed-seed integer PRNG built from `Math.imul` and bit shifts.
+- Every value written into an inline style is rounded to a fixed number of decimal places. Do not use `Math.random()`, `Date.now()`, or engine-sensitive transcendental functions (`Math.sin`, `Math.cos`) for serialized render data.
+- Browser-only APIs and viewport-dependent calculations belong in effects after hydration. Do not use `suppressHydrationWarning`, disable SSR, or remove the star field to hide a mismatch.
+- Decorative arrays such as `STARS`, `DUST`, and `PARTICLES` are module-level constants so server and client evaluate the same data.
+
+Validation baseline (2026-12-04): typecheck and lint pass, unit/integration tests pass 38/38, `npm run build` succeeds, and Playwright reports no hydration warnings or console errors at 1440×900, 1024×768, 768×1024, and 390×844.
+
 ---
 
 ## Code Conventions

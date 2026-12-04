@@ -13,6 +13,7 @@ This repository houses the complete corporate digital platform for **ZERO & ONE*
 ### Key Capabilities
 
 - **Public Corporate Website:** Cinematic institutional design system across corporate, technology, product, research, insights, newsroom, careers, contact, and legal routes.
+- **Deterministic Cosmic Rendering:** Server and client generate identical star fields from a fixed-seed integer PRNG with rounded style values, preserving SSR and twinkle animations without React hydration mismatches.
 - **Enterprise CMS (`/cms-studio`):** Powered by Payload CMS v3 with 15 collections, editorial workflow states (`draft` → `review` → `approved` → `published`), versioning, and media management.
 - **Role-Based Access Control (RBAC):** 5 institutional roles (`super_admin`, `admin`, `editor`, `author`, `analyst`) enforced server-side.
 - **Security Controls:** TOTP MFA helpers with AES-256-GCM secret encryption, rate limiting, CSP and security headers, input sanitization, and immutable `audit-logs`.
@@ -63,3 +64,10 @@ Visit:
 | [DEPLOYMENT.md](./DEPLOYMENT.md) | Production Docker Compose and Caddy HTTPS reverse proxy |
 | [BACKUP_AND_RECOVERY.md](./BACKUP_AND_RECOVERY.md) | Automated PostgreSQL and media backup/restore procedures |
 | [TROUBLESHOOTING.md](./TROUBLESHOOTING.md) | Common build, database, and runtime issue resolutions |
+
+---
+
+## Recent Hardening
+
+- **2026-12-04 — Hydration-safe cosmic backgrounds:** `CinematicBackground` now derives decorative star data from a fixed-seed integer PRNG and rounds every serialized style value. SSR HTML and the first client render match exactly; star density, responsive visibility, and `cosmic-twinkle` animations are unchanged.
+- **Validation:** `npm run typecheck`, `npm run lint`, unit/integration tests (38/38), and `npm run build` pass. Playwright homepage checks pass at desktop, laptop, tablet, and mobile widths with zero console errors, hydration warnings, horizontal overflow, or failed star animations.

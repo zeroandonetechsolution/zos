@@ -245,22 +245,50 @@ const NEBULAE = [
   { left: '20%', top: '38%', width: '72%', height: '70%', palette: 'nebulaC', dx: 3, dy: -4, dur: 58 },
 ] as const;
 
-function seeded(index: number) {
-  const value = Math.sin(index * 127.1 + 311.7) * 43758.5453;
-  return value - Math.floor(value);
+/**
+ * Bit-stable pseudo-random generator for decorative particle data.
+ *
+ * The previous implementation derived values from Math.sin(). Transcendental
+ * functions are not bit-identical across JavaScript engines: the server (Node
+ * on Vercel) and the browser can differ in the final floating-point digits.
+ * Those values are serialized into inline style attributes, so a one-ULP
+ * difference produces a React hydration mismatch on <span data-cosmic-star>.
+ *
+ * Integer-only state (Math.imul + bit shifts) and a power-of-two divisor give
+ * bit-identical results in every engine. Values are rounded to a fixed number
+ * of decimals so the serialized CSS strings are short and stable as well.
+ */
+function createSeededRandom(seed: number) {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let value = state;
+    value = Math.imul(value ^ (value >>> 15), value | 1);
+    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+  };
 }
 
+function rounded(value: number, places = 2) {
+  const factor = 10 ** places;
+  return Math.round(value * factor) / factor;
+}
+
+// Fixed seed: the same decorative star arrangement on the server and client.
+const starRandom = createSeededRandom(0x5eed2026);
+
 const STARS = Array.from({ length: 86 }, (_, index) => {
-  const size = 0.7 + seeded(index + 11) * 1.7;
+  const size = rounded(0.7 + starRandom() * 1.7);
   const warm = index % 5 === 0 || index % 7 === 0;
   return {
-    left: seeded(index + 1) * 100,
-    top: seeded(index + 101) * 100,
+    left: rounded(starRandom() * 100),
+    top: rounded(starRandom() * 100),
     size,
-    duration: 5.5 + seeded(index + 201) * 9,
-    delay: seeded(index + 301) * 9,
-    min: 0.12 + seeded(index + 401) * 0.2,
-    max: 0.55 + seeded(index + 501) * 0.35,
+    glow: rounded(size * 4),
+    duration: rounded(5.5 + starRandom() * 9),
+    delay: rounded(starRandom() * 9),
+    min: rounded(0.12 + starRandom() * 0.2, 3),
+    max: rounded(0.55 + starRandom() * 0.35, 3),
     tone: warm ? 'warm' : 'cool',
     hideMobile: index % 3 === 0,
   };
@@ -270,8 +298,8 @@ const DUST = Array.from({ length: 16 }, (_, index) => ({
   left: (index * 37 + 11) % 100,
   top: (index * 53 + 7) % 100,
   size: 1.4 + (index % 4) * 0.8,
-  duration: 11 + (index % 7) * 2.6,
-  delay: (index % 9) * 0.9,
+  duration: rounded(11 + (index % 7) * 2.6),
+  delay: rounded((index % 9) * 0.9),
   drift: 16 + (index % 5) * 10,
   tone: index % 4 === 0 ? 'warm' : index % 4 === 1 ? 'cool' : index % 4 === 2 ? 'teal' : 'violet',
   hideMobile: index > 7,
@@ -401,7 +429,7 @@ export function CinematicBackground({
           width: `${star.size}px`,
           height: `${star.size}px`,
           backgroundColor: color,
-          boxShadow: star.size > 1.5 ? `0 0 ${star.size * 4}px ${color}` : undefined,
+          boxShadow: star.size > 1.5 ? `0 0 ${star.glow}px ${color}` : undefined,
           '--star-duration': `${star.duration}s`,
           '--star-delay': `${star.delay}s`,
           '--star-min': star.min,
