@@ -1,14 +1,14 @@
 import { test, expect } from '@playwright/test';
 
-test.describe('CMS Studio & Admin Routing', () => {
-  test('/admin redirects to /cms-studio', async ({ page }) => {
-    await page.goto('/admin');
-    await expect(page).toHaveURL(/\/cms-studio/);
+test.describe('Legacy admin routes', () => {
+  test('/admin is not a CMS entrypoint', async ({ page }) => {
+    const response = await page.goto('/admin');
+    expect(response?.status()).not.toBe(500);
+    await expect(page).not.toHaveURL(/\/cms-studio/);
   });
 
-  test('/cms-studio renders Payload CMS Studio login or dashboard', async ({ page }) => {
+  test('/cms-studio is removed', async ({ page }) => {
     const response = await page.goto('/cms-studio');
-    expect(response?.status()).toBeLessThan(500);
-    await expect(page).toHaveURL(/\/cms-studio/);
+    expect(response?.status()).toBe(404);
   });
 });

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, MapPin, Briefcase } from 'lucide-react';
-import { getPublishedCareers } from '@/lib/cms-queries';
+import { getPublishedCareers } from '@/lib/site-content';
 import {
   FadeReveal,
   StaggerGroup,

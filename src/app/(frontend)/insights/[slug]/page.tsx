@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Clock } from 'lucide-react';
-import { getPublishedArticleBySlug, getPublishedArticles } from '@/lib/cms-queries';
+import { getPublishedArticleBySlug, getPublishedArticles } from '@/lib/site-content';
 import { MarkdownProse } from '@/components/content/MarkdownProse';
 import { FadeReveal, ReadingProgressBar } from '@/components/motion/CinematicReveal';
 import { ShareBar } from '@/components/newsroom/ShareBar';
@@ -17,7 +17,10 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const article = await getPublishedArticleBySlug(slug);
+  const article = (await getPublishedArticleBySlug(slug)) as {
+    title?: string; summary?: string; publishedAt?: string;
+    seo?: { title?: string; description?: string; canonicalUrl?: string; noIndex?: boolean };
+  } | null;
   const title = article?.seo?.title || article?.title || 'Insight';
   const description = article?.seo?.description || article?.summary || undefined;
 
@@ -32,9 +35,9 @@ export async function generateMetadata({
       description,
       type: 'article',
       url: `/insights/${slug}`,
-      publishedTime:
-        (article as { publishedAt?: string } | null)?.publishedAt || undefined,
+      publishedTime: article?.publishedAt || undefined,
     },
+    robots: article?.seo?.noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };
 }
 

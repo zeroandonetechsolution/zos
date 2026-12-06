@@ -5,7 +5,7 @@ import type { GeometryVariant } from '@/components/brand/CosmicGeometry';
  * Per-product visual atmosphere for ZERO & ONE product pages.
  *
  * Deterministically derives a distinct cosmic signature from a product's slug
- * (no CMS schema change, no randomness). Keeps one brand while ensuring no two
+ * (no schema change, no randomness). Keeps one brand while ensuring no two
  * products share an identical hero/background. Creative guardrail preserved:
  * abstract triangles, concentric orbits, symmetry, proportion, gold celestial
  * markings — no eye / pyramid / occult / conspiracy imagery.

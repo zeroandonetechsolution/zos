@@ -41,13 +41,12 @@ test.describe('Newsroom, Insights & Control Center', () => {
     await expect(page.getByRole('button', { name: /Copy Link/i })).toBeVisible();
   });
 
-  test('control-center renders authorized login gate when unauthenticated', async ({ page }) => {
+  test('control-center redirects unauthenticated users to ZOS login', async ({ page }) => {
     await page.goto('/control-center');
-    await expect(
-      page.getByRole('heading', { name: /ZERO & ONE Control Center/i }),
-    ).toBeVisible();
-    await expect(page.locator('#cc-email')).toBeVisible();
-    await expect(page.locator('#cc-password')).toBeVisible();
+    await expect(page).toHaveURL(/\/zos\/login/);
+    await expect(page.getByRole('heading', { name: /ZOS Studio/i })).toBeVisible();
+    await expect(page.getByLabel(/Email/i)).toBeVisible();
+    await expect(page.getByLabel(/Password/i)).toBeVisible();
   });
 
   test('donate page is reachable from header and renders amounts, form, and disclosure', async ({ page, isMobile }) => {

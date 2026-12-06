@@ -9,9 +9,9 @@
 | `npm run start` | `next start` | Serve production build |
 | `npm run lint` | `eslint .` | Run ESLint across codebase |
 | `npm run typecheck` | `tsc --noEmit` | Run strict TypeScript type-checking |
-| `npm run payload` | `payload` | Run Payload CLI commands |
-| `npm run migrate` | `payload migrate` | Apply pending database migrations |
-| `npm run migrate:create` | `payload migrate:create` | Create a new migration from schema diff |
+| `npm run payload` | `payload` | Run ZOS CLI commands |
+| `npm run migrate` | `(removed - ZOS runtime schema)` | Apply pending database migrations |
+| `npm run migrate:create` | `(removed - ZOS runtime schema):create` | Create a new migration from schema diff |
 | `npm run seed` | `tsx src/db/seed.ts` | Seed baseline corporate content and users |
 | `npm run test` | `vitest run` | Run unit tests (`tests/unit/*.test.ts`) |
 | `npm run test:watch` | `vitest` | Run unit tests in watch mode |
@@ -59,7 +59,7 @@ Validation baseline (2026-12-04): typecheck and lint pass, unit/integration test
 
 - **Route Groups:**
   - `src/app/(frontend)/` — Public corporate website routes & layout (`SiteHeader`, `SiteFooter`)
-  - `src/app/(payload)/` — Payload CMS Studio (`/cms-studio`), REST (`/api/cms/*`), and GraphQL (`/api/graphql`)
+  - `src/app/(payload)/` — ZOS Studio (`/zos`), REST (`/api/cms/*`), and GraphQL (`/api/graphql`)
   - `src/app/api/v1/` — Custom validated application API routes
 - **CMS Queries:** Always query via `src/lib/cms-queries.ts` so draft/unapproved content is filtered out and DB unavailability degrades gracefully.
 - **Brand Assets:** Never alter `public/brand/zero-and-one-logo.png`. Use `BrandLogo` (`src/components/brand/BrandLogo.tsx`) for consistent lockups.

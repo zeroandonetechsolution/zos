@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getPublishedProducts, getPublishedTechnologies, getPublishedResearch, getPublishedArticles, getPublishedNews, getPublishedCareers } from '@/lib/cms-queries';
+import { getPublishedProducts, getPublishedTechnologies, getPublishedResearch, getPublishedArticles, getPublishedNews, getPublishedCareers, getPublishedPagesForSitemap } from '@/lib/site-content';
 
 export const dynamic = 'force-dynamic';
 
@@ -33,13 +33,14 @@ const STATIC_ROUTES = [
 ];
 
 export async function GET(): Promise<NextResponse> {
-  const [products, technologies, research, articles, news, careers] = await Promise.all([
+  const [products, technologies, research, articles, news, careers, pages] = await Promise.all([
     getPublishedProducts(100),
     getPublishedTechnologies(),
     getPublishedResearch(100),
     getPublishedArticles(100),
     getPublishedNews(100),
     getPublishedCareers(100),
+    getPublishedPagesForSitemap(),
   ]);
 
   const dynamicRoutes = [
@@ -73,18 +74,30 @@ export async function GET(): Promise<NextResponse> {
       priority: '0.6',
       changefreq: 'monthly',
     })),
+    ...pages.map((p) => ({
+      loc: p.routePath,
+      priority: '0.6',
+      changefreq: 'monthly',
+      lastmod: p.updatedAt ? new Date(p.updatedAt).toISOString().split('T')[0] : undefined,
+    })),
   ];
 
   const allRoutes = [...STATIC_ROUTES, ...dynamicRoutes];
+  const seen = new Set<string>();
+  const uniqueRoutes = allRoutes.filter((route) => {
+    if (seen.has(route.loc)) return false;
+    seen.add(route.loc);
+    return true;
+  });
   const now = new Date().toISOString().split('T')[0];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${allRoutes
+${uniqueRoutes
   .map(
     (r) => `  <url>
     <loc>${BASE_URL}${r.loc}</loc>
-    <lastmod>${now}</lastmod>
+    <lastmod>${'lastmod' in r && r.lastmod ? r.lastmod : now}</lastmod>
     <changefreq>${r.changefreq}</changefreq>
     <priority>${r.priority}</priority>
   </url>`,

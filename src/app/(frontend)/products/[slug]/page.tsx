@@ -8,7 +8,7 @@ import {
   Compass,
   Info,
 } from 'lucide-react';
-import { getPublishedProductBySlug } from '@/lib/cms-queries';
+import { getPublishedProductBySlug } from '@/lib/site-content';
 import {
   MiracleLampGrid,
   StaggerGroup,
@@ -59,6 +59,7 @@ export async function generateMetadata({
       url: `/products/${slug}`,
       type: 'website',
     },
+    robots: product?.seo?.noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };
 }
 

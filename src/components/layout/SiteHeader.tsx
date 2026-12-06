@@ -16,7 +16,7 @@ import * as Dialog from '@radix-ui/react-dialog';
 import { AnimatePresence, motion } from 'motion/react';
 import { usePrefersReducedMotion } from '@/components/motion/usePrefersReducedMotion';
 import { BrandLogo } from '@/components/brand/BrandLogo';
-import type { NavigationItemDTO } from '@/lib/cms-queries';
+import type { NavigationItemDTO } from '@/lib/site-content';
 
 const FALLBACK_NAV: NavigationItemDTO[] = [
   { label: 'Home', href: '/' },

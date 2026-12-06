@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
-import { getPublishedTechnologies } from '@/lib/cms-queries';
+import { getPublishedTechnologies } from '@/lib/site-content';
 import { TechEcosystemIcon } from '@/components/home/TechEcosystemIcon';
 import {
   FadeReveal,

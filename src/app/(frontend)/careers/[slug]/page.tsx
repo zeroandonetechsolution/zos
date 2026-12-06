@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, MapPin, Briefcase } from 'lucide-react';
-import { getPublishedCareerBySlug } from '@/lib/cms-queries';
+import { getPublishedCareerBySlug } from '@/lib/site-content';
 import { MarkdownProse } from '@/components/content/MarkdownProse';
 import { PageAtmosphere } from '@/components/atmosphere/PageAtmosphere';
 import { IlluminatedPath } from '@/components/brand/IlluminatedPath';
@@ -20,6 +20,10 @@ export async function generateMetadata({
   return {
     title: career?.seo?.title || career?.title || 'Career Opportunity',
     description: career?.seo?.description || career?.summary || undefined,
+    alternates: {
+      canonical: career?.seo?.canonicalUrl || `/careers/${slug}`,
+    },
+    robots: career?.seo?.noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };
 }
 

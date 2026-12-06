@@ -1,9 +1,9 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
-import { getPayloadClient } from '@/lib/payload';
+import { zosQuery } from '@/lib/zos/db';
+import { zosAudit } from '@/lib/zos/auth';
 import { checkRateLimit, getClientIp } from '@/lib/security/rate-limit';
 import { sanitizePlainText } from '@/lib/security/sanitize';
-import { recordAuditLog } from '@/lib/security/audit';
 import { metrics } from '@/lib/metrics';
 
 const enquirySchema = z.object({
@@ -47,7 +47,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   try {
     body = await request.json();
   } catch {
-    return NextResponse.json({ error: 'Invalid JSON payload.' }, { status: 400 });
+    return NextResponse.json({ error: 'Invalid JSON body.' }, { status: 400 });
   }
 
   const parsed = enquirySchema.safeParse(body);
@@ -61,32 +61,32 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
   const { fullName, email, organization, enquiryType, subject, message } = parsed.data;
 
   try {
-    const payload = await getPayloadClient();
-
-    await payload.create({
-      collection: 'enquiries',
-      overrideAccess: true,
-      data: {
-        fullName: sanitizePlainText(fullName, 120),
-        email: email.toLowerCase().trim(),
-        organization: organization ? sanitizePlainText(organization, 140) : undefined,
+    const cleanSubject = sanitizePlainText(subject, 180);
+    const inserted = await zosQuery<{ id: number }>(
+      `INSERT INTO enquiries (full_name, email, organization, enquiry_type, subject, message, status, source_ip, updated_at, created_at)
+       VALUES ($1,$2,$3,$4,$5,$6,'new',$7,now(),now()) RETURNING id`,
+      [
+        sanitizePlainText(fullName, 120),
+        email.toLowerCase().trim(),
+        organization ? sanitizePlainText(organization, 140) : null,
         enquiryType,
-        subject: sanitizePlainText(subject, 180),
-        message: sanitizePlainText(message, 5000),
-        status: 'new',
-        sourceIp: ip.slice(0, 64),
-      },
-    });
+        cleanSubject,
+        sanitizePlainText(message, 5000),
+        ip.slice(0, 64),
+      ],
+    );
 
-    await recordAuditLog({
-      payload,
+    await zosAudit({
       action: 'enquiry.create',
-      actorEmail: email,
-      actorRole: 'public',
-      resourceType: 'enquiries',
-      summary: `Public enquiry submitted (${enquiryType}): ${subject.slice(0, 80)}`,
-      ipAddress: ip,
-      userAgent: request.headers.get('user-agent'),
+      resourceType: 'enquiry',
+      resourceId: String(inserted.rows[0]?.id ?? ''),
+      summary: `Public enquiry submitted (${enquiryType}): ${cleanSubject.slice(0, 80)}`,
+      ip,
+      metadata: {
+        email,
+        actorRole: 'public',
+        userAgent: request.headers.get('user-agent')?.slice(0, 250),
+      },
     });
 
     metrics.httpCounter.inc({ route: '/api/v1/enquiries', method: 'POST', status: '201' });
@@ -96,7 +96,7 @@ export async function POST(request: NextRequest): Promise<NextResponse> {
       { status: 201 },
     );
   } catch (err) {
-    console.error('[ENQUIRY_API_ERROR]', err);
+    console.error('[ENQUIRY_API_ERROR]', err instanceof Error ? err.message : 'unknown');
     metrics.httpCounter.inc({ route: '/api/v1/enquiries', method: 'POST', status: '500' });
     return NextResponse.json(
       { error: 'An internal error occurred. Please try again.' },

@@ -13,8 +13,8 @@
 │                    Next.js 15 App Router (Standalone)                   │
 │                                                                         │
 │  ┌──────────────────────┐   ┌──────────────────┐   ┌─────────────────┐  │
-│  │ Public Website       │   │ Payload CMS v3   │   │ Custom API v1   │  │
-│  │ (frontend) routes    │   │ /cms-studio      │   │ /api/v1/*       │  │
+│  │ Public Website       │   │ ZOS Studio v3   │   │ Custom API v1   │  │
+│  │ (frontend) routes    │   │ /zos      │   │ /api/v1/*       │  │
 │  │ SSR + Dynamic CMS    │   │ /api/cms/*       │   │ /api/metrics    │  │
 │  └──────────┬───────────┘   └────────┬─────────┘   └────────┬────────┘  │
 │             └────────────────────────┼──────────────────────┘           │
@@ -25,7 +25,7 @@
                                ▼                          ▼
                   ┌──────────────────────┐   ┌─────────────────────────┐
                   │   PostgreSQL 17      │   │   MinIO / S3 Storage    │
-                  │   (Payload Adapter)  │   │   (or local ./media)    │
+                  │   (ZOS Adapter)  │   │   (or local ./media)    │
                   └──────────────────────┘   └─────────────────────────┘
 ```
 
@@ -48,25 +48,25 @@ src/
 │   │   ├── privacy-policy/
 │   │   ├── terms-and-conditions/
 │   │   └── cookie-policy/
-│   ├── (payload)/           # Payload CMS Studio & auto-generated APIs
-│   │   ├── cms-studio/
-│   │   ├── api/cms/[...slug]/
-│   │   └── api/graphql/
+│   ├── (payload)/           # ZOS Studio & auto-generated APIs
+
+
+
 │   ├── api/
 │   │   ├── metrics/         # Prometheus scrape endpoint
 │   │   └── v1/              # Enquiries, Search, Admin Dashboard Stats
 │   ├── robots.txt/
 │   └── sitemap.xml/
-├── collections/             # 15 Payload CMS collection definitions
+├── collections/             # 15 ZOS Studio collection definitions
 ├── components/              # Brand, motion, layout, content, and contact UI
 ├── db/
 │   └── seed.ts              # Idempotent database seed script
 ├── lib/
 │   ├── cms-queries.ts       # Published-only CMS query layer
 │   ├── metrics.ts           # Prometheus counters
-│   ├── payload.ts           # Singleton Payload client
+│   ├── payload.ts           # Singleton ZOS client
 │   ├── rbac.ts              # 5-role RBAC & workflow transition rules
 │   └── security/            # Rate limiting, TOTP MFA, sanitization, audit logs
 ├── middleware.ts            # Edge/server rate limiting & CMS security headers
-└── payload.config.ts        # Central Payload CMS configuration
+└── payload.config.ts        # Central ZOS Studio configuration
 ```

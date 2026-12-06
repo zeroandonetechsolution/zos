@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, FileText } from 'lucide-react';
-import { getPublishedResearch } from '@/lib/cms-queries';
+import { getPublishedResearch } from '@/lib/site-content';
 import {
   FadeReveal,
   StaggerGroup,

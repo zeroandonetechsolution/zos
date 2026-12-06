@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, BookOpen, FileText } from 'lucide-react';
-import { getPublishedNews } from '@/lib/cms-queries';
+import { getPublishedNews } from '@/lib/site-content';
 import {
   NewsroomExplorer,
   type NewsItemDTO,

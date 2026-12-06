@@ -1,4 +1,4 @@
-import type { Payload } from 'payload';
+import { zosAudit } from '@/lib/zos/auth';
 
 export type AuditAction =
   | 'auth.login.success'
@@ -20,11 +20,18 @@ export type AuditAction =
   | 'settings.update'
   | 'navigation.update'
   | 'enquiry.create'
-  | 'enquiry.update';
+  | 'enquiry.update'
+  | 'control_room.access.denied'
+  | 'control_room.api.unauthorized'
+  | 'control_room.login.success'
+  | 'control_room.login.failed'
+  | 'control_room.logout'
+  | 'control_room.mfa.challenge'
+  | 'control_room.mfa.verified'
+  | 'control_room.mfa.failed';
 
 export interface AuditEventInput {
-  payload: Payload;
-  action: AuditAction;
+  action: AuditAction | string;
   actorId?: string | number | null;
   actorEmail?: string | null;
   actorRole?: string | null;
@@ -33,28 +40,39 @@ export interface AuditEventInput {
   summary: string;
   ipAddress?: string | null;
   userAgent?: string | null;
+  requestId?: string | null;
   metadata?: Record<string, unknown>;
 }
 
-export async function recordAuditLog(event: AuditEventInput): Promise<void> {
+/**
+ * Persist an audit event in the proprietary ZOS audit store. The legacy
+ * The legacy audit-logs collection is intentionally no longer written to: ZOS
+ * owns the audit trail.
+ */
+export async function recordAuditLog(event: AuditEventInput): Promise<boolean> {
   try {
-    await event.payload.create({
-      collection: 'audit-logs',
-      overrideAccess: true,
-      data: {
-        action: event.action,
-        actorEmail: event.actorEmail ?? 'system',
-        actorRole: event.actorRole ?? 'system',
-        actor: event.actorId ? Number(event.actorId) || undefined : undefined,
-        resourceType: event.resourceType,
-        resourceId: event.resourceId ?? undefined,
-        summary: event.summary,
-        ipAddress: event.ipAddress ?? undefined,
-        userAgent: event.userAgent?.slice(0, 250) ?? undefined,
-        metadata: event.metadata ?? {},
+    await zosAudit({
+      actor: event.actorId || event.actorEmail || event.actorRole
+        ? {
+            id: event.actorId != null ? Number(event.actorId) || undefined : undefined,
+            email: event.actorEmail ?? undefined,
+            role: event.actorRole ?? undefined,
+          }
+        : null,
+      action: event.action,
+      resourceType: event.resourceType,
+      resourceId: event.resourceId ?? undefined,
+      summary: event.summary,
+      requestId: event.requestId ?? undefined,
+      ip: event.ipAddress ?? null,
+      metadata: {
+        ...(event.metadata ?? {}),
+        ...(event.userAgent ? { userAgent: event.userAgent.slice(0, 250) } : {}),
       },
     });
+    return true;
   } catch (err) {
-    console.error('[AUDIT_LOG_ERROR]', err);
+    console.error('[AUDIT_LOG_ERROR]', err instanceof Error ? err.message : 'unknown');
+    return false;
   }
 }

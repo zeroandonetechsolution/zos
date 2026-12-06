@@ -25,7 +25,7 @@ Searches across published `pages`, `products`, `technologies`, `research`, `arti
   ```
 
 ### `GET /api/v1/admin/dashboard-stats`
-Returns collection counts for authenticated CMS administrators. Requires an authenticated Payload session.
+Returns collection counts for authenticated CMS administrators. Requires an authenticated ZOS session.
 
 ---
 
@@ -33,11 +33,11 @@ Returns collection counts for authenticated CMS administrators. Requires an auth
 
 - **`GET /api/metrics`**: Exposes Prometheus metrics (`prom-client`) when called with `Authorization: Bearer <METRICS_AUTH_TOKEN>`.
 - **`GET /sitemap.xml`**: Dynamically generated XML sitemap including static corporate routes and all published CMS slugs.
-- **`GET /robots.txt`**: Search engine crawl rules (disallows `/cms-studio` and `/api/`).
+- **`GET /robots.txt`**: Search engine crawl rules (disallows `/zos` and `/api/`).
 
 ---
 
-## 3. Payload CMS Auto-Generated APIs
+## 3. ZOS Studio Auto-Generated APIs
 
 - **REST API:** `/api/cms/<collection>` (e.g. `/api/cms/products`)
 - **GraphQL API:** `/api/graphql`

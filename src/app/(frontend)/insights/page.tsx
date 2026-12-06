@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, FileText, Newspaper } from 'lucide-react';
-import { getPublishedArticles } from '@/lib/cms-queries';
+import { getPublishedArticles } from '@/lib/site-content';
 import {
   InsightsExplorer,
   type ArticleItemDTO,

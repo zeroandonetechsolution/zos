@@ -27,7 +27,7 @@ interface ProductHeroProps {
 /**
  * Per-product hero composition. Layout varies by atmosphere.heroVariant
  * (`split` / `split-reverse` / `showcase`) so products are not identical, while
- * preserving all CMS content. Reduced-motion safe.
+ * preserving all product content. Reduced-motion safe.
  */
 export function ProductHero({
   atmosphere,

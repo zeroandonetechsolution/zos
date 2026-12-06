@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CorporatePageView } from '@/components/content/CorporatePageView';
-import { getPublishedPageByPath } from '@/lib/cms-queries';
+import { getPublishedPageByPath } from '@/lib/site-content';
 
 export const dynamic = 'force-dynamic';
 
@@ -43,7 +43,7 @@ const ABOUT_FALLBACKS: Record<
     heroSubheadline:
       'Institutional stewardship dedicated to technical integrity, security, and long-horizon product execution.',
     bodyMarkdown:
-      'ZERO & ONE TECH SOLUTION PRIVATE LIMITED maintains strict separation between public corporate disclosures and internal governance records. Individual leadership profiles are published only when formally verified and authorized via the CMS.',
+      'ZERO & ONE TECH SOLUTION PRIVATE LIMITED maintains strict separation between public corporate disclosures and internal governance records. Individual leadership profiles are published only when formally verified and authorized.',
   },
   'company-profile': {
     title: 'Company Profile',
@@ -67,6 +67,8 @@ export async function generateMetadata({
   return {
     title: page?.seo?.title || page?.title || fb?.title || 'About',
     description: page?.seo?.description || page?.excerpt || fb?.heroSubheadline,
+    alternates: page?.seo?.canonicalUrl ? { canonical: page.seo.canonicalUrl } : undefined,
+    robots: page?.seo?.noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };
 }
 

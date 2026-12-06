@@ -16,7 +16,7 @@ The production topology includes:
 Before deploying:
 1. Set `NODE_ENV=production`
 2. Set `NEXT_PUBLIC_SITE_URL=https://yourdomain.com`
-3. Generate unique 64-char hex secrets for `PAYLOAD_SECRET` and `MFA_ENCRYPTION_KEY`
+3. Generate unique 64-char hex secrets for `AUTH_SECRET / MFA_ENCRYPTION_KEY` and `MFA_ENCRYPTION_KEY`
 4. Configure `STORAGE_DRIVER=s3` with production S3/MinIO credentials
 5. Set a strong `METRICS_AUTH_TOKEN`
 

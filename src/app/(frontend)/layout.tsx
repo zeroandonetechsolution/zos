@@ -10,7 +10,12 @@ import { SiteHeader } from '@/components/layout/SiteHeader';
 import { SiteFooter } from '@/components/layout/SiteFooter';
 import { PageTransition } from '@/components/layout/PageTransition';
 import { MotionProvider } from '@/components/motion/MotionProvider';
-import { getNavigationByLocation, getSiteSettings } from '@/lib/cms-queries';
+import { getNavigationByLocation, getSiteSettings } from '@/lib/site-content';
+
+// The public shell reads navigation/settings from the ZOS database at request
+// time. Keeping the segment dynamic prevents builds from touching any database
+// (and therefore avoids accidental non-local access during `next build`).
+export const dynamic = 'force-dynamic';
 
 const cormorant = Cormorant_Garamond({
   subsets: ['latin'],

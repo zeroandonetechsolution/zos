@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { BrandLogo } from '@/components/brand/BrandLogo';
 import { InfinityLightTrail } from '@/components/brand/InfinityLightTrail';
 import { FadeReveal } from '@/components/motion/CinematicReveal';
-import type { NavigationItemDTO, SiteSettingsDTO } from '@/lib/cms-queries';
+import type { NavigationItemDTO, SiteSettingsDTO } from '@/lib/site-content';
 
 interface SiteFooterProps {
   settings: SiteSettingsDTO;
@@ -190,12 +190,6 @@ export function SiteFooter({
               className="font-mono text-[11px] text-gold/80 hover:text-champagne transition-colors"
             >
               Control Center
-            </Link>
-            <Link
-              href="/admin"
-              className="font-mono text-[11px] text-gold/80 hover:text-champagne transition-colors"
-            >
-              CMS Studio
             </Link>
           </div>
         </div>

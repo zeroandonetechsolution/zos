@@ -48,4 +48,4 @@ Public queries in `src/lib/cms-queries.ts` strictly filter `workflowStatus: { eq
    ```bash
    npm run migrate
    ```
-5. Never mutate production tables manually outside Payload migrations.
+5. Never mutate production tables manually outside ZOS migrations.

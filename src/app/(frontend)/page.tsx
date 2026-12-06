@@ -15,7 +15,7 @@ import {
   getPublishedResearch,
   getPublishedTechnologies,
   getSiteSettings,
-} from '@/lib/cms-queries';
+} from '@/lib/site-content';
 import { CinematicLogoReveal } from '@/components/brand/CinematicLogoReveal';
 import { CosmicGeometry } from '@/components/brand/CosmicGeometry';
 import { GeometricAstrolabe } from '@/components/brand/GeometricAstrolabe';
@@ -474,7 +474,7 @@ export default async function HomePage() {
 
                 <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-gold/20 pt-6">
                   <span className="font-mono text-xs text-muted">
-                    Status strictly governed via CMS authorization workflow.
+                    Status governed by institutional release authorization.
                   </span>
                   <Link
                     href={`/products/${(flagshipProduct as { slug?: string }).slug || 'miracle-lamp'}`}
@@ -536,7 +536,7 @@ export default async function HomePage() {
 
               {researchDocs.length === 0 ? (
                 <div className="glass-panel rounded-lg p-6 text-sm text-muted">
-                  Published research notes appear here once approved in the CMS.
+                  Published research notes appear here once approved for release.
                 </div>
               ) : (
                 <StaggerGroup staggerDelay={0.1} className="space-y-4">

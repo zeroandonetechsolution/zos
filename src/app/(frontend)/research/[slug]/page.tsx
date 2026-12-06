@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, Download, FileText } from 'lucide-react';
-import { getPublishedResearchBySlug } from '@/lib/cms-queries';
+import { getPublishedResearchBySlug } from '@/lib/site-content';
 import { MarkdownProse } from '@/components/content/MarkdownProse';
 import { FadeReveal, ReadingProgressBar } from '@/components/motion/CinematicReveal';
 import { ShareBar } from '@/components/newsroom/ShareBar';
@@ -22,6 +22,10 @@ export async function generateMetadata({
   return {
     title: doc?.seo?.title || doc?.title || 'Research Publication',
     description: doc?.seo?.description || doc?.abstract || undefined,
+    alternates: {
+      canonical: doc?.seo?.canonicalUrl || `/research/${slug}`,
+    },
+    robots: doc?.seo?.noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };
 }
 

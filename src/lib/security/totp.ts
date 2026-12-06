@@ -119,7 +119,6 @@ export async function generateTotpQrDataUrl(otpauthUri: string): Promise<string>
 function deriveAesKey(): Buffer {
   const raw =
     process.env.MFA_ENCRYPTION_KEY ||
-    process.env.PAYLOAD_SECRET ||
     'zero-and-one-dev-fallback-secret-change-in-prod';
   return crypto.createHash('sha256').update(raw).digest();
 }

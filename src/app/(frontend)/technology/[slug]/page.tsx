@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import {
   getPublishedTechnologies,
   getPublishedTechnologyBySlug,
-} from '@/lib/cms-queries';
+} from '@/lib/site-content';
 import { TechEcosystemIcon } from '@/components/home/TechEcosystemIcon';
 import { MarkdownProse } from '@/components/content/MarkdownProse';
 import { FadeReveal, TechNetworkBackdrop } from '@/components/motion/CinematicReveal';
@@ -25,6 +25,10 @@ export async function generateMetadata({
   return {
     title: tech?.seo?.title || tech?.name || 'Technology',
     description: tech?.seo?.description || tech?.summary || undefined,
+    alternates: {
+      canonical: tech?.seo?.canonicalUrl || `/technology/${slug}`,
+    },
+    robots: tech?.seo?.noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };
 }
 

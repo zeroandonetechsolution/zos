@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { CorporatePageView } from '@/components/content/CorporatePageView';
-import { getPublishedPageByPath } from '@/lib/cms-queries';
+import { getPublishedPageByPath } from '@/lib/site-content';
 
 export const dynamic = 'force-dynamic';
 

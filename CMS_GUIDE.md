@@ -2,7 +2,7 @@
 
 ## Accessing CMS Studio
 
-Navigate to **`/cms-studio`** (or `/admin`, which redirects to `/cms-studio`) and sign in with your institutional credentials.
+Navigate to **`/zos`** (or `/admin`, which redirects to `/zos`) and sign in with your institutional credentials.
 
 ---
 

@@ -7,5 +7,5 @@ CREATE EXTENSION IF NOT EXISTS "pg_trgm";
 -- Set timezone
 SET timezone = 'UTC';
 
--- Payload CMS will create all schema via its migration system.
+-- Application schema is managed by the platform runtime/migrations.
 -- This file only pre-configures PostgreSQL extensions.

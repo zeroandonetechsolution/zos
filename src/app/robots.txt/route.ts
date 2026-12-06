@@ -6,8 +6,9 @@ export function GET(): NextResponse {
 User-agent: *
 Allow: /
 
-# Disallow admin and CMS routes from indexing
-Disallow: /cms-studio/
+# Disallow admin routes from indexing
+Disallow: /zos
+Disallow: /control-room
 Disallow: /api/
 
 Sitemap: ${BASE_URL}/sitemap.xml`;

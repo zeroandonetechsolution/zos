@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { searchPublishedContent } from '@/lib/cms-queries';
+import { searchPublishedContent } from '@/lib/site-content';
 import { checkRateLimit, getClientIp } from '@/lib/security/rate-limit';
 
 interface SearchResultItem {

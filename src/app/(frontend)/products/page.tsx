@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { ArrowRight, ShieldCheck, Sparkles } from 'lucide-react';
-import { getPublishedProducts } from '@/lib/cms-queries';
+import { getPublishedProducts } from '@/lib/site-content';
 import { FadeReveal, StaggerGroup, StaggerItem } from '@/components/motion/CinematicReveal';
 import { InteractiveCard } from '@/components/motion/InteractiveCard';
 import { PageAtmosphere } from '@/components/atmosphere/PageAtmosphere';
@@ -48,7 +48,7 @@ export default async function ProductsPage() {
                 Technology Designed to Make a Difference.
               </h1>
               <p className="mt-5 text-lg leading-relaxed text-ivory/80">
-                ZERO &amp; ONE builds and owns original technology platforms. Product lifecycle stages are transparently governed and updated solely through authorized CMS releases.
+                ZERO &amp; ONE builds and owns original technology platforms. Product lifecycle stages are transparently governed and published through authorized institutional release processes.
               </p>
             </div>
           </FadeReveal>
@@ -60,7 +60,7 @@ export default async function ProductsPage() {
       <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8">
         {products.length === 0 ? (
           <div className="glass-panel rounded-lg p-10 text-center text-muted">
-            No products are currently published in the CMS.
+            No products are currently published.
           </div>
         ) : (
           <StaggerGroup staggerDelay={0.08} className="space-y-10">

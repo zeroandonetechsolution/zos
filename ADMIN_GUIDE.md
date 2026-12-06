@@ -2,7 +2,7 @@
 
 ## Role Hierarchy
 
-Implemented in `src/lib/rbac.ts` and enforced server-side on Payload collections and API routes:
+Implemented in `src/lib/rbac.ts` and enforced server-side on ZOS collections and API routes:
 
 | Role | Key | Capabilities |
 |---|---|---|

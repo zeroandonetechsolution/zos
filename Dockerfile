@@ -23,8 +23,6 @@ WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-# Generate Payload types before build
-ENV PAYLOAD_SECRET=build-time-placeholder
 ENV DATABASE_URI=postgresql://placeholder:placeholder@placeholder:5432/placeholder
 RUN node --run build 2>&1 || npm run build
 

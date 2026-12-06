@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { Mail, Globe2, Linkedin, Youtube } from 'lucide-react';
-import { getSiteSettings } from '@/lib/cms-queries';
+import { getSiteSettings } from '@/lib/site-content';
 import { ContactForm } from '@/components/contact/ContactForm';
 import { FadeReveal } from '@/components/motion/CinematicReveal';
 import { PageAtmosphere } from '@/components/atmosphere/PageAtmosphere';

@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Calendar, Newspaper } from 'lucide-react';
-import { getPublishedNews, getPublishedNewsBySlug } from '@/lib/cms-queries';
+import { getPublishedNews, getPublishedNewsBySlug } from '@/lib/site-content';
 import { MarkdownProse } from '@/components/content/MarkdownProse';
 import { FadeReveal, ReadingProgressBar } from '@/components/motion/CinematicReveal';
 import { ShareBar } from '@/components/newsroom/ShareBar';
@@ -35,6 +35,7 @@ export async function generateMetadata({
       publishedTime:
         (item as { publishedDate?: string } | null)?.publishedDate || undefined,
     },
+    robots: item?.seo?.noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };
 }
 
