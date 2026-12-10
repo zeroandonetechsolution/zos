@@ -10,6 +10,8 @@ Allow: /
 Disallow: /zos
 Disallow: /control-center
 Disallow: /control-room
+Disallow: /admin
+Disallow: /login
 Disallow: /api/
 Disallow: /_next/
 
@@ -18,6 +20,8 @@ Allow: /
 Disallow: /zos
 Disallow: /control-center
 Disallow: /control-room
+Disallow: /admin
+Disallow: /login
 Disallow: /api/
 
 User-agent: Bingbot
@@ -25,6 +29,8 @@ Allow: /
 Disallow: /zos
 Disallow: /control-center
 Disallow: /control-room
+Disallow: /admin
+Disallow: /login
 Disallow: /api/
 
 Sitemap: ${baseUrl}/sitemap.xml

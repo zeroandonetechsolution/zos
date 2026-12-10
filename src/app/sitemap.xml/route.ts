@@ -1,113 +1,193 @@
 import { NextResponse } from 'next/server';
-import { getPublishedProducts, getPublishedTechnologies, getPublishedResearch, getPublishedArticles, getPublishedNews, getPublishedCareers, getPublishedPagesForSitemap } from '@/lib/site-content';
+import {
+  getPublishedProducts,
+  getPublishedTechnologies,
+  getPublishedResearch,
+  getPublishedArticles,
+  getPublishedNews,
+  getPublishedCareers,
+  getPublishedPagesForSitemap,
+} from '@/lib/site-content';
 import { SITE_URL } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
-// Canonical origin comes from seo.ts (NEXT_PUBLIC_SITE_URL). Do not hardcode domains.
+// Canonical origin comes from src/lib/seo.ts (NEXT_PUBLIC_SITE_URL). Do not hardcode domains.
 const BASE_URL = SITE_URL;
 
-const STATIC_ROUTES = [
-  { loc: '/', priority: '1.0', changefreq: 'weekly' },
-  { loc: '/about', priority: '0.9', changefreq: 'monthly' },
-  { loc: '/about/our-story', priority: '0.8', changefreq: 'monthly' },
-  { loc: '/about/vision-and-mission', priority: '0.8', changefreq: 'monthly' },
-  { loc: '/about/values', priority: '0.8', changefreq: 'monthly' },
-  { loc: '/about/leadership', priority: '0.9', changefreq: 'monthly' }, // leadership entity page
-  { loc: '/about/company-profile', priority: '0.8', changefreq: 'monthly' },
-  { loc: '/technology', priority: '0.9', changefreq: 'monthly' },
-  { loc: '/technology/software', priority: '0.8', changefreq: 'monthly' },
-  { loc: '/technology/artificial-intelligence', priority: '0.8', changefreq: 'monthly' },
-  { loc: '/technology/large-language-models', priority: '0.8', changefreq: 'monthly' },
-  { loc: '/technology/automation', priority: '0.8', changefreq: 'monthly' },
-  { loc: '/technology/fintech', priority: '0.8', changefreq: 'monthly' },
-  { loc: '/technology/research-and-development', priority: '0.7', changefreq: 'monthly' },
-  { loc: '/products', priority: '0.9', changefreq: 'weekly' },
-  { loc: '/research', priority: '0.8', changefreq: 'weekly' },
-  { loc: '/insights', priority: '0.8', changefreq: 'weekly' },
-  { loc: '/newsroom', priority: '0.8', changefreq: 'weekly' },
-  { loc: '/careers', priority: '0.7', changefreq: 'weekly' },
-  { loc: '/donate', priority: '0.5', changefreq: 'monthly' },
-  { loc: '/contact', priority: '0.7', changefreq: 'monthly' },
-  { loc: '/privacy-policy', priority: '0.3', changefreq: 'yearly' },
-  { loc: '/terms-and-conditions', priority: '0.3', changefreq: 'yearly' },
-  { loc: '/cookie-policy', priority: '0.3', changefreq: 'yearly' },
+const STATIC_PATHS: string[] = [
+  '/',
+  '/about',
+  '/about/our-story',
+  '/about/vision-and-mission',
+  '/about/values',
+  '/about/leadership',
+  '/about/company-profile',
+  '/technology',
+  '/technology/software',
+  '/technology/artificial-intelligence',
+  '/technology/large-language-models',
+  '/technology/automation',
+  '/technology/fintech',
+  '/technology/research-and-development',
+  '/products',
+  '/research',
+  '/insights',
+  '/newsroom',
+  '/careers',
+  '/donate',
+  '/contact',
+  '/privacy-policy',
+  '/terms-and-conditions',
+  '/cookie-policy',
 ];
 
+const EXCLUDED_PREFIXES = [
+  '/zos',
+  '/api',
+  '/control-center',
+  '/control-room',
+  '/login',
+  '/admin',
+  '/company-profile', // redirects to /about/company-profile
+];
+
+function escapeXml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function normalizePath(rawPath: string): string | null {
+  const trimmed = rawPath.trim();
+  if (!trimmed.startsWith('/')) return null;
+  const normalized = trimmed === '/' ? '/' : trimmed.replace(/\/+$/, '');
+  if (
+    EXCLUDED_PREFIXES.some(
+      (prefix) => normalized === prefix || normalized.startsWith(`${prefix}/`),
+    )
+  ) {
+    return null;
+  }
+  return normalized;
+}
+
+function asIsoDate(value: unknown): string | undefined {
+  if (!value) return undefined;
+  const d = new Date(value as string | number | Date);
+  if (Number.isNaN(d.getTime())) return undefined;
+  return d.toISOString().split('T')[0];
+}
+
+type SitemapDoc = {
+  slug?: string;
+  updatedAt?: unknown;
+  publishedAt?: unknown;
+  publishedDate?: unknown;
+  seo?: { noIndex?: boolean } | null;
+};
+
 export async function GET(): Promise<NextResponse> {
-  const [products, technologies, research, articles, news, careers, pages] = await Promise.all([
-    getPublishedProducts(100),
-    getPublishedTechnologies(),
-    getPublishedResearch(100),
-    getPublishedArticles(100),
-    getPublishedNews(100),
-    getPublishedCareers(100),
-    getPublishedPagesForSitemap(),
-  ]);
+  const [products, technologies, research, articles, news, careers, pages] =
+    await Promise.all([
+      getPublishedProducts(100),
+      getPublishedTechnologies(),
+      getPublishedResearch(100),
+      getPublishedArticles(100),
+      getPublishedNews(100),
+      getPublishedCareers(100),
+      getPublishedPagesForSitemap(),
+    ]);
 
-  const dynamicRoutes = [
-    ...products.map((p) => ({
-      loc: `/products/${(p as unknown as { slug: string }).slug}`,
-      priority: '0.8',
-      changefreq: 'monthly',
-    })),
-    ...technologies.map((t) => ({
-      loc: `/technology/${(t as unknown as { slug: string }).slug}`,
-      priority: '0.8',
-      changefreq: 'monthly',
-    })),
-    ...research.map((r) => ({
-      loc: `/research/${(r as unknown as { slug: string }).slug}`,
-      priority: '0.7',
-      changefreq: 'yearly',
-    })),
-    ...articles.map((a) => ({
-      loc: `/insights/${(a as unknown as { slug: string }).slug}`,
-      priority: '0.6',
-      changefreq: 'yearly',
-    })),
-    ...news.map((n) => ({
-      loc: `/newsroom/${(n as unknown as { slug: string }).slug}`,
-      priority: '0.6',
-      changefreq: 'yearly',
-    })),
-    ...careers.map((c) => ({
-      loc: `/careers/${(c as unknown as { slug: string }).slug}`,
-      priority: '0.6',
-      changefreq: 'monthly',
-    })),
-    ...pages.map((p) => ({
-      loc: p.routePath,
-      priority: '0.6',
-      changefreq: 'monthly',
-      lastmod: p.updatedAt ? new Date(p.updatedAt).toISOString().split('T')[0] : undefined,
-    })),
-  ];
+  const urlMap = new Map<string, string | undefined>();
 
-  const allRoutes = [...STATIC_ROUTES, ...dynamicRoutes];
-  const seen = new Set<string>();
-  const uniqueRoutes = allRoutes.filter((route) => {
-    const loc = (route.loc || '').trim();
-    if (!loc.startsWith('/')) return false;
-    if (loc.startsWith('/zos') || loc.startsWith('/api') || loc.startsWith('/control-center') || loc.startsWith('/control-room')) return false;
-    if (seen.has(loc)) return false;
-    seen.add(loc);
-    route.loc = loc;
-    return true;
-  });
-  const now = new Date().toISOString().split('T')[0];
+  for (const path of STATIC_PATHS) {
+    const normalized = normalizePath(path);
+    if (normalized) {
+      urlMap.set(normalized, undefined);
+    }
+  }
+
+  const addDynamic = (rawPath: string, lastmod?: string) => {
+    const normalized = normalizePath(rawPath);
+    if (!normalized) return;
+    const existing = urlMap.get(normalized);
+    if (!urlMap.has(normalized) || (!existing && lastmod)) {
+      urlMap.set(normalized, lastmod);
+    }
+  };
+
+  for (const p of products) {
+    const d = p as unknown as SitemapDoc;
+    if (d.slug && !d.seo?.noIndex) {
+      addDynamic(`/products/${d.slug}`, asIsoDate(d.updatedAt || d.publishedAt));
+    }
+  }
+
+  for (const t of technologies) {
+    const d = t as unknown as SitemapDoc;
+    if (d.slug && !d.seo?.noIndex) {
+      addDynamic(`/technology/${d.slug}`, asIsoDate(d.updatedAt || d.publishedAt));
+    }
+  }
+
+  for (const r of research) {
+    const d = r as unknown as SitemapDoc;
+    if (d.slug && !d.seo?.noIndex) {
+      addDynamic(
+        `/research/${d.slug}`,
+        asIsoDate(d.updatedAt || d.publishedDate || d.publishedAt),
+      );
+    }
+  }
+
+  for (const a of articles) {
+    const d = a as unknown as SitemapDoc;
+    if (d.slug && !d.seo?.noIndex) {
+      addDynamic(
+        `/insights/${d.slug}`,
+        asIsoDate(d.updatedAt || d.publishedDate || d.publishedAt),
+      );
+    }
+  }
+
+  for (const n of news) {
+    const d = n as unknown as SitemapDoc;
+    if (d.slug && !d.seo?.noIndex) {
+      addDynamic(
+        `/newsroom/${d.slug}`,
+        asIsoDate(d.updatedAt || d.publishedDate || d.publishedAt),
+      );
+    }
+  }
+
+  for (const c of careers) {
+    const d = c as unknown as SitemapDoc;
+    if (d.slug && !d.seo?.noIndex) {
+      addDynamic(`/careers/${d.slug}`, asIsoDate(d.updatedAt || d.publishedAt));
+    }
+  }
+
+  for (const p of pages) {
+    if (p.routePath) {
+      addDynamic(p.routePath, asIsoDate(p.updatedAt));
+    }
+  }
+
+  const entries = Array.from(urlMap.entries());
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${uniqueRoutes
-  .map(
-    (r) => `  <url>
-    <loc>${BASE_URL}${r.loc}</loc>
-    <lastmod>${'lastmod' in r && r.lastmod ? r.lastmod : now}</lastmod>
-    <changefreq>${r.changefreq}</changefreq>
-    <priority>${r.priority}</priority>
-  </url>`,
-  )
+${entries
+  .map(([loc, lastmod]) => {
+    const fullUrl = escapeXml(`${BASE_URL}${loc}`);
+    return `  <url>
+    <loc>${fullUrl}</loc>${lastmod ? `\n    <lastmod>${escapeXml(lastmod)}</lastmod>` : ''}
+  </url>`;
+  })
   .join('\n')}
 </urlset>`;
 
