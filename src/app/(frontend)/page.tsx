@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -39,8 +40,29 @@ import {
 } from '@/components/motion/CinematicReveal';
 import { WatchStoryButton } from '@/components/home/WatchStoryButton';
 import { TechEcosystemIcon } from '@/components/home/TechEcosystemIcon';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { COMPANY, breadcrumbJsonLd } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: 'ZERO & ONE | Product-Based Technology Company Building AI Products & LLM Solutions',
+  description: COMPANY.defaultDescription,
+  alternates: { canonical: '/' },
+  openGraph: {
+    title: 'ZERO & ONE | Product-Based Technology Company',
+    description: COMPANY.defaultDescription,
+    url: '/',
+    type: 'website',
+    images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE logo' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'ZERO & ONE | Product-Based Technology Company',
+    description: COMPANY.defaultDescription,
+    images: ['/brand/logo-mark.png'],
+  },
+};
 
 const RESEARCH_DOMAINS = [
   { label: 'Artificial Intelligence Research', area: 'ai' },
@@ -89,6 +111,10 @@ export default async function HomePage() {
 
   return (
     <div className="relative bg-midnight text-ivory">
+      <JsonLd data={[
+        { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${COMPANY.siteUrl}/#webpage-home`, url: COMPANY.siteUrl, name: 'ZERO & ONE | Product-Based Technology Company', description: COMPANY.defaultDescription, isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } },
+        breadcrumbJsonLd([{ name: 'Home', path: '/' }]),
+      ]} />
       <ReadingProgressBar />
       {/* ====================================================================
           SECTION 1 — CINEMATIC HERO
@@ -129,7 +155,7 @@ export default async function HomePage() {
                     ZERO <span className="text-gold">&amp;</span> ONE
                   </p>
                   <p className="mt-1 font-mono text-[10px] tracking-[0.2em] text-gold/80 uppercase">
-                    Technology Institution
+                    Product-Based Technology Company
                   </p>
                 </div>
               </div>
@@ -284,7 +310,7 @@ export default async function HomePage() {
       </section>
 
       {/* ====================================================================
-          SECTION 3 — WHO WE ARE ("A Multi-Product Technology Company.")
+          SECTION 3 — WHO WE ARE ("A Product-Based Technology Company.")
       ==================================================================== */}
       <section className="relative overflow-hidden border-b border-gold/25">
         <div className="grid grid-cols-1 lg:grid-cols-12">
@@ -330,7 +356,7 @@ export default async function HomePage() {
               <FadeReveal>
                 <div className="kicker-line">Who We Are</div>
                 <h2 className="mt-4 font-display text-4xl sm:text-5xl text-ivory">
-                  A Multi-Product Technology Company.
+                  A Product-Based Technology Company.
                 </h2>
                 <p className="mt-4 max-w-xl text-base leading-relaxed text-ivory/80">
                   We are a technology company with a long-term vision to build, own and deliver innovative products that empower individuals, businesses and industries worldwide.

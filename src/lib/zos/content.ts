@@ -23,14 +23,18 @@ const DEFAULT_SETTINGS = {
   legalName: 'ZERO & ONE TECH SOLUTION PRIVATE LIMITED',
   slogan: 'Build From Zero, Powered By Innovation.',
   heroHeadline: 'Engineering the Intelligence for a Better Tomorrow.',
-  heroSupportingText: 'ZERO & ONE is a multi-product technology company developing software, artificial intelligence, large language models and intelligent automation to solve real-world challenges.',
+  heroSupportingText: 'ZERO & ONE is a product-based technology company developing software products, artificial intelligence products, large language model (LLM) solutions, AI-powered applications, technology platforms, intelligent automation systems, and digital technology solutions.',
   closingHeadline: 'The Future Is Not Simply Built. It Is Engineered.',
   contactEmail: undefined as string | undefined,
   pressEmail: undefined as string | undefined,
   careersEmail: undefined as string | undefined,
   headquartersLabel: undefined as string | undefined,
   socialLinks: [] as Array<{ platform: string; url: string; label?: string }>,
-  seoDefaults: { defaultTitle: 'ZERO & ONE — Multi-Product Technology Institution', titleSuffix: ' | ZERO & ONE', defaultDescription: undefined as string | undefined },
+  seoDefaults: {
+    defaultTitle: 'ZERO & ONE | Product-Based Technology Company Building AI Products & LLM Solutions',
+    titleSuffix: ' | ZERO & ONE',
+    defaultDescription: 'ZERO & ONE (ZERO & ONE Tech Solution Private Limited) is a product-based technology company building software products, AI products, LLM solutions, technology platforms, and intelligent automation systems. Led by Founder & CEO Jegatheeshwar, Managing Director Angel Rubi, and Director Thanunathan.',
+  },
 };
 
 export async function getSiteSettings() {

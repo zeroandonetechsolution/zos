@@ -18,6 +18,8 @@ import { CinematicBackground } from '@/components/motion/CinematicBackground';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
 import { ProductHero } from '@/components/products/ProductHero';
 import { getProductAtmosphere } from '@/lib/productAtmosphere';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { COMPANY, breadcrumbJsonLd, absoluteUrl } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -47,18 +49,19 @@ export async function generateMetadata({
   const product = await getPublishedProductBySlug(slug);
   const title = product?.seo?.title || product?.name || 'Product';
   const description = product?.seo?.description || product?.introduction || undefined;
+  const canonical = product?.seo?.canonicalUrl || `/products/${slug}`;
   return {
     title,
     description,
-    alternates: {
-      canonical: product?.seo?.canonicalUrl || `/products/${slug}`,
-    },
+    alternates: { canonical },
     openGraph: {
       title,
       description,
-      url: `/products/${slug}`,
+      url: canonical,
       type: 'website',
+      images: [{ url: '/brand/logo-mark.png', alt: `${title} | ZERO & ONE` }],
     },
+    twitter: { card: 'summary_large_image', title, description, images: ['/brand/logo-mark.png'] },
     robots: product?.seo?.noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };
 }
@@ -96,8 +99,26 @@ export default async function ProductDetailPage({
   const atmosphere = getProductAtmosphere(p.slug, p.category);
   const isMiracleLamp = p.slug.toLowerCase() === 'miracle-lamp';
 
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'SoftwareApplication',
+      name: p.name,
+      applicationCategory: 'BusinessApplication',
+      description: p.introduction,
+      url: absoluteUrl(`/products/${p.slug}`),
+      image: absoluteUrl('/brand/logo-mark.png'),
+      author: { '@id': `${COMPANY.siteUrl}/#organization` },
+      publisher: { '@id': `${COMPANY.siteUrl}/#organization` },
+      brand: { '@id': `${COMPANY.siteUrl}/#organization` },
+      operatingSystem: 'Web',
+    },
+    breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Products', path: '/products' }, { name: p.name, path: `/products/${p.slug}` }]),
+  ];
+
   return (
     <div className="bg-midnight text-ivory" data-page-identity="creation-detail">
+      <JsonLd data={jsonLd} />
       <section className="relative overflow-hidden border-b border-gold/25 py-20">
         <CinematicBackground intensity="medium" tone={atmosphere.tone} />
         <div

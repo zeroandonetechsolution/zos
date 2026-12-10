@@ -11,13 +11,18 @@ import { InteractiveCard } from '@/components/motion/InteractiveCard';
 import { PageAtmosphere } from '@/components/atmosphere/PageAtmosphere';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
 import { IlluminatedPath } from '@/components/brand/IlluminatedPath';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { COMPANY, breadcrumbJsonLd } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Careers at ZERO & ONE',
+  title: { absolute: 'Careers | Build AI Products & Software at ZERO & ONE' },
   description:
-    'Open engineering, research, and technology roles at ZERO & ONE TECH SOLUTION PRIVATE LIMITED.',
+    'Careers at ZERO & ONE Tech Solution Private Limited. Join a product-based technology company building software products, AI products, LLM solutions, and intelligent automation systems.',
+  alternates: { canonical: '/careers' },
+  openGraph: { title: 'Careers at ZERO & ONE', description: 'Build software products, AI products, and LLM solutions at ZERO & ONE.', url: '/careers', type: 'website', images: [{ url: '/brand/logo-mark.png', alt: 'Careers at ZERO & ONE' }] },
+  twitter: { card: 'summary_large_image', title: 'Careers at ZERO & ONE', description: 'Build software products and AI products at ZERO & ONE.', images: ['/brand/logo-mark.png'] },
 };
 
 export default async function CareersPage() {
@@ -25,6 +30,7 @@ export default async function CareersPage() {
 
   return (
     <div className="bg-midnight text-ivory" data-page-identity="possibilities">
+      <JsonLd data={[{ '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${COMPANY.siteUrl}/careers#webpage`, url: `${COMPANY.siteUrl}/careers`, name: 'Careers at ZERO & ONE', isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } }, breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Careers', path: '/careers' }])]} />
       <section className="relative overflow-hidden border-b border-gold/25 bg-gradient-to-b from-navy/60 to-midnight py-20 sm:py-24">
         <PageAtmosphere identity="possibilities" intensity="subtle" geometry={null} />
         <IlluminatedPath className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[150px] w-full opacity-70 lg:block" />

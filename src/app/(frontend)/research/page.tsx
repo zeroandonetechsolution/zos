@@ -11,13 +11,18 @@ import { InteractiveCard } from '@/components/motion/InteractiveCard';
 import { PageAtmosphere } from '@/components/atmosphere/PageAtmosphere';
 import { CosmicGeometry } from '@/components/brand/CosmicGeometry';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { COMPANY, breadcrumbJsonLd } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Research & Innovation',
+  title: { absolute: 'Research & Innovation in AI, LLMs & Software Products | ZERO & ONE' },
   description:
-    'Published technical notes and research across AI, LLMs, software engineering, intelligent automation, and decision intelligence.',
+    'Research and innovation from ZERO & ONE, a product-based technology company, across artificial intelligence products, LLM solutions, software engineering, intelligent automation, and digital innovation.',
+  alternates: { canonical: '/research' },
+  openGraph: { title: 'Research & Innovation | ZERO & ONE', description: 'AI, LLM, software product, and intelligent automation research from ZERO & ONE.', url: '/research', type: 'website', images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE Research' }] },
+  twitter: { card: 'summary_large_image', title: 'Research & Innovation | ZERO & ONE', description: 'AI, LLM, and software product research from ZERO & ONE.', images: ['/brand/logo-mark.png'] },
 };
 
 const AREAS = [
@@ -40,6 +45,10 @@ export default async function ResearchPage({
 
   return (
     <div className="bg-midnight text-ivory" data-page-identity="discovery">
+      <JsonLd data={[
+        { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${COMPANY.siteUrl}/research#webpage`, url: `${COMPANY.siteUrl}/research`, name: 'Research & Innovation | ZERO & ONE', isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } },
+        breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Research', path: '/research' }]),
+      ]} />
       <section className="relative overflow-hidden border-b border-gold/25 bg-gradient-to-b from-navy/60 to-midnight py-20">
         <PageAtmosphere identity="discovery" intensity="subtle" geometry={null} />
         <CosmicGeometry

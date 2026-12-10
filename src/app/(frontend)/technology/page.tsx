@@ -12,13 +12,18 @@ import { InteractiveCard } from '@/components/motion/InteractiveCard';
 import { PageAtmosphere } from '@/components/atmosphere/PageAtmosphere';
 import { NeuralNetwork } from '@/components/brand/NeuralNetwork';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { COMPANY, breadcrumbJsonLd } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Technology Ecosystem',
+  title: { absolute: 'Technology Platforms & AI Capabilities | ZERO & ONE' },
   description:
-    'Explore ZERO & ONE’s core technology capabilities across software products, artificial intelligence, large language models, intelligent automation, and decision intelligence.',
+    'Explore ZERO & ONE technology platforms: software product development, artificial intelligence products, LLM solutions, AI-powered applications, intelligent automation, and enterprise software products.',
+  alternates: { canonical: '/technology' },
+  openGraph: { title: 'Technology Platforms & AI Capabilities | ZERO & ONE', description: 'ZERO & ONE builds software products, AI products, LLM solutions, technology platforms, and intelligent automation systems.', url: '/technology', type: 'website', images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE technology' }] },
+  twitter: { card: 'summary_large_image', title: 'Technology Platforms & AI Capabilities | ZERO & ONE', description: 'Software products, AI products, LLM solutions, and intelligent automation by ZERO & ONE.', images: ['/brand/logo-mark.png'] },
 };
 
 export default async function TechnologyPage() {
@@ -26,6 +31,10 @@ export default async function TechnologyPage() {
 
   return (
     <div className="bg-midnight text-ivory" data-page-identity="intelligence">
+      <JsonLd data={[
+        { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${COMPANY.siteUrl}/technology#webpage`, url: `${COMPANY.siteUrl}/technology`, name: 'Technology Platforms & AI Capabilities | ZERO & ONE', description: 'Technology platforms and AI capabilities by ZERO & ONE.', isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } },
+        breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Technology', path: '/technology' }]),
+      ]} />
       <section className="relative overflow-hidden border-b border-gold/25 py-20 sm:py-24">
         <PageAtmosphere identity="intelligence" />
         <div className="absolute inset-0">

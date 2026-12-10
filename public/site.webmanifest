@@ -1,0 +1,17 @@
+{
+  "name": "ZERO & ONE — Product-Based Technology Company",
+  "short_name": "ZERO & ONE",
+  "description": "ZERO & ONE is a product-based technology company building software products, AI products, LLM solutions, technology platforms, and intelligent automation systems.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#050B12",
+  "theme_color": "#050B12",
+  "icons": [
+    {
+      "src": "/brand/logo-mark.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

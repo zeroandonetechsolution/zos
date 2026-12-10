@@ -6,6 +6,8 @@ import { InfinityLightTrail } from '@/components/brand/InfinityLightTrail';
 import { AtmosphericParticles } from '@/components/motion/AtmosphericParticles';
 import { PageAtmosphere } from '@/components/atmosphere/PageAtmosphere';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { COMPANY, breadcrumbJsonLd } from '@/lib/seo';
 import {
   FadeReveal,
   StaggerGroup,
@@ -13,19 +15,12 @@ import {
 } from '@/components/motion/CinematicReveal';
 
 export const metadata: Metadata = {
-  title: 'Support & Contribute',
+  title: { absolute: 'Support ZERO & ONE | Product-Based Technology Company' },
   description:
-    'Voluntarily support ZERO & ONE TECH SOLUTION PRIVATE LIMITED in building foundational software, artificial intelligence, and decision intelligence platforms.',
-  alternates: {
-    canonical: '/donate',
-  },
-  openGraph: {
-    title: 'Support ZERO & ONE — Be Part of What We Build',
-    description:
-      'Every meaningful innovation begins with an idea. Support ZERO & ONE’s independent engineering and research.',
-    url: '/donate',
-    type: 'website',
-  },
+    'Support ZERO & ONE Tech Solution Private Limited, a product-based technology company building software products, AI products, LLM solutions, and intelligent automation systems.',
+  alternates: { canonical: '/donate' },
+  openGraph: { title: 'Support ZERO & ONE — Be Part of What We Build', description: 'Support ZERO & ONE’s independent product development in AI, LLMs, software products, and intelligent automation.', url: '/donate', type: 'website', images: [{ url: '/brand/logo-mark.png', alt: 'Support ZERO & ONE' }] },
+  twitter: { card: 'summary_large_image', title: 'Support ZERO & ONE', description: 'Support ZERO & ONE’s independent product development.', images: ['/brand/logo-mark.png'] },
 };
 
 const DEVELOPMENT_PRIORITIES = [
@@ -52,6 +47,7 @@ const DEVELOPMENT_PRIORITIES = [
 export default function DonatePage() {
   return (
     <div className="bg-midnight text-ivory" data-page-identity="impact">
+      <JsonLd data={[{ '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${COMPANY.siteUrl}/donate#webpage`, url: `${COMPANY.siteUrl}/donate`, name: 'Support ZERO & ONE', isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } }, breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Support & Contribute', path: '/donate' }])]} />
       {/* Hero */}
       <section className="relative overflow-hidden border-b border-gold/25 bg-gradient-to-b from-navy/70 via-navy/35 to-midnight py-20 sm:py-24">
         <PageAtmosphere identity="impact" intensity="subtle" geometry={null} grid={false} />

@@ -6,20 +6,36 @@ import { FadeReveal } from '@/components/motion/CinematicReveal';
 import { PageAtmosphere } from '@/components/atmosphere/PageAtmosphere';
 import { SignalWave } from '@/components/brand/SignalWave';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { COMPANY, breadcrumbJsonLd } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Contact ZERO & ONE',
+  title: { absolute: 'Contact ZERO & ONE | Product-Based Technology Company' },
   description:
-    'Institutional enquiries, product information, research collaboration, and partnership opportunities with ZERO & ONE TECH SOLUTION PRIVATE LIMITED.',
+    'Contact ZERO & ONE Tech Solution Private Limited for software product development, AI products, LLM solutions, technology platforms, partnerships, and corporate enquiries. Leadership: Founder & CEO Jegatheeshwar, Managing Director Angel Rubi, Director Thanunathan.',
+  alternates: { canonical: '/contact' },
+  openGraph: {
+    title: 'Contact ZERO & ONE',
+    description: 'Contact ZERO & ONE Tech Solution Private Limited for product development, AI products, LLM solutions, and partnership enquiries.',
+    url: '/contact',
+    type: 'website',
+    images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE' }],
+  },
+  twitter: { card: 'summary_large_image', title: 'Contact ZERO & ONE', description: 'Contact ZERO & ONE Tech Solution Private Limited for product, AI, and partnership enquiries.', images: ['/brand/logo-mark.png'] },
 };
 
 export default async function ContactPage() {
   const settings = await getSiteSettings();
 
+  const jsonLd = [
+    { '@context': 'https://schema.org', '@type': 'ContactPage', '@id': `${COMPANY.siteUrl}/contact#webpage`, url: `${COMPANY.siteUrl}/contact`, name: 'Contact ZERO & ONE', description: 'Contact ZERO & ONE Tech Solution Private Limited.', isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } },
+    breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }]),
+  ];
   return (
     <div className="bg-midnight text-ivory" data-page-identity="connection">
+      <JsonLd data={jsonLd} />
       <section className="relative overflow-hidden border-b border-gold/25 py-20">
         <PageAtmosphere identity="connection" intensity="subtle" geometry={null} />
         <div className="absolute inset-0">

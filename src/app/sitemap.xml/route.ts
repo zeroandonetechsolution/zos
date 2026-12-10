@@ -1,9 +1,10 @@
 import { NextResponse } from 'next/server';
 import { getPublishedProducts, getPublishedTechnologies, getPublishedResearch, getPublishedArticles, getPublishedNews, getPublishedCareers, getPublishedPagesForSitemap } from '@/lib/site-content';
+import { SITE_URL } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
-const BASE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+const BASE_URL = (process.env.NEXT_PUBLIC_SITE_URL || SITE_URL).replace(/\/$/, '');
 
 const STATIC_ROUTES = [
   { loc: '/', priority: '1.0', changefreq: 'weekly' },
@@ -11,8 +12,8 @@ const STATIC_ROUTES = [
   { loc: '/about/our-story', priority: '0.8', changefreq: 'monthly' },
   { loc: '/about/vision-and-mission', priority: '0.8', changefreq: 'monthly' },
   { loc: '/about/values', priority: '0.8', changefreq: 'monthly' },
-  { loc: '/about/leadership', priority: '0.7', changefreq: 'monthly' },
-  { loc: '/about/company-profile', priority: '0.7', changefreq: 'monthly' },
+  { loc: '/about/leadership', priority: '0.9', changefreq: 'monthly' }, // leadership entity page
+  { loc: '/about/company-profile', priority: '0.8', changefreq: 'monthly' },
   { loc: '/technology', priority: '0.9', changefreq: 'monthly' },
   { loc: '/technology/software', priority: '0.8', changefreq: 'monthly' },
   { loc: '/technology/artificial-intelligence', priority: '0.8', changefreq: 'monthly' },
@@ -25,7 +26,7 @@ const STATIC_ROUTES = [
   { loc: '/insights', priority: '0.8', changefreq: 'weekly' },
   { loc: '/newsroom', priority: '0.8', changefreq: 'weekly' },
   { loc: '/careers', priority: '0.7', changefreq: 'weekly' },
-  { loc: '/donate', priority: '0.6', changefreq: 'monthly' },
+  { loc: '/donate', priority: '0.5', changefreq: 'monthly' },
   { loc: '/contact', priority: '0.7', changefreq: 'monthly' },
   { loc: '/privacy-policy', priority: '0.3', changefreq: 'yearly' },
   { loc: '/terms-and-conditions', priority: '0.3', changefreq: 'yearly' },

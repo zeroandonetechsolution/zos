@@ -1,35 +1,48 @@
 import type { Metadata } from 'next';
 import { CorporatePageView } from '@/components/content/CorporatePageView';
 import { getPublishedPageByPath } from '@/lib/site-content';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { COMPANY, breadcrumbJsonLd } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublishedPageByPath('/about');
+  const title = page?.seo?.title || 'About ZERO & ONE | Product-Based Technology Company';
+  const description = page?.seo?.description || page?.excerpt || 'Learn about ZERO & ONE (ZERO & ONE Tech Solution Private Limited), a product-based technology company building software products, AI products, LLM solutions, technology platforms, and intelligent automation systems.';
   return {
-    title: page?.seo?.title || page?.title || 'About ZERO & ONE',
-    description: page?.seo?.description || page?.excerpt || undefined,
+    title: { absolute: 'About ZERO & ONE | Product-Based Technology Company' },
+    description,
+    alternates: { canonical: page?.seo?.canonicalUrl || '/about' },
+    openGraph: { title, description, url: '/about', type: 'website', images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE' }] },
+    twitter: { card: 'summary_large_image', title, description, images: ['/brand/logo-mark.png'] },
   };
 }
 
 export default async function AboutPage() {
   const page = await getPublishedPageByPath('/about');
   return (
-    <CorporatePageView
-      showAboutNav
-      showStackedLogo
-      page={
-        (page as unknown as import('@/components/content/CorporatePageView').CorporatePageData) ?? {
-          title: 'About ZERO & ONE',
-          routePath: '/about',
-          kicker: 'WHO WE ARE',
-          heroHeadline: 'A Multi-Product Technology Company.',
-          heroSubheadline:
-            'We are a technology company with a long-term vision to build, own and deliver innovative products that empower individuals, businesses and industries worldwide.',
-          bodyMarkdown:
-            'ZERO & ONE TECH SOLUTION PRIVATE LIMITED is an independent multi-product technology institution dedicated to foundational software, artificial intelligence, large language models, intelligent automation, and decision intelligence.',
+    <>
+      <JsonLd data={[
+        { '@context': 'https://schema.org', '@type': 'AboutPage', '@id': `${COMPANY.siteUrl}/about#webpage`, url: `${COMPANY.siteUrl}/about`, name: 'About ZERO & ONE', description: 'About ZERO & ONE Tech Solution Private Limited, a product-based technology company.', isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } },
+        breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }]),
+      ]} />
+      <CorporatePageView
+        showAboutNav
+        showStackedLogo
+        page={
+          (page as unknown as import('@/components/content/CorporatePageView').CorporatePageData) ?? {
+            title: 'About ZERO & ONE',
+            routePath: '/about',
+            kicker: 'WHO WE ARE',
+            heroHeadline: 'A Product-Based Technology Company.',
+            heroSubheadline:
+              'We are a product-based technology company building software products, AI products, LLM solutions, technology platforms, and intelligent automation systems that empower individuals, businesses, and industries worldwide.',
+            bodyMarkdown:
+              'ZERO & ONE TECH SOLUTION PRIVATE LIMITED is an independent product-based technology company focused on software product development, AI product development, large language model (LLM) solutions, AI-powered applications, technology platforms, intelligent automation, and digital technology solutions.\n\n## Leadership\n\nZERO & ONE is led by Founder & CEO Jegatheeshwar, Managing Director Angel Rubi, and Director Thanunathan.\n\n[Learn more about our leadership](/about/leadership).',
+          }
         }
-      }
-    />
+      />
+    </>
   );
 }

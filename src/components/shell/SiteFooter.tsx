@@ -78,7 +78,10 @@ export function SiteFooter({
               {settings.slogan}
             </p>
             <p className="max-w-sm text-sm leading-relaxed text-muted">
-              {settings.legalName} — an independent multi-product technology institution building foundational software, artificial intelligence, and decision intelligence platforms.
+              {settings.legalName} — a product-based technology company building software products, AI products, LLM solutions, technology platforms, and intelligent automation systems.
+            </p>
+            <p className="max-w-sm text-xs leading-relaxed text-muted/80">
+              Leadership: Jegatheeshwar (Founder &amp; CEO), Angel Rubi (Managing Director), Thanunathan (Director).
             </p>
             {settings.contactEmail && (
               <p className="font-mono text-xs text-ivory/80">

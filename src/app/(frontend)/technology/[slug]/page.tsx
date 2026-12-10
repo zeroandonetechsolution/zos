@@ -12,6 +12,8 @@ import { FadeReveal, TechNetworkBackdrop } from '@/components/motion/CinematicRe
 import { PageAtmosphere } from '@/components/atmosphere/PageAtmosphere';
 import { NeuralNetwork } from '@/components/brand/NeuralNetwork';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { COMPANY, breadcrumbJsonLd, absoluteUrl } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -22,12 +24,15 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const tech = await getPublishedTechnologyBySlug(slug);
+  const title = tech?.seo?.title || tech?.name || 'Technology';
+  const description = tech?.seo?.description || tech?.summary || undefined;
+  const canonical = tech?.seo?.canonicalUrl || `/technology/${slug}`;
   return {
-    title: tech?.seo?.title || tech?.name || 'Technology',
-    description: tech?.seo?.description || tech?.summary || undefined,
-    alternates: {
-      canonical: tech?.seo?.canonicalUrl || `/technology/${slug}`,
-    },
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: { title, description, url: canonical, type: 'website', images: [{ url: '/brand/logo-mark.png', alt: `${title} | ZERO & ONE` }] },
+    twitter: { card: 'summary_large_image', title, description, images: ['/brand/logo-mark.png'] },
     robots: tech?.seo?.noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };
 }
@@ -59,8 +64,13 @@ export default async function TechnologyDetailPage({
     relatedProducts?: Array<{ slug: string; name: string; category?: string }>;
   };
 
+  const jsonLd = [
+    { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${COMPANY.siteUrl}/technology/${typed.slug}#webpage`, url: absoluteUrl(`/technology/${typed.slug}`), name: typed.name, description: typed.summary || undefined, isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } },
+    breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Technology', path: '/technology' }, { name: typed.name, path: `/technology/${typed.slug}` }]),
+  ];
   return (
     <div className="bg-midnight text-ivory" data-page-identity="intelligence">
+      <JsonLd data={jsonLd} />
       <section className="relative overflow-hidden border-b border-gold/25 py-20">
         <PageAtmosphere identity="intelligence" intensity="subtle" geometry={null} />
         <div className="absolute inset-0">

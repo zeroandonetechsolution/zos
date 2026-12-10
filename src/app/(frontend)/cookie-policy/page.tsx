@@ -6,9 +6,13 @@ export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublishedPageByPath('/cookie-policy');
+  const title = page?.seo?.title || 'Cookie Policy | ZERO & ONE';
+  const description = page?.seo?.description || page?.excerpt || 'Cookie Policy for ZERO & ONE Tech Solution Private Limited website.';
   return {
-    title: page?.seo?.title || 'Cookie Policy',
-    description: page?.seo?.description || page?.excerpt || undefined,
+    title,
+    description,
+    alternates: { canonical: page?.seo?.canonicalUrl || '/cookie-policy' },
+    robots: { index: true, follow: true },
   };
 }
 

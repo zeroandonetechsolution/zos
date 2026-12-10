@@ -8,6 +8,8 @@ import { FadeReveal, ReadingProgressBar } from '@/components/motion/CinematicRev
 import { ShareBar } from '@/components/newsroom/ShareBar';
 import { PageAtmosphere } from '@/components/atmosphere/PageAtmosphere';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { COMPANY, breadcrumbJsonLd, absoluteUrl } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -70,27 +72,27 @@ export default async function NewsDetailPage({
     .filter((doc) => doc.slug !== slug)
     .slice(0, 3);
 
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'NewsArticle',
-    headline: n.title,
-    description: n.summary,
-    datePublished: n.publishedDate || undefined,
-    url: `${baseUrl}/newsroom/${slug}`,
-    publisher: {
-      '@type': 'Organization',
-      name: 'ZERO & ONE TECH SOLUTION PRIVATE LIMITED',
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'NewsArticle',
+      headline: n.title,
+      description: n.summary,
+      datePublished: n.publishedDate || undefined,
+      articleSection: n.announcementType?.replace(/_/g, ' '),
+      author: { '@id': `${COMPANY.siteUrl}/#organization` },
+      publisher: { '@id': `${COMPANY.siteUrl}/#organization` },
+      image: absoluteUrl('/brand/logo-mark.png'),
+      url: absoluteUrl(`/newsroom/${slug}`),
+      mainEntityOfPage: absoluteUrl(`/newsroom/${slug}`),
     },
-  };
+    breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Newsroom', path: '/newsroom' }, { name: n.title, path: `/newsroom/${slug}` }]),
+  ];
 
   return (
     <article className="bg-midnight text-ivory" data-page-identity="chronicle">
       <ReadingProgressBar />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
 
       <section className="relative overflow-hidden border-b border-gold/25 bg-gradient-to-b from-navy/60 to-midnight py-16 sm:py-20">
         <PageAtmosphere identity="chronicle" intensity="subtle" geometry={null} grid={false} />

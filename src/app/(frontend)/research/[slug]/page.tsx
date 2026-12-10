@@ -9,6 +9,8 @@ import { ShareBar } from '@/components/newsroom/ShareBar';
 import { PageAtmosphere } from '@/components/atmosphere/PageAtmosphere';
 import { CosmicGeometry } from '@/components/brand/CosmicGeometry';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { COMPANY, breadcrumbJsonLd, absoluteUrl } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,12 +21,15 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const doc = await getPublishedResearchBySlug(slug);
+  const title = doc?.seo?.title || doc?.title || 'Research Publication';
+  const description = doc?.seo?.description || doc?.abstract || undefined;
+  const canonical = doc?.seo?.canonicalUrl || `/research/${slug}`;
   return {
-    title: doc?.seo?.title || doc?.title || 'Research Publication',
-    description: doc?.seo?.description || doc?.abstract || undefined,
-    alternates: {
-      canonical: doc?.seo?.canonicalUrl || `/research/${slug}`,
-    },
+    title,
+    description,
+    alternates: { canonical },
+    openGraph: { title, description, url: canonical, type: 'article', images: [{ url: '/brand/logo-mark.png', alt: `${title} | ZERO & ONE` }] },
+    twitter: { card: 'summary_large_image', title, description, images: ['/brand/logo-mark.png'] },
     robots: doc?.seo?.noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };
 }
@@ -49,8 +54,13 @@ export default async function ResearchDetailPage({
     publicationDocument?: { url?: string; filename?: string } | null;
   };
 
+  const jsonLd = [
+    { '@context': 'https://schema.org', '@type': 'ScholarlyArticle', headline: r.title, description: r.abstract, datePublished: r.publishedDate || undefined, author: (r.authors || []).length ? r.authors?.map(a => ({ '@type': 'Person', name: a.name })) : [{ '@id': `${COMPANY.siteUrl}/#organization` }], publisher: { '@id': `${COMPANY.siteUrl}/#organization` }, url: absoluteUrl(`/research/${slug}`), image: absoluteUrl('/brand/logo-mark.png') },
+    breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Research', path: '/research' }, { name: r.title, path: `/research/${slug}` }]),
+  ];
   return (
     <article className="bg-midnight text-ivory" data-page-identity="discovery">
+      <JsonLd data={jsonLd} />
       <ReadingProgressBar />
       <section className="relative overflow-hidden border-b border-gold/25 bg-navy/40 py-20">
         <PageAtmosphere identity="discovery" intensity="subtle" geometry={null} />

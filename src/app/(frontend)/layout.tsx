@@ -11,6 +11,8 @@ import { SiteFooter } from '@/components/layout/SiteFooter';
 import { PageTransition } from '@/components/layout/PageTransition';
 import { MotionProvider } from '@/components/motion/MotionProvider';
 import { getNavigationByLocation, getSiteSettings } from '@/lib/site-content';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { COMPANY, SITE_URL, organizationJsonLd, websiteJsonLd, leadershipPersonJsonLd } from '@/lib/seo';
 
 // The public shell reads navigation/settings from the ZOS database at request
 // time. Keeping the segment dynamic prevents builds from touching any database
@@ -47,29 +49,74 @@ const plexMono = IBM_Plex_Mono({
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || SITE_URL;
+  const title = settings.seoDefaults?.defaultTitle || COMPANY.defaultTitle;
+  const description = settings.seoDefaults?.defaultDescription || COMPANY.defaultDescription;
 
   return {
     metadataBase: new URL(baseUrl),
     title: {
-      default:
-        settings.seoDefaults?.defaultTitle ||
-        'ZERO & ONE — Multi-Product Technology Company',
+      default: title,
       template: `%s${settings.seoDefaults?.titleSuffix || ' | ZERO & ONE'}`,
     },
-    description:
-      settings.seoDefaults?.defaultDescription ||
-      'ZERO & ONE is a multi-product technology company developing software, artificial intelligence, large language models, intelligent automation, and decision intelligence.',
+    description,
+    applicationName: COMPANY.brandName,
+    keywords: [...COMPANY.keywords],
+    authors: [{ name: COMPANY.legalName, url: baseUrl }],
+    creator: COMPANY.legalName,
+    publisher: COMPANY.legalName,
+    category: 'technology',
+    alternates: {
+      canonical: '/',
+    },
     openGraph: {
       type: 'website',
-      siteName: settings.companyName,
-      title: settings.seoDefaults?.defaultTitle || 'ZERO & ONE',
-      description:
-        settings.seoDefaults?.defaultDescription || settings.heroSupportingText,
+      locale: COMPANY.locale,
+      url: baseUrl,
+      siteName: COMPANY.legalName,
+      title,
+      description,
+      images: [
+        {
+          url: '/brand/logo-mark.png',
+          width: 512,
+          height: 512,
+          alt: `${COMPANY.brandName} — ${COMPANY.identity}`,
+        },
+      ],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: ['/brand/logo-mark.png'],
     },
     robots: {
       index: true,
       follow: true,
+      googleBot: {
+        index: true,
+        follow: true,
+        'max-image-preview': 'large',
+        'max-snippet': -1,
+        'max-video-preview': -1,
+      },
+    },
+    icons: {
+      icon: [
+        { url: '/icon.png', type: 'image/png' },
+        { url: '/brand/favicon.png', type: 'image/png' },
+      ],
+      apple: [{ url: '/brand/logo-mark.png' }],
+      shortcut: ['/icon.png'],
+    },
+    manifest: '/site.webmanifest',
+    verification: {
+      // Set real tokens in env when available (do not invent).
+      google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
+      other: process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION
+        ? { 'msvalidate.01': process.env.NEXT_PUBLIC_BING_SITE_VERIFICATION }
+        : undefined,
     },
   };
 }
@@ -103,6 +150,7 @@ export default async function FrontendLayout({
       className={`${cormorant.variable} ${spaceGrotesk.variable} ${inter.variable} ${plexMono.variable}`}
     >
       <body className="min-h-screen bg-midnight text-ivory antialiased flex flex-col">
+        <JsonLd data={[organizationJsonLd(), websiteJsonLd(), ...leadershipPersonJsonLd()]} />
         <MotionProvider>
           <a
             href="#main-content"

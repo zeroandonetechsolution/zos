@@ -7,13 +7,18 @@ import { InteractiveCard } from '@/components/motion/InteractiveCard';
 import { PageAtmosphere } from '@/components/atmosphere/PageAtmosphere';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
 import { getProductAtmosphere } from '@/lib/productAtmosphere';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { COMPANY, breadcrumbJsonLd } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Product Ecosystem',
+  title: { absolute: 'Software Products & AI Platforms | ZERO & ONE' },
   description:
-    'Proprietary software and AI platforms engineered by ZERO & ONE, including MIRACLE LAMP (In Development).',
+    'Explore software products and AI platforms by ZERO & ONE, a product-based technology company. Discover proprietary technology products including MIRACLE LAMP (In Development).',
+  alternates: { canonical: '/products' },
+  openGraph: { title: 'Software Products & AI Platforms | ZERO & ONE', description: 'Proprietary software products and AI platforms engineered by ZERO & ONE.', url: '/products', type: 'website', images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE products' }] },
+  twitter: { card: 'summary_large_image', title: 'Software Products & AI Platforms | ZERO & ONE', description: 'Proprietary software products and AI platforms engineered by ZERO & ONE.', images: ['/brand/logo-mark.png'] },
 };
 
 function statusLabel(status?: string) {
@@ -38,6 +43,10 @@ export default async function ProductsPage() {
 
   return (
     <div className="bg-midnight text-ivory" data-page-identity="creations">
+      <JsonLd data={[
+        { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${COMPANY.siteUrl}/products#webpage`, url: `${COMPANY.siteUrl}/products`, name: 'Software Products & AI Platforms | ZERO & ONE', description: 'Software products and AI platforms by ZERO & ONE.', isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } },
+        breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Products', path: '/products' }]),
+      ]} />
       <section className="relative overflow-hidden border-b border-gold/25 bg-gradient-to-b from-navy/60 to-midnight py-20 sm:py-24">
         <PageAtmosphere identity="creations" intensity="subtle" />
         <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8">

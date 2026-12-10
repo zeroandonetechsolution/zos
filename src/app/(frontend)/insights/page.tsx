@@ -9,23 +9,18 @@ import {
 import { FadeReveal } from '@/components/motion/CinematicReveal';
 import { PageAtmosphere } from '@/components/atmosphere/PageAtmosphere';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { COMPANY, breadcrumbJsonLd } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: 'Insights',
+  title: { absolute: 'Insights on AI Products, Software Engineering & Technology | ZERO & ONE' },
   description:
-    'Editorial perspectives on systems engineering, artificial intelligence, and decision intelligence from ZERO & ONE.',
-  alternates: {
-    canonical: '/insights',
-  },
-  openGraph: {
-    title: 'Editorial Insights | ZERO & ONE',
-    description:
-      'Essays, architectural deep dives, and institutional perspectives from ZERO & ONE.',
-    url: '/insights',
-    type: 'website',
-  },
+    'Editorial insights from ZERO & ONE, a product-based technology company, on software product development, AI products, LLM solutions, intelligent automation, and digital innovation.',
+  alternates: { canonical: '/insights' },
+  openGraph: { title: 'Insights | ZERO & ONE', description: 'Perspectives on AI products, LLM solutions, software engineering, and product-based technology from ZERO & ONE.', url: '/insights', type: 'website', images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE Insights' }] },
+  twitter: { card: 'summary_large_image', title: 'Insights | ZERO & ONE', description: 'Perspectives on AI products, LLM solutions, and software engineering from ZERO & ONE.', images: ['/brand/logo-mark.png'] },
 };
 
 export default async function InsightsPage() {
@@ -67,6 +62,10 @@ export default async function InsightsPage() {
 
   return (
     <div className="bg-midnight text-ivory" data-page-identity="perspective">
+      <JsonLd data={[
+        { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${COMPANY.siteUrl}/insights#webpage`, url: `${COMPANY.siteUrl}/insights`, name: 'Insights | ZERO & ONE', isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } },
+        breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Insights', path: '/insights' }]),
+      ]} />
       <section className="relative overflow-hidden border-b border-gold/25 bg-gradient-to-b from-navy/70 via-navy/35 to-midnight py-20">
         <PageAtmosphere identity="perspective" intensity="subtle" geometry={null} grid={false} />
         <div

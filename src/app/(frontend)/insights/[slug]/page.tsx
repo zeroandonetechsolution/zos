@@ -8,6 +8,8 @@ import { FadeReveal, ReadingProgressBar } from '@/components/motion/CinematicRev
 import { ShareBar } from '@/components/newsroom/ShareBar';
 import { PageAtmosphere } from '@/components/atmosphere/PageAtmosphere';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
+import { JsonLd } from '@/components/seo/JsonLd';
+import { COMPANY, breadcrumbJsonLd, absoluteUrl } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -24,19 +26,13 @@ export async function generateMetadata({
   const title = article?.seo?.title || article?.title || 'Insight';
   const description = article?.seo?.description || article?.summary || undefined;
 
+  const canonical = article?.seo?.canonicalUrl || `/insights/${slug}`;
   return {
     title,
     description,
-    alternates: {
-      canonical: article?.seo?.canonicalUrl || `/insights/${slug}`,
-    },
-    openGraph: {
-      title,
-      description,
-      type: 'article',
-      url: `/insights/${slug}`,
-      publishedTime: article?.publishedAt || undefined,
-    },
+    alternates: { canonical },
+    openGraph: { title, description, type: 'article', url: canonical, publishedTime: article?.publishedAt || undefined, images: [{ url: '/brand/logo-mark.png', alt: `${title} | ZERO & ONE` }] },
+    twitter: { card: 'summary_large_image', title, description, images: ['/brand/logo-mark.png'] },
     robots: article?.seo?.noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };
 }
@@ -77,31 +73,26 @@ export default async function InsightDetailPage({
     .filter((doc) => doc.slug !== slug)
     .slice(0, 2);
 
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
-  const jsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'Article',
-    headline: a.title,
-    description: a.summary,
-    datePublished: a.publishedAt || undefined,
-    author: {
-      '@type': 'Organization',
-      name: a.authorName || 'ZERO & ONE Editorial',
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: a.title,
+      description: a.summary,
+      datePublished: a.publishedAt || undefined,
+      author: { '@type': 'Organization', name: a.authorName || COMPANY.legalName, '@id': `${COMPANY.siteUrl}/#organization` },
+      url: absoluteUrl(`/insights/${slug}`),
+      image: absoluteUrl('/brand/logo-mark.png'),
+      publisher: { '@id': `${COMPANY.siteUrl}/#organization` },
+      mainEntityOfPage: absoluteUrl(`/insights/${slug}`),
     },
-    url: `${baseUrl}/insights/${slug}`,
-    publisher: {
-      '@type': 'Organization',
-      name: 'ZERO & ONE TECH SOLUTION PRIVATE LIMITED',
-    },
-  };
+    breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Insights', path: '/insights' }, { name: a.title, path: `/insights/${slug}` }]),
+  ];
 
   return (
     <article className="bg-midnight text-ivory" data-page-identity="perspective">
       <ReadingProgressBar />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      <JsonLd data={jsonLd} />
 
       <section className="relative overflow-hidden border-b border-gold/25 bg-gradient-to-b from-navy/60 to-midnight py-16 sm:py-20">
         <PageAtmosphere identity="perspective" intensity="subtle" geometry={null} grid={false} />

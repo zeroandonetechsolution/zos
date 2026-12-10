@@ -1,6 +1,12 @@
+import type { Metadata } from 'next';
 import '../(frontend)/globals.css';
 
 export const dynamic = 'force-dynamic';
+
+export const metadata: Metadata = {
+  title: { default: 'ZOS Control Room', template: '%s | ZOS' },
+  robots: { index: false, follow: false, nocache: true, googleBot: { index: false, follow: false } },
+};
 
 export default function zosLayout({ children }: { children: React.ReactNode }) {
   return (
