@@ -8,7 +8,7 @@ import { decryptSecret, verifyTotp } from '@/lib/zos/mfa';
 export const dynamic = 'force-dynamic';
 
 export async function POST(req: NextRequest) {
-  const session = await getZosSession();
+  const session = await getZosSession(req);
   if (!session) return jsonError('UNAUTHORIZED', 'Authentication required.', 401);
   if (!validateZosCsrf(req)) return jsonError('CSRF_INVALID', 'Invalid or missing CSRF token.', 403);
 

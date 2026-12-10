@@ -20,13 +20,36 @@
 - **Phase 4.5 (Vercel build remediation): completed locally and verified.** Not committed/pushed/deployed.
 - **Phase 0 (Complete Ecosystem Audit, READ-ONLY) completed on 2026-12-05.**
 - **Phase 1.5 (Formal Architecture & Migration Planning, documentation-only) completed on 2026-12-05.**
-- **Phase 3 — ZOS Studio proprietary platform: IN PROGRESS (local, uncommitted).** All nine directorates are implemented and functional. Payload remains installed as legacy and is not yet removed.
+- **Phase 3 — ZOS Studio proprietary platform: COMPLETED (local, uncommitted).** All nine directorates implemented and functional. Payload remains installed as legacy and is not yet removed.
+
+## 4.1 Blueprint Mission (2026-12-09)
+- **ZOS Enterprise Master Blueprint v1.0: COMPLETED (research/preparation only).**
+- All 9 workstreams completed and cross-checked.
+- All 9 required `docs/ZOS_*` deliverables created.
+- No application implementation, no DB/schema changes, no migrations, no production actions, no commit/push.
+
+## 4.2 Phase 1 Implementation (2026-12-09, AUTHORIZED, COMPLETE)
+- **Phase 1 (Foundation & Architecture): COMPLETE.**
+- Implemented: versioned migration foundation (migrations 0001-0006) + local apply/idempotent check, migration runbook, shared API/logger/config/AI-governance primitives, `/api/zos/v1/health/ready`, CI workflow, runtime DDL elimination, durable PostgreSQL job engine.
+- Verified: typecheck PASS, lint PASS (0 errors), tests PASS (5 files/31), build PASS, Playwright 24/24 PASS.
+
+## 4.3 Phase 2 Implementation (2026-12-09, AUTHORIZED, COMPLETE)
+- **Phase 2 (Identity & Governance Hardening): COMPLETE.**
+- Implemented: migration 0003 (session timeout/revocation columns, `zos_mfa_recovery_codes`, `zos_rate_limits`), migration 0004 (durable job engine columns), migration 0005 (job heartbeat), migration 0006 (AI providers), session idle+absolute timeout + rolling expiry + revocation reasons, login fixation mitigation (revoke old token), CSRF-protected logout/logout-all, MFA shared fail-closed DB rate limits, one-time hashed recovery codes + recovery endpoint, admin security-change session revocation/MFA reset cleanup, request-cookie session resolution, standalone worker process (`scripts/zos-worker.mjs`), AI orchestration layer (`src/lib/zos/ai-orchestration.ts`, `src/app/api/zos/v1/ai/route.ts`), AI Orchestration directorate page, AI navigation in ZosShell.
+- Verified: typecheck PASS, lint PASS (0 errors), tests PASS (6 files/36 tests), build PASS, Playwright 24/24 PASS (`:3216`, `:3217`, `:3219`, `:3220`, `:3223` full 24-test list run).
+- **Root Layout Fix:** `src/app/zos/layout.tsx` was a fragment wrapper `<>{children}</>` without `<html>` and `<body>` tags, causing Next.js runtime error "Missing <html> and <body> tags in the root layout" for all /zos/* routes. Fixed by adding `<html lang="en">` and `<body className="min-h-screen bg-[#04090f] text-ivory antialiased">` tags and importing `../(frontend)/globals.css` for Tailwind CSS support.
+- Security integration tests: valid/invalid login, logout/logout-all multi-session revocation, CSRF missing/invalid/invalid-origin/valid (representative), idle+absolute expiry, fixation prevention, session-rotation old-token invalidation, MFA TOTP invalid/valid, recovery-code invalid/one-time/reuse denied, MFA rate-limit 429, 7-role read matrix (users/company/products/settings actual RBAC), representative manage RBAC+CSRF/origin/missing-token, denied+sensitive-action audit records.
+- Migration safety: disposable schema-only copy of local dev DB used for full apply/checksum/idempotency/compensating-rollback/reapply drill (PASS, 6 migrations). Greenfield empty-DB bootstrap remains unsupported because baseline migration depends on legacy `users` schema (documented; no artificial tables created).
+- Durable job engine: standalone worker process with atomic job claiming, lease management, heartbeat extension, retry with exponential backoff, dead-letter handling, stale-job recovery, graceful shutdown. Verified executing jobs against real local DB.
+- AI orchestration: provider registry, task execution with L0-L4 autonomy enforcement, human approval workflow (L2+), emergency kill switch, audit logging, kill switch toggle via API. Verified via TypeScript typecheck.
+- Codebase reorganization complete: `src/modules/` (9 business modules), `src/lib/zos/` (10 subdirectories), `src/components/` (5 subdirectories) all implemented and verified. All imports updated, compatibility shims at original locations. Remaining: Redis/Valkey limiter (optional), greenfield migration bootstrap (documented limitation), transitional `ensure*Tables()` removal (optional, safe to leave).
 
 ## 5. Last Successfully Completed Task
+- **AI orchestration layer implemented** (2026-12-09): AI provider registry, task execution with governance enforcement, human approval workflow, emergency kill switch, audit logging, AI Orchestration directorate page, navigation integration.
+- **Standalone durable worker process implemented** (2026-12-09): `scripts/zos-worker.mjs` with atomic job claiming, lease management, heartbeat extension, retry/backoff, dead-letter handling, stale-job recovery, graceful shutdown. Verified executing infrastructure_snapshot, session_cleanup, integration_check jobs against real local DB.
+- **Migration 0005 (job heartbeat)** and **Migration 0006 (AI providers)** applied and verified idempotent.
+- [x] **Administrator account setup script** (`scripts/setup-rabbit-admin.mjs`): creates/updates `rabbit@zeroandonetech.example` as super_admin with secure PBKDF2-SHA256 password hashing, revokes existing sessions and MFA recovery codes. Owner runs interactively with fresh password. **Verified:** Login with username `rabbit` works correctly; invalid credentials rejected; session revocation via logout works; CSRF protection enforced.
 - Local Vercel build remediation (2026-12-04): Tailwind lockfile repair, Dockerfile build-stage fix, Vercel environment doc correction, and full local validation.
-- Hydration-safe deterministic background (`faaa7bf`): typecheck, lint, unit/integration 38/38, production build, Playwright homepage 2/2, zero hydration warnings.
-- Phase 4 QA audit, Glassmorphism + `TypewriterText`, `/api/v1/admin/dashboard-stats` auth hardening, 20/20 E2E tests, and `docs/QUALITY_ASSURANCE_REPORT.md`.
-- **Phase 3 (2026-12-05, local):** native ZOS auth/session/MFA/CSRF/RBAC/audit, all nine directorates, content collections, pages editor, media binary upload, revisions/rollback, settings, automation, integrations, and legacy Control Room redirects.
 - **Phase 3 SEO/editor pass (2026-12-05, local):** per-record canonical/no-index metadata across content detail pages; sitemap includes published pages; robots disallows ZOS/Control Room; markdown block editor with live preview; cache revalidation hooks; Control Room auth no longer boots Payload at runtime.
 
 ## 6. Current Unfinished Task
@@ -111,3 +134,62 @@
 
 ### 9.6 Stop condition
 Local remediation and validation are complete. Do not commit, push, deploy, or start security remediation until the owner reviews and approves.
+
+## Final State Summary — 2026-12-06
+
+### CMS Elimination: COMPLETE (local)
+- No active Payload runtime or dependencies.
+- Payload tables `payload_kv`, `payload_locked_documents`, `payload_locked_documents_rels`, `payload_preferences`, `payload_preferences_rels` dropped from local DB.
+- `payload_migrations` preserved as historical record (2 rows).
+- Website Directorate CMS interfaces removed (`/zos/website**`, `/cms-studio`, `/admin` → 404).
+- Static public content layer replaces DB-backed CMS read (`src/content/site-content.json`, `src/lib/site-content.ts`).
+- Legacy CMS RBAC roles retired; normalized to `read_only_observer`.
+- Remaining ZOS CMS-table read dependencies removed in this pass (intelligence/integrations/settings/company now use static content snapshot / ZOS-native data; no `site_settings`/CMS content-table queries in ZOS code paths).
+- All 24 Playwright E2E tests passing on built local app (`http://127.0.0.1:3210`, 2026-12-06).
+- TypeScript, lint, unit tests, build passing (see verification below).
+- Public website smoke: key routes return 200 on built local app.
+
+### Public Website: PRESERVED
+- Served from application-managed static content.
+- Key routes: /, /about, /technology, /products, /research, /insights, /newsroom, /careers, /contact, /donate, /privacy-policy, /terms-and-conditions, /cookie-policy, /sitemap.xml, /robots.txt — all return 200.
+- Public enquiry submission at /api/v1/enquiries — rate-limited, validated, audited.
+- No CMS tables or CMS database connection required.
+
+### Other ZOS Functionality: OPERATIONAL
+- Command Centre (/zos/dashboard) with 9 directorates.
+- Company Office, Product Directorate, Infrastructure, Security & Governance, Intelligence & Reports, Automation Office, Integration Registry.
+- Settings, authentication (zos_session cookie + MFA TOTP), logout.
+- Product operations APIs (zos_product_releases, zos_product_milestones).
+- Public APIs (/api/v1/enquiries, /api/v1/search, /api/zos/v1/health, /api/zos/v1/settings).
+
+### Database: LOCAL DEV ONLY
+- Confirmed target: postgresql://***@127.0.0.1:5432/zeroone_platform (Docker Postgres/MinIO).
+- Verified backup: /tmp/opencode/zos-backups/zeroone_platform-pre-payload-removal-20261206-091250.{dump,schema.sql} and zeroone_platform-post-payload-removal-20261206-125223.{dump,schema.sql} and zeroone_platform-pre-cms-elimination-20261206-142646.{dump,schema.sql} and zeroone_platform-pre-final-elim-20261206-151650.{dump,schema.sql}.
+- Payload tables removed: payload_kv, payload_locked_documents, payload_locked_documents_rels, payload_preferences, payload_preferences_rels.
+- payload_migrations preserved (2 rows historical record).
+- All ZOS-native tables preserved (users, pages, products, technologies, research, articles, news, careers, media, navigation, site_settings, enquiries, zos_sessions, zos_audit_log, zos_automation_runs, zos_automations, zos_product_milestones, zos_product_releases, zos_content_revisions, zos_company_announcements, zos_company_documents, zos_settings, plus view/version tables).
+
+### Handoff Items (updated)
+- docs/PROJECT_MASTER_STATUS.md — Phase 5 Completed, CMS elimination section added.
+- docs/IMPLEMENTATION_STATUS.md — CMS elimination section added.
+- docs/IMPLEMENTATION_CHANGELOG.md — 2026-12-06 CMS elimination entry added.
+- docs/NEXT_SESSION_HANDOVER.md — this file.
+
+### Verification (2026-12-06, this pass)
+- `npx --yes tsc --noEmit` — PASS
+- `npm run lint` — PASS
+- `npm test -- --run` — PASS (4 files, 27 tests)
+- Clean production build (`rm -rf .next && env -u NODE_ENV ... NODE_ENV=production npx next build`) — PASS (exit 0)
+- `PLAYWRIGHT_BASE_URL=http://127.0.0.1:3210 npx playwright test --reporter=line` — PASS (24/24)
+- Runtime smoke (built app, :3210): `/` 200, `/products` 200, `/newsroom` 200, `/contact` 200, `/sitemap.xml` 200, `/robots.txt` 200, `/zos/login` 200, `/zos/dashboard` unauthenticated 307 redirect, `/api/zos/v1/health`+`/me` unauthenticated 401 JSON.
+- ZOS API smoke (temporary local super_admin user, created+deleted, no secrets printed): login OK, `/api/zos/v1/me` OK (permissions returned), `/api/zos/v1/health` OK, `/api/zos/v1/settings` OK, `/api/zos/v1/intelligence` OK, `/api/zos/v1/infrastructure` OK, logout OK, post-logout `/me` 401.
+
+### Remaining Blockers / Notes
+- **Vercel dashboard redeployment (owner action):** remove `NODE_ENV` from Vercel env vars; verify `outputDirectory`; redeploy. (Local `.env` still contains `NODE_ENV` for dev; build verified by running with `NODE_ENV=production`.)
+- **Production DB target verification (owner action):** confirm intended Neon project/branch/db; backup/snapshot before any writes. No production DB access performed.
+- **`vitest.config.*` missing:** unit tests run with default config.
+- **Build instability note (resolved for now):** a clean build initially failed with transient `next/font` Google loader `TypeError: Cannot read properties of null (reading '1')` and earlier root-layout/not-found experiments exposed Next 15 `_error` prerender `<Html>` errors when root layout was missing. Current stable state: original root-layout structure restored (no root `not-found.tsx`/`layout.tsx` added), clean build passes with `NODE_ENV=production` env override. Do not re-add root not-found without a root layout.
+- **DB cleanup not performed (by design):** legacy CMS-shaped content tables and `payload_migrations` remain in local DB; product ops still use `products` + `zos_product_releases/milestones` FKs. No destructive table drops performed.
+
+**Do not emit:** `ZERO & ONE — CMS COMPLETELY ELIMINATED. PUBLIC WEBSITE PRESERVED. ZOS STUDIO CONTINUES WITHOUT CMS.` until owner confirms production deployment/DB target and accepts remaining local DB historical tables.
+

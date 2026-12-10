@@ -2,8 +2,7 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import Link from 'next/link';
-import { Save, Plus, Trash2, Loader2, Rocket, Flag, ExternalLink } from 'lucide-react';
+import { Save, Plus, Trash2, Loader2, Rocket, Flag } from 'lucide-react';
 import { zosMutate } from '@/lib/zos/client-fetch';
 
 interface Product {
@@ -112,7 +111,7 @@ export function ProductsConsole({ products, releases: initialReleases, milestone
                 <td className="p-2 text-muted">{p.workflow_status}</td>
                 <td className="p-2"><div className="flex items-center gap-2"><div className="h-1.5 w-24 bg-white/5"><div className={`h-1.5 ${p.health.score >= 75 ? 'bg-emerald-400/60' : p.health.score >= 40 ? 'bg-amber-400/60' : 'bg-red-400/60'}`} style={{ width: `${p.health.score}%` }} /></div><span className="text-xs text-muted">{p.health.score}%</span></div></td>
                 <td className="p-2 text-xs text-muted">{p.health.missing.length ? p.health.missing.join(', ') : 'Complete'}</td>
-                <td className="p-2"><Link href={`/zos/website/collections/products/${p.id}`} className="inline-flex items-center gap-1 text-xs text-gold/85 hover:text-gold"><ExternalLink size={12} /> Edit</Link></td>
+                <td className="p-2 text-xs text-muted">Managed in content snapshot</td>
               </tr>
             ))}
           </tbody>

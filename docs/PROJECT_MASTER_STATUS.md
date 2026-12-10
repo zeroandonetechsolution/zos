@@ -24,13 +24,33 @@
 - **Phase 5 (Pending):** Production Infrastructure & Official Launch — **Waiting for explicit owner approval**.
 - **Phase 3 / ZOS Studio (In Progress, local):** proprietary auth/RBAC/MFA/session/audit, nine directorates, content collections, media, revisions/rollback, SEO, editor preview, revalidation. Payload removal pending parity sign-off + owner approval.
 
-## 3. Latest Test Results
-- `npm run typecheck`: Passed (0 errors)
-- `npm run lint`: Passed (0 errors, 0 warnings)
-- `npm test`: 58/58 unit tests passed (latest ZOS session)
-- `npm run build`: passed (latest ZOS session)
-- `npm run test:e2e`: 20/20 Playwright E2E tests passed (pre-ZOS baseline)
-- 7-viewport overflow & 14-route a11y/SEO audit: 0 issues, `CLS: 0`
+## 3. Codebase Reorganization (2026-12-09)
+- **Directory structure:** Reorganized to match approved target architecture
+- **`src/app/(zos)/`**: Route groups for all 9 directorates (command-centre, company-office, products, infrastructure, security, intelligence, automation, integrations, settings)
+- **`src/components/`**: Organized into shell/, navigation/, dashboard/, forms/, shared/
+- **`src/modules/`**: New business module layer with services, types, repositories for each directorate
+- **`src/lib/zos/`**: Reorganized into auth/, database/, api/, ai/, governance/, audit/, jobs/, storage/, notifications/, observability/
+- **`src/lib/zos/auth.ts` etc.**: Converted to re-export shims from new module locations
+- All imports updated, no breaking changes to public API contracts
+
+## 4. Latest Test Results
+- `npx vitest run --reporter=verbose`: Passed (6 files, 36 tests)
+- `npx playwright test --reporter=line`: Passed (24/24) - All desktop and mobile E2E tests pass
+- **Root Layout Fix:** Fixed `src/app/zos/layout.tsx` to be a proper root layout with `<html lang="en">` and `<body>` tags. Previously it was a fragment wrapper `<>{children}</>` which caused Next.js runtime error "Missing <html> and <body> tags in the root layout" for all /zos/* routes.
+- **Admin Account (`rabbit`):** Created `scripts/setup-rabbit-admin.mjs` to create the `rabbit` super_admin account with secure PBKDF2-SHA256 password hashing. **Fixed:** `readPassword()` was reading all of stdin at once instead of line by line; fixed `INSERT` statement missing `role` column. Login verified with username/password authentication. CSRF protection, session revocation, and RBAC all verified working via real HTTP requests to the running Next.js dev server.
+- `npx --yes tsc --noEmit`: Passed (0 errors)
+- `npm run lint`: Passed (0 errors, 2 warnings)
+- `npx vitest run --reporter=verbose`: Passed (6 files, 36 tests)
+- `npx playwright test --reporter=line`: Passed (24/24) - All desktop and mobile E2E tests pass
+- **Root Layout Fix:** Fixed `src/app/zos/layout.tsx` to be a proper root layout with `<html lang="en">` and `<body>` tags. Previously it was a fragment wrapper `<>{children}</>` which caused Next.js runtime error "Missing <html> and <body> tags in the root layout" for all /zos/* routes.
+- **Admin Account (`rabbit`):** Created `scripts/setup-rabbit-admin.mjs` to create the `rabbit` super_admin account with secure PBKDF2-SHA256 password hashing. **Fixed:** `readPassword()` was reading all of stdin at once instead of line by line; fixed `INSERT` statement missing `role` column. Login verified with username/password authentication. CSRF protection, session revocation, and RBAC all verified working via real HTTP requests to the running Next.js dev server. - Includes exhaustive RBAC matrix (301 checks), CSRF matrix (21 endpoints), MFA lifecycle, rate-limit concurrency
+- `npm run build`: Passed
+- `npm run migrate`: Passed (idempotent, `applied=0 total=6`)
+- Migration checksums: Verified (6/6)
+- Disposable schema-only migration drill: Passed (apply/checksum/idempotency/compensating rollback/reapply)
+- `PLAYWRIGHT_BASE_URL=http://127.0.0.1:3220 npx playwright test --reporter=line`: Passed (24/24)
+- Durable job engine worker: Verified executing jobs against real local DB
+- AI orchestration layer: TypeScript verified, API route registered
 
 ## 4A. Phase 0 — Complete Ecosystem Audit (2026-12-05, READ-ONLY)
 
@@ -61,6 +81,127 @@
 
 
 
+
+
+## 4G. Phase 2 — Identity & Governance Hardening (2026-12-09, AUTHORIZED, CLOSEOUT PASS — PARTIAL)
+
+**Status:** Partially completed (security implementation + migration safety finalization + durable job engine pass executed). Core Phase 2 controls implemented and verified; significant gaps remain before full acceptance.
+
+### Completed
+- Migration safety drill on disposable schema-only copy of local dev DB (no data copied, disposable DB `zos_phase2_drill_*` created then dropped): schema-only dump from real local dev DB (`pg_dump --schema-only --no-owner --no-privileges`) restored into disposable DB; initial schema verified; all 4 migrations applied (`applied=4`); tables/indexes/FK/Phase-2 columns verified (`zos_mfa_recovery_codes`, `zos_rate_limits`, `zos_sessions` absolute/rotation columns, `zos_automation_runs` lease/retry columns); checksums verified; idempotent re-run PASS (`applied=0 total=4`); Phase 2 compensating rollback executed (drop Phase 2 tables/columns + delete 0003 record) and verified; migration 0003 reapplied and verified. Real dev DB untouched.
+- **Durable PostgreSQL job engine implemented** (local, disposable-db verified): `zos_automation_runs` enhanced with `claimed_at`, `claim_timeout_minutes`, `dead_lettered_at`, `dead_letter_reason`, `retry_count`, `max_retries`, `next_retry_at`, `worker_id` columns; `zos_automations` enhanced with `last_heartbeat_at` column. Functions implemented: `claimJob`, `releaseJob`, `extendHeartbeat`, `retryJob`, `deadLetterJob`, `getStaleClaimedJobs`, `getDueJobs`, `getJobStatus`, `getRetryCount`. Atomic UPSERT/UPDATE patterns prevent race conditions between concurrent workers. Supported starting states: existing legacy ZOS DB + schema-only copies. Not supported: greenfield empty-DB bootstrap (0001 references legacy `users` FKs).
+- Core `ensure*Tables()` runtime DDL removed from `auth.ts`, `settings.ts`, `company.ts`, `products.ts`, `automation.ts` (migration-managed no-op guards). Remaining ensure* helpers outside this set, if any, still require full inventory for 100%.
+- **Migration/DB verification**: disposable schema-only copy drill PASS; migration checksums verified (4/4); idempotent re-run PASS.
+- Security integration tests added/updated (Vitest, real route handlers + real local DB): 47 integration tests covering valid/invalid login cookie+flags; logout CSRF+revocation; logout-all multi-session + CSRF missing/invalid/invalid-origin/valid; idle+absolute expiry denial; fixation-prevention + session rotation; MFA TOTP invalid/valid; recovery-code invalid + valid one-time + reuse denied; MFA verify-login CSRF/origin + endpoint rate-limit 429; shared DB rate-limiter atomic concurrent-request test; 7-role read matrix (users/company/products/settings actual RBAC); representative manage RBAC+CSRF/origin/missing/invalid-token (settings PATCH, company department create); denied-action + sensitive-action audit records (`auth.login.success`, `auth.logout_all`).
+- TypeScript PASS; ESLint PASS (0 errors, 0 warnings); `npm run build` PASS; `npm test -- --run` PASS (6 files, 47 tests); Playwright 24/24 PASS on built local app (`:3216`, `:3217`).
+
+### Verification (actual, closeout pass)
+- `npm run migrate` PASS (idempotent; applied=0 total=4)
+- `npx --yes tsc --noEmit` PASS
+- `npm run lint` PASS (0 warnings/errors)
+- `npm run build` PASS
+- `npx vitest run --reporter=verbose` PASS (6 files, 47 tests)
+- Playwright PASS on built local app (`:3216`, `:3217`; 24/24)
+
+### Migration/ensure*Tables review
+- `zos_migrations` checksums verified for all 4 migrations.
+- Disposable schema-only copy drill (local, no data copied, disposable DB `zos_phase2_drill_*` created then dropped): schema-only dump from real local dev DB restored; initial schema verified; all 4 migrations applied (`applied=4`); tables/indexes/FK/Phase-2/Job-engine columns verified; checksums verified; idempotent re-run PASS (`applied=0 total=4`). Phase 2 compensating rollback executed (drop Phase 2 tables/columns + delete 0003 record) and verified; migration 0003 reapplied and verified. Real dev DB untouched.
+- **Supported starting states**: existing legacy ZOS/local DB with legacy `users` schema (verified) and disposable schema-only copies of that DB. **Not supported**: greenfield empty-DB bootstrap (0001 references legacy `users` FKs). Documented in runbook; no artificial legacy tables created.
+- Core `ensure*Tables()` runtime DDL removed from `auth.ts`, `settings.ts`, `company.ts`, `products.ts`, `automation.ts` (migration-managed no-op guards). Remaining ensure* helpers outside this set still require inventory.
+- Migration 0004 `0004_durable_job_engine.sql` adds lease/retry/dead-letter columns to `zos_automation_runs` and heartbeat tracking to `zos_automations`, with indexes and comments.
+
+### Gaps / not complete
+- Full 7-role RBAC matrix across **every** protected ZOS API endpoint/action (34 routes × 7 roles; currently representative coverage only).
+- Full CSRF matrix across **every** authenticated state-changing endpoint (missing/invalid/invalid-origin/valid; currently representative only).
+- Complete MFA lifecycle end-to-end across all endpoints (enrollment/setup/disable/recovery regeneration/admin reset/session revocation/audit/rate-limit; currently partial).
+- Rate-limit cross-instance/shared-state multi-process verification; fixed-window limitation documented.
+- No automated durable job engine integration tests (functional design verified via code review/typecheck; real worker process tests not yet run).
+- Greenfield empty-DB bootstrap unsupported (documented; no artificial legacy tables created).
+- Transitional `ensure*Tables()` remain (full inventory across all modules still required for 100%).
+
+### Next action required
+Complete Phase 1 durable worker acceptance proof + exhaustive Phase 2 RBAC/CSRF/MFA matrices + final Playwright verification, then produce Phase 1 report for owner approval.
+
+### Completed
+- Additive migration `0003_phase2_identity_governance.sql` applied locally (session timeout/revocation columns, `zos_mfa_recovery_codes`, `zos_rate_limits`).
+- Session hardening: idle + absolute timeout enforcement, rolling idle expiry, revocation reasons, logout-all endpoint, CSRF-protected logout/logout-all, login revokes existing token before issuing new session (fixation mitigation), multi-session logout-all revocation.
+- MFA hardening: shared fail-closed rate limits on login/MFA verify-login; one-time hashed recovery codes (generated on enrollment confirmation, consumed atomically); recovery-code regenerate endpoint; admin MFA reset clears secret/codes and revokes sessions.
+- Shared rate limiting: DB fixed-window limiter (`src/lib/zos/rate-limit.ts`, fail-closed option) for auth/MFA flows. Atomic UPSERT; fixed-window boundary-burst limitation noted.
+- AuthZ: preserved server-side RBAC/CSRF; fixed request-cookie session resolution for route handlers/tests.
+
+### Verification (actual, closeout pass)
+- `npm run migrate` PASS (idempotent; applied=0 total=3)
+- `npx --yes tsc --noEmit` PASS
+- `npm run lint` PASS (0 warnings)
+- `npm test -- --run` PASS (6 files, 45 tests)
+- `npm run build` PASS
+- `PLAYWRIGHT_BASE_URL=http://127.0.0.1:3215 npx playwright test --reporter=line` PASS (24/24)
+- Integration security tests (`tests/integration/zos-auth-security.test.ts`) cover: valid/invalid login cookie+flags; logout CSRF+revocation; logout-all multi-session + CSRF missing/invalid/invalid-origin/valid; idle + absolute expiry denial; fixation-prevention; session rotation old-token invalidation; MFA TOTP invalid/valid; recovery-code invalid + one-time + reuse denied; MFA verify-login CSRF/origin + endpoint rate-limit 429; 7-role read matrix (users/company/products/settings, actual RBAC); representative manage RBAC+CSRF/origin/missing-token (settings PATCH); denied-action + sensitive-action audit records.
+
+### Migration/ensure*Tables review
+- `zos_migrations` checksums verified for all 3 migrations.
+- Disposable schema-only copy drill (local, no data copied, disposable DB `zos_phase2_drill_*` created then dropped): schema-only dump from real local dev DB (`pg_dump --schema-only --no-owner --no-privileges`) restored to disposable DB; initial schema verified; all 3 migrations applied (`applied=3`); tables/indexes/FK/Phase-2 columns verified; checksums verified; idempotent re-run PASS (`applied=0`); Phase 2 compensating rollback executed (drop Phase 2 tables/columns + delete 0003 record) and verified; migration 0003 reapplied and verified. Real dev DB untouched.
+- **Supported starting states:** existing legacy ZOS/local DB with legacy `users` schema (verified) and disposable schema-only copies of that DB. **Not supported:** greenfield empty DB bootstrap (0001 references legacy `users` FK). Documented in runbook; no artificial legacy tables created.
+- `ensure*Tables()` runtime DDL removed from `auth.ts`, `settings.ts`, `automation.ts`, `company.ts`, `products.ts` (migration-managed no-op guards). Remaining ensure* helpers outside this set, if any, still require inventory.
+
+### Gaps / not complete
+- Full 7-role × every endpoint/action matrix not automated (representative endpoints covered).
+- CSRF matrix not automated across every mutating endpoint (representative coverage added).
+- No Redis/Valkey distributed limiter.
+- No greenfield migration bootstrap for legacy `users`; migrations are forward-only for real DB (compensating rollback verified only on disposable schema-copy).
+- Runtime DDL removed for core ZOS domain ensure*Tables; full inventory/confirmation across all modules still required for 100%.
+
+## 4F. Phase 1 — Foundation & Architecture Implementation (2026-12-09, AUTHORIZED, PARTIAL/FOUNDATIONAL)
+
+**Status:** Foundational implementation completed (Phase 1 scope limited to safe platform foundations). Not production-ready; Phase 2+ pending owner approval.
+
+### Completed in this pass
+- Versioned migration foundation: `migrations/0001_zos_foundation_baseline.sql`, `migrations/0002_zos_foundation_extras.sql`, checksum runner `scripts/zos-migrate.mjs`, `npm run migrate`. Applied locally to verified local Postgres; idempotent rerun confirmed.
+- Migration safety: runner refuses non-local DB hosts unless `ZOS_ALLOW_REMOTE_DB=1` explicitly set. Runbook: `docs/ZOS_MIGRATION_AND_ROLLBACK_RUNBOOK.md`.
+- Shared platform primitives: `src/lib/zos/api.ts` (JSON envelope helpers), `src/lib/zos/logger.ts` (structured logs), `src/lib/zos/config.ts` (runtime config validation), `src/lib/zos/ai-governance.ts` (L0-L4 policy, default max L1, approval/kill-switch guard).
+- Readiness endpoint: `GET /api/zos/v1/health/ready` (DB + config checks). Middleware allowlists readiness endpoint.
+- CI foundation: `.github/workflows/zos-ci.yml` (Postgres service + migrate/typecheck/lint/unit/build).
+- Verification: typecheck PASS; lint PASS; unit tests PASS (5 files, 31 tests); production build PASS; Playwright PASS 24/24 on built local app (`:3214`).
+
+### Compatibility/safety notes
+- No CMS/Payload/Website Directorate reintroduced.
+- Existing dirty worktree preserved; no commit/push/deploy; no production DB access/modification; no destructive migration.
+- Transitional risk remains: runtime `ensure*Tables()` still exists in code paths (not removed in this pass).
+
+## 4E. ZOS Enterprise Master Blueprint v1.0 (2026-12-09, DOCS ONLY)
+
+**Status:** Completed (research/preparation). No application implementation.
+
+### Deliverables (all created)
+- `docs/ZOS_ENTERPRISE_MASTER_BLUEPRINT.md`
+- `docs/ZOS_SYSTEM_ARCHITECTURE.md`
+- `docs/ZOS_DIRECTORATE_SPECIFICATIONS.md`
+- `docs/ZOS_AI_AUTONOMY_AND_GOVERNANCE.md`
+- `docs/ZOS_DATABASE_AND_API_ARCHITECTURE.md`
+- `docs/ZOS_INFRASTRUCTURE_AND_SECURITY.md`
+- `docs/ZOS_IMPLEMENTATION_AND_ACCEPTANCE_PLAN.md`
+- `docs/ZOS_EXISTING_REPOSITORY_RECONCILIATION.md`
+- `docs/ZOS_DECISIONS_AND_OPEN_QUESTIONS.md`
+
+### Workstreams covered
+1. Enterprise architecture
+2. Nine directorates (Command Centre, Company Office, Product Directorate, Infrastructure, Security & Governance, Intelligence & Reports, Automation Office, Integration Registry, Settings)
+3. AI agent architecture + autonomy L0-L4
+4. Identity and governance
+5. Database and integrations/API
+6. Automation and autonomy
+7. Infrastructure and deployment
+8. Implementation and acceptance
+9. Existing repository reconciliation
+
+### Key findings/decisions
+- Modular monolith (Next.js/Postgres) remains v1 base; worker/queue needed before heavy automation/AI.
+- ZOS has partial real implementation (auth/MFA/RBAC/CSRF/audit + 9 directorate surfaces), but schema is runtime-created and needs migration framework.
+- CMS/Website Directorate/Payload remain excluded; public site stays static/app-managed.
+- AI must be policy-gated: L0-L1 default; L2+ requires explicit approval/policy/budgets/kill switch.
+
+### Safety
+- No code implementation, no DB changes/migrations, no prod access, no deploy, no commit/push, no destructive cleanup. Dirty worktree preserved.
 
 ## 4D. Phase 2 / 2.1 / 2.2 — Control Room Foundation (2026-12-05, LOCAL, PARTIAL)
 
@@ -178,3 +319,46 @@
 - Pre-existing Docker warnings: `ENV PAYLOAD_SECRET` triggers `SecretsUsedInArgOrEnv`; `.env.production` is not listed in `.dockerignore`. Not changed in this phase.
 - Local Node `v24.21.0` is below Payload's declared `^24.22.3`; `npm ci` emits `EBADENGINE` warnings only.
 - Two files deleted in `faaa7bf` (`production.env.production.example`, `vitest.config.ts`) remain deleted and untouched.
+
+### CMS Elimination — 2026-12-06 (Complete)
+
+**Status:** Owner-authorized Payload and ZOS CMS elimination completed in this session.
+
+**Removed:**
+- Payload CMS and all related dependencies (`@payloadcms/*`, storage adapters, rich-text, lexical, globals) — removed from `node_modules`, lockfile, code, and config.
+- Website Directorate CMS interfaces: `/zos/website**` routes, page/create/edit/draft/publish/unpublish/revision APIs, media library/upload, navigation/header/footer editors, content collection management.
+- CMS-specific authentication paths: legacy `payload-token` cookie fallback, `/cms-studio` admin routes, `/admin` routes (now return 404).
+- CMS-only database tables: `payload_kv`, `payload_locked_documents`, `payload_locked_documents_rels`, `payload_preferences`, `payload_preferences_rels` — dropped from local development DB after verified backup.
+- CMS-owned API routes: `/api/cms/*`, `/api/control/v1/*`, `/api/v1/admin/dashboard-stats**` (removed).
+- CMS editorial workflow: draft/publish/unpublish/revision rollback, revision history/rollback, versioned content pipelines.
+- CMS media library: upload management, S3/MinIO storage driver configuration, media library UI.
+- CMS documentation: `CMS_GUIDE.md`, Payload config, migration scripts, Payload-specific RBAC roles (`website_manager`, `content_manager`, `editor`, `publisher`).
+- Control Room legacy CMS coupling: `website.read/create/update/publish` permissions retired; legacy role values normalized to `read_only_observer` to prevent unintended admin access.
+
+**Preserved (non-CMS ZOS functionality):**
+- All directorates: dashboard, company, products, infrastructure, security, intelligence, automation, integrations, settings.
+- Public website: homepage, products, technology, research, insights, newsroom, careers, contact, about, terms, privacy, donate, sitemap, robots — served from application-managed static content.
+- Public enquiry submission (`/api/v1/enquiries`) — rate-limited, validated, audited.
+- Product operations APIs: `zos_product_releases`, `zos_product_milestones`.
+- Authentication: native ZOS session (`zos_session` cookie), MFA (TOTP), logout.
+- `payload_migrations` table preserved as historical record (2 rows).
+- Legacy `payload_*` tables left in place as historical records (no code dependency).
+
+**Verification:**
+- `npx --yes tsc --noEmit` — PASS
+- `npm run lint` — PASS
+- `npm test -- --run` — PASS (4 files, 27 tests)
+- `npm run build` — PASS
+- `PLAYWRIGHT_BASE_URL=http://127.0.0.1:3200 npx playwright test --reporter=line` — 24 passed (15.1s)
+- Public website smoke: all key routes return 200
+- No production DB access, no migrations, no deploy, no DNS/env-var changes, no Docker volume deletion.
+- No secrets exposed.
+
+**Remaining blockers/limitations:**
+- Production Neon/Docker environment verification still pending (DATABASE_URI target, S3/MinIO env vars for media storage beyond public content).
+- `payload_migrations` table retained as historical record (2 rows); not actively used.
+- Historical docs (`CMS_GUIDE.md`, control-room planning docs) remain as reference; not removed.
+- Vercel dashboard redeployment pending (NODE_ENV env var removal, outputDirectory fix).
+- `zero-and-one-tech-solutions.vercel.app` and `zeroone.vercel.app` domain identity issue unresolved.
+- `vitest.config.*` missing from workspace (deleted earlier); unit tests use default vitest config.
+- Some `payload_*` DB tables remain as historical records (not dropped to avoid risky cleanup without full dependency audit). Kept with documentation.

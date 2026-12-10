@@ -62,7 +62,12 @@ export async function PATCH(req: NextRequest, ctx: Ctx) {
     params.push(0); sets.push(`login_attempts=$${params.length}`);
     sets.push('lock_until=NULL');
   }
-  if ('password' in body && body.password != null && body.password !== '') {
+  const willResetMfa = 'mfa_enabled' in body && (body.mfa_enabled === false || body.mfa_enabled === 'false');
+  if (willResetMfa) {
+    sets.push('mfa_secret_encrypted=NULL');
+  }
+  const willChangePassword = 'password' in body && body.password != null && body.password !== '';
+  if (willChangePassword) {
     const password = String(body.password);
     const minLength = await getNumericSetting('password_min_length', 12);
     if (password.length < minLength) return jsonError('VALIDATION_ERROR', `Password must be at least ${minLength} characters.`, 400);
@@ -94,6 +99,12 @@ export async function PATCH(req: NextRequest, ctx: Ctx) {
        RETURNING id, full_name, email, role, account_status, department, mfa_enabled, last_login_at, login_attempts, lock_until, updated_at`,
       params,
     );
+    if (willResetMfa) {
+      await zosQuery(`UPDATE zos_mfa_recovery_codes SET revoked_at=now() WHERE user_id=$1 AND used_at IS NULL AND revoked_at IS NULL`, [id]).catch(() => {});
+    }
+    if (willChangePassword || willResetMfa || ('role' in body) || ('account_status' in body && nextStatus !== 'active')) {
+      await zosQuery(`UPDATE zos_sessions SET revoked_at=now(), revoked_reason='admin_security_change' WHERE user_id=$1 AND revoked_at IS NULL`, [id]).catch(() => {});
+    }
     await zosAudit({
       actor: { id: session.user.id, email: session.user.email, role: session.role },
       action: 'user.update',
@@ -101,7 +112,7 @@ export async function PATCH(req: NextRequest, ctx: Ctx) {
       resourceId: String(id),
       summary: `Updated user account #${id}`,
       ip: getClientIp(req.headers),
-      metadata: { fields: Object.keys(body), role: nextRole, status: nextStatus },
+      metadata: { fields: Object.keys(body).filter(k => k !== 'password'), role: nextRole, status: nextStatus, mfaReset: willResetMfa, sessionsRevoked: willChangePassword || willResetMfa || ('role' in body) || ('account_status' in body && nextStatus !== 'active') },
     });
     return jsonOk({ item: r.rows[0] });
   } catch (err) {

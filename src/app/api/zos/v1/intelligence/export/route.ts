@@ -25,17 +25,21 @@ export async function GET(req: NextRequest) {
   let filename = 'zos-report.csv';
 
   if (report === 'content') {
-    const r = await zosQuery<Record<string, unknown>>(
-      `SELECT 'pages' AS collection, workflow_status::text AS status, COUNT(*)::int AS count FROM pages GROUP BY status
-       UNION ALL SELECT 'products', workflow_status::text, COUNT(*)::int FROM products GROUP BY 2
-       UNION ALL SELECT 'technologies', workflow_status::text, COUNT(*)::int FROM technologies GROUP BY 2
-       UNION ALL SELECT 'research', workflow_status::text, COUNT(*)::int FROM research GROUP BY 2
-       UNION ALL SELECT 'articles', workflow_status::text, COUNT(*)::int FROM articles GROUP BY 2
-       UNION ALL SELECT 'news', workflow_status::text, COUNT(*)::int FROM news GROUP BY 2
-       UNION ALL SELECT 'careers', workflow_status::text, COUNT(*)::int FROM careers GROUP BY 2
-       ORDER BY collection, status`,
-    );
-    csv = toCsv(['collection', 'workflow_status', 'count'], r.rows.map((row) => [row.collection, row.status, row.count]));
+    const siteContent = (await import('@/content/site-content.json')).default as Record<string, unknown>;
+    const collections = ['pages', 'products', 'technologies', 'research', 'articles', 'news', 'careers'] as const;
+    const rows: unknown[][] = [];
+    for (const collection of collections) {
+      const items = Array.isArray(siteContent[collection]) ? (siteContent[collection] as Array<Record<string, unknown>>) : [];
+      const counts = new Map<string, number>();
+      for (const item of items) {
+        const status = String(item.workflow_status ?? 'published');
+        counts.set(status, (counts.get(status) ?? 0) + 1);
+      }
+      for (const [status, count] of [...counts.entries()].sort((a,b) => a[0].localeCompare(b[0]))) {
+        rows.push([collection, status, count]);
+      }
+    }
+    csv = toCsv(['collection', 'workflow_status', 'count'], rows);
     filename = 'zos-content-inventory.csv';
   } else if (report === 'enquiries') {
     const r = await zosQuery<Record<string, unknown>>(

@@ -11,7 +11,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "migrate": "node scripts/zos-migrate.mjs",
+    "migrate:status": "node -e \"console.log(\"Use npm run migrate (shows skip/applied)\")\""
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.1.14",

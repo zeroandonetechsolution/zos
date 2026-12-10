@@ -36,7 +36,7 @@ export function AutomationConsole({ initial, runs: initialRuns, tasks, canManage
   const router = useRouter();
   const [items, setItems] = useState(initial);
   const [runs] = useState(initialRuns);
-  const [draft, setDraft] = useState({ name: '', task: Object.keys(tasks)[0] ?? 'publish_scheduled_content', interval_minutes: 60 });
+  const [draft, setDraft] = useState({ name: '', task: Object.keys(tasks)[0] ?? 'integration_check', interval_minutes: 60 });
   const [busy, setBusy] = useState<string | null>(null);
   const [message, setMessage] = useState('');
   const [error, setError] = useState('');
@@ -53,7 +53,7 @@ export function AutomationConsole({ initial, runs: initialRuns, tasks, canManage
     try {
       const json = await send('/api/zos/v1/automation', 'POST', draft);
       setItems((prev) => [...prev, json.data.item]);
-      setDraft({ name: '', task: Object.keys(tasks)[0] ?? 'publish_scheduled_content', interval_minutes: 60 });
+      setDraft({ name: '', task: Object.keys(tasks)[0] ?? 'integration_check', interval_minutes: 60 });
       setMessage('Automation created.');
       router.refresh();
     } catch (e) { setError(e instanceof Error ? e.message : 'Create failed.'); } finally { setBusy(null); }

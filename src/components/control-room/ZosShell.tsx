@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { useState } from 'react';
 import {
-  LayoutDashboard, Building2, Package, Server, Shield, BarChart3, Workflow, Plug, Settings, Menu, X, LogOut, ChevronRight, Search
+  LayoutDashboard, Building2, Package, Server, Shield, BarChart3, Workflow, Plug, Settings, Menu, X, LogOut, ChevronRight, Search, Sparkles
 } from 'lucide-react';
 import type { ControlRoomSession } from '@/lib/control-room/auth';
 import { CONTROL_ROOM_ROLE_LABELS } from '@/lib/control-room/rbac';
@@ -18,6 +18,7 @@ const NAV = [
   { href: '/zos/intelligence', label: 'Intelligence & Reports', icon: BarChart3, perm: 'dashboard.read' },
   { href: '/zos/automation', label: 'Automation Office', icon: Workflow, perm: 'automation.read' },
   { href: '/zos/integrations', label: 'Integration Registry', icon: Plug, perm: 'integrations.read' },
+  { href: '/zos/ai', label: 'AI Orchestration', icon: Sparkles, perm: 'automation.read' },
   { href: '/zos/settings', label: 'Settings', icon: Settings, perm: 'settings.read' },
 ] as const;
 

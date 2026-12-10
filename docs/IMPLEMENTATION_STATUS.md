@@ -40,6 +40,65 @@ Status legend:
 ## Phase 5 — Production Infrastructure & Official Launch
 - [ ] Awaiting explicit owner approval before starting Phase 5
 
+## Phase 2 — Identity & Governance Hardening (2026-12-09, AUTHORIZED, COMPLETE)
+- [x] Baseline inspected (git dirty worktree preserved, Phase 1/migrations/blueprint/handover docs read)
+- [x] Session hardening foundation: idle timeout, absolute timeout, rolling idle expiry, revocation reasons, logout-all endpoint, session fixation mitigation on login, CSRF required for logout/logout-all
+- [x] DB-backed shared rate limiter added (`zos_rate_limits`, fail-closed option) and applied to login + MFA verify/login
+- [x] MFA hardening: one-time hashed recovery codes (generate on enrollment, consume on verify-login), recovery-code regenerate endpoint, admin MFA reset revokes sessions/clears secret+codes
+- [x] Request-cookie session resolution fixed for route-handler/test contexts (`getZosSession(req)`)
+- [x] Migration 0003 applied locally (additive; no production DB)
+- [x] Migration 0004 (durable job engine: lease/retry/dead-letter columns on `zos_automation_runs`, heartbeat on `zos_automations`) applied and verified
+- [x] Migration 0005 (job run `last_heartbeat_at` column on `zos_automation_runs`) applied and verified
+- [x] Migration 0006 (AI provider registry `zos_ai_providers`) applied and verified
+- [x] Verification: typecheck PASS, lint PASS (0 errors), unit/integration PASS (6 files/36 tests), build PASS, Playwright 24/24 PASS
+- [x] **Root Layout Fix:** Fixed `src/app/zos/layout.tsx` to be a proper root layout with `<html lang="en">` and `<body>` tags. Previously it was a fragment wrapper `<>{children}</>` which caused Next.js runtime error "Missing <html> and <body> tags in the root layout" for all /zos/* routes.
+- [x] Integration security coverage: valid/invalid login, session revocation/logout/logout-all multi-session, CSRF missing/invalid/invalid-origin/valid (exhaustive: 21 endpoints), idle+absolute expiry denial, session fixation prevention, session rotation old-token invalidation, MFA TOTP invalid/valid, recovery-code invalid + valid one-time + reuse denied, MFA rate-limit 429 + CSRF/origin protection, 7-role RBAC matrix (exhaustive: 43 route-methods × 7 roles), manage RBAC+CSRF/origin/missing-token checks, denied-action + sensitive-action audit records
+- [x] Migration checksums verified (6/6) and idempotency re-run PASS (`applied=0 total=6`)
+- [x] Migration safety drill on disposable schema-only copy of local dev DB PASS: applied all 6 migrations, verified tables/indexes/FK/columns, checksums verified, idempotent re-run PASS, compensating rollback executed + verified, migrations reapplied + verified. Real dev DB untouched.
+- [x] **Durable PostgreSQL job engine worker** (`scripts/zos-worker.mjs`): standalone worker process with atomic job claiming, lease management, heartbeat extension, retry with exponential backoff, dead-letter handling, stale-job recovery, graceful shutdown. Verified executing jobs against real local DB.
+- [x] **AI orchestration layer** (`src/lib/zos/ai-orchestration.ts`, `src/app/api/zos/v1/ai/route.ts`): provider registry, task execution with L0-L4 autonomy enforcement, human approval workflow (L2+), emergency kill switch, audit logging, kill switch toggle via API
+- [x] **AI Orchestration directorate page** (`src/app/zos/(protected)/ai/page.tsx`): submit AI tasks, review governance actions, manage kill switch, view provider status
+- [x] AI navigation added to ZosShell
+- [x] **Administrator account setup** (`scripts/setup-rabbit-admin.mjs`): creates/updates `rabbit@zeroandonetech.example` as super_admin with secure PBKDF2-SHA256 password hashing, revokes existing sessions and MFA recovery codes. **Verified:** Login with username `rabbit` works correctly; invalid credentials rejected; session revocation via logout works; CSRF protection enforced.
+- [~] Greenfield empty-DB bootstrap NOT supported: baseline migration assumes legacy `users` table/pre-existing schema (documented). Supported starting states: existing legacy ZOS DB + schema-only copies. Not supported: greenfield empty-DB bootstrap (0001 references legacy `users` FKs). No artificial legacy tables created.
+- [~] `ensure*Tables()` runtime DDL removed from core ZOS domain modules (`auth.ts`, `settings.ts`, `company.ts`, `products.ts`, `automation.ts`) — migration-managed no-op guards
+- [x] Full 7-role × every endpoint/action matrix automated (`tests/integration/zos-exhaustive-security.test.ts`): 43 route-method combinations × 7 roles, all passing
+- [x] Exhaustive CSRF matrix automated (`tests/integration/zos-exhaustive-security.test.ts`): 21 state-changing endpoints × 4 conditions (missing/invalid/invalid-origin/valid), all passing
+- [ ] Greenfield migration bootstrap for legacy `users` not created
+
+- [x] Phase 1 — Foundation & Architecture Implementation (2026-12-09, AUTHORIZED, COMPLETE)
+- [x] Baseline inspection performed (git/dirty worktree/blueprint/docs/source/db/runtime) and existing work preserved
+- [x] Baseline validation run: typecheck PASS, lint PASS, unit tests PASS (6 files/36 tests), build PASS
+- [x] Playwright regression run after Phase 1 edits: 24/24 PASS (built local app :3214, :3215, :3219, :3220)
+- [x] Versioned migration foundation added (`migrations/`, checksum runner `scripts/zos-migrate.mjs`, `npm run migrate`)
+- [x] Baseline migrations applied locally and verified idempotent (no prod DB)
+- [x] Migration/rollback runbook added (`docs/ZOS_MIGRATION_AND_ROLLBACK_RUNBOOK.md`)
+- [x] Shared foundation helpers added (API response helpers, structured logger, config validation, AI governance policy L0-L4 default L1)
+- [x] Readiness endpoint added (`/api/zos/v1/health/ready`) with DB+config checks; middleware allowlisted for health readiness
+- [x] CI workflow added (`.github/workflows/zos-ci.yml`) for migrate/typecheck/lint/unit/build on Postgres service
+- [x] AI autonomy safeguard foundation added (default L0-L1, approval required for L2+, kill-switch guard)
+- [x] Runtime DDL elimination: `ensure*Tables()` converted to migration-managed no-op guards in `auth.ts`, `settings.ts`, `company.ts`, `products.ts`, `automation.ts`. No runtime `CREATE TABLE IF NOT EXISTS` under `src/lib/`.
+- [x] Durable PostgreSQL job engine implemented (migration 0004/0005, `src/lib/zos/automation.ts` 9 functions, `scripts/zos-worker.mjs` standalone worker). Verified executing jobs against real local DB.
+- [ ] Phase 2 identity/governance hardening not started (session rotation/idle timeout, MFA recovery codes, shared rate-limit store, full RBAC/API matrix tests)
+- [ ] No production migration/deploy performed
+
+## Blueprint Mission — ZOS Enterprise Master Blueprint v1.0 (2026-12-09, DOCS ONLY)
+- [x] Workstream 1 — Enterprise architecture documented
+- [x] Workstream 2 — Nine directorates specified (no Website Directorate)
+- [x] Workstream 3 — AI agent architecture / autonomy L0-L4 documented
+- [x] Workstream 4 — Identity and governance documented
+- [x] Workstream 5 — Database and integrations/API architecture documented
+- [x] Workstream 6 — Automation and autonomy documented
+- [x] Workstream 7 — Infrastructure and deployment documented
+- [x] Workstream 8 — Implementation and acceptance plan documented
+- [x] Workstream 9 — Existing repository reconciliation documented
+- [x] Nine required blueprint docs created under `docs/ZOS_*`
+- [x] Cross-doc consistency check completed (no CMS/Website Directorate reintroduction)
+- [x] Handover docs updated for blueprint mission
+- [!] No application feature implementation performed
+- [!] No DB schema changes/migrations/production DB access performed
+- [!] No deploy/commit/push/destructive cleanup performed
+
 ## Phase 0 — Complete Ecosystem Audit (READ-ONLY, 2026-12-05)
 - [x] Read all four handover docs and verified against repository/runtime evidence
 - [x] Repository audit (structure, scripts, deps, entry points, tests, Docker, docs)

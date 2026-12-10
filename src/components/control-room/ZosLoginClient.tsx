@@ -2,15 +2,16 @@
 
 import { useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { Shield, Lock, AlertTriangle } from 'lucide-react';
+import { Shield, Lock, AlertTriangle, Eye, EyeOff } from 'lucide-react';
 import { getSafeControlRoomRedirect } from '@/lib/control-room/safe-redirect';
 
 export function ZosLoginClient() {
   const router = useRouter();
   const search = useSearchParams();
   const next = getSafeControlRoomRedirect(search.get('next')?.replace('/control-room', '/zos'));
-  const [email, setEmail] = useState('');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -23,7 +24,7 @@ export function ZosLoginClient() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         credentials: 'include',
-        body: JSON.stringify({ email, password }),
+        body: JSON.stringify({ username, password }),
       });
       const data = (await res.json().catch(() => ({}))) as { data?: { mfaRequired?: boolean }; error?: { message?: string } };
       if (!res.ok) {
@@ -58,12 +59,15 @@ export function ZosLoginClient() {
         <p className="text-sm text-muted mb-6 leading-6">Authorized personnel only. Access is authenticated, permission-checked, and audited.</p>
         <form onSubmit={onSubmit} className="space-y-4">
           <label className="block">
-            <span className="text-xs tracking-[0.16em] uppercase text-muted">Email</span>
-            <input className="mt-2 w-full bg-[#050b12] border border-white/10 px-4 py-3 text-ivory outline-none focus:border-gold/50" type="email" autoComplete="username" value={email} onChange={(e) => setEmail(e.target.value)} required />
+            <span className="text-xs tracking-[0.16em] uppercase text-muted">Username</span>
+            <input className="mt-2 w-full bg-[#050b12] border border-white/10 px-4 py-3 text-ivory outline-none focus:border-gold/50" type="text" autoComplete="username" value={username} onChange={(e) => setUsername(e.target.value)} required />
           </label>
           <label className="block">
             <span className="text-xs tracking-[0.16em] uppercase text-muted">Password</span>
-            <input className="mt-2 w-full bg-[#050b12] border border-white/10 px-4 py-3 text-ivory outline-none focus:border-gold/50" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+            <input className="mt-2 w-full bg-[#050b12] border border-white/10 px-4 py-3 text-ivory outline-none focus:border-gold/50" type={showPassword ? 'text' : 'password'} autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} required />
+            <button type="button" onClick={() => setShowPassword(!showPassword)} className="mt-2 mr-2 text-xs text-muted hover:text-gold">
+              {showPassword ? <EyeOff size={14} /> : <Eye size={14} />}
+            </button>
           </label>
           {error && <div className="flex items-start gap-2 text-sm text-[#f0b0a8] border border-red-400/20 bg-red-400/5 px-3 py-2"><AlertTriangle size={15} className="mt-0.5 shrink-0" /><span>{error}</span></div>}
           <button disabled={loading} className="w-full mt-2 bg-gold/90 hover:bg-gold text-midnight font-medium py-3 px-4 transition-colors disabled:opacity-60 flex items-center justify-center gap-2">

@@ -44,8 +44,8 @@ export function middleware(request: NextRequest): NextResponse {
   if (pathname.startsWith('/api/zos/v1/')) {
     const rl = checkRateLimit(`control-api:${ip}`, RATE_LIMIT_API_MAX, RATE_LIMIT_WINDOW_MS);
     if (!rl.allowed) return apiError('RATE_LIMITED', 'Rate limit exceeded.', 429, rl.retryAfterSeconds);
-    // allow login endpoint without cookie
-    if (pathname === '/api/zos/v1/auth/login') return NextResponse.next();
+    // allow unauthenticated endpoints required for login/infra checks
+    if (pathname === '/api/zos/v1/auth/login' || pathname === '/api/zos/v1/health/ready') return NextResponse.next();
     const hasToken = request.cookies.has('zos_session');
     if (!hasToken) return apiError('UNAUTHORIZED', 'Authentication required.', 401);
   }

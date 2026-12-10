@@ -16,7 +16,14 @@ export const dynamic = 'force-dynamic';
 export async function GET(req: NextRequest) {
   const session = await requireZosPermission(req, 'products.read');
   if (session instanceof Response) return session;
-  const data = await collectProductOperations();
+  const url = new URL(req.url);
+  const data = await collectProductOperations({
+    q: url.searchParams.get('q') ?? undefined,
+    status: url.searchParams.get('status') ?? undefined,
+    workflow: url.searchParams.get('workflow') ?? undefined,
+    page: Number(url.searchParams.get('page') ?? '1'),
+    limit: Number(url.searchParams.get('limit') ?? '100'),
+  });
   return jsonOk(data);
 }
 
