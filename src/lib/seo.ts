@@ -102,12 +102,7 @@ export function organizationJsonLd() {
     image: `${SITE_URL}/brand/logo-mark.png`,
     description: COMPANY.description,
     slogan: COMPANY.slogan,
-    foundingLocation: {
-      '@type': 'Country',
-      name: 'India',
-    },
-    // Contact point only if configured via env/public settings; avoid inventing. 
-    // Email is added dynamically where available.
+    // No physical office/location invented. Global product-based positioning is expressed in description/knowsAbout.
     knowsAbout: [
       'Software Product Development',
       'Artificial Intelligence Products',

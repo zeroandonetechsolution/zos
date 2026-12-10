@@ -49,7 +49,7 @@ const plexMono = IBM_Plex_Mono({
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings();
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || SITE_URL;
+  const baseUrl = SITE_URL;
   const title = settings.seoDefaults?.defaultTitle || COMPANY.defaultTitle;
   const description = settings.seoDefaults?.defaultDescription || COMPANY.defaultDescription;
 
