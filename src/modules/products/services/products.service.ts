@@ -221,6 +221,29 @@ export async function upsertProductMeta(productId:number, input:Record<string,un
   return r.rows[0];
 }
 
+function slugify(input: string): string {
+  return input.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 80) || 'product';
+}
+
+export async function createProduct(input: Record<string, unknown>, actorId?: number) {
+  await ensureProductTables();
+  const name = String(input.name ?? '').trim();
+  if (!name) throw new Error('Product name is required.');
+  if (name.length > 160) throw new Error('Product name is too long.');
+  const slug = slugify(String(input.slug ?? name));
+  const category = input.category == null ? null : String(input.category).trim() || null;
+  const development_status = String(input.development_status ?? 'in-development').trim() || 'in-development';
+  const workflow_status = String(input.workflow_status ?? 'draft').trim() || 'draft';
+  const tagline = input.tagline == null ? null : String(input.tagline).trim() || null;
+  const r = await zosQuery<Record<string, unknown>>(
+    `INSERT INTO products (name, slug, tagline, category, development_status, workflow_status, featured, author_id, updated_at, created_at)
+     VALUES ($1,$2,$3,$4,$5,$6,$7,$8,now(),now())
+     RETURNING id, name, slug, tagline, category, development_status, workflow_status, featured, updated_at, created_at`,
+    [name, slug, tagline, category, development_status, workflow_status, Boolean(input.featured), actorId ?? null],
+  );
+  return r.rows[0];
+}
+
 export async function updateProductRecord(productId:number, input:Record<string,unknown>, _actorId:number) {
   await ensureProductTables();
   const allowed = ['name','slug','tagline','category','development_status','workflow_status','featured','introduction','problem_statement','vision','architecture_summary','documentation_summary','release_info','seo_title','seo_description'] as const;
@@ -229,6 +252,7 @@ export async function updateProductRecord(productId:number, input:Record<string,
     if (!(k in input)) continue;
     let v = input[k];
     if (typeof v === 'string') v = v.trim();
+    if (k === 'slug' && typeof v === 'string') v = slugify(v);
     if (k === 'featured') v = Boolean(v);
     sets.push(`${k}=$${vals.length+1}`); vals.push(v === '' ? null : v);
   }

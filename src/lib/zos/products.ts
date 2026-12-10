@@ -7,6 +7,7 @@ export {
   ensureProductTables,
   listProducts,
   collectProductOperations,
+  createProduct,
   createProductRelease,
   updateProductRelease,
   deleteProductOperation,

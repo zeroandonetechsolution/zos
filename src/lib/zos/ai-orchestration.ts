@@ -85,8 +85,6 @@ const DEFAULT_PROVIDERS: AiProviderConfig[] = [
   },
 ];
 
-let killSwitchEnabled = false;
-
 /**
  * Get configured AI providers. Only providers with API keys are enabled.
  */
@@ -103,18 +101,25 @@ export function getDefaultProvider(): AiProviderConfig {
   return DEFAULT_PROVIDERS[2]; // local fallback
 }
 
+const KILL_SWITCH_KEY = 'ai_kill_switch';
+
 /**
- * Enable or disable the emergency kill switch.
+ * Enable or disable the emergency kill switch (persisted in zos_settings).
  */
-export function setKillSwitch(enabled: boolean): void {
-  killSwitchEnabled = enabled;
+export async function setKillSwitch(enabled: boolean): Promise<void> {
+  await zosQuery(
+    `INSERT INTO zos_settings (key, value, updated_at) VALUES ($1,$2,now())
+     ON CONFLICT (key) DO UPDATE SET value=EXCLUDED.value, updated_at=now()`,
+    [KILL_SWITCH_KEY, enabled ? 'true' : 'false'],
+  );
 }
 
 /**
  * Check if the kill switch is active.
  */
-export function isKillSwitchEnabled(): boolean {
-  return killSwitchEnabled;
+export async function isKillSwitchEnabled(): Promise<boolean> {
+  const r = await zosQuery<{ value: string }>(`SELECT value FROM zos_settings WHERE key=$1 LIMIT 1`, [KILL_SWITCH_KEY]).catch(() => ({ rows: [] as Array<{value:string}> }));
+  return r.rows[0]?.value === 'true';
 }
 
 /**
@@ -129,7 +134,7 @@ export async function executeAiTask(
   const level = req.requestedLevel ?? DEFAULT_AI_AUTONOMY_LEVEL;
 
   // Kill switch check
-  if (killSwitchEnabled) {
+  if (await isKillSwitchEnabled()) {
     await recordAiAction({
       task: req.task,
       autonomyLevel: level,
@@ -352,8 +357,8 @@ export async function listAiActions(limit = 50): Promise<AiActionRecord[]> {
 /**
  * Get the current kill switch status.
  */
-export function getKillSwitchStatus(): { enabled: boolean } {
-  return { enabled: killSwitchEnabled };
+export async function getKillSwitchStatus(): Promise<{ enabled: boolean }> {
+  return { enabled: await isKillSwitchEnabled() };
 }
 
 /* ------------------------------------------------------------------ */

@@ -38,7 +38,7 @@ export async function GET(req: NextRequest) {
   }
 
   if (action === 'killswitch') {
-    return jsonOk(getKillSwitchStatus());
+    return jsonOk(await getKillSwitchStatus());
   }
 
   if (action === 'history') {
@@ -107,7 +107,7 @@ export async function PATCH(req: NextRequest) {
 
   if (action === 'killswitch') {
     if (typeof body.enabled !== 'boolean') return jsonError('VALIDATION_ERROR', 'enabled must be a boolean.', 400);
-    setKillSwitch(body.enabled);
+    await setKillSwitch(body.enabled);
     await zosAudit({
       actor: { id: Number(session.user.id), email: session.user.email, role: session.role },
       action: 'ai.killswitch',
@@ -115,7 +115,7 @@ export async function PATCH(req: NextRequest) {
       summary: `AI kill switch ${body.enabled ? 'enabled' : 'disabled'}`,
       ip: getClientIp(h),
     });
-    return jsonOk({ killswitch: getKillSwitchStatus() });
+    return jsonOk({ killswitch: await getKillSwitchStatus() });
   }
 
   return jsonError('INVALID_ACTION', 'Unknown action.', 400);

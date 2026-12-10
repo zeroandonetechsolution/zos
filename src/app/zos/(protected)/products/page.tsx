@@ -13,7 +13,18 @@ export default async function ZosProductsPage() {
 
   return (
     <ProductsConsole
-      products={data.products}
+      products={data.products.map((p) => ({
+        id: Number(p.id),
+        name: String(p.name ?? ''),
+        slug: String(p.slug ?? ''),
+        tagline: p.tagline == null ? null : String(p.tagline),
+        category: p.category == null ? null : String(p.category),
+        development_status: String(p.development_status ?? ''),
+        workflow_status: String(p.workflow_status ?? ''),
+        featured: Boolean(p.featured),
+        updated_at: p.updated_at == null ? null : String(p.updated_at),
+        health: p.health as { score: number; missing: string[] },
+      }))}
       releases={data.releases.map((r) => ({
         id: Number(r.id),
         product_id: Number(r.product_id),
