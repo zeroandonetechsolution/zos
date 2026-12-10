@@ -2,7 +2,7 @@ import { NextResponse } from 'next/server';
 import { SITE_URL } from '@/lib/seo';
 
 export function GET(): NextResponse {
-  const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL || SITE_URL).replace(/\/$/, '');
+  const baseUrl = SITE_URL;
   const robots = `# ZERO & ONE — Product-Based Technology Company
 # Official site: ${baseUrl}
 User-agent: *

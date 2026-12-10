@@ -4,7 +4,7 @@ import { SITE_URL } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
-const BASE_URL = (process.env.NEXT_PUBLIC_SITE_URL || SITE_URL).replace(/\/$/, '');
+const BASE_URL = SITE_URL;
 
 const STATIC_ROUTES = [
   { loc: '/', priority: '1.0', changefreq: 'weekly' },

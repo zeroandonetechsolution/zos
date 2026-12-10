@@ -3,7 +3,13 @@
  * Keep factual: do not invent personal bios, qualifications, achievements, or photos.
  */
 
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'https://zeroandonetech.com').replace(/\/$/, '');
+/**
+ * Canonical site origin.
+ * MUST be set via NEXT_PUBLIC_SITE_URL in each environment to the exact property origin
+ * submitted in Google Search Console / Bing (scheme + host, no trailing slash).
+ * Do not hardcode an unverified custom domain here.
+ */
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '');
 
 export const COMPANY = {
   brandName: 'ZERO & ONE',
