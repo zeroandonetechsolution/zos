@@ -4,6 +4,7 @@ import { SITE_URL } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
+// Canonical origin comes from seo.ts (NEXT_PUBLIC_SITE_URL). Do not hardcode domains.
 const BASE_URL = SITE_URL;
 
 const STATIC_ROUTES = [
@@ -86,8 +87,12 @@ export async function GET(): Promise<NextResponse> {
   const allRoutes = [...STATIC_ROUTES, ...dynamicRoutes];
   const seen = new Set<string>();
   const uniqueRoutes = allRoutes.filter((route) => {
-    if (seen.has(route.loc)) return false;
-    seen.add(route.loc);
+    const loc = (route.loc || '').trim();
+    if (!loc.startsWith('/')) return false;
+    if (loc.startsWith('/zos') || loc.startsWith('/api') || loc.startsWith('/control-center') || loc.startsWith('/control-room')) return false;
+    if (seen.has(loc)) return false;
+    seen.add(loc);
+    route.loc = loc;
     return true;
   });
   const now = new Date().toISOString().split('T')[0];
