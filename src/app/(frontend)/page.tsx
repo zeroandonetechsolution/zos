@@ -40,6 +40,11 @@ import {
 } from '@/components/motion/CinematicReveal';
 import { WatchStoryButton } from '@/components/home/WatchStoryButton';
 import { TechEcosystemIcon } from '@/components/home/TechEcosystemIcon';
+import {
+  EditorialLegendLink,
+  EditorialMediaPlate,
+  EditorialSectionHeader,
+} from '@/components/content/Editorial';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { COMPANY, breadcrumbJsonLd } from '@/lib/seo';
 
@@ -110,16 +115,20 @@ export default async function HomePage() {
     products[0];
 
   return (
-    <div className="relative bg-midnight text-ivory">
+    <div
+      className="relative bg-midnight text-ivory"
+      data-page-identity="universe"
+    >
       <JsonLd data={[
         { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${COMPANY.siteUrl}/#webpage-home`, url: COMPANY.siteUrl, name: 'ZERO & ONE | Product-Based Technology Company', description: COMPANY.defaultDescription, isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } },
         breadcrumbJsonLd([{ name: 'Home', path: '/' }]),
       ]} />
       <ReadingProgressBar />
+
       {/* ====================================================================
           SECTION 1 — CINEMATIC HERO
       ==================================================================== */}
-      <section className="relative min-h-[680px] overflow-hidden border-b border-gold/25">
+      <section className="relative overflow-hidden border-b border-gold/25">
         <PageAtmosphere identity="universe" />
         <ParallaxBackdrop offset={48} className="absolute inset-0">
           <img
@@ -144,125 +153,148 @@ export default async function HomePage() {
         <AmbientOrb className="absolute -left-24 top-20 h-96 w-96" />
         <AtmosphericParticles />
 
-        <div className="relative mx-auto flex min-h-[680px] max-w-[1440px] items-center justify-between px-4 py-20 sm:px-8 lg:py-24">
-          <div className="max-w-2xl">
-            <FadeReveal delay={0.04} y={16}>
-              <div className="mb-6 flex items-center gap-4 sm:gap-5">
-                <CinematicLogoReveal size="lg" halo />
-                <div className="hidden h-12 w-px bg-gradient-to-b from-transparent via-gold/45 to-transparent sm:block" aria-hidden="true" />
-                <div className="hidden sm:block">
-                  <p className="font-heading text-sm font-semibold tracking-[0.12em] text-ivory/95">
-                    ZERO <span className="text-gold">&amp;</span> ONE
-                  </p>
-                  <p className="mt-1 font-mono text-[10px] tracking-[0.2em] text-gold/80 uppercase">
-                    Product-Based Technology Company
-                  </p>
+        <div className="relative mx-auto flex min-h-[620px] max-w-[1440px] flex-col px-4 py-6 sm:px-8 sm:py-8 lg:min-h-[720px]">
+          <FadeReveal y={12}>
+            <div className="flex items-center justify-between gap-6 border-b border-gold/15 pb-4 font-mono text-[10px] uppercase tracking-[0.24em] text-ivory/45">
+              <span className="inline-flex items-center gap-3 text-gold/85">
+                <span aria-hidden="true" className="h-px w-7 bg-gold/50" />
+                The Universe
+              </span>
+              <span className="hidden sm:inline">Institutional Home</span>
+            </div>
+          </FadeReveal>
+
+          <div className="flex flex-1 items-center justify-between gap-10 py-6 lg:py-8">
+            <div className="max-w-2xl">
+              <FadeReveal delay={0.04} y={16}>
+                <div className="mb-5 flex items-center gap-4 sm:gap-5">
+                  <CinematicLogoReveal size="lg" halo />
+                  <div className="hidden h-12 w-px bg-gradient-to-b from-transparent via-gold/45 to-transparent sm:block" aria-hidden="true" />
+                  <div className="hidden sm:block">
+                    <p className="font-heading text-sm font-semibold tracking-[0.12em] text-ivory/95">
+                      ZERO <span className="text-gold">&amp;</span> ONE
+                    </p>
+                    <p className="mt-1 font-mono text-[10px] tracking-[0.2em] text-gold/80 uppercase">
+                      Product-Based Technology Company
+                    </p>
+                  </div>
                 </div>
-              </div>
-            </FadeReveal>
+              </FadeReveal>
 
-            <FadeReveal delay={0.18} y={24}>
-              <div className="kicker-line">
-                <TypewriterText text={settings.slogan} speedMs={28} delayMs={850} />
-              </div>
-            </FadeReveal>
+              <FadeReveal delay={0.18} y={24}>
+                <div className="kicker-line">
+                  <TypewriterText text={settings.slogan} speedMs={28} delayMs={850} />
+                </div>
+              </FadeReveal>
 
-            <CinematicHeadline
-              before="Engineering the intelligence for a better"
-              emphasis="tomorrow."
-              delay={0.32}
-              className="mt-6 font-display text-5xl font-normal leading-[1.03] tracking-tight text-ivory sm:text-6xl lg:text-[4.4rem]"
-            />
+              <CinematicHeadline
+                before="Engineering the intelligence for a better"
+                emphasis="tomorrow."
+                delay={0.32}
+                className="mt-6 font-display text-5xl font-normal leading-[1.03] tracking-[-0.025em] text-ivory sm:text-6xl lg:text-[4.4rem]"
+              />
 
-            <FadeReveal delay={0.4} y={28}>
-              <p className="mt-6 max-w-xl text-base leading-relaxed text-ivory/80 sm:text-lg">
-                {settings.heroSupportingText}
-              </p>
-            </FadeReveal>
+              <FadeReveal delay={0.4} y={28}>
+                <p className="mt-5 max-w-xl text-base leading-relaxed text-ivory/80 sm:text-lg">
+                  {settings.heroSupportingText}
+                </p>
+              </FadeReveal>
 
-            <FadeReveal delay={0.55} y={20}>
-              <div className="mt-9 flex flex-wrap items-center gap-4">
-                <MagneticButton>
-                <Link
-                  href="/about/vision-and-mission"
-                  className="group inline-flex items-center gap-2.5 rounded-full bg-gold px-7 py-3.5 text-sm font-medium text-midnight shadow-[0_0_0_1px_rgba(198,161,91,0.2),0_12px_28px_rgba(198,161,91,0.18)] transition-all duration-300 hover:bg-champagne hover:shadow-[0_0_0_1px_rgba(229,196,122,0.4),0_16px_36px_rgba(198,161,91,0.28)] active:scale-[0.98]"
-                >
-                  <span>Discover Our Vision</span>
-                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                </Link>
-                </MagneticButton>
-                <WatchStoryButton />
-              </div>
-            </FadeReveal>
+              <FadeReveal delay={0.55} y={20}>
+                <div className="mt-7 flex flex-wrap items-center gap-4">
+                  <MagneticButton>
+                    <Link
+                      href="/about/vision-and-mission"
+                      className="group inline-flex items-center gap-2.5 rounded-full bg-gold px-7 py-3.5 text-sm font-medium text-midnight shadow-[0_0_0_1px_rgba(198,161,91,0.2),0_12px_28px_rgba(198,161,91,0.18)] transition-all duration-300 hover:bg-champagne hover:shadow-[0_0_0_1px_rgba(229,196,122,0.4),0_16px_36px_rgba(198,161,91,0.28)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-midnight active:scale-[0.98]"
+                    >
+                      <span>Discover Our Vision</span>
+                      <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                    </Link>
+                  </MagneticButton>
+                  <WatchStoryButton />
+                </div>
+              </FadeReveal>
 
-            <FadeReveal delay={0.7} y={12}>
-              <div className="mt-12 flex items-center gap-4 text-gold/60">
-                <InfinityLightTrail size="sm" />
-                <span className="font-mono text-[10px] uppercase tracking-[0.24em]">Foundational Intelligence</span>
-              </div>
-            </FadeReveal>
+              <FadeReveal delay={0.7} y={12}>
+                <div className="mt-8 flex items-center gap-4 text-gold/60">
+                  <InfinityLightTrail size="sm" />
+                  <span className="font-mono text-[10px] uppercase tracking-[0.24em]">Foundational Intelligence</span>
+                </div>
+              </FadeReveal>
+            </div>
+
+            {/* Right Vertical Architectural Motto */}
+            <div
+              aria-hidden="true"
+              className="hidden flex-col items-end justify-end self-end pb-4 text-right font-mono text-[11px] uppercase tracking-[0.28em] text-gold/85 xl:flex"
+            >
+              <span>Question.</span>
+              <span className="mt-1">Explore.</span>
+              <span className="mt-1 text-champagne">Discover.</span>
+            </div>
           </div>
 
-          {/* Right Vertical Architectural Motto (from Attachment 02) */}
-          <div
-            aria-hidden="true"
-            className="hidden xl:flex flex-col items-end justify-end self-end pb-4 text-right font-mono text-[11px] tracking-[0.28em] text-gold/85 uppercase"
-          >
-            <span>Question.</span>
-            <span className="mt-1">Explore.</span>
-            <span className="mt-1 text-champagne">Discover.</span>
-          </div>
         </div>
       </section>
 
       {/* ====================================================================
           SECTION 2 — CORPORATE ECOSYSTEM ("A Convergence of Technology.")
       ==================================================================== */}
-      <section className="relative overflow-hidden border-b border-gold/25 bg-gradient-to-b from-navy/60 via-midnight to-navy/50">
+      <section
+        id="ecosystem"
+        className="relative scroll-mt-24 overflow-hidden border-b border-gold/25 bg-gradient-to-b from-navy/60 via-midnight to-navy/50"
+      >
         <PageAtmosphere identity="universe" intensity="subtle" />
-        <div className="relative mx-auto max-w-[1440px] px-4 py-12 sm:px-8 lg:py-16">
-          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+        <div className="relative mx-auto max-w-[1440px] px-4 py-14 sm:px-8 lg:py-20">
+          <div className="flex items-center justify-between gap-4 border-b border-gold/15 pb-4 font-mono text-[10px] uppercase tracking-[0.22em] text-ivory/40">
+            <span>
+              <span className="text-gold/80">01</span> / Ecosystem
+            </span>
+            <span className="hidden sm:inline">Connected Technology Domains</span>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Left Intro */}
-            <FadeReveal className="lg:col-span-3 space-y-4">
+            <FadeReveal className="space-y-5 lg:col-span-3">
               <div className="kicker-line">Our Ecosystem</div>
-              <h2 className="font-display text-3xl sm:text-4xl leading-tight text-ivory">
+              <h2 className="font-display text-3xl leading-[1.08] tracking-[-0.02em] text-ivory sm:text-4xl">
                 A Convergence of Technology.
               </h2>
+              <div aria-hidden="true" className="editorial-rule" />
               <p className="text-sm leading-relaxed text-muted">
                 From intelligent software to advanced AI, ZERO &amp; ONE builds a unified ecosystem of innovation.
               </p>
-              <Link
-                href="/technology"
-                className="group inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-champagne transition-colors hover:text-ivory"
-              >
-                <span>Explore Our Technologies</span>
-                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-              </Link>
+              <EditorialLegendLink href="/technology">
+                Explore Our Technologies
+              </EditorialLegendLink>
             </FadeReveal>
 
             {/* Luminous Infinity Visual + Travelling Light Trail */}
-            <div className="lg:col-span-3 flex flex-col items-center justify-center gap-3">
-              <ImageReveal className="relative w-full max-w-[300px] overflow-hidden rounded-lg border border-gold/15 bg-midnight">
-                <img
+            <FadeReveal delay={0.08} className="lg:col-span-3">
+              <div className="mx-auto w-full max-w-[360px] lg:max-w-none">
+                <EditorialMediaPlate
                   src="/images/ecosystem-infinity.jpg"
                   alt="Electric teal and antique gold luminous infinity convergence"
-                  className="h-44 w-full object-cover"
-                />
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-r from-midnight/70 via-transparent to-midnight/70"
-                />
-                <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-                  <InfinityLightTrail size="md" />
-                </div>
-              </ImageReveal>
-            </div>
+                  label="Convergence"
+                  index="Teal & Gold"
+                  aspectClassName="aspect-[4/3]"
+                  className="w-full"
+                >
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 flex items-center justify-center pb-8"
+                  >
+                    <InfinityLightTrail size="md" />
+                  </div>
+                </EditorialMediaPlate>
+              </div>
+            </FadeReveal>
 
             {/* 5 Connected Technology Columns */}
             <div className="lg:col-span-6">
               <StaggerGroup
                 staggerDelay={0.06}
-                className="grid grid-cols-1 divide-y divide-gold/20 border border-gold/20 bg-midnight/60 sm:grid-cols-5 sm:divide-x sm:divide-y-0"
+                className="editorial-surface grid grid-cols-1 divide-y divide-gold/15 overflow-hidden rounded-lg sm:grid-cols-5 sm:divide-x sm:divide-y-0"
               >
                 {(primaryTechnologies.length > 0
                   ? primaryTechnologies
@@ -273,7 +305,7 @@ export default async function HomePage() {
                       { name: 'Intelligent Automation', slug: 'automation', shortTagline: 'Achieve More.', iconKey: 'cog' },
                       { name: 'FinTech & Decision Intelligence', slug: 'fintech', shortTagline: 'Decide Smarter.', iconKey: 'chart' },
                     ]
-                ).map((tech) => {
+                ).map((tech, index) => {
                   const t = tech as {
                     name: string;
                     slug: string;
@@ -284,18 +316,22 @@ export default async function HomePage() {
                     <StaggerItem key={t.slug} y={12} className="flex">
                       <Link
                         href={`/technology/${t.slug}`}
-                        className="group flex w-full flex-col items-center justify-between p-5 text-center transition-colors hover:bg-navy/80"
+                        className="group flex w-full flex-col items-center justify-between p-5 text-center transition-colors hover:bg-navy/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-champagne"
                       >
+                        <div className="flex w-full items-center justify-between font-mono text-[9px] uppercase tracking-[0.18em] text-ivory/30">
+                          <span>{String(index + 1).padStart(2, '0')}</span>
+                          <span className="h-px flex-1 max-w-[1.5rem] ml-2 bg-gold/25" aria-hidden="true" />
+                        </div>
                         <TechEcosystemIcon
                           iconKey={t.iconKey}
-                          className="h-7 w-7 text-gold transition-transform duration-300 group-hover:scale-110 group-hover:text-champagne"
+                          className="mt-4 h-7 w-7 text-gold transition-transform duration-300 group-hover:scale-110 group-hover:text-champagne"
                         />
                         <div className="mt-4">
-                          <h3 className="font-heading text-sm font-normal leading-snug text-ivory group-hover:text-champagne">
+                          <h3 className="font-display text-[1.35rem] font-normal leading-tight text-ivory transition-colors group-hover:text-champagne">
                             {t.name}
                           </h3>
                           <div className="mx-auto my-2.5 h-px w-8 bg-gold/40 transition-all duration-300 group-hover:w-12 group-hover:bg-champagne/70" />
-                          <p className="font-mono text-[11px] text-muted">
+                          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
                             {t.shortTagline}
                           </p>
                         </div>
@@ -315,19 +351,26 @@ export default async function HomePage() {
       <section className="relative overflow-hidden border-b border-gold/25">
         <div className="grid grid-cols-1 lg:grid-cols-12">
           {/* Left Architectural Rotunda Visual + Quote */}
-          <ImageReveal className="relative min-h-[420px] lg:col-span-5 border-b lg:border-b-0 lg:border-r border-gold/20">
+          <ImageReveal className="relative min-h-[460px] border-b border-gold/20 lg:col-span-5 lg:min-h-[640px] lg:border-b-0 lg:border-r">
             <img
               src="/images/who-we-are-rotunda.jpg"
               alt="Classical marble rotunda with circular glass oculus overlooking skyline"
-              className="h-full w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03]"
+              className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03]"
             />
             <div
               aria-hidden="true"
               className="absolute inset-0 bg-gradient-to-r from-midnight/80 via-midnight/35 to-midnight/75"
             />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between px-6 pt-6 font-mono text-[10px] uppercase tracking-[0.22em] text-ivory/65 sm:px-8"
+            >
+              <span>Origin</span>
+              <span className="text-gold/80">02</span>
+            </div>
             <FadeReveal delay={0.2} y={20} className="absolute bottom-8 left-6 right-6 max-w-sm sm:left-8">
               <blockquote className="border-l-2 border-gold pl-4">
-                <p className="font-display italic text-2xl sm:text-3xl leading-snug text-ivory">
+                <p className="font-display italic text-2xl leading-snug text-ivory sm:text-3xl">
                   &ldquo;The more you know, the more you realize what you don&rsquo;t know.&rdquo;
                 </p>
                 <cite className="mt-2 font-mono text-[10px] uppercase tracking-[0.22em] text-gold not-italic">
@@ -352,48 +395,64 @@ export default async function HomePage() {
               <div className="absolute inset-0 bg-gradient-to-b from-midnight via-midnight/60 to-transparent" />
             </div>
 
-            <div className="relative px-6 py-12 sm:px-12 lg:py-14">
+            <div className="relative px-6 py-12 sm:px-12 lg:px-14 lg:py-16">
               <FadeReveal>
-                <div className="kicker-line">Who We Are</div>
-                <h2 className="mt-4 font-display text-4xl sm:text-5xl text-ivory">
+                <div className="flex items-center justify-between gap-4 border-b border-gold/15 pb-4 font-mono text-[10px] uppercase tracking-[0.22em] text-ivory/40">
+                  <span className="inline-flex items-center gap-3 text-gold/85">
+                    <span aria-hidden="true" className="h-px w-7 bg-gold/50" />
+                    Who We Are
+                  </span>
+                  <span>Institutional Profile</span>
+                </div>
+                <h2 className="mt-7 font-display text-4xl leading-[1.05] tracking-[-0.02em] text-ivory sm:text-5xl">
                   A Product-Based Technology Company.
                 </h2>
-                <p className="mt-4 max-w-xl text-base leading-relaxed text-ivory/80">
+                <div aria-hidden="true" className="editorial-rule mt-6 max-w-md" />
+                <p className="mt-6 max-w-xl text-base leading-relaxed text-ivory/80">
                   We are a technology company with a long-term vision to build, own and deliver innovative products that empower individuals, businesses and industries worldwide.
                 </p>
-                <div className="mt-6">
+                <div className="mt-7">
                   <Link
                     href="/about"
-                    className="inline-flex items-center gap-2 text-sm font-medium text-champagne hover:underline"
+                    className="editorial-link group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-champagne transition-colors hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
                   >
                     <span>About ZERO &amp; ONE</span>
-                    <ArrowRight className="h-4 w-4" />
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                   </Link>
                 </div>
               </FadeReveal>
             </div>
 
-            <StaggerGroup staggerDelay={0.12} className="glass-surface relative grid grid-cols-1 divide-y divide-gold/25 border-t border-gold/25 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-              <StaggerItem className="p-6 sm:p-8 text-center">
+            <StaggerGroup
+              staggerDelay={0.12}
+              className="glass-surface relative grid grid-cols-1 divide-y divide-gold/25 border-t border-gold/25 sm:grid-cols-3 sm:divide-x sm:divide-y-0"
+            >
+              <StaggerItem className="p-6 text-center sm:p-8">
                 <div className="font-display text-4xl text-champagne">
                   <AnimatedCounter value={1} padZero />
                 </div>
-                <div className="mt-1 font-heading text-sm text-ivory">Mission</div>
-                <p className="mt-1 text-xs text-muted">To innovate with purpose.</p>
+                <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-gold">
+                  Mission
+                </div>
+                <p className="mt-2 text-xs text-muted">To innovate with purpose.</p>
               </StaggerItem>
-              <StaggerItem className="p-6 sm:p-8 text-center">
+              <StaggerItem className="p-6 text-center sm:p-8">
                 <div className="flex justify-center text-champagne">
                   <InfinityIcon className="h-9 w-9" strokeWidth={1.35} />
                 </div>
-                <div className="mt-1 font-heading text-sm text-ivory">Possibilities</div>
-                <p className="mt-1 text-xs text-muted">Without limits.</p>
+                <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-gold">
+                  Possibilities
+                </div>
+                <p className="mt-2 text-xs text-muted">Without limits.</p>
               </StaggerItem>
-              <StaggerItem className="p-6 sm:p-8 text-center">
+              <StaggerItem className="p-6 text-center sm:p-8">
                 <div className="flex justify-center text-champagne">
                   <Globe2 className="h-9 w-9" strokeWidth={1.35} />
                 </div>
-                <div className="mt-1 font-heading text-sm text-ivory">Global</div>
-                <p className="mt-1 text-xs text-muted">For a smarter world.</p>
+                <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-gold">
+                  Global
+                </div>
+                <p className="mt-2 text-xs text-muted">For a smarter world.</p>
               </StaggerItem>
             </StaggerGroup>
           </div>
@@ -403,28 +462,25 @@ export default async function HomePage() {
       {/* ====================================================================
           SECTION 4 — CORPORATE PHILOSOPHY ("Question. Explore. Discover.")
       ==================================================================== */}
-      <section className="relative overflow-hidden border-b border-gold/25 bg-charcoal/40 py-20">
+      <section className="relative overflow-hidden border-b border-gold/25 bg-charcoal/40 py-16 sm:py-20">
         <PageAtmosphere identity="universe" intensity="subtle" />
-        <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8 space-y-10">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div className="max-w-2xl">
-              <div className="kicker-line">Corporate Philosophy</div>
-              <h2 className="mt-4 font-display text-4xl sm:text-5xl leading-tight text-ivory">
+        <div className="relative mx-auto max-w-[1440px] space-y-10 px-4 sm:px-8">
+          <EditorialSectionHeader
+            index="03"
+            kicker="Corporate Philosophy"
+            title={
+              <>
                 Question. Explore.{' '}
-                <span className="italic text-champagne">Discover.</span>
-              </h2>
-              <p className="mt-4 text-sm leading-relaxed text-muted">
-                Intellectual independence is the prerequisite of original engineering. Select any principle below to see how starting from zero guides our platforms.
-              </p>
-            </div>
-            <Link
-              href="/about/values"
-              className="inline-flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-champagne hover:underline"
-            >
-              <span>Examine Our Values</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
+                <em className="font-normal italic text-champagne">Discover.</em>
+              </>
+            }
+            description="Intellectual independence is the prerequisite of original engineering. Select any principle below to see how starting from zero guides our platforms."
+            action={
+              <EditorialLegendLink href="/about/values">
+                Examine Our Values
+              </EditorialLegendLink>
+            }
+          />
 
           <InteractivePhilosophy />
         </div>
@@ -433,85 +489,94 @@ export default async function HomePage() {
       {/* ====================================================================
           SECTION 5 — PRODUCTS ("Technology Designed to Make a Difference.")
       ==================================================================== */}
-      <section className="relative overflow-hidden border-b border-gold/25 bg-gradient-to-b from-midnight via-navy/45 to-midnight py-20">
+      <section className="relative overflow-hidden border-b border-gold/25 bg-gradient-to-b from-midnight via-navy/45 to-midnight py-16 sm:py-20">
         <PageAtmosphere identity="universe" intensity="subtle" />
         <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8">
-          <div className="flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <div className="kicker-line">Product Ecosystem</div>
-              <h2 className="mt-4 font-display text-4xl sm:text-5xl text-ivory">
-                Technology Designed to Make a Difference.
-              </h2>
-            </div>
-            <Link
-              href="/products"
-              className="inline-flex items-center gap-2 rounded-full border border-gold/40 px-5 py-2.5 text-xs font-mono uppercase tracking-wider text-champagne hover:border-champagne hover:bg-gold/10"
-            >
-              <span>All Products</span>
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          </div>
+          <EditorialSectionHeader
+            index="04"
+            kicker="Product Ecosystem"
+            title="Technology Designed to Make a Difference."
+            action={
+              <EditorialLegendLink href="/products">All Products</EditorialLegendLink>
+            }
+          />
 
           {flagshipProduct && (
-            <FadeReveal>
-              <InteractiveCard className="group mt-12">
-              <div className="glass-card grid grid-cols-1 overflow-hidden rounded-lg lg:grid-cols-12">
-                <div className="relative min-h-[340px] overflow-hidden border-b border-gold/20 bg-midnight lg:col-span-5 lg:border-b-0 lg:border-r">
-                  <img
-                    src="/images/miracle-lamp-visual.jpg"
-                    alt="MIRACLE LAMP sculptural obsidian and gold analytical prism"
-                    className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                <div className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full border border-teal/50 bg-midnight/85 px-3.5 py-1 font-mono text-[11px] uppercase tracking-widest text-teal">
-                  <Sparkles className="h-3 w-3" />
-                  <span>Flagship Initiative</span>
-                </div>
-              </div>
-
-              <div className="flex flex-col justify-between p-8 sm:p-10 lg:col-span-7">
-                <div>
-                  <div className="flex flex-wrap items-center justify-between gap-3">
-                    <span className="font-mono text-xs uppercase tracking-[0.2em] text-gold">
-                      {(flagshipProduct as { category?: string }).category ||
-                        'AI-Powered Decision Intelligence'}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full border border-champagne/45 bg-gold/10 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-champagne">
-                      <ShieldCheck className="h-3.5 w-3.5" />
-                      {formatDevStatus(
-                        (flagshipProduct as { developmentStatus?: string })
-                          .developmentStatus,
-                      )}
-                    </span>
+            <FadeReveal className="mt-10">
+              <InteractiveCard className="group">
+                <div className="glass-card grid grid-cols-1 overflow-hidden rounded-lg lg:grid-cols-12">
+                  <div className="relative min-h-[340px] overflow-hidden border-b border-gold/20 bg-midnight lg:col-span-5 lg:min-h-[520px] lg:border-b-0 lg:border-r">
+                    <img
+                      src="/images/miracle-lamp-visual.jpg"
+                      alt="MIRACLE LAMP sculptural obsidian and gold analytical prism"
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight/80 via-transparent to-midnight/35"
+                    />
+                    <div className="absolute inset-x-5 top-5 flex items-center justify-between gap-3">
+                      <span className="inline-flex items-center gap-2 rounded-full border border-teal/50 bg-midnight/85 px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-teal">
+                        <Sparkles className="h-3 w-3" />
+                        <span>Flagship Initiative</span>
+                      </span>
+                      <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold/80">
+                        01
+                      </span>
+                    </div>
                   </div>
 
-                  <h3 className="mt-4 font-display text-4xl sm:text-5xl text-ivory">
-                    {(flagshipProduct as { name?: string }).name || 'MIRACLE LAMP'}
-                  </h3>
+                  <div className="flex flex-col justify-between p-7 sm:p-10 lg:col-span-7 lg:p-12">
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-3">
+                        <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
+                          {(flagshipProduct as { category?: string }).category ||
+                            'AI-Powered Decision Intelligence'}
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-champagne/45 bg-gold/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-champagne">
+                          <ShieldCheck className="h-3.5 w-3.5" />
+                          {formatDevStatus(
+                            (flagshipProduct as { developmentStatus?: string })
+                              .developmentStatus,
+                          )}
+                        </span>
+                      </div>
 
-                  <p className="mt-4 max-w-2xl text-base leading-relaxed text-ivory/85">
-                    {(flagshipProduct as { introduction?: string }).introduction ||
-                      'An intelligent technology platform focused on financial decision intelligence, market analysis and risk management.'}
-                  </p>
+                      <h3 className="mt-5 font-display text-4xl leading-none tracking-[-0.025em] text-ivory sm:text-5xl">
+                        {(flagshipProduct as { name?: string }).name || 'MIRACLE LAMP'}
+                      </h3>
+                      <p className="mt-3 font-display text-xl italic leading-snug text-champagne/90 sm:text-2xl">
+                        {(flagshipProduct as { tagline?: string }).tagline}
+                      </p>
 
-                  <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
-                    {(flagshipProduct as { vision?: string }).vision}
-                  </p>
+                      <div aria-hidden="true" className="editorial-rule my-6" />
+
+                      <p className="max-w-2xl text-base leading-relaxed text-ivory/85">
+                        {(flagshipProduct as { introduction?: string }).introduction ||
+                          'An intelligent technology platform focused on financial decision intelligence, market analysis and risk management.'}
+                      </p>
+
+                      {(flagshipProduct as { vision?: string }).vision && (
+                        <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
+                          {(flagshipProduct as { vision?: string }).vision}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-gold/20 pt-6">
+                      <span className="max-w-xs font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
+                        Status governed by institutional release authorization.
+                      </span>
+                      <Link
+                        href={`/products/${(flagshipProduct as { slug?: string }).slug || 'miracle-lamp'}`}
+                        className="group/link inline-flex items-center gap-2 rounded-full bg-gold px-6 py-2.5 text-sm font-medium text-midnight transition-colors hover:bg-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-midnight"
+                      >
+                        <span>Explore Architecture</span>
+                        <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/link:translate-x-1" />
+                      </Link>
+                    </div>
+                  </div>
                 </div>
-
-                <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-gold/20 pt-6">
-                  <span className="font-mono text-xs text-muted">
-                    Status governed by institutional release authorization.
-                  </span>
-                  <Link
-                    href={`/products/${(flagshipProduct as { slug?: string }).slug || 'miracle-lamp'}`}
-                    className="inline-flex items-center gap-2 rounded-full bg-gold px-6 py-2.5 text-sm font-medium text-midnight transition-colors hover:bg-champagne"
-                  >
-                    <span>Explore Architecture</span>
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                </div>
-              </div>
-              </div>
               </InteractiveCard>
             </FadeReveal>
           )}
@@ -521,52 +586,62 @@ export default async function HomePage() {
       {/* ====================================================================
           SECTION 6 — RESEARCH & INNOVATION
       ==================================================================== */}
-      <section className="relative overflow-hidden border-b border-gold/25 py-20">
+      <section className="relative overflow-hidden border-b border-gold/25 py-16 sm:py-20">
         <PageAtmosphere identity="universe" intensity="subtle" />
         <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <div className="kicker-line">Research &amp; Innovation</div>
-              <h2 className="mt-4 font-display text-4xl sm:text-5xl leading-tight text-ivory">
-                Beyond What Exists. Into What Is Possible.
-              </h2>
-              <p className="mt-4 text-sm leading-relaxed text-muted">
-                Our research groups examine foundational intelligence, language reasoning, autonomous orchestration, and risk geometry before advancing architectures into products.
-              </p>
+          <EditorialSectionHeader
+            index="05"
+            kicker="Research & Innovation"
+            title="Beyond What Exists. Into What Is Possible."
+            description="Our research groups examine foundational intelligence, language reasoning, autonomous orchestration, and risk geometry before advancing architectures into products."
+            action={
+              <EditorialLegendLink href="/research">
+                View All Publications
+              </EditorialLegendLink>
+            }
+          />
 
-              <div className="mt-8 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                {RESEARCH_DOMAINS.map((domain) => (
+          <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-4">
+              <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold/80">
+                Research Domains
+              </div>
+              <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
+                {RESEARCH_DOMAINS.map((domain, index) => (
                   <Link
                     key={domain.area}
                     href={`/research?area=${domain.area}`}
-                    className="rounded border border-gold/20 bg-navy/50 px-4 py-3 text-xs font-mono tracking-wide text-ivory/90 transition-colors hover:border-gold hover:text-champagne"
+                    className="group flex items-center justify-between gap-3 rounded-md border border-gold/15 bg-navy/35 px-4 py-3 font-mono text-[11px] uppercase tracking-[0.12em] text-ivory/85 transition-colors hover:border-gold/50 hover:bg-navy/60 hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
                   >
-                    {domain.label}
+                    <span className="inline-flex items-center gap-3">
+                      <span className="text-[10px] text-gold/55">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <span>{domain.label}</span>
+                    </span>
+                    <ArrowRight className="h-3.5 w-3.5 shrink-0 text-gold/50 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-champagne" />
                   </Link>
                 ))}
               </div>
             </div>
 
-            <div className="lg:col-span-7 space-y-4">
-              <div className="flex items-center justify-between">
-                <h3 className="font-mono text-xs uppercase tracking-[0.2em] text-gold">
+            <div className="lg:col-span-8">
+              <div className="flex items-center justify-between gap-4 border-b border-gold/15 pb-4">
+                <h3 className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
                   Published Technical Notes
                 </h3>
-                <Link
-                  href="/research"
-                  className="text-xs font-mono text-champagne hover:underline"
-                >
-                  View All Publications &rarr;
-                </Link>
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/35">
+                  {String(researchDocs.length).padStart(2, '0')} Publications
+                </span>
               </div>
 
               {researchDocs.length === 0 ? (
-                <div className="glass-panel rounded-lg p-6 text-sm text-muted">
+                <div className="editorial-surface mt-5 rounded-lg p-6 text-sm text-muted">
                   Published research notes appear here once approved for release.
                 </div>
               ) : (
-                <StaggerGroup staggerDelay={0.1} className="space-y-4">
-                  {researchDocs.map((doc) => {
+                <StaggerGroup staggerDelay={0.1} className="mt-5 space-y-4">
+                  {researchDocs.map((doc, index) => {
                     const r = (doc as unknown) as {
                       slug: string;
                       title: string;
@@ -577,23 +652,28 @@ export default async function HomePage() {
                       <StaggerItem key={r.slug}>
                         <Link
                           href={`/research/${r.slug}`}
-                          className="glass-panel group block rounded-lg p-6 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1"
+                          className="glass-card group block rounded-lg p-6 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne sm:p-7"
                         >
                           <div className="flex items-center justify-between gap-4">
-                            <span className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-teal">
+                            <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-teal">
                               <FileText className="h-3.5 w-3.5" />
                               {r.researchArea?.replace(/_/g, ' ')}
                             </span>
-                            <ArrowRight className="h-4 w-4 text-gold transition-transform duration-300 group-hover:translate-x-1 group-hover:text-champagne" />
+                            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold/70">
+                              {String(index + 1).padStart(2, '0')} / Note
+                            </span>
                           </div>
-                          <h4 className="mt-2 font-heading text-xl text-ivory transition-colors group-hover:text-champagne">
+                          <h4 className="mt-3 font-display text-2xl leading-snug tracking-[-0.015em] text-ivory transition-colors group-hover:text-champagne sm:text-3xl">
                             {r.title}
                           </h4>
                           {r.abstract && (
-                            <p className="mt-2 line-clamp-2 text-sm text-muted">
+                            <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">
                               {r.abstract}
                             </p>
                           )}
+                          <div className="mt-4 flex items-center justify-end border-t border-gold/10 pt-4">
+                            <ArrowRight className="h-4 w-4 text-gold transition-transform duration-300 group-hover:translate-x-1 group-hover:text-champagne" />
+                          </div>
                         </Link>
                       </StaggerItem>
                     );
@@ -608,28 +688,30 @@ export default async function HomePage() {
       {/* ====================================================================
           SECTION 7 — INSIGHTS & NEWSROOM
       ==================================================================== */}
-      <section className="relative overflow-hidden border-b border-gold/25 bg-charcoal/30 py-20">
+      <section className="relative overflow-hidden border-b border-gold/25 bg-charcoal/30 py-16 sm:py-20">
         <PageAtmosphere identity="universe" intensity="subtle" />
         <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8">
-          <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
+          <div className="flex items-center justify-between gap-4 border-b border-gold/15 pb-4 font-mono text-[10px] uppercase tracking-[0.22em] text-ivory/40">
+            <span>
+              <span className="text-gold/80">06</span> / Journal
+            </span>
+            <span className="hidden sm:inline">Insights &amp; Newsroom</span>
+          </div>
+
+          <div className="mt-10 grid grid-cols-1 gap-12 lg:grid-cols-2">
             {/* Editorial Insights */}
             <div>
-              <div className="flex items-center justify-between border-b border-gold/25 pb-4">
+              <div className="flex items-end justify-between gap-4 border-b border-gold/20 pb-5">
                 <div>
                   <div className="kicker-line">Insights</div>
-                  <h2 className="mt-2 font-display text-3xl text-ivory">
+                  <h2 className="mt-3 font-display text-3xl leading-[1.08] tracking-[-0.02em] text-ivory sm:text-4xl">
                     Engineering Perspectives
                   </h2>
                 </div>
-                <Link
-                  href="/insights"
-                  className="group font-mono text-xs uppercase tracking-wider text-champagne transition-colors hover:text-ivory"
-                >
-                  <span className="inline-flex items-center gap-1">All Insights <ArrowRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-1" /></span>
-                </Link>
+                <EditorialLegendLink href="/insights">All Insights</EditorialLegendLink>
               </div>
-              <StaggerGroup staggerDelay={0.1} className="mt-6 space-y-5">
-                {articles.map((item) => {
+              <StaggerGroup staggerDelay={0.1} className="mt-6 space-y-4">
+                {articles.map((item, index) => {
                   const a = (item as unknown) as {
                     slug: string;
                     title: string;
@@ -641,20 +723,28 @@ export default async function HomePage() {
                     <StaggerItem key={a.slug}>
                       <Link
                         href={`/insights/${a.slug}`}
-                        className="glass-card group block rounded-lg p-6 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1"
+                        className="glass-card group block rounded-lg p-6 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne sm:p-7"
                       >
-                        <div className="font-mono text-[11px] uppercase tracking-wider text-gold">
-                          {a.authorName || 'ZERO & ONE Editorial'} &middot;{' '}
-                          {a.readingTimeMinutes || 5} min read
+                        <div className="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.18em]">
+                          <span className="text-gold">
+                            {String(index + 1).padStart(2, '0')} / Essay
+                          </span>
+                          <span className="text-ivory/45">
+                            {a.readingTimeMinutes || 5} min read
+                          </span>
                         </div>
-                        <h3 className="mt-2 font-heading text-lg text-ivory transition-colors group-hover:text-champagne">
+                        <h3 className="mt-3 font-display text-2xl leading-snug tracking-[-0.015em] text-ivory transition-colors group-hover:text-champagne sm:text-3xl">
                           {a.title}
                         </h3>
                         {a.summary && (
-                          <p className="mt-2 line-clamp-2 text-sm text-muted">
+                          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">
                             {a.summary}
                           </p>
                         )}
+                        <div className="mt-4 flex items-center justify-between gap-3 border-t border-gold/10 pt-4 font-mono text-[10px] uppercase tracking-[0.18em] text-ivory/45">
+                          <span>{a.authorName || 'ZERO & ONE Editorial'}</span>
+                          <ArrowRight className="h-3.5 w-3.5 text-gold transition-transform duration-300 group-hover:translate-x-1 group-hover:text-champagne" />
+                        </div>
                       </Link>
                     </StaggerItem>
                   );
@@ -664,21 +754,16 @@ export default async function HomePage() {
 
             {/* Corporate Newsroom */}
             <div>
-              <div className="flex items-center justify-between border-b border-gold/25 pb-4">
+              <div className="flex items-end justify-between gap-4 border-b border-gold/20 pb-5">
                 <div>
                   <div className="kicker-line">Newsroom</div>
-                  <h2 className="mt-2 font-display text-3xl text-ivory">
+                  <h2 className="mt-3 font-display text-3xl leading-[1.08] tracking-[-0.02em] text-ivory sm:text-4xl">
                     Institutional Announcements
                   </h2>
                 </div>
-                <Link
-                  href="/newsroom"
-                  className="font-mono text-xs uppercase tracking-wider text-champagne hover:underline"
-                >
-                  All News &rarr;
-                </Link>
+                <EditorialLegendLink href="/newsroom">All News</EditorialLegendLink>
               </div>
-              <StaggerGroup staggerDelay={0.1} className="mt-6 space-y-5">
+              <StaggerGroup staggerDelay={0.1} className="mt-6 space-y-4">
                 {newsItems.map((item) => {
                   const n = (item as unknown) as {
                     slug: string;
@@ -691,15 +776,15 @@ export default async function HomePage() {
                     <StaggerItem key={n.slug}>
                       <Link
                         href={`/newsroom/${n.slug}`}
-                        className="glass-card group block rounded-lg p-6 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1"
+                        className="glass-card group block rounded-lg p-6 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne sm:p-7"
                       >
-                        <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider">
+                        <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-[0.18em]">
                           <span className="inline-flex items-center gap-2 text-teal">
                             <Newspaper className="h-3.5 w-3.5" />
                             {n.announcementType?.replace(/_/g, ' ')}
                           </span>
                           {n.publishedDate && (
-                            <span className="text-muted">
+                            <span className="text-ivory/45">
                               {new Date(n.publishedDate).toLocaleDateString('en-US', {
                                 year: 'numeric',
                                 month: 'short',
@@ -708,14 +793,18 @@ export default async function HomePage() {
                             </span>
                           )}
                         </div>
-                        <h3 className="mt-2 font-heading text-lg text-ivory transition-colors group-hover:text-champagne">
+                        <h3 className="mt-3 font-display text-2xl leading-snug tracking-[-0.015em] text-ivory transition-colors group-hover:text-champagne sm:text-3xl">
                           {n.title}
                         </h3>
                         {n.summary && (
-                          <p className="mt-2 line-clamp-2 text-sm text-muted">
+                          <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted">
                             {n.summary}
                           </p>
                         )}
+                        <div className="mt-4 flex items-center justify-between border-t border-gold/10 pt-4 font-mono text-[10px] uppercase tracking-[0.18em] text-ivory/45">
+                          <span>Corporate Dispatch</span>
+                          <ArrowRight className="h-3.5 w-3.5 text-gold transition-transform duration-300 group-hover:translate-x-1 group-hover:text-champagne" />
+                        </div>
                       </Link>
                     </StaggerItem>
                   );
@@ -729,7 +818,7 @@ export default async function HomePage() {
       {/* ====================================================================
           SECTION 8 — CORPORATE CLOSING STATEMENT
       ==================================================================== */}
-      <section className="relative overflow-hidden py-24">
+      <section className="relative overflow-hidden py-20 sm:py-24">
         <PageAtmosphere identity="universe" intensity="subtle" />
         <div
           aria-hidden="true"
@@ -751,35 +840,41 @@ export default async function HomePage() {
           <div className="mb-4 flex justify-center">
             <InfinityLightTrail size="sm" />
           </div>
-          <div className="font-mono text-xs uppercase tracking-[0.26em] text-gold">
+          <div className="font-mono text-[10px] uppercase tracking-[0.26em] text-gold">
             {settings.slogan}
           </div>
-          <h2 className="mt-5 font-display text-4xl sm:text-6xl leading-tight text-ivory">
+          <div aria-hidden="true" className="mx-auto mt-5 h-px w-16 bg-gold/40" />
+          <h2 className="mt-6 font-display text-4xl leading-[1.05] tracking-[-0.025em] text-ivory sm:text-6xl">
             {settings.closingHeadline}
           </h2>
-          <p className="mx-auto mt-5 max-w-xl text-base text-muted">
+          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted">
             Discover how ZERO &amp; ONE TECH SOLUTION PRIVATE LIMITED architects independent software, artificial intelligence, and decision intelligence platforms.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-4">
             <Link
               href="/about"
-              className="inline-flex items-center gap-2.5 rounded-full bg-gold px-8 py-3.5 text-sm font-medium text-midnight transition-colors hover:bg-champagne"
+              className="inline-flex items-center gap-2.5 rounded-full bg-gold px-8 py-3.5 text-sm font-medium text-midnight transition-colors hover:bg-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-midnight"
             >
               <span>Discover ZERO &amp; ONE</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 rounded-full border border-gold/45 px-7 py-3.5 text-sm font-medium text-ivory transition-colors hover:border-champagne hover:bg-navy"
+              className="inline-flex items-center gap-2 rounded-full border border-gold/45 px-7 py-3.5 text-sm font-medium text-ivory transition-colors hover:border-champagne hover:bg-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
             >
               <span>Institutional Enquiries</span>
             </Link>
             <Link
               href="/donate"
-              className="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-gold/10 px-7 py-3.5 text-sm font-medium text-champagne transition-colors hover:border-champagne hover:bg-gold/20"
+              className="inline-flex items-center gap-2 rounded-full border border-gold/35 bg-gold/10 px-7 py-3.5 text-sm font-medium text-champagne transition-colors hover:border-champagne hover:bg-gold/20 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
             >
               <span>Support Our Mission</span>
             </Link>
+          </div>
+          <div className="mx-auto mt-12 flex max-w-2xl flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-gold/15 pt-5 font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/40">
+            <span>{settings.legalName}</span>
+            <span aria-hidden="true" className="hidden h-3 w-px bg-gold/25 sm:block" />
+            <span>Product-Based Technology Company</span>
           </div>
         </FadeReveal>
       </section>

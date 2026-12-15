@@ -45,7 +45,7 @@ test.describe('Newsroom, Insights & Control Center', () => {
     await page.goto('/control-center');
     await expect(page).toHaveURL(/\/zos\/login/);
     await expect(page.getByRole('heading', { name: /ZOS Studio/i })).toBeVisible();
-    await expect(page.getByLabel(/Email/i)).toBeVisible();
+    await expect(page.getByLabel(/Username/i)).toBeVisible();
     await expect(page.getByLabel(/Password/i)).toBeVisible();
   });
 

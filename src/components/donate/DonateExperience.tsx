@@ -79,16 +79,17 @@ export function DonateExperience() {
       <motion.div
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
-        className="glass-card rounded-xl p-8 sm:p-10"
+        className="editorial-surface rounded-lg p-7 sm:p-10"
       >
-        <div className="inline-flex items-center gap-2 rounded-full border border-teal/50 bg-teal/10 px-3.5 py-1 font-mono text-xs uppercase tracking-wider text-teal">
+        <div className="inline-flex items-center gap-2 rounded-full border border-teal/50 bg-teal/10 px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-teal">
           <CheckCircle2 className="h-4 w-4" />
           <span>Contribution Intent Recorded</span>
         </div>
-        <h3 className="mt-5 font-display text-3xl text-ivory">
+        <h3 className="mt-5 font-display text-3xl font-normal leading-tight tracking-[-0.02em] text-ivory sm:text-4xl">
           Thank You for Supporting What We Build.
         </h3>
-        <p className="mt-3 text-base leading-relaxed text-ivory/80">
+        <div aria-hidden="true" className="mt-5 h-px w-14 bg-gold/45" />
+        <p className="mt-5 text-base leading-relaxed text-ivory/85">
           Your contribution intent of{' '}
           <span className="font-mono text-champagne">
             ₹{effectiveAmount.toLocaleString('en-IN')}
@@ -102,7 +103,7 @@ export function DonateExperience() {
             setSubmitted(false);
             setMessage('');
           }}
-          className="mt-7 inline-flex items-center gap-2 rounded-full border border-gold/45 px-6 py-2.5 font-mono text-xs uppercase tracking-wider text-champagne hover:border-champagne hover:bg-gold/10"
+          className="mt-7 inline-flex items-center gap-2 rounded-full border border-gold/45 px-6 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-champagne transition-colors hover:border-champagne hover:bg-gold/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
         >
           Submit Another Contribution Intent
         </button>
@@ -110,18 +111,25 @@ export function DonateExperience() {
     );
   }
 
+  const inputClass =
+    'mt-2 w-full rounded-md border border-gold/25 bg-midnight/75 px-4 py-2.5 text-sm text-ivory placeholder:text-muted/70 transition-colors focus:border-champagne focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne/40 disabled:opacity-55';
+  const labelClass =
+    'block font-mono text-[11px] uppercase tracking-[0.18em] text-gold';
+  const presetBase =
+    'rounded-md border px-4 py-3 font-mono text-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-midnight active:scale-[0.985]';
+
   return (
-    <form onSubmit={handleSubmit} className="glass-card rounded-xl p-8 sm:p-10 space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gold/20 pb-5">
+    <form onSubmit={handleSubmit} className="editorial-surface space-y-6 rounded-lg p-6 sm:p-10">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gold/15 pb-5">
         <div>
-          <div className="font-mono text-xs uppercase tracking-[0.2em] text-gold">
+          <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
             Voluntary Support
           </div>
-          <h2 className="mt-1 font-heading text-2xl text-ivory">
+          <h2 className="mt-2 font-display text-3xl font-normal leading-tight tracking-[-0.02em] text-ivory">
             Select Contribution Amount
           </h2>
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full border border-champagne/40 bg-gold/10 px-3 py-1 font-mono text-[11px] uppercase tracking-wider text-champagne">
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-champagne/40 bg-gold/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-champagne">
           <Info className="h-3.5 w-3.5" />
           Gateway Coming Soon
         </span>
@@ -136,9 +144,9 @@ export function DonateExperience() {
               key={amt}
               type="button"
               onClick={() => setSelectedPreset(amt)}
-              className={`rounded-lg border px-4 py-3 font-mono text-sm transition-all active:scale-[0.985] ${
+              className={`${presetBase} ${
                 active
-                  ? 'border-gold bg-gold text-midnight font-semibold shadow-lg'
+                  ? 'border-gold bg-gold font-semibold text-midnight shadow-[0_10px_28px_rgba(198,161,91,0.2)]'
                   : 'border-gold/25 bg-midnight/70 text-ivory hover:border-champagne/70 hover:text-champagne'
               }`}
             >
@@ -150,9 +158,9 @@ export function DonateExperience() {
         <button
           type="button"
           onClick={() => setSelectedPreset('custom')}
-          className={`col-span-2 rounded-lg border px-4 py-3 font-mono text-sm transition-all sm:col-span-1 ${
+          className={`col-span-2 ${presetBase} sm:col-span-1 ${
             selectedPreset === 'custom'
-              ? 'border-gold bg-gold text-midnight font-semibold shadow-lg'
+              ? 'border-gold bg-gold font-semibold text-midnight shadow-[0_10px_28px_rgba(198,161,91,0.2)]'
               : 'border-gold/25 bg-midnight/70 text-ivory hover:border-champagne/70 hover:text-champagne'
           }`}
         >
@@ -162,10 +170,7 @@ export function DonateExperience() {
 
       {selectedPreset === 'custom' && (
         <div>
-          <label
-            htmlFor="donate-custom-amount"
-            className="block font-mono text-xs uppercase tracking-wider text-gold"
-          >
+          <label htmlFor="donate-custom-amount" className={labelClass}>
             Custom Amount (INR ₹)
           </label>
           <input
@@ -176,7 +181,7 @@ export function DonateExperience() {
             required
             value={customAmount}
             onChange={(e) => setCustomAmount(e.target.value)}
-            className="mt-1.5 w-full rounded border border-gold/30 bg-midnight px-4 py-2.5 font-mono text-sm text-ivory focus:border-champagne focus:outline-none"
+            className={`${inputClass} font-mono`}
           />
         </div>
       )}
@@ -184,10 +189,7 @@ export function DonateExperience() {
       {/* Donor Details */}
       <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div>
-          <label
-            htmlFor="donate-name"
-            className="block font-mono text-xs uppercase tracking-wider text-gold"
-          >
+          <label htmlFor="donate-name" className={labelClass}>
             Donor Name {isAnonymous && '(Hidden)'}
           </label>
           <input
@@ -198,15 +200,12 @@ export function DonateExperience() {
             value={isAnonymous ? 'Anonymous Supporter' : donorName}
             onChange={(e) => setDonorName(e.target.value)}
             placeholder="Your full name"
-            className="mt-1.5 w-full rounded border border-gold/30 bg-midnight px-4 py-2.5 text-sm text-ivory placeholder:text-muted focus:border-champagne focus:outline-none disabled:opacity-55"
+            className={inputClass}
           />
         </div>
 
         <div>
-          <label
-            htmlFor="donate-email"
-            className="block font-mono text-xs uppercase tracking-wider text-gold"
-          >
+          <label htmlFor="donate-email" className={labelClass}>
             Email Address
           </label>
           <input
@@ -216,16 +215,13 @@ export function DonateExperience() {
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="mt-1.5 w-full rounded border border-gold/30 bg-midnight px-4 py-2.5 text-sm text-ivory placeholder:text-muted focus:border-champagne focus:outline-none"
+            className={inputClass}
           />
         </div>
       </div>
 
       <div>
-        <label
-          htmlFor="donate-message"
-          className="block font-mono text-xs uppercase tracking-wider text-gold"
-        >
+        <label htmlFor="donate-message" className={labelClass}>
           Optional Message
         </label>
         <textarea
@@ -234,7 +230,7 @@ export function DonateExperience() {
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Share a note or area of ZERO & ONE engineering you are most excited about..."
-          className="mt-1.5 w-full rounded border border-gold/30 bg-midnight px-4 py-2.5 text-sm text-ivory placeholder:text-muted focus:border-champagne focus:outline-none"
+          className={inputClass}
         />
       </div>
 
@@ -243,24 +239,24 @@ export function DonateExperience() {
           type="checkbox"
           checked={isAnonymous}
           onChange={(e) => setIsAnonymous(e.target.checked)}
-          className="h-4 w-4 rounded border-gold/40 bg-midnight accent-gold"
+          className="h-4 w-4 rounded border-gold/40 bg-midnight accent-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
         />
         <span>Keep my contribution anonymous</span>
       </label>
 
       {/* Honest Gateway Notice */}
-      <div className="rounded-lg border border-gold/20 bg-midnight/75 p-4 text-xs leading-relaxed text-muted">
-        <div className="flex items-center gap-2 font-mono uppercase tracking-wider text-champagne">
+      <div className="rounded-lg border border-gold/20 bg-midnight/75 p-4 text-xs leading-relaxed text-muted sm:p-5">
+        <div className="flex items-center gap-2 font-mono uppercase tracking-[0.16em] text-champagne">
           <ShieldCheck className="h-4 w-4 text-teal" />
           <span>Payment Status: Gateway Integration Pending</span>
         </div>
-        <p className="mt-1.5">
+        <p className="mt-2">
           Online card/UPI checkout is not yet enabled, and ZERO &amp; ONE does not collect or store payment card details on this website. Submitting this form records your voluntary contribution intent with our institutional desk.
         </p>
       </div>
 
       {error && (
-        <p className="rounded border border-red-500/40 bg-red-950/40 px-4 py-2.5 text-xs text-red-200">
+        <p role="alert" className="rounded-md border border-red-500/40 bg-red-950/40 px-4 py-2.5 text-xs text-red-200">
           {error}
         </p>
       )}
@@ -268,7 +264,7 @@ export function DonateExperience() {
       <button
         type="submit"
         disabled={submitting}
-        className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-gold px-7 py-3.5 text-sm font-medium text-midnight shadow-lg transition-all hover:bg-champagne active:scale-[0.99] disabled:opacity-60"
+        className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-gold px-7 py-3.5 text-sm font-medium text-midnight shadow-lg transition-all hover:bg-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-midnight active:scale-[0.99] disabled:opacity-60"
       >
         {submitting ? (
           <Loader2 className="h-4 w-4 animate-spin" />

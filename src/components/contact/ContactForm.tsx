@@ -78,16 +78,19 @@ export function ContactForm() {
 
   if (state === 'success') {
     return (
-      <div className="flex flex-col items-center rounded-lg border border-gold/35 bg-navy/70 p-10 text-center">
-        <CheckCircle className="h-12 w-12 text-champagne" />
-        <h2 className="mt-4 font-heading text-2xl text-ivory">Enquiry Received</h2>
-        <p className="mt-3 max-w-md text-sm text-muted">
+      <div className="flex flex-col items-center rounded-lg border border-gold/30 bg-navy/60 p-8 text-center sm:p-10">
+        <span className="inline-flex h-12 w-12 items-center justify-center rounded-full border border-gold/35 bg-gold/10 text-champagne">
+          <CheckCircle className="h-6 w-6" />
+        </span>
+        <h2 className="mt-5 font-display text-3xl font-normal text-ivory">Enquiry Received</h2>
+        <div aria-hidden="true" className="mt-4 h-px w-12 bg-gold/45" />
+        <p className="mt-4 max-w-md text-sm leading-relaxed text-muted">
           Your enquiry has been securely submitted to ZERO &amp; ONE. Our institutional desk reviews all enquiries and responds within our communication cycle.
         </p>
         <button
           type="button"
           onClick={() => setState('idle')}
-          className="mt-6 font-mono text-xs uppercase tracking-wider text-champagne hover:underline"
+          className="mt-6 rounded-sm font-mono text-xs uppercase tracking-[0.18em] text-champagne transition-colors hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
         >
           Submit Another Enquiry
         </button>
@@ -96,13 +99,14 @@ export function ContactForm() {
   }
 
   const inputClass =
-    'w-full rounded border border-gold/30 bg-midnight py-3 px-4 text-sm text-ivory placeholder:text-muted focus:border-champagne focus:outline-none focus:ring-1 focus:ring-champagne/40 disabled:opacity-50';
-  const labelClass = 'block mb-1.5 font-mono text-xs uppercase tracking-wider text-gold';
-  const errorClass = 'mt-1 text-xs text-red-400';
+    'w-full rounded-md border border-gold/25 bg-midnight/75 px-4 py-3 text-sm text-ivory placeholder:text-muted/70 transition-colors focus:border-champagne focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne/40 disabled:opacity-50';
+  const labelClass =
+    'mb-1.5 block font-mono text-[11px] uppercase tracking-[0.18em] text-gold';
+  const errorClass = 'mt-1.5 text-xs text-red-300';
 
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-6">
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
         <div>
           <label htmlFor="fullName" className={labelClass}>Full Name *</label>
           <input
@@ -139,7 +143,7 @@ export function ContactForm() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-6">
         <div>
           <label htmlFor="organization" className={labelClass}>Organization</label>
           <input
@@ -208,20 +212,20 @@ export function ContactForm() {
       </div>
 
       {state === 'error' && serverMsg && (
-        <div className="flex items-start gap-3 rounded border border-red-500/40 bg-red-900/20 p-4" role="alert">
-          <AlertCircle className="h-5 w-5 shrink-0 text-red-400 mt-0.5" />
+        <div className="flex items-start gap-3 rounded-md border border-red-500/40 bg-red-900/20 p-4" role="alert">
+          <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-red-400" />
           <p className="text-sm text-red-300">{serverMsg}</p>
         </div>
       )}
 
-      <div className="flex items-center justify-between gap-4">
-        <p className="text-xs text-muted">
+      <div className="flex flex-col gap-4 border-t border-gold/15 pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <p className="max-w-xs text-xs leading-relaxed text-muted">
           Submissions are stored securely and reviewed by our institutional desk only.
         </p>
         <button
           type="submit"
           disabled={state === 'submitting'}
-          className="inline-flex min-w-[180px] items-center justify-center gap-2 rounded-full bg-gold px-7 py-3 text-sm font-medium text-midnight transition-colors hover:bg-champagne disabled:opacity-60"
+          className="inline-flex min-w-[180px] items-center justify-center gap-2 rounded-full bg-gold px-7 py-3 text-sm font-medium text-midnight transition-colors hover:bg-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-midnight disabled:opacity-60"
         >
           {state === 'submitting' ? (
             <>

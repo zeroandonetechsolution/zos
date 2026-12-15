@@ -6,8 +6,7 @@ import {
   NewsroomExplorer,
   type NewsItemDTO,
 } from '@/components/newsroom/NewsroomExplorer';
-import { FadeReveal } from '@/components/motion/CinematicReveal';
-import { PageAtmosphere } from '@/components/atmosphere/PageAtmosphere';
+import { EditorialHero } from '@/components/content/Editorial';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
 import { ChronicleTimeline } from '@/components/brand/ChronicleTimeline';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -58,30 +57,35 @@ export default async function NewsroomPage() {
   return (
     <div className="bg-midnight text-ivory" data-page-identity="chronicle">
       <JsonLd data={[{ '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${COMPANY.siteUrl}/newsroom#webpage`, url: `${COMPANY.siteUrl}/newsroom`, name: 'Newsroom | ZERO & ONE', isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } }, breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Newsroom', path: '/newsroom' }])]} />
-      <section className="relative overflow-hidden border-b border-gold/25 bg-gradient-to-b from-navy/70 via-navy/35 to-midnight py-20">
-        <PageAtmosphere identity="chronicle" intensity="subtle" geometry={null} grid={false} />
-        <div
-          aria-hidden="true"
-          className="gold-grid-backdrop pointer-events-none absolute inset-0 opacity-30"
-        />
-        <ChronicleTimeline className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[110px] w-full opacity-70 sm:block" />
-        <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8">
-          <FadeReveal>
-            <div className="max-w-3xl">
-              <div className="kicker-line">The Chronicle</div>
-              <h1 className="mt-5 font-display text-4xl leading-tight text-ivory sm:text-6xl">
-                Corporate Announcements &amp; Official Dispatches.
-              </h1>
-              <p className="mt-5 text-lg leading-relaxed text-ivory/80">
-                Verified announcements, product milestones, engineering updates, and official press releases from ZERO &amp; ONE TECH SOLUTION PRIVATE LIMITED.
-              </p>
-            </div>
-          </FadeReveal>
 
-          <div className="mt-8 flex flex-wrap items-center gap-4 text-xs font-mono uppercase tracking-wider text-muted">
+      <EditorialHero
+        identity="chronicle"
+        kicker="The Chronicle"
+        title="Corporate Announcements & Official Dispatches."
+        deck="Verified announcements, product milestones, engineering updates, and official press releases from ZERO & ONE TECH SOLUTION PRIVATE LIMITED."
+        indexLabel="Official Newsroom"
+        atmosphere={{ intensity: 'subtle', geometry: null, grid: false }}
+        decor={
+          <>
+            <div
+              aria-hidden="true"
+              className="gold-grid-backdrop pointer-events-none absolute inset-0 opacity-25"
+            />
+            <ChronicleTimeline className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[110px] w-full opacity-70 sm:block" />
+          </>
+        }
+        meta={
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/50">
+            <span className="text-teal">Corporate Communications</span>
+            <span aria-hidden="true" className="hidden h-3 w-px bg-gold/30 sm:block" />
+            <span>ZERO &amp; ONE TECH SOLUTION PRIVATE LIMITED</span>
+          </div>
+        }
+        actions={
+          <>
             <Link
               href="/insights"
-              className="inline-flex items-center gap-2 rounded-full border border-gold/25 bg-midnight/60 px-4 py-2 text-ivory/85 transition-colors hover:border-champagne hover:text-champagne"
+              className="inline-flex items-center gap-2 rounded-full border border-gold/25 bg-midnight/60 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ivory/85 transition-colors hover:border-champagne hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
             >
               <BookOpen className="h-3.5 w-3.5 text-gold" />
               <span>Editorial Insights</span>
@@ -89,19 +93,19 @@ export default async function NewsroomPage() {
             </Link>
             <Link
               href="/research"
-              className="inline-flex items-center gap-2 rounded-full border border-gold/25 bg-midnight/60 px-4 py-2 text-ivory/85 transition-colors hover:border-champagne hover:text-champagne"
+              className="inline-flex items-center gap-2 rounded-full border border-gold/25 bg-midnight/60 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ivory/85 transition-colors hover:border-champagne hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
             >
               <FileText className="h-3.5 w-3.5 text-teal" />
               <span>Research Publications</span>
               <ArrowRight className="h-3 w-3" />
             </Link>
-          </div>
-        </div>
-      </section>
+          </>
+        }
+      />
 
       <SectionTransition tone="teal" />
 
-      <section className="mx-auto max-w-[1440px] px-4 py-14 sm:px-8">
+      <section className="mx-auto max-w-[1440px] px-4 py-14 sm:px-8 sm:py-16">
         <NewsroomExplorer items={items} />
       </section>
     </div>

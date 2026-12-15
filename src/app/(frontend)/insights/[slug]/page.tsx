@@ -1,12 +1,12 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowLeft, ArrowRight, Clock } from 'lucide-react';
+import { ArrowRight, Clock } from 'lucide-react';
 import { getPublishedArticleBySlug, getPublishedArticles } from '@/lib/site-content';
 import { MarkdownProse } from '@/components/content/MarkdownProse';
+import { EditorialHero } from '@/components/content/Editorial';
 import { FadeReveal, ReadingProgressBar } from '@/components/motion/CinematicReveal';
 import { ShareBar } from '@/components/newsroom/ShareBar';
-import { PageAtmosphere } from '@/components/atmosphere/PageAtmosphere';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { COMPANY, breadcrumbJsonLd, absoluteUrl } from '@/lib/seo';
@@ -94,39 +94,37 @@ export default async function InsightDetailPage({
       <ReadingProgressBar />
       <JsonLd data={jsonLd} />
 
-      <section className="relative overflow-hidden border-b border-gold/25 bg-gradient-to-b from-navy/60 to-midnight py-16 sm:py-20">
-        <PageAtmosphere identity="perspective" intensity="subtle" geometry={null} grid={false} />
-        <div className="relative mx-auto max-w-4xl px-4 sm:px-8">
-          <Link
-            href="/insights"
-            className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-gold transition-colors hover:text-champagne"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Back to Insights</span>
-          </Link>
-
-          <FadeReveal delay={0.05}>
-            <div className="mt-8 flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-wider text-gold">
-              {cat?.name && <span className="text-teal">{cat.name}</span>}
-              <span>{a.authorName || 'ZERO & ONE Editorial'}</span>
-              <span className="inline-flex items-center gap-1 text-muted">
-                <Clock className="h-3.5 w-3.5" />
-                {a.readingTimeMinutes || 5} min read
-              </span>
-            </div>
-            <h1 className="mt-4 font-display text-4xl leading-tight text-ivory sm:text-5xl">
-              {a.title}
-            </h1>
-            <p className="mt-5 text-lg leading-relaxed text-ivory/80">
-              {a.summary}
-            </p>
-          </FadeReveal>
-
-          <div className="mt-8 border-t border-gold/20 pt-6">
-            <ShareBar title={a.title} urlPath={`/insights/${slug}`} />
+      <EditorialHero
+        identity="perspective"
+        compact
+        backLink={{ href: '/insights', label: 'Back to Insights' }}
+        kicker={
+          <span className="text-teal">{cat?.name || 'Editorial Insight'}</span>
+        }
+        title={a.title}
+        deck={a.summary}
+        meta={
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.18em] text-gold">
+            <span>{a.authorName || 'ZERO & ONE Editorial'}</span>
+            <span aria-hidden="true" className="h-3 w-px bg-gold/30" />
+            <span className="inline-flex items-center gap-1.5 text-muted">
+              <Clock className="h-3.5 w-3.5" />
+              {a.readingTimeMinutes || 5} min read
+            </span>
           </div>
+        }
+        atmosphere={{ intensity: 'subtle', geometry: null, grid: false }}
+        decor={
+          <div
+            aria-hidden="true"
+            className="gold-grid-backdrop pointer-events-none absolute inset-0 opacity-20"
+          />
+        }
+      >
+        <div className="border-t border-gold/20 pt-6">
+          <ShareBar title={a.title} urlPath={`/insights/${slug}`} />
         </div>
-      </section>
+      </EditorialHero>
 
       {media?.url && (
         <div className="mx-auto max-w-4xl px-4 pt-10 sm:px-8">
@@ -142,24 +140,32 @@ export default async function InsightDetailPage({
 
       <SectionTransition tone="gold" />
 
-      <section className="mx-auto max-w-4xl px-4 py-14 sm:px-8">
+      <section className="mx-auto max-w-4xl px-4 py-14 sm:px-8 sm:py-16">
         <FadeReveal>
-          <div className="glass-panel rounded-xl p-6 sm:p-10">
-            <MarkdownProse content={a.bodyMarkdown} />
+          <div className="editorial-surface rounded-xl p-7 sm:p-10 lg:p-12">
+            <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-gold/15 pb-5">
+              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
+                ZERO &amp; ONE Editorial
+              </span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ivory/35">
+                Perspective
+              </span>
+            </div>
+            <MarkdownProse content={a.bodyMarkdown} className="editorial-lede" />
           </div>
         </FadeReveal>
       </section>
 
       {related.length > 0 && (
-        <section className="border-t border-gold/25 bg-navy/30 py-14">
+        <section className="border-t border-gold/25 bg-navy/30 py-14 sm:py-16">
           <div className="mx-auto max-w-4xl px-4 sm:px-8">
-            <div className="flex items-center justify-between">
-              <h2 className="font-mono text-xs uppercase tracking-[0.2em] text-gold">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <h2 className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
                 Continue Reading
               </h2>
               <Link
                 href="/insights"
-                className="font-mono text-xs uppercase tracking-wider text-champagne hover:underline"
+                className="editorial-link font-mono text-[10px] uppercase tracking-[0.18em] text-champagne"
               >
                 All Insights &rarr;
               </Link>
@@ -169,16 +175,16 @@ export default async function InsightDetailPage({
                 <Link
                   key={rel.slug}
                   href={`/insights/${rel.slug}`}
-                  className="group glass-panel rounded-lg p-6 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1"
+                  className="group glass-panel rounded-lg p-6 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne sm:p-7"
                 >
-                  <div className="font-mono text-[10px] uppercase tracking-wider text-gold">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold">
                     {rel.authorName || 'ZERO & ONE'} &middot;{' '}
                     {rel.readingTimeMinutes || 5} min
                   </div>
-                  <h3 className="mt-2 font-heading text-lg text-ivory group-hover:text-champagne">
+                  <h3 className="mt-3 font-display text-xl font-normal leading-snug text-ivory transition-colors group-hover:text-champagne">
                     {rel.title}
                   </h3>
-                  <div className="mt-4 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-wider text-champagne">
+                  <div className="mt-5 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-champagne">
                     <span>Read Essay</span>
                     <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
                   </div>

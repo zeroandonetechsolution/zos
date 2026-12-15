@@ -3,12 +3,14 @@ import Link from 'next/link';
 import { ArrowRight, MapPin, Briefcase } from 'lucide-react';
 import { getPublishedCareers } from '@/lib/site-content';
 import {
-  FadeReveal,
   StaggerGroup,
   StaggerItem,
 } from '@/components/motion/CinematicReveal';
 import { InteractiveCard } from '@/components/motion/InteractiveCard';
-import { PageAtmosphere } from '@/components/atmosphere/PageAtmosphere';
+import {
+  EditorialHero,
+  EditorialSectionHeader,
+} from '@/components/content/Editorial';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
 import { IlluminatedPath } from '@/components/brand/IlluminatedPath';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -27,34 +29,36 @@ export const metadata: Metadata = {
 
 export default async function CareersPage() {
   const careers = await getPublishedCareers(50);
+  const total = String(careers.length).padStart(2, '0');
 
   return (
     <div className="bg-midnight text-ivory" data-page-identity="possibilities">
       <JsonLd data={[{ '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${COMPANY.siteUrl}/careers#webpage`, url: `${COMPANY.siteUrl}/careers`, name: 'Careers at ZERO & ONE', isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } }, breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Careers', path: '/careers' }])]} />
-      <section className="relative overflow-hidden border-b border-gold/25 bg-gradient-to-b from-navy/60 to-midnight py-20 sm:py-24">
-        <PageAtmosphere identity="possibilities" intensity="subtle" geometry={null} />
-        <IlluminatedPath className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[150px] w-full opacity-70 lg:block" />
-        <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8">
-          <FadeReveal>
-            <div className="max-w-3xl">
-              <div className="kicker-line">The Possibilities</div>
-              <h1 className="mt-5 font-display text-4xl sm:text-6xl text-ivory">
-                Build With Us. Engineer What Matters.
-              </h1>
-              <p className="mt-5 text-lg leading-relaxed text-ivory/80">
-                ZERO &amp; ONE TECH SOLUTION PRIVATE LIMITED welcomes engineers, researchers, and
-                architects who prefer first-principles thinking over comfortable convention.
-              </p>
-            </div>
-          </FadeReveal>
-        </div>
-      </section>
+
+      <EditorialHero
+        identity="possibilities"
+        kicker="The Possibilities"
+        title="Build With Us. Engineer What Matters."
+        deck="ZERO & ONE TECH SOLUTION PRIVATE LIMITED welcomes engineers, researchers, and architects who prefer first-principles thinking over comfortable convention."
+        indexLabel={careers.length > 0 ? `${total} Open Roles` : 'Open Positions'}
+        atmosphere={{ intensity: 'subtle', geometry: null }}
+        decor={
+          <IlluminatedPath className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[150px] w-full opacity-70 lg:block" />
+        }
+        meta={
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/50">
+            <span className="text-gold">Research &amp; Engineering</span>
+            <span aria-hidden="true" className="hidden h-3 w-px bg-gold/30 sm:block" />
+            <span>ZERO &amp; ONE TECH SOLUTION PRIVATE LIMITED</span>
+          </div>
+        }
+      />
 
       <SectionTransition tone="gold" />
 
-      <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8">
+      <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8 sm:py-20">
         {careers.length === 0 ? (
-          <div className="glass-panel rounded-lg p-10 text-center text-muted">
+          <div className="editorial-surface rounded-lg p-10 text-center text-muted">
             <p>No open positions are currently listed. Check back or send a speculative enquiry.</p>
             <Link
               href="/contact"
@@ -65,50 +69,92 @@ export default async function CareersPage() {
             </Link>
           </div>
         ) : (
-          <StaggerGroup staggerDelay={0.07} className="space-y-5">
-            {careers.map((item) => {
-              const c = (item as unknown) as {
-                slug: string;
-                title: string;
-                department: string;
-                location: string;
-                employmentType: string;
-                summary: string;
-              };
-              return (
-                <StaggerItem key={c.slug}>
-                  <InteractiveCard intensity={5}>
-                  <Link
-                    href={`/careers/${c.slug}`}
-                    className="group glass-panel flex flex-col justify-between gap-6 rounded-lg p-8 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 md:flex-row md:items-center"
-                  >
-                  <div className="max-w-3xl">
-                    <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-wider text-gold">
-                      <span className="inline-flex items-center gap-1.5">
-                        <Briefcase className="h-3.5 w-3.5" />
-                        {c.department}
-                      </span>
-                      <span className="inline-flex items-center gap-1.5 text-muted">
-                        <MapPin className="h-3.5 w-3.5" />
-                        {c.location}
-                      </span>
-                      <span className="rounded-full border border-teal/40 px-2.5 py-0.5 text-teal">
-                        {c.employmentType.replace(/_/g, ' ')}
-                      </span>
-                    </div>
-                    <h2 className="mt-3 font-heading text-2xl text-ivory group-hover:text-champagne">
-                      {c.title}
-                    </h2>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{c.summary}</p>
-                  </div>
-                  <ArrowRight className="h-5 w-5 shrink-0 text-champagne transition-transform group-hover:translate-x-1" />
-                  </Link>
-                  </InteractiveCard>
-                </StaggerItem>
-              );
-            })}
-          </StaggerGroup>
+          <>
+            <EditorialSectionHeader
+              index="01"
+              kicker="Open Positions"
+              title="Current Opportunities."
+              description="Open roles across engineering, applied research, and product architecture."
+            />
+
+            <StaggerGroup staggerDelay={0.07} className="mt-10 space-y-5">
+              {careers.map((item, index) => {
+                const c = (item as unknown) as {
+                  slug: string;
+                  title: string;
+                  department: string;
+                  location: string;
+                  employmentType: string;
+                  summary: string;
+                };
+                return (
+                  <StaggerItem key={c.slug}>
+                    <InteractiveCard intensity={5}>
+                      <Link
+                        href={`/careers/${c.slug}`}
+                        className="group glass-card block rounded-lg p-7 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne sm:p-9"
+                      >
+                        <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+                          <div className="lg:col-span-9">
+                            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.18em] text-gold">
+                              <span className="text-ivory/35">
+                                {String(index + 1).padStart(2, '0')} / {total}
+                              </span>
+                              <span className="inline-flex items-center gap-1.5">
+                                <Briefcase className="h-3.5 w-3.5" />
+                                {c.department}
+                              </span>
+                              <span className="inline-flex items-center gap-1.5 text-muted">
+                                <MapPin className="h-3.5 w-3.5" />
+                                {c.location}
+                              </span>
+                              <span className="rounded-full border border-teal/40 px-2.5 py-0.5 text-teal">
+                                {c.employmentType.replace(/_/g, ' ')}
+                              </span>
+                            </div>
+                            <h2 className="mt-4 font-display text-3xl font-normal leading-tight tracking-[-0.02em] text-ivory transition-colors group-hover:text-champagne sm:text-4xl">
+                              {c.title}
+                            </h2>
+                            <p className="mt-3 max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
+                              {c.summary}
+                            </p>
+                          </div>
+                          <div className="flex items-center justify-between border-t border-gold/15 pt-4 lg:col-span-3 lg:justify-end lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+                            <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-champagne">
+                              View Role
+                            </span>
+                            <ArrowRight className="h-5 w-5 shrink-0 text-champagne transition-transform group-hover:translate-x-1" />
+                          </div>
+                        </div>
+                      </Link>
+                    </InteractiveCard>
+                  </StaggerItem>
+                );
+              })}
+            </StaggerGroup>
+          </>
         )}
+
+        <div className="mt-14 flex flex-col gap-4 border-t border-gold/20 pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <p className="max-w-2xl text-xs leading-relaxed text-muted">
+            For speculative applications and general careers enquiries, contact the ZERO &amp;
+            ONE institutional desk.
+          </p>
+          <div className="flex flex-wrap gap-6 font-mono text-[10px] uppercase tracking-[0.18em]">
+            <Link
+              href="/about/leadership"
+              className="rounded-sm text-gold/85 transition-colors hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+            >
+              Leadership
+            </Link>
+            <Link
+              href="/contact"
+              className="rounded-sm text-gold/85 transition-colors hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+            >
+              Contact
+            </Link>
+          </div>
+        </div>
       </section>
     </div>
   );

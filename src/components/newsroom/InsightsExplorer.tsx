@@ -86,27 +86,39 @@ export function InsightsExplorer({ items }: { items: ArticleItemDTO[] }) {
         >
           <Link
             href={`/insights/${featuredItem.slug}`}
-            className="grid grid-cols-1 lg:grid-cols-12"
+            className="grid grid-cols-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne lg:grid-cols-12"
           >
-            <div className="relative min-h-[260px] overflow-hidden border-b border-gold/20 bg-midnight lg:col-span-5 lg:border-b-0 lg:border-r">
+            <div className="relative min-h-[300px] overflow-hidden border-b border-gold/20 bg-midnight lg:col-span-5 lg:min-h-[440px] lg:border-b-0 lg:border-r">
               <img
                 src={featuredItem.imageUrl || '/images/who-we-are-rotunda.jpg'}
                 alt={featuredItem.imageAlt || featuredItem.title}
-                className="h-full w-full object-cover opacity-80 transition-transform duration-700 group-hover:scale-105"
+                className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/30 to-transparent"
+                className="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/25 to-transparent"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/5"
               />
               <div className="absolute left-5 top-5 inline-flex items-center gap-1.5 rounded-full border border-gold/50 bg-midnight/85 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-champagne backdrop-blur-sm">
                 <Sparkles className="h-3 w-3" />
                 Featured Essay
               </div>
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between px-5 pb-5 sm:px-6">
+                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-ivory/70">
+                  ZERO &amp; ONE Editorial
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold/80">
+                  01
+                </span>
+              </div>
             </div>
 
-            <div className="flex flex-col justify-between p-8 sm:p-10 lg:col-span-7">
+            <div className="flex flex-col justify-between p-7 sm:p-9 lg:col-span-7 lg:p-12">
               <div>
-                <div className="flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-wider text-gold">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.18em] text-gold">
                   {featuredItem.categoryName && (
                     <span className="text-teal">{featuredItem.categoryName}</span>
                   )}
@@ -117,17 +129,19 @@ export function InsightsExplorer({ items }: { items: ArticleItemDTO[] }) {
                   </span>
                 </div>
 
-                <h2 className="mt-4 font-display text-3xl leading-tight text-ivory transition-colors group-hover:text-champagne sm:text-4xl">
+                <h2 className="mt-6 font-display text-4xl font-normal leading-[1.06] tracking-[-0.025em] text-ivory transition-colors group-hover:text-champagne sm:text-5xl">
                   {featuredItem.title}
                 </h2>
 
-                <p className="mt-4 text-base leading-relaxed text-ivory/80">
+                <div aria-hidden="true" className="mt-6 h-px w-16 bg-gold/45" />
+
+                <p className="mt-6 max-w-2xl text-base leading-relaxed text-ivory/80">
                   {featuredItem.summary}
                 </p>
               </div>
 
-              <div className="mt-8 flex items-center justify-between border-t border-gold/20 pt-5">
-                <span className="font-mono text-xs uppercase tracking-wider text-champagne">
+              <div className="mt-9 flex items-center justify-between border-t border-gold/20 pt-5">
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-champagne">
                   Read Full Essay
                 </span>
                 <ArrowRight className="h-4 w-4 text-champagne transition-transform group-hover:translate-x-1" />
@@ -152,7 +166,7 @@ export function InsightsExplorer({ items }: { items: ArticleItemDTO[] }) {
               setActiveCategory('all');
               setVisibleCount(PAGE_SIZE);
             }}
-            className={`relative isolate overflow-hidden rounded-full border px-4 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors ${
+            className={`relative isolate overflow-hidden rounded-full border px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-midnight ${
               activeCategory === 'all'
                 ? 'border-gold text-midnight font-medium'
                 : 'border-gold/25 text-ivory/80 hover:border-gold/60 hover:text-champagne'
@@ -180,7 +194,7 @@ export function InsightsExplorer({ items }: { items: ArticleItemDTO[] }) {
                   setActiveCategory(cat.slug);
                   setVisibleCount(PAGE_SIZE);
                 }}
-                className={`relative isolate overflow-hidden rounded-full border px-4 py-1.5 font-mono text-xs uppercase tracking-wider transition-colors ${
+                className={`relative isolate overflow-hidden rounded-full border px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.14em] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-midnight ${
                   active
                     ? 'border-gold text-midnight font-medium'
                     : 'border-gold/25 text-ivory/80 hover:border-gold/60 hover:text-champagne'
@@ -213,7 +227,7 @@ export function InsightsExplorer({ items }: { items: ArticleItemDTO[] }) {
               setVisibleCount(PAGE_SIZE);
             }}
             placeholder="Search essays and perspectives..."
-            className="w-full rounded-full border border-gold/30 bg-navy/60 py-2 pl-10 pr-9 text-sm text-ivory placeholder:text-muted focus:border-champagne focus:outline-none"
+            className="w-full rounded-full border border-gold/30 bg-navy/60 py-2 pl-10 pr-9 text-sm text-ivory placeholder:text-muted focus:border-champagne focus:outline-none focus-visible:ring-2 focus-visible:ring-champagne/40"
           />
           {searchQuery && (
             <button
@@ -260,11 +274,11 @@ export function InsightsExplorer({ items }: { items: ArticleItemDTO[] }) {
                   delay: prefersReduced ? 0 : Math.min(index * 0.05, 0.25),
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group glass-panel flex flex-col justify-between overflow-hidden rounded-lg transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1"
+                className="group glass-card flex flex-col justify-between overflow-hidden rounded-lg transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1"
               >
                 <Link
                   href={`/insights/${a.slug}`}
-                  className="flex h-full flex-col justify-between"
+                  className="flex h-full flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
                 >
                   <div>
                     {a.imageUrl && (
@@ -276,8 +290,8 @@ export function InsightsExplorer({ items }: { items: ArticleItemDTO[] }) {
                         />
                       </div>
                     )}
-                    <div className="p-8">
-                      <div className="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-wider">
+                    <div className="p-7 sm:p-8">
+                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gold/10 pb-3 font-mono text-[10px] uppercase tracking-[0.16em]">
                         <span className="inline-flex items-center gap-1.5 text-gold">
                           <BookOpen className="h-3.5 w-3.5" />
                           {a.categoryName || a.authorName || 'ZERO & ONE'}
@@ -287,7 +301,7 @@ export function InsightsExplorer({ items }: { items: ArticleItemDTO[] }) {
                         </span>
                       </div>
 
-                      <h3 className="mt-4 font-heading text-xl leading-snug text-ivory transition-colors group-hover:text-champagne">
+                      <h3 className="mt-4 font-display text-[1.65rem] font-normal leading-[1.14] tracking-[-0.02em] text-ivory transition-colors group-hover:text-champagne">
                         {a.title}
                       </h3>
 
@@ -297,8 +311,8 @@ export function InsightsExplorer({ items }: { items: ArticleItemDTO[] }) {
                     </div>
                   </div>
 
-                  <div className="flex items-center justify-between border-t border-gold/15 px-8 py-4">
-                    <span className="font-mono text-xs uppercase tracking-wider text-champagne">
+                  <div className="flex items-center justify-between border-t border-gold/15 px-7 py-4 sm:px-8">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-champagne">
                       Read Essay
                     </span>
                     <ArrowRight className="h-4 w-4 text-champagne transition-transform group-hover:translate-x-1" />
@@ -316,7 +330,7 @@ export function InsightsExplorer({ items }: { items: ArticleItemDTO[] }) {
           <button
             type="button"
             onClick={() => setVisibleCount((c) => c + PAGE_SIZE)}
-            className="inline-flex items-center gap-2 rounded-full border border-gold/45 bg-navy/60 px-7 py-3 font-mono text-xs uppercase tracking-wider text-champagne transition-colors hover:border-champagne hover:bg-gold/15"
+            className="inline-flex items-center gap-2 rounded-full border border-gold/45 bg-navy/60 px-7 py-3 font-mono text-[11px] uppercase tracking-[0.16em] text-champagne transition-colors hover:border-champagne hover:bg-gold/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
           >
             Load More Essays ({totalRemaining} remaining)
           </button>

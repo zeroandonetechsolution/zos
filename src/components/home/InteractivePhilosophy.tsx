@@ -81,7 +81,7 @@ export function InteractivePhilosophy() {
                 role="tab"
                 aria-selected={active}
                 onClick={() => setSelected(idx)}
-                className={`group relative grid w-full grid-cols-1 gap-2 px-4 py-5 text-left transition-all duration-300 sm:grid-cols-12 sm:items-center ${
+                className={`group relative grid w-full grid-cols-1 gap-2 px-4 py-5 text-left transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-champagne sm:grid-cols-12 sm:items-center ${
                   active ? 'bg-navy/70' : 'hover:bg-navy/40'
                 }`}
               >
@@ -93,20 +93,20 @@ export function InteractivePhilosophy() {
                   />
                 )}
                 <div
-                  className={`font-mono text-xs transition-colors duration-300 sm:col-span-3 ${
+                  className={`font-mono text-[10px] uppercase tracking-[0.2em] transition-colors duration-300 sm:col-span-3 ${
                     active ? 'text-champagne' : 'text-gold/80'
                   }`}
                 >
                   {pillar.code} / PRINCIPLE
                 </div>
                 <div
-                  className={`font-heading text-xl transition-colors duration-300 sm:col-span-4 ${
+                  className={`font-display text-xl leading-tight tracking-[-0.015em] transition-colors duration-300 sm:col-span-4 sm:text-2xl ${
                     active ? 'text-champagne' : 'text-ivory group-hover:text-champagne'
                   }`}
                 >
                   {pillar.title}
                 </div>
-                <p className="text-sm text-muted sm:col-span-5">
+                <p className="text-sm leading-relaxed text-muted sm:col-span-5">
                   {pillar.description}
                 </p>
               </button>
@@ -116,7 +116,7 @@ export function InteractivePhilosophy() {
       </div>
 
       <div className="lg:col-span-5">
-        <div className="glass-panel flex h-full flex-col justify-between rounded-xl p-8">
+        <div className="editorial-surface flex h-full flex-col justify-between rounded-lg p-7 sm:p-9">
           <AnimatePresence mode="wait">
             <motion.div
               key={current.code}
@@ -125,13 +125,19 @@ export function InteractivePhilosophy() {
               exit={prefersReduced ? undefined : { opacity: 0, y: -10, filter: 'blur(2px)' }}
               transition={{ duration: prefersReduced ? 0 : 0.35, ease: [0.22, 1, 0.36, 1] }}
             >
-              <div className="font-mono text-xs uppercase tracking-[0.22em] text-teal">
-                {current.code} / Starting From Zero
+              <div className="flex items-center justify-between gap-3">
+                <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-teal">
+                  {current.code} / Starting From Zero
+                </div>
+                <span className="font-mono text-[10px] tracking-[0.2em] text-ivory/35">
+                  {current.code}
+                </span>
               </div>
-              <h3 className="mt-3 font-display text-3xl text-ivory">
+              <h3 className="mt-4 font-display text-3xl leading-tight tracking-[-0.02em] text-ivory sm:text-4xl">
                 {current.title}
               </h3>
-              <p className="mt-4 text-base leading-relaxed text-ivory/85">
+              <div aria-hidden="true" className="editorial-rule my-5" />
+              <p className="text-base leading-relaxed text-ivory/85">
                 {current.detail}
               </p>
             </motion.div>
@@ -140,7 +146,7 @@ export function InteractivePhilosophy() {
           <div className="mt-8 border-t border-gold/20 pt-5">
             <Link
               href={current.href}
-              className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-champagne transition-colors hover:text-ivory"
+              className="editorial-link group inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-champagne transition-colors hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
             >
               <span>{current.cta}</span>
               <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />

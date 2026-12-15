@@ -74,7 +74,7 @@ export function WatchStoryButton() {
                 03 / Discover
               </div>
               <p className="mt-2 text-sm text-muted">
-                Deliver resilient products—beginning with Miracle Lamp—built for enduring impact.
+                Deliver resilient products—beginning with MIRACLE LAMP (In Development)—built for enduring impact.
               </p>
             </div>
           </div>

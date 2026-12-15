@@ -3,9 +3,13 @@ import { Mail, Globe2, Linkedin, Youtube } from 'lucide-react';
 import { getSiteSettings } from '@/lib/site-content';
 import { ContactForm } from '@/components/contact/ContactForm';
 import { FadeReveal } from '@/components/motion/CinematicReveal';
-import { PageAtmosphere } from '@/components/atmosphere/PageAtmosphere';
 import { SignalWave } from '@/components/brand/SignalWave';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
+import {
+  EditorialHero,
+  EditorialMediaPlate,
+  EditorialSectionHeader,
+} from '@/components/content/Editorial';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { COMPANY, breadcrumbJsonLd } from '@/lib/seo';
 
@@ -33,97 +37,114 @@ export default async function ContactPage() {
     { '@context': 'https://schema.org', '@type': 'ContactPage', '@id': `${COMPANY.siteUrl}/contact#webpage`, url: `${COMPANY.siteUrl}/contact`, name: 'Contact ZERO & ONE', description: 'Contact ZERO & ONE Tech Solution Private Limited.', isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } },
     breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }]),
   ];
+
+  const emailChannels = [
+    { label: 'General Contact', email: settings.contactEmail },
+    { label: 'Media & Press', email: settings.pressEmail },
+    { label: 'Careers', email: settings.careersEmail },
+  ].filter((channel): channel is { label: string; email: string } =>
+    Boolean(channel.email),
+  );
+  const sidebarIndex = emailChannels.length + (settings.headquartersLabel ? 1 : 0);
+
   return (
     <div className="bg-midnight text-ivory" data-page-identity="connection">
       <JsonLd data={jsonLd} />
-      <section className="relative overflow-hidden border-b border-gold/25 py-20">
-        <PageAtmosphere identity="connection" intensity="subtle" geometry={null} />
-        <div className="absolute inset-0">
-          <img src="/images/global-horizon.jpg" alt="" className="h-full w-full object-cover opacity-30" />
-          <div className="absolute inset-0 bg-gradient-to-b from-midnight/80 via-midnight/90 to-midnight" />
-        </div>
-        <SignalWave className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[200px] w-full opacity-60 lg:block" />
-        <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8">
-          <FadeReveal className="max-w-3xl">
-            <div className="kicker-line">The Connection</div>
-            <h1 className="mt-5 font-display text-4xl sm:text-6xl text-ivory" aria-label="Contact ZERO &amp; ONE">
-              Contact — Connect with ZERO &amp; ONE.
-            </h1>
-            <p className="mt-5 text-lg leading-relaxed text-ivory/80">
-              For corporate enquiries, product information, research collaboration, strategic partnerships, and media contacts.
-            </p>
-          </FadeReveal>
-        </div>
-      </section>
+
+      <EditorialHero
+        identity="connection"
+        kicker="The Connection"
+        title="Contact — Connect with ZERO & ONE."
+        deck="For corporate enquiries, product information, research collaboration, strategic partnerships, and media contacts."
+        indexLabel="Institutional Desk"
+        atmosphere={{ intensity: 'subtle', geometry: null }}
+        decor={
+          <SignalWave className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[200px] w-full opacity-50 lg:block" />
+        }
+        meta={
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/50">
+            <span className="text-teal">Institutional Communications</span>
+            <span aria-hidden="true" className="hidden h-3 w-px bg-gold/30 sm:block" />
+            <span>ZERO &amp; ONE TECH SOLUTION PRIVATE LIMITED</span>
+          </div>
+        }
+        media={
+          <EditorialMediaPlate
+            src="/images/global-horizon.jpg"
+            alt=""
+            priority
+            label="Global Horizon"
+            index="ZERO & ONE"
+            caption="A direct channel to the ZERO & ONE institutional desk."
+            aspectClassName="aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/5]"
+            className="min-h-[300px] lg:min-h-[480px]"
+          />
+        }
+      />
 
       <SectionTransition tone="teal" />
 
-      <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          {/* Contact Form */}
-          <div className="lg:col-span-8">
-            <div className="mb-8">
-              <h2 className="font-heading text-2xl text-champagne">Submit an Enquiry</h2>
-              <p className="mt-2 text-sm text-muted">
-                All submissions are secured and reviewed by our institutional team. We acknowledge every serious enquiry.
-              </p>
+      <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8 sm:py-20">
+        <EditorialSectionHeader
+          index="01"
+          kicker="Enquiries"
+          title="Submit an Enquiry."
+          description="All submissions are secured and reviewed by our institutional team. We acknowledge every serious enquiry."
+        />
+
+        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
+          <FadeReveal className="lg:col-span-8">
+            <div className="editorial-surface rounded-lg p-6 sm:p-8 lg:p-10">
+              <div className="mb-7 flex flex-wrap items-center justify-between gap-3 border-b border-gold/15 pb-5">
+                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
+                  Enquiry Form
+                </span>
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ivory/35">
+                  Institutional Desk
+                </span>
+              </div>
+              <ContactForm />
             </div>
-            <ContactForm />
-          </div>
+          </FadeReveal>
 
-          {/* Contact Details Sidebar */}
-          <aside className="space-y-6 lg:col-span-4">
-            {settings.contactEmail && (
-              <FadeReveal>
-                <div className="glass-panel rounded-lg p-6">
-                  <div className="font-mono text-xs uppercase tracking-[0.2em] text-gold">General Contact</div>
+          <aside className="space-y-5 lg:col-span-4">
+            {emailChannels.map((channel, index) => (
+              <FadeReveal key={channel.label} delay={index * 0.05}>
+                <div className="editorial-surface rounded-lg p-6 sm:p-7">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
+                      {channel.label}
+                    </div>
+                    <span className="font-mono text-[10px] text-ivory/30">
+                      {String(index + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+                  <div aria-hidden="true" className="editorial-rule my-4" />
                   <a
-                    href={`mailto:${settings.contactEmail}`}
-                    className="mt-3 inline-flex items-center gap-2 text-sm text-champagne transition-colors hover:text-ivory hover:underline"
+                    href={`mailto:${channel.email}`}
+                    className="inline-flex items-center gap-2 break-all text-sm text-champagne transition-colors hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
                   >
-                    <Mail className="h-4 w-4" />
-                    {settings.contactEmail}
+                    <Mail className="h-4 w-4 shrink-0 text-gold" />
+                    {channel.email}
                   </a>
                 </div>
               </FadeReveal>
-            )}
-
-            {settings.pressEmail && (
-              <FadeReveal delay={0.05}>
-                <div className="glass-panel rounded-lg p-6">
-                  <div className="font-mono text-xs uppercase tracking-[0.2em] text-gold">Media &amp; Press</div>
-                  <a
-                    href={`mailto:${settings.pressEmail}`}
-                    className="mt-3 inline-flex items-center gap-2 text-sm text-champagne transition-colors hover:text-ivory hover:underline"
-                  >
-                    <Mail className="h-4 w-4" />
-                    {settings.pressEmail}
-                  </a>
-                </div>
-              </FadeReveal>
-            )}
-
-            {settings.careersEmail && (
-              <FadeReveal delay={0.1}>
-                <div className="glass-panel rounded-lg p-6">
-                  <div className="font-mono text-xs uppercase tracking-[0.2em] text-gold">Careers</div>
-                  <a
-                    href={`mailto:${settings.careersEmail}`}
-                    className="mt-3 inline-flex items-center gap-2 text-sm text-champagne transition-colors hover:text-ivory hover:underline"
-                  >
-                    <Mail className="h-4 w-4" />
-                    {settings.careersEmail}
-                  </a>
-                </div>
-              </FadeReveal>
-            )}
+            ))}
 
             {settings.headquartersLabel && (
-              <FadeReveal delay={0.15}>
-                <div className="glass-panel rounded-lg p-6">
-                  <div className="font-mono text-xs uppercase tracking-[0.2em] text-gold">Operations</div>
-                  <div className="mt-3 inline-flex items-center gap-2 text-sm text-ivory/80">
-                    <Globe2 className="h-4 w-4 text-teal" />
+              <FadeReveal delay={emailChannels.length * 0.05}>
+                <div className="editorial-surface rounded-lg p-6 sm:p-7">
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
+                      Operations
+                    </div>
+                    <span className="font-mono text-[10px] text-ivory/30">
+                      {String(emailChannels.length + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+                  <div aria-hidden="true" className="editorial-rule my-4" />
+                  <div className="inline-flex items-center gap-2 text-sm text-ivory/85">
+                    <Globe2 className="h-4 w-4 shrink-0 text-teal" />
                     {settings.headquartersLabel}
                   </div>
                 </div>
@@ -131,10 +152,13 @@ export default async function ContactPage() {
             )}
 
             {settings.socialLinks && settings.socialLinks.length > 0 && (
-              <FadeReveal delay={0.2}>
-                <div className="glass-panel rounded-lg p-6">
-                  <div className="font-mono text-xs uppercase tracking-[0.2em] text-gold">Follow ZERO &amp; ONE</div>
-                  <div className="mt-4 flex flex-wrap gap-3">
+              <FadeReveal delay={sidebarIndex * 0.05}>
+                <div className="editorial-surface rounded-lg p-6 sm:p-7">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
+                    Follow ZERO &amp; ONE
+                  </div>
+                  <div aria-hidden="true" className="editorial-rule my-4" />
+                  <div className="flex flex-wrap gap-3">
                     {settings.socialLinks.map((s) => (
                       <a
                         key={s.platform}
@@ -142,13 +166,13 @@ export default async function ContactPage() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label={s.label || s.platform}
-                        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold/30 text-muted transition-all duration-300 hover:-translate-y-0.5 hover:border-champagne hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+                        className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-gold/30 text-muted transition-all duration-300 hover:-translate-y-0.5 hover:border-champagne hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-midnight"
                       >
                         {s.platform === 'linkedin' && <Linkedin className="h-4 w-4" />}
                         {s.platform === 'youtube' && <Youtube className="h-4 w-4" />}
                         {s.platform === 'x' && (
                           <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.746l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.911-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+                            <path d="M18.244 2.25h3.055l-6.67 7.62 7.845 10.37H16.12l-4.69-6.14-5.36 6.14H3.02l7.13-8.15L2.607 2.25h6.415l4.24 5.61 4.982-5.61zm-1.07 16.09h1.69L8.91 4.01H7.09l10.084 14.33z" />
                           </svg>
                         )}
                       </a>

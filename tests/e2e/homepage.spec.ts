@@ -27,7 +27,7 @@ test.describe('ZERO & ONE Corporate Homepage', () => {
     await page.goto('/');
 
     await expect(page.getByRole('heading', { name: /A Convergence of Technology/i })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /A Multi-Product Technology Company/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /A Product-Based Technology Company/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /Question\. Explore\. Discover\./i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /Technology Designed to Make a Difference/i })).toBeVisible();
 

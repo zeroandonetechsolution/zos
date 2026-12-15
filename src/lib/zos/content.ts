@@ -114,13 +114,25 @@ export async function getPublishedPagesForSitemap() {
 
 function mapProduct(row: AnyRow | null) {
   if (!row) return null;
+  const relatedTechnologyId = row.related_technology_id;
+  const relatedTechRow =
+    relatedTechnologyId == null
+      ? null
+      : technologies.find((t) => t.id === relatedTechnologyId && published(t)) || null;
+  const relatedTechnology = relatedTechRow
+    ? {
+        id: relatedTechRow.id,
+        slug: asStr(relatedTechRow.slug) ?? '',
+        name: asStr(relatedTechRow.name) ?? '',
+      }
+    : null;
   return {
     ...row,
     name: asStr(row.name) ?? '', slug: asStr(row.slug) ?? '', tagline: asStr(row.tagline), category: asStr(row.category) ?? '',
     introduction: asStr(row.introduction) ?? '', developmentStatus: asStr(row.development_status) ?? 'in_development',
     heroImage: row.hero_image_id ?? null, workflowStatus: asStr(row.workflow_status), publishedAt: row.published_at ?? undefined,
     problemStatement: asStr(row.problem_statement), vision: asStr(row.vision), architectureSummary: asStr(row.architecture_summary),
-    documentationSummary: asStr(row.documentation_summary), releaseInfo: asStr(row.release_info), relatedTechnology: row.related_technology_id ?? null,
+    documentationSummary: asStr(row.documentation_summary), releaseInfo: asStr(row.release_info), relatedTechnology,
     features: row.features || [], architectureLayers: row.architectureLayers || [], demonstrations: row.demonstrations || [],
     seo: { title: asStr(row.seo_title), description: asStr(row.seo_description), canonicalUrl: asStr(row.seo_canonical_url), noIndex: asBool(row.seo_no_index) },
   };
@@ -150,11 +162,46 @@ function mapResearch(row: AnyRow | null) {
 }
 function mapTech(row: AnyRow | null) {
   if (!row) return null;
-  return { ...row, name: asStr(row.name) ?? '', slug: asStr(row.slug) ?? '', summary: asStr(row.summary), description: asStr(row.description), heroHeadline: asStr(row.hero_headline), heroImage: row.hero_image_id ?? null, workflowStatus: asStr(row.workflow_status), publishedAt: row.published_at ?? undefined, capabilities: row.capabilities || [], bodyMarkdown: asStr(row.body_markdown), seo: { title: asStr(row.seo_title), description: asStr(row.seo_description), canonicalUrl: asStr(row.seo_canonical_url), noIndex: asBool(row.seo_no_index) } };
+  return {
+    ...row,
+    name: asStr(row.name) ?? '',
+    slug: asStr(row.slug) ?? '',
+    shortTagline: asStr(row.short_tagline) ?? asStr(row.shortTagline),
+    iconKey: asStr(row.icon_key) ?? asStr(row.iconKey),
+    summary: asStr(row.summary),
+    description: asStr(row.description),
+    overviewMarkdown: asStr(row.overview_markdown) ?? asStr(row.overviewMarkdown),
+    researchFocus: asStr(row.research_focus) ?? asStr(row.researchFocus),
+    heroHeadline: asStr(row.hero_headline),
+    heroImage: row.hero_image_id ?? null,
+    workflowStatus: asStr(row.workflow_status),
+    publishedAt: row.published_at ?? undefined,
+    capabilities: row.capabilities || [],
+    bodyMarkdown: asStr(row.body_markdown),
+    seo: { title: asStr(row.seo_title), description: asStr(row.seo_description), canonicalUrl: asStr(row.seo_canonical_url), noIndex: asBool(row.seo_no_index) },
+  };
 }
 function mapCareer(row: AnyRow | null) {
   if (!row) return null;
-  return { ...row, title: asStr(row.title) ?? '', slug: asStr(row.slug) ?? '', summary: asStr(row.summary), department: asStr(row.department), location: asStr(row.location), employmentType: asStr(row.employment_type), workModel: asStr(row.work_model), isOpen: Boolean(row.is_open), workflowStatus: asStr(row.workflow_status), publishedAt: row.published_at ?? undefined, bodyMarkdown: asStr(row.body_markdown), seo: { title: asStr(row.seo_title), description: asStr(row.seo_description), canonicalUrl: asStr(row.seo_canonical_url), noIndex: asBool(row.seo_no_index) } };
+  return {
+    ...row,
+    title: asStr(row.title) ?? '',
+    slug: asStr(row.slug) ?? '',
+    summary: asStr(row.summary),
+    department: asStr(row.department),
+    location: asStr(row.location),
+    employmentType: asStr(row.employment_type),
+    workModel: asStr(row.work_model),
+    isOpen: Boolean(row.is_open),
+    responsibilitiesMarkdown:
+      asStr(row.responsibilities_markdown) ?? asStr(row.responsibilitiesMarkdown),
+    requirementsMarkdown:
+      asStr(row.requirements_markdown) ?? asStr(row.requirementsMarkdown),
+    workflowStatus: asStr(row.workflow_status),
+    publishedAt: row.published_at ?? undefined,
+    bodyMarkdown: asStr(row.body_markdown),
+    seo: { title: asStr(row.seo_title), description: asStr(row.seo_description), canonicalUrl: asStr(row.seo_canonical_url), noIndex: asBool(row.seo_no_index) },
+  };
 }
 
 const pub = (rows: AnyRow[]) => rows.filter(published);
