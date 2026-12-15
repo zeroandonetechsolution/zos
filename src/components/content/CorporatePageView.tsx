@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { MarkdownProse } from './MarkdownProse';
+import { AboutSectionNav } from './AboutSectionNav';
 import { BrandLogo } from '@/components/brand/BrandLogo';
 import { FadeReveal } from '@/components/motion/CinematicReveal';
 import { PageAtmosphere } from '@/components/atmosphere/PageAtmosphere';
@@ -40,15 +41,6 @@ export function CorporatePageView({
   /** 'origin' = The Origin atmosphere; 'legal' = restrained document atmosphere. */
   identity?: CorporateIdentity;
 }) {
-  const aboutLinks = [
-    { label: 'Overview', href: '/about' },
-    { label: 'Our Story', href: '/about/our-story' },
-    { label: 'Vision & Mission', href: '/about/vision-and-mission' },
-    { label: 'Values', href: '/about/values' },
-    { label: 'Leadership', href: '/about/leadership' },
-    { label: 'Company Profile', href: '/about/company-profile' },
-  ];
-
   const isLegal = identity === 'legal';
 
   return (
@@ -84,29 +76,7 @@ export function CorporatePageView({
             </div>
           </FadeReveal>
 
-          {showAboutNav && (
-            <nav
-              aria-label="Corporate Section Navigation"
-              className="mt-10 flex flex-wrap gap-2 border-t border-gold/20 pt-6"
-            >
-              {aboutLinks.map((link) => {
-                const active = page.routePath === link.href;
-                return (
-                  <Link
-                    key={link.href}
-                    href={link.href}
-                    className={`rounded-full border px-4 py-1.5 text-xs font-mono uppercase tracking-wider transition-colors ${
-                      active
-                        ? 'border-gold bg-gold text-midnight font-medium'
-                        : 'border-gold/25 text-ivory/80 hover:border-gold hover:text-champagne'
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                );
-              })}
-            </nav>
-          )}
+          {showAboutNav && <AboutSectionNav activePath={page.routePath} className="mt-10" />}
         </div>
       </section>
 

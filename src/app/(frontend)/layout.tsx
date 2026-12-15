@@ -103,10 +103,7 @@ export async function generateMetadata(): Promise<Metadata> {
       },
     },
     icons: {
-      icon: [
-        { url: '/icon.png', type: 'image/png' },
-        { url: '/brand/favicon.png', type: 'image/png' },
-      ],
+      icon: [{ url: '/icon.png', type: 'image/png' }],
       apple: [{ url: '/brand/logo-mark.png' }],
       shortcut: ['/icon.png'],
     },

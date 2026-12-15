@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublishedPageByPath('/about');
   const title = page?.seo?.title || 'About ZERO & ONE | Product-Based Technology Company';
-  const description = page?.seo?.description || page?.excerpt || 'Learn about ZERO & ONE (ZERO & ONE Tech Solution Private Limited), a product-based technology company building software products, AI products, LLM solutions, technology platforms, and intelligent automation systems.';
+  const description = page?.seo?.description || page?.excerpt || 'Learn about ZERO & ONE (ZERO & ONE Tech Solution Private Limited), a global product-based technology company building software products, AI products, LLM solutions, technology platforms, and intelligent automation systems.';
   return {
     title: { absolute: 'About ZERO & ONE | Product-Based Technology Company' },
     description,
@@ -24,7 +24,7 @@ export default async function AboutPage() {
   return (
     <>
       <JsonLd data={[
-        { '@context': 'https://schema.org', '@type': 'AboutPage', '@id': `${COMPANY.siteUrl}/about#webpage`, url: `${COMPANY.siteUrl}/about`, name: 'About ZERO & ONE', description: 'About ZERO & ONE Tech Solution Private Limited, a product-based technology company.', isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } },
+        { '@context': 'https://schema.org', '@type': 'AboutPage', '@id': `${COMPANY.siteUrl}/about#webpage`, url: `${COMPANY.siteUrl}/about`, name: 'About ZERO & ONE', description: 'About ZERO & ONE Tech Solution Private Limited, a global product-based technology company.', isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } },
         breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }]),
       ]} />
       <CorporatePageView
@@ -35,11 +35,11 @@ export default async function AboutPage() {
             title: 'About ZERO & ONE',
             routePath: '/about',
             kicker: 'WHO WE ARE',
-            heroHeadline: 'A Product-Based Technology Company.',
+            heroHeadline: 'A Global Product-Based Technology Company.',
             heroSubheadline:
-              'We are a product-based technology company building software products, AI products, LLM solutions, technology platforms, and intelligent automation systems that empower individuals, businesses, and industries worldwide.',
+              'We are a global product-based technology company building software products, AI products, LLM solutions, technology platforms, and intelligent automation systems that empower individuals, businesses, and industries worldwide.',
             bodyMarkdown:
-              'ZERO & ONE TECH SOLUTION PRIVATE LIMITED is an independent product-based technology company focused on software product development, AI product development, large language model (LLM) solutions, AI-powered applications, technology platforms, intelligent automation, and digital technology solutions.\n\n## Leadership\n\nZERO & ONE is led by Founder & CEO Jegatheeshwar, Managing Director Angel Rubi, and Director Thanunathan.\n\n[Learn more about our leadership](/about/leadership).',
+              'ZERO & ONE TECH SOLUTION PRIVATE LIMITED is an independent global product-based technology company focused on software product development, AI product development, large language model (LLM) solutions, AI-powered applications, technology platforms, intelligent automation, and enterprise technology products.\n\n## Leadership\n\nZERO & ONE is led by Founder & CEO Jegatheeshwar, Managing Director Angel Rubi, and Director Thanunathan.\n\n[Learn more about our leadership](/about/leadership).',
           }
         }
       />

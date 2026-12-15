@@ -7,11 +7,20 @@ export const dynamic = 'force-dynamic';
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublishedPageByPath('/cookie-policy');
   const title = page?.seo?.title || 'Cookie Policy | ZERO & ONE';
+  const absoluteTitle = title.includes('| ZERO & ONE') ? title : `${title} | ZERO & ONE`;
   const description = page?.seo?.description || page?.excerpt || 'Cookie Policy for ZERO & ONE Tech Solution Private Limited website.';
   return {
-    title,
+    title: { absolute: absoluteTitle },
     description,
     alternates: { canonical: page?.seo?.canonicalUrl || '/cookie-policy' },
+    openGraph: {
+      title: absoluteTitle,
+      description,
+      url: '/cookie-policy',
+      type: 'website',
+      images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE' }],
+    },
+    twitter: { card: 'summary_large_image', title: absoluteTitle, description, images: ['/brand/logo-mark.png'] },
     robots: { index: true, follow: true },
   };
 }

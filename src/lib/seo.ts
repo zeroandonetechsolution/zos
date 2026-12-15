@@ -18,13 +18,13 @@ export const COMPANY = {
   slogan: 'Build From Zero, Powered By Innovation.',
   siteUrl: SITE_URL,
   // Positioning (factual to website claims)
-  identity: 'Product-Based Technology Company',
+  identity: 'Global Product-Based Technology Company',
   description:
-    'ZERO & ONE is a product-based technology company developing software products, AI products, LLM solutions, technology platforms, intelligent automation systems, and digital technology solutions.',
+    'ZERO & ONE is a global product-based technology company developing software products, AI products, LLM solutions, technology platforms, intelligent automation systems, and enterprise technology products.',
   defaultTitle: 'ZERO & ONE | Product-Based Technology Company',
   titleTemplate: '%s | ZERO & ONE',
   defaultDescription:
-    'ZERO & ONE (ZERO & ONE Tech Solution Private Limited) is a product-based technology company building software products, AI-powered applications, large language model (LLM) solutions, technology platforms, and intelligent automation systems.',
+    'ZERO & ONE (ZERO & ONE Tech Solution Private Limited) is a global product-based technology company building software products, AI-powered applications, large language model (LLM) solutions, technology platforms, and intelligent automation systems.',
   keywords: [
     'ZERO & ONE',
     'ZERO AND ONE',

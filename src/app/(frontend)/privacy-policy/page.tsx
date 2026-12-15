@@ -7,11 +7,20 @@ export const dynamic = 'force-dynamic';
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublishedPageByPath('/privacy-policy');
   const title = page?.seo?.title || 'Privacy Policy | ZERO & ONE';
+  const absoluteTitle = title.includes('| ZERO & ONE') ? title : `${title} | ZERO & ONE`;
   const description = page?.seo?.description || page?.excerpt || 'Privacy Policy for ZERO & ONE Tech Solution Private Limited website.';
   return {
-    title,
+    title: { absolute: absoluteTitle },
     description,
     alternates: { canonical: page?.seo?.canonicalUrl || '/privacy-policy' },
+    openGraph: {
+      title: absoluteTitle,
+      description,
+      url: '/privacy-policy',
+      type: 'website',
+      images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE' }],
+    },
+    twitter: { card: 'summary_large_image', title: absoluteTitle, description, images: ['/brand/logo-mark.png'] },
     robots: { index: true, follow: true },
   };
 }
