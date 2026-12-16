@@ -41,7 +41,10 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
     initials: 'J',
     summary:
       'Leads ZERO & ONE as Founder & CEO, guiding the company’s product-based technology vision across software products, AI products, LLM solutions, technology platforms, and intelligent automation systems.',
-    portrait: null,
+    portrait: {
+      src: '/images/leadership/jegatheeshwar.jpg',
+      alt: 'Jegatheeshwar, Founder & CEO of ZERO & ONE TECH SOLUTION PRIVATE LIMITED',
+    },
   },
   {
     slug: 'angel-rubi',
