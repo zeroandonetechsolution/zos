@@ -65,32 +65,44 @@ export function MarkdownProse({
           return <hr key={index} className="editorial-rule my-10" />;
         }
 
-        if (trimmed.startsWith('## ')) {
+        const lines = trimmed.split('\n').map((line) => line.trim()).filter(Boolean);
+
+        if (lines[0]?.startsWith('## ')) {
+          const [heading, ...rest] = lines;
           return (
-            <div key={index} className="pt-4 first:pt-0">
+            <div key={index} className="space-y-4 pt-4 first:pt-0">
               <span
                 aria-hidden="true"
-                className="mb-3 block h-px w-10 bg-gold/50"
+                className="block h-px w-10 bg-gold/50"
               />
               <h2 className="font-display text-[1.75rem] font-normal leading-tight tracking-[-0.015em] text-champagne sm:text-[2rem]">
-                {renderInlineFormatting(trimmed.slice(3))}
+                {renderInlineFormatting(heading.slice(3))}
               </h2>
+              {rest.length > 0 && (
+                <p className="text-ivory/85">
+                  {renderInlineFormatting(rest.join(' '))}
+                </p>
+              )}
             </div>
           );
         }
 
-        if (trimmed.startsWith('### ')) {
+        if (lines[0]?.startsWith('### ')) {
+          const [heading, ...rest] = lines;
           return (
-            <h3
-              key={index}
-              className="pt-2 font-display text-2xl font-normal text-ivory"
-            >
-              {renderInlineFormatting(trimmed.slice(4))}
-            </h3>
+            <div key={index} className="space-y-3 pt-2">
+              <h3 className="font-display text-2xl font-normal text-ivory">
+                {renderInlineFormatting(heading.slice(4))}
+              </h3>
+              {rest.length > 0 && (
+                <p className="text-ivory/85">
+                  {renderInlineFormatting(rest.join(' '))}
+                </p>
+              )}
+            </div>
           );
         }
 
-        const lines = trimmed.split('\n').map((line) => line.trim()).filter(Boolean);
         const isBulletList = lines.every((l) => l.startsWith('- '));
         const isOrderedList = lines.every((l) => /^\d+\.\s/.test(l));
 

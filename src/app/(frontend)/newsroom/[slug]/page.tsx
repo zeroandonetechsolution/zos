@@ -4,11 +4,17 @@ import { notFound } from 'next/navigation';
 import { ArrowRight, Calendar, Newspaper } from 'lucide-react';
 import { getPublishedNews, getPublishedNewsBySlug } from '@/lib/site-content';
 import { MarkdownProse } from '@/components/content/MarkdownProse';
-import { EditorialHero } from '@/components/content/Editorial';
-import { FadeReveal, ReadingProgressBar } from '@/components/motion/CinematicReveal';
+import {
+  EditorialHero,
+  EditorialPageFooter,
+  EditorialPageSection,
+  EditorialRow,
+  EditorialRowAction,
+  EditorialSectionHeader,
+} from '@/components/content/Editorial';
+import { ReadingProgressBar, StaggerGroup, StaggerItem } from '@/components/motion/CinematicReveal';
 import { ShareBar } from '@/components/newsroom/ShareBar';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
-import { ChronicleTimeline } from '@/components/brand/ChronicleTimeline';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { COMPANY, breadcrumbJsonLd, absoluteUrl } from '@/lib/seo';
 
@@ -126,7 +132,10 @@ export default async function NewsDetailPage({
               aria-hidden="true"
               className="gold-grid-backdrop pointer-events-none absolute inset-0 opacity-20"
             />
-            <ChronicleTimeline className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[90px] w-full opacity-50 sm:block" />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[90px] w-full opacity-50 sm:block"
+            />
           </>
         }
       >
@@ -135,82 +144,126 @@ export default async function NewsDetailPage({
         </div>
       </EditorialHero>
 
-      {media?.url && (
-        <div className="mx-auto max-w-4xl px-4 pt-10 sm:px-8">
-          <div className="overflow-hidden rounded-xl border border-gold/25 bg-navy/40">
-            <img
-              src={media.url}
-              alt={media.alt || n.title}
-              className="max-h-[460px] w-full object-cover"
-            />
-          </div>
-        </div>
-      )}
-
       <SectionTransition tone="teal" />
 
-      <section className="mx-auto max-w-4xl px-4 py-14 sm:px-8 sm:py-16">
-        <FadeReveal>
-          <div className="editorial-surface rounded-xl p-7 sm:p-10 lg:p-12">
-            <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-gold/15 pb-5">
-              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
-                Official Corporate Dispatch
-              </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ivory/35">
-                ZERO &amp; ONE Newsroom
-              </span>
-            </div>
-            <MarkdownProse content={n.bodyMarkdown} className="editorial-lede" />
-          </div>
-        </FadeReveal>
-      </section>
+      <EditorialPageSection>
+        <EditorialSectionHeader
+          index="01"
+          kicker="Official Dispatch"
+          title="Corporate Announcement."
+          description={n.summary}
+        />
 
-      {related.length > 0 && (
-        <section className="border-t border-gold/25 bg-navy/30 py-14 sm:py-16">
-          <div className="mx-auto max-w-4xl px-4 sm:px-8">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <h2 className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
-                More from Newsroom
-              </h2>
-              <Link
-                href="/newsroom"
-                className="editorial-link font-mono text-[10px] uppercase tracking-[0.18em] text-champagne"
-              >
-                All Dispatches &rarr;
-              </Link>
-            </div>
-            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {related.map((rel) => (
-                <Link
-                  key={rel.slug}
-                  href={`/newsroom/${rel.slug}`}
-                  className="group glass-panel rounded-lg p-6 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne sm:p-7"
-                >
-                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.18em] text-teal">
-                    <span>{rel.announcementType.replace(/_/g, ' ')}</span>
-                    {rel.publishedDate && (
-                      <span className="text-muted">
-                        {new Date(rel.publishedDate).toLocaleDateString('en-US', {
+        <StaggerGroup staggerDelay={0.06} className="mt-10 space-y-5">
+          {media?.url && (
+            <StaggerItem>
+              <div className="glass-card overflow-hidden rounded-lg p-2 sm:p-3">
+                <img
+                  src={media.url}
+                  alt={media.alt || n.title}
+                  className="max-h-[460px] w-full rounded-md object-cover"
+                />
+              </div>
+            </StaggerItem>
+          )}
+
+          <StaggerItem>
+            <EditorialRow
+              index="01 / 02"
+              eyebrow={n.announcementType.replace(/_/g, ' ')}
+              title={n.title}
+              titleAs="h2"
+              align="start"
+              aside={
+                <div className="max-w-xs space-y-4 text-sm">
+                  <div>
+                    <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-ivory/40">
+                      Dispatch Type
+                    </div>
+                    <div className="mt-1 capitalize text-ivory/85">
+                      {n.announcementType.replace(/_/g, ' ')}
+                    </div>
+                  </div>
+                  {n.publishedDate && (
+                    <div className="border-t border-gold/10 pt-3">
+                      <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-ivory/40">
+                        Published
+                      </div>
+                      <div className="mt-1 text-ivory/85">
+                        {new Date(n.publishedDate).toLocaleDateString('en-US', {
                           year: 'numeric',
-                          month: 'short',
+                          month: 'long',
                           day: 'numeric',
                         })}
-                      </span>
-                    )}
+                      </div>
+                    </div>
+                  )}
+                  <div className="border-t border-gold/10 pt-3">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-ivory/40">
+                      Source
+                    </div>
+                    <div className="mt-1 text-ivory/85">ZERO &amp; ONE Newsroom</div>
                   </div>
-                  <h3 className="mt-3 font-display text-xl font-normal leading-snug text-ivory transition-colors group-hover:text-champagne">
-                    {rel.title}
-                  </h3>
-                  <div className="mt-5 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-champagne">
-                    <span>Read</span>
-                    <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
-                  </div>
+                </div>
+              }
+            >
+              <MarkdownProse content={n.bodyMarkdown} className="editorial-lede max-w-3xl" />
+            </EditorialRow>
+          </StaggerItem>
+
+          <StaggerItem>
+            <EditorialRow
+              index="02 / 02"
+              eyebrow="Continue Reading"
+              title="More from the Newsroom."
+              titleAs="h2"
+              description="Return to the official corporate newsroom for additional verified dispatches."
+              aside={
+                <Link
+                  href="/newsroom"
+                  className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-champagne transition-colors hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+                >
+                  <span>All Dispatches</span>
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+              }
+            />
+          </StaggerItem>
+
+          {related.map((rel, index) => (
+            <StaggerItem key={rel.slug}>
+              <EditorialRow
+                href={`/newsroom/${rel.slug}`}
+                linkLabel={`Read ${rel.title}`}
+                index={`${String(index + 1).padStart(2, '0')} / ${String(
+                  related.length,
+                ).padStart(2, '0')}`}
+                eyebrow={rel.announcementType.replace(/_/g, ' ')}
+                meta={
+                  rel.publishedDate
+                    ? new Date(rel.publishedDate).toLocaleDateString('en-US', {
+                        year: 'numeric',
+                        month: 'short',
+                        day: 'numeric',
+                      })
+                    : undefined
+                }
+                title={rel.title}
+                aside={<EditorialRowAction>Read Dispatch</EditorialRowAction>}
+              />
+            </StaggerItem>
+          ))}
+        </StaggerGroup>
+
+        <EditorialPageFooter
+          note="Official dispatches are part of the ZERO & ONE corporate record."
+          links={[
+            { label: 'Newsroom', href: '/newsroom' },
+            { label: 'Insights', href: '/insights' },
+            { label: 'Contact', href: '/contact' },
+          ]}
+        />
+      </EditorialPageSection>
     </article>
   );
 }

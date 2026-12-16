@@ -6,7 +6,12 @@ import {
   InsightsExplorer,
   type ArticleItemDTO,
 } from '@/components/newsroom/InsightsExplorer';
-import { EditorialHero } from '@/components/content/Editorial';
+import {
+  EditorialHero,
+  EditorialPageFooter,
+  EditorialPageSection,
+  EditorialSectionHeader,
+} from '@/components/content/Editorial';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { COMPANY, breadcrumbJsonLd } from '@/lib/seo';
@@ -68,6 +73,7 @@ export default async function InsightsPage() {
 
       <EditorialHero
         identity="perspective"
+        compact
         kicker="The Perspective"
         title="Engineering & Architecture Perspectives."
         deck="Essays, architectural deep dives, and institutional thinking from the engineers and researchers at ZERO & ONE."
@@ -110,9 +116,36 @@ export default async function InsightsPage() {
 
       <SectionTransition tone="gold" />
 
-      <section className="mx-auto max-w-[1440px] px-4 py-14 sm:px-8 sm:py-16">
-        <InsightsExplorer items={items} />
-      </section>
+      <EditorialPageSection>
+        <EditorialSectionHeader
+          index="01"
+          kicker="Editorial Journal"
+          title="Recent Essays & Perspectives."
+          description="Architectural deep dives and institutional thinking from the ZERO & ONE editorial desk."
+          action={
+            <Link
+              href="/newsroom"
+              className="editorial-link inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-champagne"
+            >
+              <span>Corporate Newsroom</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          }
+        />
+
+        <div className="mt-10">
+          <InsightsExplorer items={items} />
+        </div>
+
+        <EditorialPageFooter
+          note="Editorial insights are part of the ZERO & ONE institutional record."
+          links={[
+            { label: 'Newsroom', href: '/newsroom' },
+            { label: 'Research', href: '/research' },
+            { label: 'Contact', href: '/contact' },
+          ]}
+        />
+      </EditorialPageSection>
     </div>
   );
 }

@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { CorporatePageView } from '@/components/content/CorporatePageView';
 import { LeadershipPageView } from '@/components/content/LeadershipPageView';
+import { OurStoryPageView } from '@/components/content/OurStoryPageView';
 import { getPublishedPageByPath } from '@/lib/site-content';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { COMPANY, breadcrumbJsonLd } from '@/lib/seo';
@@ -101,6 +102,7 @@ export default async function AboutSectionPage({
   }
 
   const isLeadership = section === 'leadership';
+  const isOurStory = section === 'our-story';
   const pageTitle = page?.title || fallback?.title || section;
   const pageDesc = page?.excerpt || fallback?.heroSubheadline || COMPANY.defaultDescription;
   const jsonLd: unknown[] = [
@@ -129,6 +131,15 @@ export default async function AboutSectionPage({
       <JsonLd data={jsonLd} />
       {isLeadership ? (
         <LeadershipPageView
+          page={
+            (page as unknown as import('@/components/content/CorporatePageView').CorporatePageData) ?? {
+              ...fallback,
+              routePath,
+            }
+          }
+        />
+      ) : isOurStory ? (
+        <OurStoryPageView
           page={
             (page as unknown as import('@/components/content/CorporatePageView').CorporatePageData) ?? {
               ...fallback,

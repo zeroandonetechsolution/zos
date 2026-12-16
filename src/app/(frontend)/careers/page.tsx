@@ -37,6 +37,7 @@ export default async function CareersPage() {
 
       <EditorialHero
         identity="possibilities"
+        compact
         kicker="The Possibilities"
         title="Build With Us. Engineer What Matters."
         deck="ZERO & ONE TECH SOLUTION PRIVATE LIMITED welcomes engineers, researchers, and architects who prefer first-principles thinking over comfortable convention."

@@ -347,6 +347,170 @@ export function EditorialHero({
 }
 
 /**
+ * Standard page body wrapper. Keeps every route on the same horizontal rhythm
+ * and compact vertical spacing established by the Careers page.
+ */
+export function EditorialPageSection({
+  children,
+  className = '',
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <section className={`mx-auto max-w-[1440px] px-4 py-12 sm:px-8 sm:py-16 ${className}`}>
+      {children}
+    </section>
+  );
+}
+
+/**
+ * Full-width editorial row used by index and detail pages.
+ *
+ * Mirrors the Careers page listing: a thin-framed rectangle, a dense nine-column
+ * editorial column and a quiet three-column action / meta rail. The row can be
+ * a link (index pages) or a static panel (detail pages). Existing page copy,
+ * imagery and functionality live inside it without changing the shell.
+ */
+export function EditorialRow({
+  as: Tag = 'div',
+  href,
+  index,
+  eyebrow,
+  meta,
+  title,
+  titleAs: TitleTag = 'h2',
+  titleClassName = 'mt-4 font-display text-3xl font-normal leading-tight tracking-[-0.02em] text-ivory transition-colors group-hover:text-champagne sm:text-4xl',
+  description,
+  children,
+  aside,
+  align = 'center',
+  className = '',
+  contentClassName = '',
+  linkLabel,
+}: {
+  as?: 'div' | 'article' | 'li';
+  href?: string;
+  index?: ReactNode;
+  eyebrow?: ReactNode;
+  meta?: ReactNode;
+  title: ReactNode;
+  titleAs?: 'h2' | 'h3';
+  titleClassName?: string;
+  description?: ReactNode;
+  children?: ReactNode;
+  aside?: ReactNode;
+  align?: 'center' | 'start';
+  className?: string;
+  contentClassName?: string;
+  linkLabel?: string;
+}) {
+  const body = (
+    <div
+      className={`grid grid-cols-1 gap-6 lg:grid-cols-12 ${
+        align === 'start' ? 'items-start' : 'items-center'
+      }`}
+    >
+      <div className={`lg:col-span-9 ${contentClassName}`}>
+        {(index || eyebrow || meta) && (
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.18em] text-gold">
+            {index && <span className="text-ivory/35">{index}</span>}
+            {eyebrow && <span className="inline-flex items-center gap-1.5">{eyebrow}</span>}
+            {meta && <span className="inline-flex items-center gap-1.5 text-muted">{meta}</span>}
+          </div>
+        )}
+        <TitleTag className={titleClassName}>{title}</TitleTag>
+        {description && (
+          <div className="mt-3 max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
+            {description}
+          </div>
+        )}
+        {children && <div className="mt-4">{children}</div>}
+      </div>
+      {aside && (
+        <div className="flex items-center justify-between gap-4 border-t border-gold/15 pt-4 lg:col-span-3 lg:justify-end lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
+          {aside}
+        </div>
+      )}
+    </div>
+  );
+
+  const shellClass = `glass-card rounded-lg p-7 sm:p-9 ${className}`;
+
+  if (href) {
+    return (
+      <Tag
+        className={`${shellClass} group block transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1`}
+      >
+        <Link
+          href={href}
+          aria-label={linkLabel}
+          className="block rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-midnight"
+        >
+          {body}
+        </Link>
+      </Tag>
+    );
+  }
+
+  return <Tag className={shellClass}>{body}</Tag>;
+}
+
+/**
+ * Quiet action label for the right-hand rail of an EditorialRow. Must sit
+ * inside an EditorialRow `href` so the shared group hover moves the arrow.
+ */
+export function EditorialRowAction({
+  children,
+  className = '',
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <span
+      className={`inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-champagne ${className}`}
+    >
+      {children}
+      <ArrowRight className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1" />
+    </span>
+  );
+}
+
+/**
+ * Closing strip shared by the Careers template and the remaining public pages.
+ */
+export function EditorialPageFooter({
+  note,
+  links,
+}: {
+  note?: ReactNode;
+  links?: ReadonlyArray<{ label: string; href: string }>;
+}) {
+  return (
+    <div className="mt-14 flex flex-col gap-4 border-t border-gold/20 pt-6 sm:flex-row sm:items-center sm:justify-between">
+      {note && <p className="max-w-2xl text-xs leading-relaxed text-muted">{note}</p>}
+      {links && links.length > 0 && (
+        <nav
+          aria-label="Related sections"
+          className="flex flex-wrap gap-x-6 gap-y-3 font-mono text-[10px] uppercase tracking-[0.18em]"
+        >
+          {links.map((link) => (
+            <Link
+              key={link.href}
+              href={link.href}
+              className="rounded-sm text-gold/85 transition-colors hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+            >
+              {link.label}
+            </Link>
+          ))}
+        </nav>
+      )}
+    </div>
+  );
+}
+
+/**
  * Editorial numbered card surface used for capabilities, pillars and lists.
  */
 export function EditorialCard({

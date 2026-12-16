@@ -4,6 +4,10 @@ import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { usePrefersReducedMotion } from '@/components/motion/usePrefersReducedMotion';
+import {
+  EditorialRow,
+  EditorialRowAction,
+} from '@/components/content/Editorial';
 import { ArrowRight, BookOpen, Clock, Search, Sparkles, X } from 'lucide-react';
 
 export interface ArticleItemDTO {
@@ -74,6 +78,11 @@ export function InsightsExplorer({ items }: { items: ArticleItemDTO[] }) {
     return Math.max(0, totalList.length - visibleCount);
   }, [filteredItems, showSpotlight, featuredItem, visibleCount]);
 
+  const listTotal = Math.max(
+    0,
+    filteredItems.length - (showSpotlight ? 1 : 0),
+  );
+
   return (
     <div className="space-y-12">
       {/* Featured Essay Spotlight */}
@@ -82,13 +91,13 @@ export function InsightsExplorer({ items }: { items: ArticleItemDTO[] }) {
           initial={prefersReduced ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="glass-card group overflow-hidden rounded-xl"
+          className="glass-card group overflow-hidden rounded-lg"
         >
           <Link
             href={`/insights/${featuredItem.slug}`}
             className="grid grid-cols-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne lg:grid-cols-12"
           >
-            <div className="relative min-h-[300px] overflow-hidden border-b border-gold/20 bg-midnight lg:col-span-5 lg:min-h-[440px] lg:border-b-0 lg:border-r">
+            <div className="relative min-h-[260px] overflow-hidden border-b border-gold/20 bg-midnight lg:col-span-5 lg:min-h-[380px] lg:border-b-0 lg:border-r">
               <img
                 src={featuredItem.imageUrl || '/images/who-we-are-rotunda.jpg'}
                 alt={featuredItem.imageAlt || featuredItem.title}
@@ -116,7 +125,7 @@ export function InsightsExplorer({ items }: { items: ArticleItemDTO[] }) {
               </div>
             </div>
 
-            <div className="flex flex-col justify-between p-7 sm:p-9 lg:col-span-7 lg:p-12">
+            <div className="flex flex-col justify-between p-7 sm:p-9 lg:col-span-7 lg:p-10">
               <div>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.18em] text-gold">
                   {featuredItem.categoryName && (
@@ -129,7 +138,7 @@ export function InsightsExplorer({ items }: { items: ArticleItemDTO[] }) {
                   </span>
                 </div>
 
-                <h2 className="mt-6 font-display text-4xl font-normal leading-[1.06] tracking-[-0.025em] text-ivory transition-colors group-hover:text-champagne sm:text-5xl">
+                <h2 className="mt-6 font-display text-3xl font-normal leading-[1.06] tracking-[-0.025em] text-ivory transition-colors group-hover:text-champagne sm:text-4xl lg:text-[2.75rem]">
                   {featuredItem.title}
                 </h2>
 
@@ -140,7 +149,7 @@ export function InsightsExplorer({ items }: { items: ArticleItemDTO[] }) {
                 </p>
               </div>
 
-              <div className="mt-9 flex items-center justify-between border-t border-gold/20 pt-5">
+              <div className="mt-8 flex items-center justify-between border-t border-gold/20 pt-5">
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-champagne">
                   Read Full Essay
                 </span>
@@ -242,9 +251,9 @@ export function InsightsExplorer({ items }: { items: ArticleItemDTO[] }) {
         </div>
       </div>
 
-      {/* Article Grid */}
+      {/* Article List */}
       {gridItems.length === 0 && !showSpotlight ? (
-        <div className="glass-panel rounded-lg p-12 text-center">
+        <div className="glass-card rounded-lg p-12 text-center">
           <p className="text-base text-muted">
             No published essays match the current filter.
           </p>
@@ -260,10 +269,10 @@ export function InsightsExplorer({ items }: { items: ArticleItemDTO[] }) {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="space-y-5">
           <AnimatePresence mode="popLayout">
             {gridItems.map((a, index) => (
-              <motion.article
+              <motion.div
                 key={a.slug}
                 layout={!prefersReduced}
                 initial={prefersReduced ? false : { opacity: 0, y: 16 }}
@@ -274,51 +283,30 @@ export function InsightsExplorer({ items }: { items: ArticleItemDTO[] }) {
                   delay: prefersReduced ? 0 : Math.min(index * 0.05, 0.25),
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group glass-card flex flex-col justify-between overflow-hidden rounded-lg transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1"
               >
-                <Link
+                <EditorialRow
                   href={`/insights/${a.slug}`}
-                  className="flex h-full flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
-                >
-                  <div>
-                    {a.imageUrl && (
-                      <div className="relative h-44 overflow-hidden border-b border-gold/15 bg-midnight">
-                        <img
-                          src={a.imageUrl}
-                          alt={a.imageAlt || a.title}
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
-                      </div>
-                    )}
-                    <div className="p-7 sm:p-8">
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gold/10 pb-3 font-mono text-[10px] uppercase tracking-[0.16em]">
-                        <span className="inline-flex items-center gap-1.5 text-gold">
-                          <BookOpen className="h-3.5 w-3.5" />
-                          {a.categoryName || a.authorName || 'ZERO & ONE'}
-                        </span>
-                        <span className="text-muted">
-                          {a.readingTimeMinutes || 5} min
-                        </span>
-                      </div>
-
-                      <h3 className="mt-4 font-display text-[1.65rem] font-normal leading-[1.14] tracking-[-0.02em] text-ivory transition-colors group-hover:text-champagne">
-                        {a.title}
-                      </h3>
-
-                      <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">
-                        {a.summary}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between border-t border-gold/15 px-7 py-4 sm:px-8">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-champagne">
-                      Read Essay
+                  linkLabel={`Read ${a.title}`}
+                  index={`${String(index + 1).padStart(2, '0')} / ${String(
+                    listTotal,
+                  ).padStart(2, '0')}`}
+                  eyebrow={
+                    <span className="inline-flex items-center gap-2 text-gold">
+                      <BookOpen className="h-3.5 w-3.5" />
+                      {a.categoryName || a.authorName || 'ZERO & ONE'}
                     </span>
-                    <ArrowRight className="h-4 w-4 text-champagne transition-transform group-hover:translate-x-1" />
-                  </div>
-                </Link>
-              </motion.article>
+                  }
+                  meta={
+                    <span className="inline-flex items-center gap-1.5">
+                      <Clock className="h-3.5 w-3.5" />
+                      {a.readingTimeMinutes || 5} min read
+                    </span>
+                  }
+                  title={a.title}
+                  description={a.summary}
+                  aside={<EditorialRowAction>Read Essay</EditorialRowAction>}
+                />
+              </motion.div>
             ))}
           </AnimatePresence>
         </div>

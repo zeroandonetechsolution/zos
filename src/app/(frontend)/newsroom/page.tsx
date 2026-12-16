@@ -6,7 +6,12 @@ import {
   NewsroomExplorer,
   type NewsItemDTO,
 } from '@/components/newsroom/NewsroomExplorer';
-import { EditorialHero } from '@/components/content/Editorial';
+import {
+  EditorialHero,
+  EditorialPageFooter,
+  EditorialPageSection,
+  EditorialSectionHeader,
+} from '@/components/content/Editorial';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
 import { ChronicleTimeline } from '@/components/brand/ChronicleTimeline';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -60,6 +65,7 @@ export default async function NewsroomPage() {
 
       <EditorialHero
         identity="chronicle"
+        compact
         kicker="The Chronicle"
         title="Corporate Announcements & Official Dispatches."
         deck="Verified announcements, product milestones, engineering updates, and official press releases from ZERO & ONE TECH SOLUTION PRIVATE LIMITED."
@@ -105,9 +111,36 @@ export default async function NewsroomPage() {
 
       <SectionTransition tone="teal" />
 
-      <section className="mx-auto max-w-[1440px] px-4 py-14 sm:px-8 sm:py-16">
-        <NewsroomExplorer items={items} />
-      </section>
+      <EditorialPageSection>
+        <EditorialSectionHeader
+          index="01"
+          kicker="Official Dispatches"
+          title="The Dispatch Record."
+          description="Verified corporate, product, engineering, and press dispatches from ZERO & ONE."
+          action={
+            <Link
+              href="/insights"
+              className="editorial-link inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-champagne"
+            >
+              <span>Editorial Insights</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          }
+        />
+
+        <div className="mt-10">
+          <NewsroomExplorer items={items} />
+        </div>
+
+        <EditorialPageFooter
+          note="Official announcements are part of the ZERO & ONE corporate record."
+          links={[
+            { label: 'Insights', href: '/insights' },
+            { label: 'Research', href: '/research' },
+            { label: 'Contact', href: '/contact' },
+          ]}
+        />
+      </EditorialPageSection>
     </div>
   );
 }

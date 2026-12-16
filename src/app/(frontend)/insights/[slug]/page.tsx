@@ -4,8 +4,15 @@ import { notFound } from 'next/navigation';
 import { ArrowRight, Clock } from 'lucide-react';
 import { getPublishedArticleBySlug, getPublishedArticles } from '@/lib/site-content';
 import { MarkdownProse } from '@/components/content/MarkdownProse';
-import { EditorialHero } from '@/components/content/Editorial';
-import { FadeReveal, ReadingProgressBar } from '@/components/motion/CinematicReveal';
+import {
+  EditorialHero,
+  EditorialPageFooter,
+  EditorialPageSection,
+  EditorialRow,
+  EditorialRowAction,
+  EditorialSectionHeader,
+} from '@/components/content/Editorial';
+import { ReadingProgressBar, StaggerGroup, StaggerItem } from '@/components/motion/CinematicReveal';
 import { ShareBar } from '@/components/newsroom/ShareBar';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -126,74 +133,120 @@ export default async function InsightDetailPage({
         </div>
       </EditorialHero>
 
-      {media?.url && (
-        <div className="mx-auto max-w-4xl px-4 pt-10 sm:px-8">
-          <div className="overflow-hidden rounded-xl border border-gold/25 bg-navy/40">
-            <img
-              src={media.url}
-              alt={media.alt || a.title}
-              className="max-h-[460px] w-full object-cover"
-            />
-          </div>
-        </div>
-      )}
-
       <SectionTransition tone="gold" />
 
-      <section className="mx-auto max-w-4xl px-4 py-14 sm:px-8 sm:py-16">
-        <FadeReveal>
-          <div className="editorial-surface rounded-xl p-7 sm:p-10 lg:p-12">
-            <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-gold/15 pb-5">
-              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
-                ZERO &amp; ONE Editorial
-              </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ivory/35">
-                Perspective
-              </span>
-            </div>
-            <MarkdownProse content={a.bodyMarkdown} className="editorial-lede" />
-          </div>
-        </FadeReveal>
-      </section>
+      <EditorialPageSection>
+        <EditorialSectionHeader
+          index="01"
+          kicker="Editorial Record"
+          title="Essay & Context."
+          description={a.summary}
+        />
 
-      {related.length > 0 && (
-        <section className="border-t border-gold/25 bg-navy/30 py-14 sm:py-16">
-          <div className="mx-auto max-w-4xl px-4 sm:px-8">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <h2 className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
-                Continue Reading
-              </h2>
-              <Link
-                href="/insights"
-                className="editorial-link font-mono text-[10px] uppercase tracking-[0.18em] text-champagne"
-              >
-                All Insights &rarr;
-              </Link>
-            </div>
-            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {related.map((rel) => (
+        <StaggerGroup staggerDelay={0.06} className="mt-10 space-y-5">
+          {media?.url && (
+            <StaggerItem>
+              <div className="glass-card overflow-hidden rounded-lg p-2 sm:p-3">
+                <img
+                  src={media.url}
+                  alt={media.alt || a.title}
+                  className="max-h-[460px] w-full rounded-md object-cover"
+                />
+              </div>
+            </StaggerItem>
+          )}
+
+          <StaggerItem>
+            <EditorialRow
+              index="01 / 02"
+              eyebrow="ZERO & ONE Editorial"
+              title={a.title}
+              titleAs="h2"
+              align="start"
+              aside={
+                <div className="max-w-xs space-y-4 text-sm">
+                  <div>
+                    <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-ivory/40">
+                      Author
+                    </div>
+                    <div className="mt-1 text-ivory/85">
+                      {a.authorName || 'ZERO & ONE Editorial'}
+                    </div>
+                  </div>
+                  <div className="border-t border-gold/10 pt-3">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-ivory/40">
+                      Reading Time
+                    </div>
+                    <div className="mt-1 text-ivory/85">
+                      {a.readingTimeMinutes || 5} min read
+                    </div>
+                  </div>
+                  {a.publishedAt && (
+                    <div className="border-t border-gold/10 pt-3">
+                      <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-ivory/40">
+                        Published
+                      </div>
+                      <div className="mt-1 text-ivory/85">
+                        {new Date(a.publishedAt).toLocaleDateString('en-US', {
+                          year: 'numeric',
+                          month: 'long',
+                          day: 'numeric',
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              }
+            >
+              <MarkdownProse content={a.bodyMarkdown} className="editorial-lede max-w-3xl" />
+            </EditorialRow>
+          </StaggerItem>
+
+          <StaggerItem>
+            <EditorialRow
+              index="02 / 02"
+              eyebrow="Continue Reading"
+              title="All Essays & Perspectives."
+              titleAs="h2"
+              description="Return to the editorial journal for additional architectural and institutional essays."
+              aside={
                 <Link
-                  key={rel.slug}
-                  href={`/insights/${rel.slug}`}
-                  className="group glass-panel rounded-lg p-6 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne sm:p-7"
+                  href="/insights"
+                  className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-champagne transition-colors hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
                 >
-                  <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold">
-                    {rel.authorName || 'ZERO & ONE'} &middot;{' '}
-                    {rel.readingTimeMinutes || 5} min
-                  </div>
-                  <h3 className="mt-3 font-display text-xl font-normal leading-snug text-ivory transition-colors group-hover:text-champagne">
-                    {rel.title}
-                  </h3>
-                  <div className="mt-5 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.18em] text-champagne">
-                    <span>Read Essay</span>
-                    <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-1" />
-                  </div>
+                  <span>All Insights</span>
+                  <ArrowRight className="h-4 w-4" />
                 </Link>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
+              }
+            />
+          </StaggerItem>
+
+          {related.map((rel, index) => (
+            <StaggerItem key={rel.slug}>
+              <EditorialRow
+                href={`/insights/${rel.slug}`}
+                linkLabel={`Read ${rel.title}`}
+                index={`${String(index + 1).padStart(2, '0')} / ${String(
+                  related.length,
+                ).padStart(2, '0')}`}
+                eyebrow={rel.authorName || 'ZERO & ONE Editorial'}
+                meta={`${rel.readingTimeMinutes || 5} min read`}
+                title={rel.title}
+                aside={<EditorialRowAction>Read Essay</EditorialRowAction>}
+              />
+            </StaggerItem>
+          ))}
+        </StaggerGroup>
+
+        <EditorialPageFooter
+          note="Essays reflect the published ZERO & ONE editorial record."
+          links={[
+            { label: 'Insights', href: '/insights' },
+            { label: 'Newsroom', href: '/newsroom' },
+            { label: 'Contact', href: '/contact' },
+          ]}
+        />
+      </EditorialPageSection>
     </article>
   );
 }

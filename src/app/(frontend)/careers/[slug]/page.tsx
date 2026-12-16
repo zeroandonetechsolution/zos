@@ -4,8 +4,14 @@ import { notFound } from 'next/navigation';
 import { ArrowRight, MapPin, Briefcase } from 'lucide-react';
 import { getPublishedCareerBySlug } from '@/lib/site-content';
 import { MarkdownProse } from '@/components/content/MarkdownProse';
-import { EditorialHero } from '@/components/content/Editorial';
-import { FadeReveal } from '@/components/motion/CinematicReveal';
+import {
+  EditorialHero,
+  EditorialPageFooter,
+  EditorialPageSection,
+  EditorialRow,
+  EditorialSectionHeader,
+} from '@/components/content/Editorial';
+import { StaggerGroup, StaggerItem } from '@/components/motion/CinematicReveal';
 import { IlluminatedPath } from '@/components/brand/IlluminatedPath';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -96,131 +102,118 @@ export default async function CareerDetailPage({
 
       <SectionTransition tone="gold" />
 
-      <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8 sm:py-20">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="space-y-8 lg:col-span-8">
-            {c.responsibilitiesMarkdown && (
-              <FadeReveal>
-                <div className="editorial-surface rounded-lg p-7 sm:p-10">
-                  <div className="flex items-center justify-between gap-3 border-b border-gold/15 pb-5">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
-                      01 / Role Scope
-                    </span>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ivory/35">
-                      ZERO &amp; ONE
-                    </span>
-                  </div>
-                  <h2 className="mt-6 font-display text-3xl font-normal tracking-[-0.02em] text-champagne sm:text-4xl">
-                    Responsibilities
-                  </h2>
-                  <div className="mt-5">
-                    <MarkdownProse content={c.responsibilitiesMarkdown} />
-                  </div>
-                </div>
-              </FadeReveal>
-            )}
+      <EditorialPageSection>
+        <EditorialSectionHeader
+          index="01"
+          kicker="Role Scope"
+          title="Role Specification."
+          description={c.summary}
+        />
 
-            {c.requirementsMarkdown && (
-              <FadeReveal delay={0.06}>
-                <div className="editorial-surface rounded-lg p-7 sm:p-10">
-                  <div className="flex items-center justify-between gap-3 border-b border-gold/15 pb-5">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-teal">
-                      02 / Candidate Profile
-                    </span>
-                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ivory/35">
-                      ZERO &amp; ONE
-                    </span>
-                  </div>
-                  <h2 className="mt-6 font-display text-3xl font-normal tracking-[-0.02em] text-champagne sm:text-4xl">
-                    Requirements
-                  </h2>
-                  <div className="mt-5">
-                    <MarkdownProse content={c.requirementsMarkdown} />
-                  </div>
-                </div>
-              </FadeReveal>
-            )}
+        <StaggerGroup staggerDelay={0.06} className="mt-10 space-y-5">
+          {c.responsibilitiesMarkdown && (
+            <StaggerItem>
+              <EditorialRow
+                index="01 / 04"
+                eyebrow="Role Scope"
+                title="Responsibilities."
+                titleAs="h2"
+                align="start"
+                aside={
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold/80">
+                    ZERO &amp; ONE
+                  </span>
+                }
+              >
+                <MarkdownProse content={c.responsibilitiesMarkdown} />
+              </EditorialRow>
+            </StaggerItem>
+          )}
 
-            <FadeReveal delay={0.1}>
-              <div className="glass-panel rounded-lg p-7 sm:p-9">
-                <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
-                  Application
+          {c.requirementsMarkdown && (
+            <StaggerItem>
+              <EditorialRow
+                index="02 / 04"
+                eyebrow="Candidate Profile"
+                title="Requirements."
+                titleAs="h2"
+                align="start"
+                aside={
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-teal">
+                    Candidate Profile
+                  </span>
+                }
+              >
+                <MarkdownProse content={c.requirementsMarkdown} />
+              </EditorialRow>
+            </StaggerItem>
+          )}
+
+          <StaggerItem>
+            <EditorialRow
+              index="03 / 04"
+              eyebrow="Role Summary"
+              title="Position Details."
+              titleAs="h2"
+              align="start"
+              aside={
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold/80">
+                  ZERO &amp; ONE
+                </span>
+              }
+            >
+              <dl className="divide-y divide-gold/10">
+                <div className="grid grid-cols-1 gap-2 py-4 first:pt-0 sm:grid-cols-12 sm:gap-6">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-ivory/40 sm:col-span-3">
+                    Department
+                  </dt>
+                  <dd className="text-ivory/85 sm:col-span-9">{c.department}</dd>
                 </div>
-                <h2 className="mt-4 font-display text-2xl font-normal text-ivory sm:text-3xl">
-                  Apply for This Position
-                </h2>
-                <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted">
-                  To apply, send your CV and a brief architectural statement to our careers
-                  team. We respond to every serious application within our review cycle.
-                </p>
+                <div className="grid grid-cols-1 gap-2 py-4 sm:grid-cols-12 sm:gap-6">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-ivory/40 sm:col-span-3">
+                    Location
+                  </dt>
+                  <dd className="text-ivory/85 sm:col-span-9">{c.location}</dd>
+                </div>
+                <div className="grid grid-cols-1 gap-2 py-4 sm:grid-cols-12 sm:gap-6">
+                  <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-ivory/40 sm:col-span-3">
+                    Employment Type
+                  </dt>
+                  <dd className="capitalize text-ivory/85 sm:col-span-9">{employmentLabel}</dd>
+                </div>
+              </dl>
+            </EditorialRow>
+          </StaggerItem>
+
+          <StaggerItem>
+            <EditorialRow
+              index="04 / 04"
+              eyebrow="Application"
+              title="Apply for This Position."
+              titleAs="h2"
+              description="To apply, send your CV and a brief architectural statement to our careers team. We respond to every serious application within our review cycle."
+              aside={
                 <Link
                   href="/contact"
-                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-gold px-6 py-2.5 text-sm font-medium text-midnight transition-colors hover:bg-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-midnight"
+                  className="inline-flex items-center gap-2 rounded-full bg-gold px-5 py-2.5 font-mono text-[10px] uppercase tracking-[0.16em] text-midnight transition-colors hover:bg-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-midnight"
                 >
                   <span>Submit Application</span>
-                  <ArrowRight className="h-4 w-4" />
+                  <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
-              </div>
-            </FadeReveal>
-          </div>
+              }
+            />
+          </StaggerItem>
+        </StaggerGroup>
 
-          <aside className="lg:col-span-4">
-            <div className="space-y-6 lg:sticky lg:top-28">
-              <FadeReveal>
-                <div className="editorial-surface rounded-lg p-6 sm:p-7">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
-                    Role Summary
-                  </div>
-                  <div aria-hidden="true" className="editorial-rule my-5" />
-                  <dl className="space-y-4 text-sm">
-                    <div>
-                      <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-ivory/40">
-                        Department
-                      </dt>
-                      <dd className="mt-1 text-ivory/85">{c.department}</dd>
-                    </div>
-                    <div className="border-t border-gold/10 pt-4">
-                      <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-ivory/40">
-                        Location
-                      </dt>
-                      <dd className="mt-1 text-ivory/85">{c.location}</dd>
-                    </div>
-                    <div className="border-t border-gold/10 pt-4">
-                      <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-ivory/40">
-                        Employment Type
-                      </dt>
-                      <dd className="mt-1 capitalize text-ivory/85">{employmentLabel}</dd>
-                    </div>
-                  </dl>
-                  <div aria-hidden="true" className="editorial-rule my-5" />
-                  <p className="text-xs leading-relaxed text-muted">
-                    ZERO &amp; ONE TECH SOLUTION PRIVATE LIMITED &middot; Product-Based Technology
-                    Company
-                  </p>
-                </div>
-              </FadeReveal>
-
-              <FadeReveal delay={0.06}>
-                <div className="rounded-lg border border-gold/20 bg-navy/35 p-6 sm:p-7">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
-                    Careers Index
-                  </div>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">
-                    Review other open opportunities or contact the institutional desk.
-                  </p>
-                  <Link
-                    href="/careers"
-                    className="editorial-link mt-4 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-champagne"
-                  >
-                    <span>All Open Roles</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              </FadeReveal>
-            </div>
-          </aside>
-        </div>
-      </section>
+        <EditorialPageFooter
+          note="ZERO & ONE TECH SOLUTION PRIVATE LIMITED · Product-Based Technology Company."
+          links={[
+            { label: 'All Open Roles', href: '/careers' },
+            { label: 'Leadership', href: '/about/leadership' },
+            { label: 'Contact', href: '/contact' },
+          ]}
+        />
+      </EditorialPageSection>
     </article>
   );
 }

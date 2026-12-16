@@ -4,6 +4,10 @@ import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { usePrefersReducedMotion } from '@/components/motion/usePrefersReducedMotion';
+import {
+  EditorialRow,
+  EditorialRowAction,
+} from '@/components/content/Editorial';
 import { ArrowRight, Calendar, Newspaper, Search, Sparkles, X } from 'lucide-react';
 
 export interface NewsItemDTO {
@@ -81,6 +85,11 @@ export function NewsroomExplorer({ items }: { items: NewsItemDTO[] }) {
     return Math.max(0, totalList.length - visibleCount);
   }, [filteredItems, showSpotlight, featuredItem, visibleCount]);
 
+  const listTotal = Math.max(
+    0,
+    filteredItems.length - (showSpotlight ? 1 : 0),
+  );
+
   return (
     <div className="space-y-12">
       {/* Featured Dispatch Spotlight */}
@@ -89,13 +98,13 @@ export function NewsroomExplorer({ items }: { items: NewsItemDTO[] }) {
           initial={prefersReduced ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="glass-card group overflow-hidden rounded-xl"
+          className="glass-card group overflow-hidden rounded-lg"
         >
           <Link
             href={`/newsroom/${featuredItem.slug}`}
             className="grid grid-cols-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne lg:grid-cols-12"
           >
-            <div className="flex flex-col justify-between p-7 sm:p-9 lg:col-span-7 lg:p-12">
+            <div className="flex flex-col justify-between p-7 sm:p-9 lg:col-span-7 lg:p-10">
               <div>
                 <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.18em]">
                   <span className="inline-flex items-center gap-1.5 text-teal">
@@ -110,7 +119,7 @@ export function NewsroomExplorer({ items }: { items: NewsItemDTO[] }) {
                   )}
                 </div>
 
-                <h2 className="mt-6 font-display text-4xl font-normal leading-[1.06] tracking-[-0.025em] text-ivory transition-colors group-hover:text-champagne sm:text-5xl">
+                <h2 className="mt-6 font-display text-3xl font-normal leading-[1.06] tracking-[-0.025em] text-ivory transition-colors group-hover:text-champagne sm:text-4xl lg:text-[2.75rem]">
                   {featuredItem.title}
                 </h2>
 
@@ -121,7 +130,7 @@ export function NewsroomExplorer({ items }: { items: NewsItemDTO[] }) {
                 </p>
               </div>
 
-              <div className="mt-9 flex items-center justify-between border-t border-gold/20 pt-5">
+              <div className="mt-8 flex items-center justify-between border-t border-gold/20 pt-5">
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-champagne">
                   Read Official Dispatch
                 </span>
@@ -129,7 +138,7 @@ export function NewsroomExplorer({ items }: { items: NewsItemDTO[] }) {
               </div>
             </div>
 
-            <div className="relative min-h-[300px] overflow-hidden border-t border-gold/20 bg-midnight lg:order-2 lg:col-span-5 lg:min-h-[440px] lg:border-l lg:border-t-0">
+            <div className="relative min-h-[260px] overflow-hidden border-t border-gold/20 bg-midnight lg:order-2 lg:col-span-5 lg:min-h-[380px] lg:border-l lg:border-t-0">
               <img
                 src={featuredItem.imageUrl || '/images/hero-scene.jpg'}
                 alt={featuredItem.imageAlt || featuredItem.title}
@@ -227,9 +236,9 @@ export function NewsroomExplorer({ items }: { items: NewsItemDTO[] }) {
         </div>
       </div>
 
-      {/* Dispatch Grid */}
+      {/* Dispatch List */}
       {gridItems.length === 0 && !showSpotlight ? (
-        <div className="glass-panel rounded-lg p-12 text-center">
+        <div className="glass-card rounded-lg p-12 text-center">
           <p className="text-base text-muted">
             No published dispatches match the current filter.
           </p>
@@ -245,10 +254,10 @@ export function NewsroomExplorer({ items }: { items: NewsItemDTO[] }) {
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="space-y-5">
           <AnimatePresence mode="popLayout">
             {gridItems.map((n, index) => (
-              <motion.article
+              <motion.div
                 key={n.slug}
                 layout={!prefersReduced}
                 initial={prefersReduced ? false : { opacity: 0, y: 16 }}
@@ -259,53 +268,32 @@ export function NewsroomExplorer({ items }: { items: NewsItemDTO[] }) {
                   delay: prefersReduced ? 0 : Math.min(index * 0.05, 0.25),
                   ease: [0.22, 1, 0.36, 1],
                 }}
-                className="group glass-card flex flex-col justify-between overflow-hidden rounded-lg transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1"
               >
-                <Link
+                <EditorialRow
                   href={`/newsroom/${n.slug}`}
-                  className="flex h-full flex-col justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
-                >
-                  <div>
-                    {n.imageUrl && (
-                      <div className="relative h-44 overflow-hidden border-b border-gold/15 bg-midnight">
-                        <img
-                          src={n.imageUrl}
-                          alt={n.imageAlt || n.title}
-                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
-                      </div>
-                    )}
-                    <div className="p-7 sm:p-8">
-                      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-gold/10 pb-3 font-mono text-[10px] uppercase tracking-[0.16em]">
-                        <span className="inline-flex items-center gap-1.5 text-teal">
-                          <Newspaper className="h-3.5 w-3.5" />
-                          {formatTypeLabel(n.announcementType)}
-                        </span>
-                        {n.publishedDate && (
-                          <span className="text-muted">
-                            {formatDate(n.publishedDate)}
-                          </span>
-                        )}
-                      </div>
-
-                      <h3 className="mt-4 font-display text-[1.65rem] font-normal leading-[1.14] tracking-[-0.02em] text-ivory transition-colors group-hover:text-champagne">
-                        {n.title}
-                      </h3>
-
-                      <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted">
-                        {n.summary}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="flex items-center justify-between border-t border-gold/15 px-7 py-4 sm:px-8">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-champagne">
-                      Read Dispatch
+                  linkLabel={`Read ${n.title}`}
+                  index={`${String(index + 1).padStart(2, '0')} / ${String(
+                    listTotal,
+                  ).padStart(2, '0')}`}
+                  eyebrow={
+                    <span className="inline-flex items-center gap-2 text-teal">
+                      <Newspaper className="h-3.5 w-3.5" />
+                      {formatTypeLabel(n.announcementType)}
                     </span>
-                    <ArrowRight className="h-4 w-4 text-champagne transition-transform group-hover:translate-x-1" />
-                  </div>
-                </Link>
-              </motion.article>
+                  }
+                  meta={
+                    n.publishedDate ? (
+                      <span className="inline-flex items-center gap-1.5">
+                        <Calendar className="h-3.5 w-3.5" />
+                        {formatDate(n.publishedDate)}
+                      </span>
+                    ) : undefined
+                  }
+                  title={n.title}
+                  description={n.summary}
+                  aside={<EditorialRowAction>Read Dispatch</EditorialRowAction>}
+                />
+              </motion.div>
             ))}
           </AnimatePresence>
         </div>

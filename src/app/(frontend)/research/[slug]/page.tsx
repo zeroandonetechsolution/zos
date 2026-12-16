@@ -4,10 +4,15 @@ import { notFound } from 'next/navigation';
 import { ArrowRight, Download, FileText } from 'lucide-react';
 import { getPublishedResearchBySlug } from '@/lib/site-content';
 import { MarkdownProse } from '@/components/content/MarkdownProse';
-import { EditorialHero } from '@/components/content/Editorial';
-import { FadeReveal, ReadingProgressBar } from '@/components/motion/CinematicReveal';
+import {
+  EditorialHero,
+  EditorialPageFooter,
+  EditorialPageSection,
+  EditorialRow,
+  EditorialSectionHeader,
+} from '@/components/content/Editorial';
+import { ReadingProgressBar, StaggerGroup, StaggerItem } from '@/components/motion/CinematicReveal';
 import { ShareBar } from '@/components/newsroom/ShareBar';
-import { CosmicGeometry } from '@/components/brand/CosmicGeometry';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { COMPANY, breadcrumbJsonLd, absoluteUrl } from '@/lib/seo';
@@ -85,12 +90,6 @@ export default async function ResearchDetailPage({
             : 'Research Publication'
         }
         atmosphere={{ intensity: 'subtle', geometry: null }}
-        decor={
-          <CosmicGeometry
-            variant="orbital"
-            className="pointer-events-none absolute -right-24 top-1/2 hidden h-[480px] w-[480px] -translate-y-1/2 opacity-[0.3] lg:block"
-          />
-        }
       >
         <div className="grid grid-cols-1 gap-6 border-t border-gold/20 pt-6 lg:grid-cols-12 lg:items-end">
           {r.authors && r.authors.length > 0 && (
@@ -111,14 +110,49 @@ export default async function ResearchDetailPage({
 
       <SectionTransition tone="teal" />
 
-      <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8 sm:py-20">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          <FadeReveal className="space-y-8 lg:col-span-8">
-            <div className="glass-panel rounded-lg p-7 sm:p-9">
-              <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
-                Abstract
-              </div>
-              <div aria-hidden="true" className="editorial-rule my-4" />
+      <EditorialPageSection>
+        <EditorialSectionHeader
+          index="01"
+          kicker="Publication Record"
+          title="Abstract & Metadata."
+          description={r.abstract}
+        />
+
+        <StaggerGroup staggerDelay={0.06} className="mt-10 space-y-5">
+          <StaggerItem>
+            <EditorialRow
+              index="01 / 03"
+              eyebrow="Abstract"
+              title="Research Abstract."
+              titleAs="h2"
+              align="start"
+              aside={
+                <div className="max-w-xs space-y-4 text-sm">
+                  <div>
+                    <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-ivory/40">
+                      Research Area
+                    </div>
+                    <div className="mt-1 text-ivory/85">
+                      {r.researchArea.replace(/_/g, ' ')}
+                    </div>
+                  </div>
+                  {r.publishedDate && (
+                    <div className="border-t border-gold/10 pt-3">
+                      <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-ivory/40">
+                        Published
+                      </div>
+                      <div className="mt-1 text-ivory/85">
+                        {new Date(r.publishedDate).toLocaleDateString('en-US', {
+                          year: 'numeric',
+                          month: 'long',
+                          day: 'numeric',
+                        })}
+                      </div>
+                    </div>
+                  )}
+                </div>
+              }
+            >
               <p className="text-[0.975rem] leading-[1.85] text-ivory/90 sm:text-base">
                 {r.abstract}
               </p>
@@ -135,85 +169,67 @@ export default async function ResearchDetailPage({
                   </span>
                 </a>
               )}
-            </div>
+            </EditorialRow>
+          </StaggerItem>
 
-            <div className="editorial-surface rounded-lg p-7 sm:p-10 lg:p-12">
-              <MarkdownProse content={r.bodyMarkdown} className="editorial-lede max-w-3xl" />
-            </div>
-          </FadeReveal>
-
-          <aside className="lg:col-span-4">
-            <div className="space-y-6 lg:sticky lg:top-28">
-              <FadeReveal>
-                <div className="editorial-surface rounded-lg p-6 sm:p-7">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
-                    Publication Details
-                  </div>
-                  <div aria-hidden="true" className="editorial-rule my-5" />
-                  <dl className="space-y-4 text-sm">
-                    <div>
-                      <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-ivory/40">
-                        Research Area
-                      </dt>
-                      <dd className="mt-1 text-ivory/85">
-                        {r.researchArea.replace(/_/g, ' ')}
-                      </dd>
+          <StaggerItem>
+            <EditorialRow
+              index="02 / 03"
+              eyebrow="Full Paper"
+              title="Technical Note."
+              titleAs="h2"
+              align="start"
+              aside={
+                r.authors && r.authors.length > 0 ? (
+                  <div className="max-w-xs">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-ivory/40">
+                      Authors
                     </div>
-                    {r.publishedDate && (
-                      <div className="border-t border-gold/10 pt-4">
-                        <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-ivory/40">
-                          Published
-                        </dt>
-                        <dd className="mt-1 text-ivory/85">
-                          {new Date(r.publishedDate).toLocaleDateString('en-US', {
-                            year: 'numeric',
-                            month: 'long',
-                            day: 'numeric',
-                          })}
-                        </dd>
-                      </div>
-                    )}
-                    {r.authors && r.authors.length > 0 && (
-                      <div className="border-t border-gold/10 pt-4">
-                        <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-ivory/40">
-                          Authors
-                        </dt>
-                        <dd className="mt-2 space-y-2.5">
-                          {r.authors.map((a) => (
-                            <div key={a.name}>
-                              <div className="text-ivory/85">{a.name}</div>
-                              {a.role && <div className="text-xs text-muted">{a.role}</div>}
-                            </div>
-                          ))}
-                        </dd>
-                      </div>
-                    )}
-                  </dl>
-                </div>
-              </FadeReveal>
-
-              <FadeReveal delay={0.06}>
-                <div className="rounded-lg border border-gold/20 bg-navy/35 p-6 sm:p-7">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
-                    Research Index
+                    <div className="mt-2 space-y-2.5">
+                      {r.authors.map((a) => (
+                        <div key={a.name}>
+                          <div className="text-ivory/85">{a.name}</div>
+                          {a.role && <div className="text-xs text-muted">{a.role}</div>}
+                        </div>
+                      ))}
+                    </div>
                   </div>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">
-                    Explore additional technical notes and architectural studies from ZERO &amp;
-                    ONE.
-                  </p>
-                  <Link
-                    href="/research"
-                    className="editorial-link mt-4 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-champagne"
-                  >
-                    <span>All Research Publications</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              </FadeReveal>
-            </div>
-          </aside>
-        </div>
-      </section>
+                ) : undefined
+              }
+            >
+              <MarkdownProse content={r.bodyMarkdown} className="editorial-lede max-w-3xl" />
+            </EditorialRow>
+          </StaggerItem>
+
+          <StaggerItem>
+            <EditorialRow
+              index="03 / 03"
+              eyebrow="Research Index"
+              title="Explore Additional Publications."
+              titleAs="h2"
+              description="Review the full research record or continue into the technology ecosystem."
+              aside={
+                <Link
+                  href="/research"
+                  className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-champagne transition-colors hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+                >
+                  <span>All Research</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              }
+            />
+          </StaggerItem>
+        </StaggerGroup>
+
+        <EditorialPageFooter
+          note="This publication is part of the ZERO & ONE research record."
+          links={[
+            { label: 'Research', href: '/research' },
+            { label: 'Technology', href: '/technology' },
+            { label: 'Contact', href: '/contact' },
+          ]}
+        />
+      </EditorialPageSection>
     </article>
   );
 }

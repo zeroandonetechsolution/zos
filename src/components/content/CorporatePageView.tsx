@@ -2,9 +2,18 @@ import Link from 'next/link';
 import { ArrowRight, FileText } from 'lucide-react';
 import { MarkdownProse } from './MarkdownProse';
 import { AboutSectionNav } from './AboutSectionNav';
-import { EditorialHero, EditorialMediaPlate } from './Editorial';
+import {
+  EditorialHero,
+  EditorialPageFooter,
+  EditorialPageSection,
+  EditorialRow,
+  EditorialSectionHeader,
+} from './Editorial';
 import { BrandLogo } from '@/components/brand/BrandLogo';
-import { FadeReveal } from '@/components/motion/CinematicReveal';
+import {
+  StaggerGroup,
+  StaggerItem,
+} from '@/components/motion/CinematicReveal';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
 import type { PageIdentity } from '@/components/atmosphere/atmospheres';
 
@@ -80,6 +89,13 @@ const LEGAL_DOCUMENTS = [
   { href: '/cookie-policy', label: 'Cookie Policy' },
 ] as const;
 
+const ABOUT_FOOTER_LINKS = [
+  { label: 'Leadership', href: '/about/leadership' },
+  { label: 'Company Profile', href: '/about/company-profile' },
+  { label: 'Technology', href: '/technology' },
+  { label: 'Contact', href: '/contact' },
+] as const;
+
 function parseDefinitionRows(markdown?: string | null) {
   if (!markdown) return null;
   const lines = markdown
@@ -97,6 +113,57 @@ function parseDefinitionRows(markdown?: string | null) {
   return rows;
 }
 
+function parseNumberedValues(markdown?: string | null) {
+  if (!markdown) return null;
+  const lines = markdown
+    .split('\n')
+    .map((line) => line.trim())
+    .filter(Boolean);
+  if (lines.length === 0) return null;
+
+  const rows: Array<{ title: string; description: string }> = [];
+  for (const line of lines) {
+    const match = line.match(/^\d+\.\s+\*\*(.+?)\*\*\s*(?:—|-)\s*(.+)$/);
+    if (!match) return null;
+    rows.push({ title: match[1], description: match[2] });
+  }
+  return rows;
+}
+
+function parseMarkdownSections(markdown?: string | null) {
+  if (!markdown?.trim()) return [];
+
+  const sections: Array<{ title: string | null; content: string }> = [];
+  let current: { title: string | null; lines: string[] } = {
+    title: null,
+    lines: [],
+  };
+
+  for (const line of markdown.split('\n')) {
+    const heading = line.match(/^##\s+(.+)$/);
+    if (heading) {
+      if (current.title !== null || current.lines.join('\n').trim()) {
+        sections.push({
+          title: current.title,
+          content: current.lines.join('\n').trim(),
+        });
+      }
+      current = { title: heading[1].trim(), lines: [] };
+    } else {
+      current.lines.push(line);
+    }
+  }
+
+  if (current.title !== null || current.lines.join('\n').trim()) {
+    sections.push({
+      title: current.title,
+      content: current.lines.join('\n').trim(),
+    });
+  }
+
+  return sections.filter((section) => section.title || section.content);
+}
+
 export function CorporatePageView({
   page,
   showAboutNav = false,
@@ -112,23 +179,48 @@ export function CorporatePageView({
   identity?: CorporateIdentity;
 }) {
   const isLegal = identity === 'legal';
-  const routePath = page.routePath || '/about';
+  const legalRoute = page.title.includes('Terms')
+    ? '/terms-and-conditions'
+    : page.title.includes('Cookie')
+      ? '/cookie-policy'
+      : '/privacy-policy';
+  const routePath = page.routePath || (isLegal ? legalRoute : '/about');
   const editorial = ROUTE_EDITORIAL[routePath];
-  const mediaImage = editorial?.image || backdropImage || '/images/who-we-are-rotunda.jpg';
-  const definitionRows = !isLegal ? parseDefinitionRows(page.bodyMarkdown) : null;
   const headline = page.heroHeadline || page.title;
+  const kicker = page.kicker || (isLegal ? 'LEGAL & COMPLIANCE' : 'ZERO & ONE');
+  const definitionRows = !isLegal ? parseDefinitionRows(page.bodyMarkdown) : null;
+  const valueRows =
+    !isLegal && !definitionRows ? parseNumberedValues(page.bodyMarkdown) : null;
+  const sections =
+    !isLegal && !definitionRows && !valueRows
+      ? parseMarkdownSections(page.bodyMarkdown || page.excerpt)
+      : [];
+  const sectionIndex = editorial?.index || (isLegal ? '05' : '01');
 
-  if (isLegal) {
-    return (
-      <div className="bg-midnight text-ivory" data-page-identity="legal">
-        <EditorialHero
-          identity="legal"
-          kicker={page.kicker || 'LEGAL & COMPLIANCE'}
-          title={headline}
-          deck={page.heroSubheadline}
-          indexLabel="Official Corporate Document"
-          compact
-          meta={
+  const footerLinks = isLegal
+    ? LEGAL_DOCUMENTS
+    : ABOUT_FOOTER_LINKS;
+
+  return (
+    <div className="bg-midnight text-ivory" data-page-identity={identity}>
+      <EditorialHero
+        identity={identity}
+        compact
+        kicker={kicker}
+        title={headline}
+        deck={page.heroSubheadline}
+        indexLabel={
+          isLegal
+            ? 'Official Corporate Document'
+            : editorial
+              ? `${editorial.index} / ${editorial.sectionLabel}`
+              : undefined
+        }
+        backdropImage={backdropImage}
+        backdropOpacity={0.16}
+        atmosphere={{ intensity: 'subtle', geometry: null }}
+        meta={
+          isLegal ? (
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.18em] text-ivory/45">
               <span className="inline-flex items-center gap-2 text-gold/80">
                 <FileText className="h-3.5 w-3.5" />
@@ -137,271 +229,259 @@ export function CorporatePageView({
               <span aria-hidden="true" className="hidden h-3 w-px bg-gold/25 sm:block" />
               <span>Legal &amp; Compliance</span>
             </div>
-          }
-        />
-
-        <SectionTransition tone="gold" ornament={false} className="my-0 border-0" />
-
-        <section className="mx-auto max-w-[1440px] px-4 py-14 sm:px-8 sm:py-16">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-            <FadeReveal className="lg:col-span-9 lg:order-2">
-              <div className="reading-surface rounded-lg p-7 sm:p-10 lg:p-12">
-                <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-gold/20 pb-5">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
-                    {page.title}
-                  </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ivory/40">
-                    Corporate Legal Record
-                  </span>
-                </div>
-                <MarkdownProse
-                  content={page.bodyMarkdown || page.excerpt}
-                  className="editorial-lede max-w-3xl"
-                />
-              </div>
-            </FadeReveal>
-
-            <aside className="space-y-6 lg:col-span-3 lg:order-1">
-              <div className="lg:sticky lg:top-28 space-y-6">
-                <FadeReveal>
-                  <div className="editorial-surface rounded-lg p-6">
-                    <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
-                      Document Registry
-                    </div>
-                    <p className="mt-3 text-sm leading-relaxed text-ivory/75">
-                      Official legal and compliance documentation for ZERO &amp; ONE TECH
-                      SOLUTION PRIVATE LIMITED.
-                    </p>
-                    <div aria-hidden="true" className="editorial-rule my-5" />
-                    <ul className="space-y-1">
-                      {LEGAL_DOCUMENTS.map((doc) => {
-                        const active = routePath === doc.href;
-                        return (
-                          <li key={doc.href}>
-                            <Link
-                              href={doc.href}
-                              aria-current={active ? 'page' : undefined}
-                              className={`flex items-center justify-between gap-3 rounded-sm px-2 py-2 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne ${
-                                active
-                                  ? 'bg-gold/10 text-champagne'
-                                  : 'text-muted hover:text-ivory'
-                              }`}
-                            >
-                              <span>{doc.label}</span>
-                              <ArrowRight className="h-3 w-3 opacity-60" />
-                            </Link>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </div>
-                </FadeReveal>
-
-                <FadeReveal delay={0.06}>
-                  <div className="rounded-lg border border-gold/20 bg-navy/35 p-6">
-                    <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
-                      Formal Enquiries
-                    </div>
-                    <p className="mt-3 text-sm leading-relaxed text-muted">
-                      Questions regarding privacy, data handling or platform terms may be
-                      directed to the institutional desk.
-                    </p>
-                    <Link
-                      href="/contact"
-                      className="editorial-link mt-4 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-champagne"
-                    >
-                      <span>Contact ZERO &amp; ONE</span>
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                  </div>
-                </FadeReveal>
-              </div>
-            </aside>
-          </div>
-        </section>
-      </div>
-    );
-  }
-
-  return (
-    <div className="bg-midnight text-ivory" data-page-identity={identity}>
-      <EditorialHero
-        identity={identity}
-        kicker={page.kicker || 'ZERO & ONE'}
-        title={headline}
-        deck={page.heroSubheadline}
-        indexLabel={editorial ? `${editorial.index} / ${editorial.sectionLabel}` : undefined}
-        atmosphere={{ intensity: 'subtle' }}
-        media={
-          <EditorialMediaPlate
-            src={mediaImage}
-            alt=""
-            priority
-            label={editorial?.mediaLabel || 'ZERO & ONE'}
-            index={editorial?.index ? String(editorial.index).padStart(2, '0') : undefined}
-            caption={editorial?.mediaCaption}
-            aspectClassName="aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/5]"
-            className="min-h-[300px] lg:min-h-[480px]"
-          />
+          ) : (
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/50">
+              <span className="text-teal">Institutional Record</span>
+              <span aria-hidden="true" className="hidden h-3 w-px bg-gold/30 sm:block" />
+              <span>ZERO &amp; ONE TECH SOLUTION PRIVATE LIMITED</span>
+            </div>
+          )
         }
       >
         {showAboutNav && <AboutSectionNav activePath={page.routePath} />}
       </EditorialHero>
 
-      <SectionTransition tone="gold" ornament={!isLegal} className="my-0 border-0" />
+      <SectionTransition tone="gold" ornament={false} className="my-0 border-0" />
 
-      <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8 sm:py-20">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          <FadeReveal className="lg:col-span-8">
-            <div className="editorial-surface rounded-lg p-7 sm:p-10 lg:p-12">
-              <div className="mb-7 flex flex-wrap items-center justify-between gap-3 border-b border-gold/15 pb-5">
-                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
-                  {page.title}
-                </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ivory/35">
-                  ZERO &amp; ONE
-                </span>
-              </div>
+      <EditorialPageSection>
+        <EditorialSectionHeader
+          index={sectionIndex}
+          kicker={isLegal ? 'Legal Record' : editorial?.sectionLabel || 'Institutional Record'}
+          title={isLegal ? 'Official Legal Record.' : page.title.endsWith('.') ? page.title : `${page.title}.`}
+          description={page.excerpt || page.heroSubheadline}
+          action={
+            <Link
+              href="/contact"
+              className="editorial-link inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-champagne"
+            >
+              <span>Institutional Desk</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          }
+        />
 
-              {definitionRows ? (
+        <StaggerGroup staggerDelay={0.06} className="mt-10 space-y-5">
+          {showStackedLogo && (
+            <StaggerItem>
+              <EditorialRow
+                index="—"
+                eyebrow="Brand Identity"
+                title="Build From Zero, Powered By Innovation."
+                titleAs="h2"
+                aside={
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold/80">
+                    Official Wordmark
+                  </span>
+                }
+              >
+                <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
+                  <BrandLogo variant="stacked" href="" />
+                  <p className="max-w-md text-sm leading-relaxed text-muted">
+                    The official identity of ZERO &amp; ONE TECH SOLUTION PRIVATE LIMITED.
+                  </p>
+                </div>
+              </EditorialRow>
+            </StaggerItem>
+          )}
+
+          {definitionRows ? (
+            <StaggerItem>
+              <EditorialRow
+                index={`${sectionIndex}.01`}
+                eyebrow="Corporate Record"
+                title="Official Corporate Identity."
+                titleAs="h2"
+                align="start"
+                aside={
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold/80">
+                    {definitionRows.length} Registered Fields
+                  </span>
+                }
+              >
                 <dl className="divide-y divide-gold/10">
                   {definitionRows.map((row) => (
-                    <div key={row.label} className="editorial-definition-row">
-                      <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold/85 sm:pt-1">
+                    <div
+                      key={row.label}
+                      className="grid grid-cols-1 gap-2 py-4 first:pt-0 last:pb-0 sm:grid-cols-12 sm:gap-6"
+                    >
+                      <dt className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold/85 sm:col-span-3 sm:pt-1">
                         {row.label}
                       </dt>
-                      <dd className="text-[0.975rem] leading-relaxed text-ivory/85">
+                      <dd className="text-[0.975rem] leading-relaxed text-ivory/85 sm:col-span-9">
                         {row.value}
                       </dd>
                     </div>
                   ))}
                 </dl>
-              ) : (
-                <MarkdownProse
-                  content={page.bodyMarkdown || page.excerpt}
-                  className="editorial-lede max-w-3xl"
+              </EditorialRow>
+            </StaggerItem>
+          ) : valueRows ? (
+            valueRows.map((row, index) => (
+              <StaggerItem key={row.title}>
+                <EditorialRow
+                  index={`${String(index + 1).padStart(2, '0')} / ${String(valueRows.length).padStart(2, '0')}`}
+                  eyebrow="Institutional Principle"
+                  title={row.title}
+                  titleAs="h2"
+                  description={row.description}
+                  aside={
+                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-champagne">
+                      Principle
+                    </span>
+                  }
                 />
-              )}
-            </div>
-          </FadeReveal>
-
-          <aside className="space-y-6 lg:col-span-4">
-            {showStackedLogo && (
-              <FadeReveal>
-                <div className="glass-panel flex flex-col items-center rounded-lg p-8 text-center">
-                  <BrandLogo variant="stacked" href="" />
-                  <div aria-hidden="true" className="editorial-rule my-5 w-full" />
-                  <p className="font-heading italic text-sm text-champagne">
-                    Build From Zero, Powered By Innovation.
-                  </p>
-                </div>
-              </FadeReveal>
-            )}
-
-            {page.highlights && page.highlights.length > 0 && (
-              <FadeReveal delay={0.05}>
-                <div className="glass-panel rounded-lg p-6 sm:p-7">
-                  <div className="font-mono text-xs uppercase tracking-[0.2em] text-gold">
-                    Institutional Pillars
-                  </div>
-                  <div className="mt-5 space-y-5">
-                    {page.highlights.map((item, idx) => (
-                      <div
-                        key={item.label}
-                        className="border-t border-gold/15 pt-4 first:border-t-0 first:pt-0"
-                      >
-                        <div className="flex items-center justify-between gap-3 font-mono text-[11px] uppercase tracking-wider">
-                          <span className="text-teal">{item.label}</span>
-                          <span className="text-ivory/30">
-                            {String(idx + 1).padStart(2, '0')}
-                          </span>
-                        </div>
-                        <h2 className="mt-1.5 font-heading text-lg text-ivory">
-                          {item.title}
-                        </h2>
-                        <p className="mt-1.5 text-sm leading-relaxed text-muted">
-                          {item.description}
-                        </p>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </FadeReveal>
-            )}
-
-            <FadeReveal delay={0.1}>
-              <div className="glass-panel rounded-lg p-6 sm:p-7">
-                <div className="font-mono text-xs uppercase tracking-[0.2em] text-gold">
-                  Institutional Desk
-                </div>
-                <p className="mt-3 text-sm leading-relaxed text-muted">
-                  Connect with ZERO &amp; ONE regarding corporate governance, product
-                  architecture, or research collaboration.
-                </p>
-                <Link
-                  href="/contact"
-                  className="editorial-link mt-5 inline-flex items-center gap-2 text-sm font-medium text-champagne"
+              </StaggerItem>
+            ))
+          ) : (
+            (sections.length > 0
+              ? sections
+              : [
+                  {
+                    title:
+                      routePath === '/about'
+                        ? 'Institutional Overview.'
+                        : page.title,
+                    content: page.bodyMarkdown || page.excerpt || '',
+                  },
+                ]
+            ).map((section, index) => (
+              <StaggerItem key={`${section.title || 'section'}-${index}`}>
+                <EditorialRow
+                  index={`${String(index + 1).padStart(2, '0')} / ${String(
+                    Math.max(sections.length, 1),
+                  ).padStart(2, '0')}`}
+                  eyebrow={section.title ? 'Institutional Section' : 'Overview'}
+                  title={
+                    section.title ||
+                    (routePath === '/about'
+                      ? 'Institutional Overview.'
+                      : page.title)
+                  }
+                  titleAs="h2"
+                  align="start"
+                  aside={
+                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold/80">
+                      ZERO &amp; ONE
+                    </span>
+                  }
                 >
-                  <span>Contact ZERO &amp; ONE</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </FadeReveal>
+                  <MarkdownProse
+                    content={section.content}
+                    className="editorial-lede max-w-3xl"
+                  />
+                </EditorialRow>
+              </StaggerItem>
+            ))
+          )}
 
-            <FadeReveal delay={0.15}>
-              <div className="rounded-lg border border-gold/20 bg-navy/35 p-6 sm:p-7">
-                <div className="font-mono text-xs uppercase tracking-[0.2em] text-gold">
-                  Continue Exploring
+          {page.highlights && page.highlights.length > 0 && (
+            <StaggerItem>
+              <EditorialRow
+                index={`${sectionIndex}.02`}
+                eyebrow="Institutional Pillars"
+                title="Enduring Commitments."
+                titleAs="h2"
+                align="start"
+                aside={
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-teal">
+                    {page.highlights.length} Pillars
+                  </span>
+                }
+              >
+                <div className="divide-y divide-gold/10">
+                  {page.highlights.map((item, idx) => (
+                    <div key={item.label} className="py-4 first:pt-0 last:pb-0">
+                      <div className="flex flex-wrap items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.18em]">
+                        <span className="text-teal">{item.label}</span>
+                        <span className="text-ivory/30">
+                          {String(idx + 1).padStart(2, '0')}
+                        </span>
+                      </div>
+                      <h3 className="mt-2 font-display text-2xl font-normal text-ivory">
+                        {item.title}
+                      </h3>
+                      <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+                        {item.description}
+                      </p>
+                    </div>
+                  ))}
                 </div>
-                <div className="mt-4 space-y-2.5 font-mono text-[11px] uppercase tracking-[0.16em]">
-                  <Link
-                    href="/about/leadership"
-                    className="flex items-center justify-between text-ivory/75 transition-colors hover:text-champagne"
-                  >
-                    <span>Leadership &amp; Governance</span>
-                    <ArrowRight className="h-3 w-3" />
-                  </Link>
-                  <Link
-                    href="/technology"
-                    className="flex items-center justify-between text-ivory/75 transition-colors hover:text-champagne"
-                  >
-                    <span>Technology Ecosystem</span>
-                    <ArrowRight className="h-3 w-3" />
-                  </Link>
-                  <Link
-                    href="/products"
-                    className="flex items-center justify-between text-ivory/75 transition-colors hover:text-champagne"
-                  >
-                    <span>Product Ecosystem</span>
-                    <ArrowRight className="h-3 w-3" />
-                  </Link>
-                </div>
-              </div>
-            </FadeReveal>
-          </aside>
-        </div>
+              </EditorialRow>
+            </StaggerItem>
+          )}
 
-        <div className="mt-14 flex flex-col gap-4 border-t border-gold/20 pt-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="max-w-2xl text-xs leading-relaxed text-muted">
-            Only verified, officially authorized corporate information is published on this
-            site.
-          </p>
-          <div className="flex flex-wrap gap-6 font-mono text-[10px] uppercase tracking-[0.18em]">
-            <Link
-              href="/about/company-profile"
-              className="rounded-sm text-gold/85 transition-colors hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
-            >
-              Company Profile
-            </Link>
-            <Link
-              href="/contact"
-              className="rounded-sm text-gold/85 transition-colors hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
-            >
-              Contact
-            </Link>
-          </div>
-        </div>
-      </section>
+          {isLegal && (
+            <StaggerItem>
+              <EditorialRow
+                index={`${sectionIndex}.02`}
+                eyebrow="Formal Enquiries"
+                title="Contact the Institutional Desk."
+                titleAs="h2"
+                description="Questions regarding privacy, data handling, or platform terms may be directed to the ZERO & ONE institutional desk."
+                aside={
+                  <Link
+                    href="/contact"
+                    className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-champagne transition-colors hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+                  >
+                    <span>Contact</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Link>
+                }
+              />
+            </StaggerItem>
+          )}
+
+          {isLegal && (
+            <StaggerItem>
+              <EditorialRow
+                index={`${sectionIndex}.03`}
+                eyebrow="Document Registry"
+                title="Corporate Legal Records."
+                titleAs="h2"
+                align="start"
+                aside={
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold/80">
+                    {LEGAL_DOCUMENTS.length} Documents
+                  </span>
+                }
+              >
+                <ul className="divide-y divide-gold/10">
+                  {LEGAL_DOCUMENTS.map((doc) => {
+                    const active = routePath === doc.href;
+                    return (
+                      <li key={doc.href}>
+                        <Link
+                          href={doc.href}
+                          aria-current={active ? 'page' : undefined}
+                          className={`flex items-center justify-between gap-4 py-3 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne ${
+                            active
+                              ? 'text-champagne'
+                              : 'text-ivory/75 hover:text-champagne'
+                          }`}
+                        >
+                          <span>{doc.label}</span>
+                          <span className="font-mono text-[10px] uppercase tracking-[0.18em]">
+                            {active ? 'Current' : 'Open'}
+                          </span>
+                        </Link>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </EditorialRow>
+            </StaggerItem>
+          )}
+        </StaggerGroup>
+
+        <EditorialPageFooter
+          note={
+            isLegal
+              ? 'Official legal and compliance documentation for ZERO & ONE TECH SOLUTION PRIVATE LIMITED.'
+              : 'Only verified, officially authorized corporate information is published on this site.'
+          }
+          links={footerLinks}
+        />
+      </EditorialPageSection>
     </div>
   );
 }

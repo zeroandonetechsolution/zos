@@ -2,12 +2,14 @@ import type { Metadata } from 'next';
 import { Mail, Globe2, Linkedin, Youtube } from 'lucide-react';
 import { getSiteSettings } from '@/lib/site-content';
 import { ContactForm } from '@/components/contact/ContactForm';
-import { FadeReveal } from '@/components/motion/CinematicReveal';
+import { StaggerGroup, StaggerItem } from '@/components/motion/CinematicReveal';
 import { SignalWave } from '@/components/brand/SignalWave';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
 import {
   EditorialHero,
-  EditorialMediaPlate,
+  EditorialPageFooter,
+  EditorialPageSection,
+  EditorialRow,
   EditorialSectionHeader,
 } from '@/components/content/Editorial';
 import { JsonLd } from '@/components/seo/JsonLd';
@@ -45,7 +47,6 @@ export default async function ContactPage() {
   ].filter((channel): channel is { label: string; email: string } =>
     Boolean(channel.email),
   );
-  const sidebarIndex = emailChannels.length + (settings.headquartersLabel ? 1 : 0);
 
   return (
     <div className="bg-midnight text-ivory" data-page-identity="connection">
@@ -53,10 +54,13 @@ export default async function ContactPage() {
 
       <EditorialHero
         identity="connection"
+        compact
         kicker="The Connection"
         title="Contact — Connect with ZERO & ONE."
         deck="For corporate enquiries, product information, research collaboration, strategic partnerships, and media contacts."
         indexLabel="Institutional Desk"
+        backdropImage="/images/global-horizon.jpg"
+        backdropOpacity={0.2}
         atmosphere={{ intensity: 'subtle', geometry: null }}
         decor={
           <SignalWave className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[200px] w-full opacity-50 lg:block" />
@@ -68,23 +72,11 @@ export default async function ContactPage() {
             <span>ZERO &amp; ONE TECH SOLUTION PRIVATE LIMITED</span>
           </div>
         }
-        media={
-          <EditorialMediaPlate
-            src="/images/global-horizon.jpg"
-            alt=""
-            priority
-            label="Global Horizon"
-            index="ZERO & ONE"
-            caption="A direct channel to the ZERO & ONE institutional desk."
-            aspectClassName="aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/5]"
-            className="min-h-[300px] lg:min-h-[480px]"
-          />
-        }
       />
 
       <SectionTransition tone="teal" />
 
-      <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8 sm:py-20">
+      <EditorialPageSection>
         <EditorialSectionHeader
           index="01"
           kicker="Enquiries"
@@ -92,72 +84,88 @@ export default async function ContactPage() {
           description="All submissions are secured and reviewed by our institutional team. We acknowledge every serious enquiry."
         />
 
-        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          <FadeReveal className="lg:col-span-8">
-            <div className="editorial-surface rounded-lg p-6 sm:p-8 lg:p-10">
-              <div className="mb-7 flex flex-wrap items-center justify-between gap-3 border-b border-gold/15 pb-5">
-                <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
-                  Enquiry Form
-                </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ivory/35">
+        <StaggerGroup staggerDelay={0.06} className="mt-10 space-y-5">
+          <StaggerItem>
+            <EditorialRow
+              index="01 / 01"
+              eyebrow="Enquiry Form"
+              title="Institutional Enquiry."
+              titleAs="h2"
+              align="start"
+              aside={
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold/80">
                   Institutional Desk
                 </span>
-              </div>
+              }
+            >
               <ContactForm />
-            </div>
-          </FadeReveal>
+            </EditorialRow>
+          </StaggerItem>
+        </StaggerGroup>
 
-          <aside className="space-y-5 lg:col-span-4">
-            {emailChannels.map((channel, index) => (
-              <FadeReveal key={channel.label} delay={index * 0.05}>
-                <div className="editorial-surface rounded-lg p-6 sm:p-7">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
-                      {channel.label}
-                    </div>
-                    <span className="font-mono text-[10px] text-ivory/30">
-                      {String(index + 1).padStart(2, '0')}
-                    </span>
-                  </div>
-                  <div aria-hidden="true" className="editorial-rule my-4" />
+        <EditorialSectionHeader
+          index="02"
+          kicker="Direct Channels"
+          title="Institutional Contacts."
+          description="Reach the appropriate ZERO & ONE desk directly."
+          className="mt-14"
+        />
+
+        <StaggerGroup staggerDelay={0.06} className="mt-10 space-y-5">
+          {emailChannels.map((channel, index) => (
+            <StaggerItem key={channel.label}>
+              <EditorialRow
+                index={`${String(index + 1).padStart(2, '0')} / ${String(
+                  emailChannels.length,
+                ).padStart(2, '0')}`}
+                eyebrow={channel.label}
+                title={
                   <a
                     href={`mailto:${channel.email}`}
-                    className="inline-flex items-center gap-2 break-all text-sm text-champagne transition-colors hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+                    className="break-all transition-colors hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
                   >
-                    <Mail className="h-4 w-4 shrink-0 text-gold" />
                     {channel.email}
                   </a>
-                </div>
-              </FadeReveal>
-            ))}
+                }
+                titleClassName="mt-4 break-all font-display text-2xl font-normal leading-tight tracking-[-0.02em] text-ivory transition-colors group-hover:text-champagne sm:text-3xl"
+                aside={
+                  <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-champagne">
+                    <Mail className="h-4 w-4" />
+                    Email
+                  </span>
+                }
+              />
+            </StaggerItem>
+          ))}
 
-            {settings.headquartersLabel && (
-              <FadeReveal delay={emailChannels.length * 0.05}>
-                <div className="editorial-surface rounded-lg p-6 sm:p-7">
-                  <div className="flex items-center justify-between gap-3">
-                    <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
-                      Operations
-                    </div>
-                    <span className="font-mono text-[10px] text-ivory/30">
-                      {String(emailChannels.length + 1).padStart(2, '0')}
-                    </span>
-                  </div>
-                  <div aria-hidden="true" className="editorial-rule my-4" />
-                  <div className="inline-flex items-center gap-2 text-sm text-ivory/85">
-                    <Globe2 className="h-4 w-4 shrink-0 text-teal" />
-                    {settings.headquartersLabel}
-                  </div>
-                </div>
-              </FadeReveal>
-            )}
+          {settings.headquartersLabel && (
+            <StaggerItem>
+              <EditorialRow
+                index={`${String(emailChannels.length + 1).padStart(2, '0')} / ${String(
+                  emailChannels.length + 1,
+                ).padStart(2, '0')}`}
+                eyebrow="Operations"
+                title={settings.headquartersLabel}
+                titleClassName="mt-4 font-display text-2xl font-normal leading-tight tracking-[-0.02em] text-ivory sm:text-3xl"
+                aside={
+                  <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-teal">
+                    <Globe2 className="h-4 w-4" />
+                    Operations
+                  </span>
+                }
+              />
+            </StaggerItem>
+          )}
 
-            {settings.socialLinks && settings.socialLinks.length > 0 && (
-              <FadeReveal delay={sidebarIndex * 0.05}>
-                <div className="editorial-surface rounded-lg p-6 sm:p-7">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
-                    Follow ZERO &amp; ONE
-                  </div>
-                  <div aria-hidden="true" className="editorial-rule my-4" />
+          {settings.socialLinks && settings.socialLinks.length > 0 && (
+            <StaggerItem>
+              <EditorialRow
+                index="—"
+                eyebrow="Follow ZERO & ONE"
+                title="Official Social Channels."
+                titleAs="h2"
+                description="Follow the verified ZERO & ONE institutional channels."
+                aside={
                   <div className="flex flex-wrap gap-3">
                     {settings.socialLinks.map((s) => (
                       <a
@@ -178,12 +186,21 @@ export default async function ContactPage() {
                       </a>
                     ))}
                   </div>
-                </div>
-              </FadeReveal>
-            )}
-          </aside>
-        </div>
-      </section>
+                }
+              />
+            </StaggerItem>
+          )}
+        </StaggerGroup>
+
+        <EditorialPageFooter
+          note="All submissions are stored securely and reviewed by the ZERO & ONE institutional desk."
+          links={[
+            { label: 'About', href: '/about' },
+            { label: 'Careers', href: '/careers' },
+            { label: 'Legal', href: '/privacy-policy' },
+          ]}
+        />
+      </EditorialPageSection>
     </div>
   );
 }

@@ -9,13 +9,13 @@ import {
 import { TechEcosystemIcon } from '@/components/home/TechEcosystemIcon';
 import { MarkdownProse } from '@/components/content/MarkdownProse';
 import {
-  EditorialCard,
   EditorialHero,
-  EditorialMediaPlate,
+  EditorialPageFooter,
+  EditorialPageSection,
+  EditorialRow,
   EditorialSectionHeader,
 } from '@/components/content/Editorial';
-import { FadeReveal, TechNetworkBackdrop } from '@/components/motion/CinematicReveal';
-import { NeuralNetwork } from '@/components/brand/NeuralNetwork';
+import { StaggerGroup, StaggerItem } from '@/components/motion/CinematicReveal';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { COMPANY, breadcrumbJsonLd, absoluteUrl } from '@/lib/seo';
@@ -75,6 +75,10 @@ export default async function TechnologyDetailPage({
   const indexLabel = `${String(activeIndex >= 0 ? activeIndex + 1 : 1).padStart(2, '0')} / ${String(
     allTechnologies.length,
   ).padStart(2, '0')}`;
+  const capabilityCount = typed.capabilities?.length ?? 0;
+  const detailRowTotal = capabilityCount + 3;
+  const detailRowIndex = (position: number) =>
+    `${String(position).padStart(2, '0')} / ${String(detailRowTotal).padStart(2, '0')}`;
 
   const jsonLd = [
     { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${COMPANY.siteUrl}/technology/${typed.slug}#webpage`, url: absoluteUrl(`/technology/${typed.slug}`), name: typed.name, description: typed.summary || undefined, isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } },
@@ -87,22 +91,20 @@ export default async function TechnologyDetailPage({
 
       <EditorialHero
         identity="intelligence"
+        compact
         backLink={{ href: '/technology', label: 'Back to Ecosystem' }}
         kicker={
-          <span className="text-teal">{typed.shortTagline || 'Technology Domain'}</span>
+          <span className="inline-flex items-center gap-2 text-teal">
+            <TechEcosystemIcon iconKey={typed.iconKey} className="h-4 w-4 text-gold" />
+            {typed.shortTagline || 'Technology Domain'}
+          </span>
         }
         title={typed.name}
         deck={typed.summary}
         indexLabel={indexLabel}
-        atmosphere={{ intensity: 'subtle', geometry: null }}
         backdropImage="/images/ecosystem-infinity.jpg"
-        backdropOpacity={0.18}
-        decor={
-          <>
-            <TechNetworkBackdrop />
-            <NeuralNetwork className="pointer-events-none absolute right-0 top-1/2 hidden h-[300px] w-[460px] -translate-y-1/2 opacity-60 lg:block" />
-          </>
-        }
+        backdropOpacity={0.16}
+        atmosphere={{ intensity: 'subtle', geometry: null }}
         meta={
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/50">
             <span className="text-gold">Technology Platform</span>
@@ -110,142 +112,144 @@ export default async function TechnologyDetailPage({
             <span>ZERO &amp; ONE</span>
           </div>
         }
-        media={
-          <EditorialMediaPlate
-            src="/images/ecosystem-infinity.jpg"
-            alt=""
-            label="Technology Domain"
-            index={indexLabel}
-            caption={typed.shortTagline}
-            aspectClassName="aspect-[16/10] sm:aspect-[16/9] lg:aspect-[4/5]"
-            className="min-h-[300px] lg:min-h-[440px]"
-          >
-            <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-              <div className="flex h-24 w-24 items-center justify-center rounded-2xl border border-gold/35 bg-midnight/70 shadow-[0_18px_50px_rgba(0,0,0,0.35)] backdrop-blur-sm sm:h-28 sm:w-28">
-                <TechEcosystemIcon
-                  iconKey={typed.iconKey}
-                  className="h-11 w-11 text-champagne sm:h-12 sm:w-12"
-                />
-              </div>
-            </div>
-          </EditorialMediaPlate>
-        }
       />
 
       <SectionTransition tone="teal" />
 
-      <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8 sm:py-20">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-8 space-y-14">
-            <FadeReveal>
-              <div className="editorial-surface rounded-lg p-7 sm:p-10 lg:p-12">
-                <div className="mb-7 flex flex-wrap items-center justify-between gap-3 border-b border-gold/15 pb-5">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
-                    Domain Overview
-                  </span>
-                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-ivory/35">
-                    {indexLabel}
-                  </span>
-                </div>
-                <MarkdownProse
-                  content={typed.overviewMarkdown}
-                  className="editorial-lede max-w-3xl"
-                />
-              </div>
-            </FadeReveal>
+      <EditorialPageSection>
+        <EditorialSectionHeader
+          index="01"
+          kicker="Domain Overview"
+          title="Architecture & Mandate."
+          description={typed.shortTagline}
+        />
 
-            {typed.capabilities && typed.capabilities.length > 0 && (
-              <div>
-                <EditorialSectionHeader
-                  index="02"
-                  kicker="Capabilities"
-                  title="Core Engineering Capabilities"
-                />
-                <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  {typed.capabilities.map((cap, idx) => (
-                    <FadeReveal key={cap.title} delay={0.04 + idx * 0.04}>
-                      <EditorialCard
-                        index={String(idx + 1).padStart(2, '0')}
-                        eyebrow="Capability"
-                        title={cap.title}
-                      >
-                        {cap.description}
-                      </EditorialCard>
-                    </FadeReveal>
-                  ))}
-                </div>
-              </div>
-            )}
-          </div>
-
-          <aside className="lg:col-span-4">
-            <div className="space-y-6 lg:sticky lg:top-28">
-              {typed.researchFocus && (
-                <FadeReveal>
-                  <div className="glass-panel rounded-lg p-6 sm:p-7">
-                    <div className="font-mono text-xs uppercase tracking-[0.2em] text-gold">
+        <StaggerGroup staggerDelay={0.06} className="mt-10 space-y-5">
+          <StaggerItem>
+            <EditorialRow
+              index={detailRowIndex(1)}
+              eyebrow="Domain Overview"
+              title="Engineering Discipline."
+              titleAs="h2"
+              align="start"
+              aside={
+                typed.researchFocus ? (
+                  <div className="max-w-xs">
+                    <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold">
                       Active Research Focus
                     </div>
-                    <div aria-hidden="true" className="editorial-rule my-4" />
-                    <p className="text-sm leading-relaxed text-ivory/85">
+                    <p className="mt-2 text-sm leading-relaxed text-ivory/75">
                       {typed.researchFocus}
                     </p>
                   </div>
-                </FadeReveal>
-              )}
+                ) : undefined
+              }
+            >
+              <MarkdownProse
+                content={typed.overviewMarkdown}
+                className="editorial-lede max-w-3xl"
+              />
+            </EditorialRow>
+          </StaggerItem>
 
-              <FadeReveal delay={0.05}>
-                <div className="glass-panel rounded-lg p-6 sm:p-7">
-                  <div className="font-mono text-xs uppercase tracking-[0.2em] text-gold">
-                    Technology Domains
-                  </div>
-                  <ul className="mt-4 space-y-1.5">
-                    {allTechnologies.map((item) => {
-                      const t = (item as unknown) as { slug: string; name: string };
-                      const active = t.slug === typed.slug;
-                      return (
-                        <li key={t.slug}>
-                          <Link
-                            href={`/technology/${t.slug}`}
-                            aria-current={active ? 'page' : undefined}
-                            className={`flex items-center justify-between rounded-md border px-3 py-2.5 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne ${
-                              active
-                                ? 'border-gold/40 bg-gold/10 font-medium text-champagne'
-                                : 'border-transparent text-muted hover:border-gold/20 hover:bg-navy hover:text-ivory'
-                            }`}
-                          >
-                            <span>{t.name}</span>
-                            <ArrowRight className="h-3.5 w-3.5" />
-                          </Link>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              </FadeReveal>
+          {typed.capabilities && typed.capabilities.length > 0 && (
+            <StaggerItem>
+              <EditorialSectionHeader
+                index="02"
+                kicker="Capabilities"
+                title="Core Engineering Capabilities."
+                description="The applied engineering capabilities that define this technology domain."
+                className="mt-10"
+              />
+            </StaggerItem>
+          )}
 
-              <FadeReveal delay={0.1}>
-                <div className="rounded-lg border border-gold/20 bg-navy/35 p-6 sm:p-7">
-                  <div className="font-mono text-xs uppercase tracking-[0.2em] text-gold">
-                    Institutional Desk
-                  </div>
-                  <p className="mt-3 text-sm leading-relaxed text-muted">
-                    Discuss technology collaboration, architecture, or applied research with
-                    ZERO &amp; ONE.
-                  </p>
-                  <Link
-                    href="/contact"
-                    className="editorial-link mt-4 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-champagne"
-                  >
-                    <span>Contact ZERO &amp; ONE</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
-                </div>
-              </FadeReveal>
-            </div>
-          </aside>
-        </div>
-      </section>
+          {typed.capabilities?.map((cap, idx) => (
+            <StaggerItem key={cap.title}>
+              <EditorialRow
+                index={detailRowIndex(idx + 2)}
+                eyebrow="Capability"
+                title={cap.title}
+                titleAs="h2"
+                description={cap.description}
+                aside={
+                  <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-champagne">
+                    Capability
+                  </span>
+                }
+              />
+            </StaggerItem>
+          ))}
+
+          <StaggerItem>
+            <EditorialRow
+              index={detailRowIndex(capabilityCount + 2)}
+              eyebrow="Technology Domains"
+              title="Continue Through the Ecosystem."
+              titleAs="h2"
+              align="start"
+              aside={
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold/80">
+                  {String(allTechnologies.length).padStart(2, '0')} Domains
+                </span>
+              }
+            >
+              <ul className="divide-y divide-gold/10">
+                {allTechnologies.map((item) => {
+                  const t = (item as unknown) as { slug: string; name: string };
+                  const active = t.slug === typed.slug;
+                  return (
+                    <li key={t.slug}>
+                      <Link
+                        href={`/technology/${t.slug}`}
+                        aria-current={active ? 'page' : undefined}
+                        className={`flex items-center justify-between gap-4 py-3 text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne ${
+                          active
+                            ? 'text-champagne'
+                            : 'text-ivory/75 hover:text-champagne'
+                        }`}
+                      >
+                        <span>{t.name}</span>
+                        <span className="font-mono text-[10px] uppercase tracking-[0.18em]">
+                          {active ? 'Current' : 'Inspect'}
+                        </span>
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </EditorialRow>
+          </StaggerItem>
+
+          <StaggerItem>
+            <EditorialRow
+              index={detailRowIndex(capabilityCount + 3)}
+              eyebrow="Institutional Desk"
+              title="Discuss Technology Collaboration."
+              titleAs="h2"
+              description="Discuss technology collaboration, architecture, or applied research with ZERO & ONE."
+              aside={
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-champagne transition-colors hover:text-ivory focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
+                >
+                  <span>Contact</span>
+                  <ArrowRight className="h-4 w-4" />
+                </Link>
+              }
+            />
+          </StaggerItem>
+        </StaggerGroup>
+
+        <EditorialPageFooter
+          note="Technology domain information is published as part of the ZERO & ONE institutional record."
+          links={[
+            { label: 'All Technology', href: '/technology' },
+            { label: 'Research', href: '/research' },
+            { label: 'Contact', href: '/contact' },
+          ]}
+        />
+      </EditorialPageSection>
     </div>
   );
 }

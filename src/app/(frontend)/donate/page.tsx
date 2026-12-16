@@ -4,18 +4,16 @@ import { DonateExperience } from '@/components/donate/DonateExperience';
 import { InfinityLightTrail } from '@/components/brand/InfinityLightTrail';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
 import {
-  EditorialCard,
   EditorialHero,
   EditorialLegendLink,
+  EditorialPageFooter,
+  EditorialPageSection,
+  EditorialRow,
   EditorialSectionHeader,
 } from '@/components/content/Editorial';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { COMPANY, breadcrumbJsonLd } from '@/lib/seo';
-import {
-  FadeReveal,
-  StaggerGroup,
-  StaggerItem,
-} from '@/components/motion/CinematicReveal';
+import { StaggerGroup, StaggerItem } from '@/components/motion/CinematicReveal';
 
 export const metadata: Metadata = {
   title: { absolute: 'Support ZERO & ONE | Product-Based Technology Company' },
@@ -54,6 +52,7 @@ export default function DonatePage() {
 
       <EditorialHero
         identity="impact"
+        compact
         kicker="The Impact"
         title={
           <>
@@ -65,10 +64,13 @@ export default function DonatePage() {
         indexLabel="Voluntary Support"
         atmosphere={{ intensity: 'subtle', geometry: null, grid: false }}
         decor={
-          <div
-            aria-hidden="true"
-            className="gold-grid-backdrop pointer-events-none absolute inset-0 opacity-20"
-          />
+          <>
+            <div
+              aria-hidden="true"
+              className="gold-grid-backdrop pointer-events-none absolute inset-0 opacity-20"
+            />
+            <InfinityLightTrail className="absolute right-4 top-1/2 hidden -translate-y-1/2 opacity-30 lg:flex" />
+          </>
         }
         meta={
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/50">
@@ -77,42 +79,11 @@ export default function DonatePage() {
             <span>ZERO &amp; ONE</span>
           </div>
         }
-        media={
-          <div className="relative flex min-h-[340px] flex-col justify-between overflow-hidden rounded-lg border border-gold/25 bg-gradient-to-b from-navy/70 via-midnight to-midnight p-7 lg:min-h-[480px] lg:p-9">
-            <div
-              aria-hidden="true"
-              className="gold-grid-backdrop pointer-events-none absolute inset-0 opacity-25"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_72%_18%,rgba(229,196,122,0.18),transparent_58%)]"
-            />
-            <div className="relative">
-              <div className="flex items-center justify-between gap-3 font-mono text-[10px] uppercase tracking-[0.22em]">
-                <span className="text-gold">The Impact</span>
-                <span className="text-ivory/35">Support Charter</span>
-              </div>
-              <h2 className="mt-5 font-display text-3xl font-normal leading-tight tracking-[-0.02em] text-ivory sm:text-4xl">
-                Independent Long-Horizon Innovation.
-              </h2>
-            </div>
-
-            <div className="relative flex items-center justify-center py-8">
-              <InfinityLightTrail size="lg" />
-            </div>
-
-            <div className="relative border-t border-gold/20 pt-5">
-              <p className="text-sm leading-relaxed text-ivory/75">
-                Voluntary contributions from supporters and well-wishers help accelerate independent research and early-stage product engineering without compromising technical integrity.
-              </p>
-            </div>
-          </div>
-        }
       />
 
       <SectionTransition tone="gold" />
 
-      <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8 sm:py-20">
+      <EditorialPageSection>
         <EditorialSectionHeader
           index="01"
           kicker="Contribution Intent"
@@ -120,99 +91,115 @@ export default function DonatePage() {
           description="Record your voluntary contribution intent with the ZERO & ONE institutional desk. Online payment gateway integration is pending; no payment is collected on this website."
         />
 
-        <div className="mt-10 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12">
-          <div className="lg:col-span-7">
-            <DonateExperience />
-          </div>
+        <StaggerGroup staggerDelay={0.06} className="mt-10 space-y-5">
+          <StaggerItem>
+            <EditorialRow
+              index="01 / 03"
+              eyebrow="Contribution Intent"
+              title="Independent Long-Horizon Innovation."
+              titleAs="h2"
+              description="ZERO & ONE is building proprietary software, artificial intelligence, and decision intelligence platforms from first principles. Voluntary contributions from supporters and well-wishers help accelerate independent research and early-stage product engineering without compromising technical integrity."
+              align="start"
+              aside={
+                <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold/80">
+                  Support Charter
+                </span>
+              }
+            >
+              <DonateExperience />
+            </EditorialRow>
+          </StaggerItem>
 
-          <aside className="space-y-6 lg:col-span-5">
-            <FadeReveal>
-              <div className="editorial-surface rounded-lg p-7 sm:p-8">
-                <div className="flex items-center justify-between gap-3">
-                  <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold">
-                    Why Contributions Are Welcomed
-                  </div>
-                  <span className="font-mono text-[10px] text-ivory/30">01</span>
-                </div>
-                <h2 className="mt-4 font-display text-3xl font-normal leading-tight tracking-[-0.02em] text-ivory">
-                  Independent Long-Horizon Innovation
-                </h2>
-                <div aria-hidden="true" className="editorial-rule my-5" />
-                <p className="text-sm leading-relaxed text-muted">
-                  ZERO &amp; ONE is building proprietary software, artificial intelligence, and decision intelligence platforms from first principles. Voluntary contributions from supporters and well-wishers help accelerate independent research and early-stage product engineering without compromising technical integrity.
-                </p>
-              </div>
-            </FadeReveal>
-
-            <FadeReveal delay={0.06}>
-              <div className="editorial-surface rounded-lg p-7 sm:p-8">
-                <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.22em] text-teal">
+          <StaggerItem>
+            <EditorialRow
+              index="02 / 03"
+              eyebrow="Legal & Handling Disclosure"
+              title="Contribution Handling."
+              titleAs="h2"
+              align="start"
+              aside={
+                <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-teal">
                   <ShieldAlert className="h-4 w-4" />
-                  <span>Legal &amp; Handling Disclosure</span>
-                </div>
-                <div aria-hidden="true" className="editorial-rule my-5" />
-                <ul className="space-y-3 text-xs leading-relaxed text-muted">
-                  <li className="border-t border-gold/10 pt-3 first:border-t-0 first:pt-0">
-                    <strong className="text-ivory">Legal Entity:</strong> ZERO &amp; ONE TECH SOLUTION PRIVATE LIMITED is a private technology company, not a registered charity, NGO, or nonprofit organization.
-                  </li>
-                  <li className="border-t border-gold/10 pt-3">
-                    <strong className="text-ivory">Tax Status:</strong> Voluntary contributions are not tax-deductible and do not qualify for charitable or CSR tax exemptions.
-                  </li>
-                  <li className="border-t border-gold/10 pt-3">
-                    <strong className="text-ivory">Handling:</strong> Contributions carry no equity, governance rights, or commercial product guarantees, and are allocated at the company&rsquo;s discretion toward R&amp;D and platform development.
-                  </li>
-                </ul>
-              </div>
-            </FadeReveal>
-          </aside>
-        </div>
-      </section>
+                  Disclosure
+                </span>
+              }
+            >
+              <ul className="space-y-3 text-sm leading-relaxed text-muted">
+                <li className="border-t border-gold/10 pt-3 first:border-t-0 first:pt-0">
+                  <strong className="text-ivory">Legal Entity:</strong> ZERO &amp; ONE TECH SOLUTION PRIVATE LIMITED is a private technology company, not a registered charity, NGO, or nonprofit organization.
+                </li>
+                <li className="border-t border-gold/10 pt-3">
+                  <strong className="text-ivory">Tax Status:</strong> Voluntary contributions are not tax-deductible and do not qualify for charitable or CSR tax exemptions.
+                </li>
+                <li className="border-t border-gold/10 pt-3">
+                  <strong className="text-ivory">Handling:</strong> Contributions carry no equity, governance rights, or commercial product guarantees, and are allocated at the company&rsquo;s discretion toward R&amp;D and platform development.
+                </li>
+              </ul>
+            </EditorialRow>
+          </StaggerItem>
 
-      <SectionTransition tone="gold" />
+          <StaggerItem>
+            <EditorialRow
+              index="03 / 03"
+              eyebrow="Transparency"
+              title="Product Lifecycle Disclosure."
+              titleAs="h2"
+              description="Product lifecycle status is published transparently through authorized institutional release processes."
+              aside={
+                <EditorialLegendLink href="/products/miracle-lamp">
+                  Inspect MIRACLE LAMP (In Development)
+                </EditorialLegendLink>
+              }
+            />
+          </StaggerItem>
+        </StaggerGroup>
 
-      <section className="border-t border-gold/25 bg-charcoal/35 py-16 sm:py-20">
-        <div className="mx-auto max-w-[1440px] px-4 sm:px-8">
-          <EditorialSectionHeader
-            index="02"
-            kicker="Transparency"
-            title="Intended Use & Development Priorities."
-          />
+        <EditorialSectionHeader
+          index="02"
+          kicker="Transparency"
+          title="Intended Use & Development Priorities."
+          description="Voluntary support is directed toward the following development priorities."
+          className="mt-14"
+        />
 
-          <StaggerGroup
-            staggerDelay={0.07}
-            className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3"
-          >
-            {DEVELOPMENT_PRIORITIES.map((item, idx) => {
-              const Icon = item.icon;
-              return (
-                <StaggerItem key={item.title} className="h-full">
-                  <EditorialCard
-                    index={String(idx + 1).padStart(2, '0')}
-                    eyebrow={
-                      <span className="inline-flex items-center gap-2 text-gold">
-                        <Icon className="h-4 w-4" />
-                        Priority
-                      </span>
-                    }
-                    title={item.title}
-                  >
-                    {item.description}
-                  </EditorialCard>
-                </StaggerItem>
-              );
-            })}
-          </StaggerGroup>
+        <StaggerGroup staggerDelay={0.07} className="mt-10 space-y-5">
+          {DEVELOPMENT_PRIORITIES.map((item, idx) => {
+            const Icon = item.icon;
+            return (
+              <StaggerItem key={item.title}>
+                <EditorialRow
+                  index={`${String(idx + 1).padStart(2, '0')} / ${String(
+                    DEVELOPMENT_PRIORITIES.length,
+                  ).padStart(2, '0')}`}
+                  eyebrow={
+                    <span className="inline-flex items-center gap-2 text-gold">
+                      <Icon className="h-4 w-4" />
+                      Priority
+                    </span>
+                  }
+                  title={item.title}
+                  titleAs="h2"
+                  description={item.description}
+                  aside={
+                    <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-champagne">
+                      Development Priority
+                    </span>
+                  }
+                />
+              </StaggerItem>
+            );
+          })}
+        </StaggerGroup>
 
-          <div className="mt-10 flex flex-col gap-4 border-t border-gold/20 pt-6 sm:flex-row sm:items-center sm:justify-between">
-            <p className="max-w-xl text-xs leading-relaxed text-muted">
-              Product lifecycle status is published transparently through authorized institutional release processes.
-            </p>
-            <EditorialLegendLink href="/products/miracle-lamp">
-              Inspect MIRACLE LAMP (In Development)
-            </EditorialLegendLink>
-          </div>
-        </div>
-      </section>
+        <EditorialPageFooter
+          note="Voluntary contributions support independent ZERO &amp; ONE research and product engineering. No payment is collected on this website."
+          links={[
+            { label: 'Products', href: '/products' },
+            { label: 'Research', href: '/research' },
+            { label: 'Contact', href: '/contact' },
+          ]}
+        />
+      </EditorialPageSection>
     </div>
   );
 }

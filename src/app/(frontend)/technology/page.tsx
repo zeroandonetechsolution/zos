@@ -4,16 +4,17 @@ import { ArrowRight, Layers, FlaskConical } from 'lucide-react';
 import { getPublishedTechnologies } from '@/lib/site-content';
 import { TechEcosystemIcon } from '@/components/home/TechEcosystemIcon';
 import {
-  EditorialCard,
   EditorialHero,
+  EditorialPageFooter,
+  EditorialPageSection,
+  EditorialRow,
+  EditorialRowAction,
   EditorialSectionHeader,
 } from '@/components/content/Editorial';
 import {
   StaggerGroup,
   StaggerItem,
 } from '@/components/motion/CinematicReveal';
-import { InteractiveCard } from '@/components/motion/InteractiveCard';
-import { NeuralNetwork } from '@/components/brand/NeuralNetwork';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
 import { JsonLd } from '@/components/seo/JsonLd';
 import { COMPANY, breadcrumbJsonLd } from '@/lib/seo';
@@ -42,15 +43,13 @@ export default async function TechnologyPage() {
 
       <EditorialHero
         identity="intelligence"
+        compact
         kicker="The Intelligence"
         title="A Convergence of Technology."
         deck="From intelligent software to advanced AI, ZERO & ONE builds a unified ecosystem of innovation engineered for long-term institutional impact."
         indexLabel={`${total} Technology Domains`}
         backdropImage="/images/ecosystem-infinity.jpg"
-        backdropOpacity={0.24}
-        decor={
-          <NeuralNetwork className="pointer-events-none absolute right-0 top-1/2 hidden h-[420px] w-[560px] -translate-y-1/2 opacity-70 lg:block" />
-        }
+        backdropOpacity={0.18}
         atmosphere={{ intensity: 'subtle' }}
         meta={
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/50">
@@ -63,7 +62,7 @@ export default async function TechnologyPage() {
 
       <SectionTransition tone="teal" />
 
-      <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8 sm:py-20">
+      <EditorialPageSection>
         <EditorialSectionHeader
           index="01"
           kicker="Capability Architecture"
@@ -80,10 +79,7 @@ export default async function TechnologyPage() {
           }
         />
 
-        <StaggerGroup
-          staggerDelay={0.06}
-          className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-12"
-        >
+        <StaggerGroup staggerDelay={0.06} className="mt-10 space-y-5">
           {technologies.map((item, index) => {
             const tech = (item as unknown) as {
               slug: string;
@@ -92,94 +88,80 @@ export default async function TechnologyPage() {
               summary?: string;
               iconKey?: string;
             };
-            const wide = index < 2;
             return (
-              <StaggerItem
-                key={tech.slug}
-                className={`flex ${wide ? 'lg:col-span-6' : 'lg:col-span-4'}`}
-              >
-                <InteractiveCard className="flex w-full" intensity={5}>
-                  <Link
-                    href={`/technology/${tech.slug}`}
-                    className="group block w-full rounded-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-midnight"
-                  >
-                    <EditorialCard
-                      index={`${String(index + 1).padStart(2, '0')} / ${total}`}
-                      eyebrow={
-                        <span className="inline-flex items-center gap-2 text-teal">
-                          <TechEcosystemIcon iconKey={tech.iconKey} className="h-4 w-4 text-gold" />
-                          {tech.shortTagline}
-                        </span>
-                      }
-                      title={
-                        <span
-                          className={`font-display font-normal leading-tight tracking-[-0.02em] text-ivory transition-colors group-hover:text-champagne ${
-                            wide ? 'text-3xl sm:text-[2.1rem]' : 'text-[1.75rem]'
-                          }`}
-                        >
-                          {tech.name}
-                        </span>
-                      }
-                      footer={
-                        <span className="flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.2em] text-champagne">
-                          <span>Inspect Capability</span>
-                          <ArrowRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
-                        </span>
-                      }
-                    >
-                      {tech.summary}
-                    </EditorialCard>
-                  </Link>
-                </InteractiveCard>
+              <StaggerItem key={tech.slug}>
+                <EditorialRow
+                  href={`/technology/${tech.slug}`}
+                  linkLabel={`Inspect ${tech.name}`}
+                  index={`${String(index + 1).padStart(2, '0')} / ${total}`}
+                  eyebrow={
+                    <span className="inline-flex items-center gap-2 text-teal">
+                      <TechEcosystemIcon iconKey={tech.iconKey} className="h-4 w-4 text-gold" />
+                      {tech.shortTagline}
+                    </span>
+                  }
+                  title={tech.name}
+                  description={tech.summary}
+                  aside={<EditorialRowAction>Inspect Capability</EditorialRowAction>}
+                />
               </StaggerItem>
             );
           })}
         </StaggerGroup>
 
-        <div className="mt-14 grid grid-cols-1 gap-5 border-t border-gold/20 pt-8 md:grid-cols-2">
-          <div className="editorial-surface flex items-start gap-4 rounded-lg p-6 sm:p-7">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-gold/30 bg-navy/70 text-champagne">
-              <Layers className="h-4 w-4" />
-            </span>
-            <div>
-              <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">
-                Product Ecosystem
-              </div>
-              <h2 className="mt-2 font-display text-2xl text-ivory">
-                Technology applied as proprietary products.
-              </h2>
-              <Link
-                href="/products"
-                className="editorial-link mt-3 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-champagne"
-              >
-                <span>Explore Products</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-          </div>
+        <EditorialSectionHeader
+          index="02"
+          kicker="Adjacent Ecosystems"
+          title="Technology Applied."
+          description="Connect the technology domains to the product and research record."
+          className="mt-14"
+        />
 
-          <div className="editorial-surface flex items-start gap-4 rounded-lg p-6 sm:p-7">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-gold/30 bg-navy/70 text-champagne">
-              <FlaskConical className="h-4 w-4" />
-            </span>
-            <div>
-              <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">
-                Research &amp; Innovation
-              </div>
-              <h2 className="mt-2 font-display text-2xl text-ivory">
-                Inquiry that precedes architecture.
-              </h2>
-              <Link
-                href="/research"
-                className="editorial-link mt-3 inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-champagne"
-              >
-                <span>View Research</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+        <StaggerGroup staggerDelay={0.06} className="mt-10 space-y-5">
+          <StaggerItem>
+            <EditorialRow
+              href="/products"
+              linkLabel="Explore ZERO & ONE products"
+              index="01 / 02"
+              eyebrow={
+                <span className="inline-flex items-center gap-2 text-gold">
+                  <Layers className="h-4 w-4" />
+                  Product Ecosystem
+                </span>
+              }
+              title="Technology applied as proprietary products."
+              description="Explore the product ecosystem built on the ZERO & ONE technology foundation."
+              aside={<EditorialRowAction>Explore Products</EditorialRowAction>}
+            />
+          </StaggerItem>
+
+          <StaggerItem>
+            <EditorialRow
+              href="/research"
+              linkLabel="View ZERO & ONE research"
+              index="02 / 02"
+              eyebrow={
+                <span className="inline-flex items-center gap-2 text-teal">
+                  <FlaskConical className="h-4 w-4" />
+                  Research &amp; Innovation
+                </span>
+              }
+              title="Inquiry that precedes architecture."
+              description="Read the technical notes and architectural studies behind the technology ecosystem."
+              aside={<EditorialRowAction>View Research</EditorialRowAction>}
+            />
+          </StaggerItem>
+        </StaggerGroup>
+
+        <EditorialPageFooter
+          note="Technology domains describe ZERO &amp; ONE engineering disciplines and applied research areas."
+          links={[
+            { label: 'Research', href: '/research' },
+            { label: 'Products', href: '/products' },
+            { label: 'Contact', href: '/contact' },
+          ]}
+        />
+      </EditorialPageSection>
     </div>
   );
 }
