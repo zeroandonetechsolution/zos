@@ -24,7 +24,13 @@ import {
 } from '@/components/content/Editorial';
 import { getProductAtmosphere } from '@/lib/productAtmosphere';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { COMPANY, breadcrumbJsonLd, absoluteUrl } from '@/lib/seo';
+import {
+  COMPANY,
+  absoluteUrl,
+  breadcrumbJsonLd,
+  canonicalPath,
+  withBrandTitle,
+} from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -52,11 +58,11 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const product = await getPublishedProductBySlug(slug);
-  const title = product?.seo?.title || product?.name || 'Product';
+  const title = withBrandTitle(product?.seo?.title || product?.name || 'Product');
   const description = product?.seo?.description || product?.introduction || undefined;
-  const canonical = product?.seo?.canonicalUrl || `/products/${slug}`;
+  const canonical = canonicalPath(product?.seo?.canonicalUrl, `/products/${slug}`);
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical },
     openGraph: {
@@ -64,7 +70,7 @@ export async function generateMetadata({
       description,
       url: canonical,
       type: 'website',
-      images: [{ url: '/brand/logo-mark.png', alt: `${title} | ZERO & ONE` }],
+      images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE logo' }],
     },
     twitter: { card: 'summary_large_image', title, description, images: ['/brand/logo-mark.png'] },
     robots: product?.seo?.noIndex ? { index: false, follow: false } : { index: true, follow: true },
@@ -98,11 +104,16 @@ export default async function ProductDetailPage({
     demonstrations?: Array<{ title: string; description?: string; url?: string }>;
     documentationSummary?: string;
     releaseInfo?: string;
+    updatedAt?: string;
     relatedTechnology?: { name?: string; slug?: string } | null;
+    seo?: { canonicalUrl?: string };
   };
 
   const atmosphere = getProductAtmosphere(p.slug, p.category);
   const isMiracleLamp = p.slug.toLowerCase() === 'miracle-lamp';
+  const canonical = canonicalPath(p.seo?.canonicalUrl, `/products/${p.slug}`);
+  const pageUrl = absoluteUrl(canonical);
+  const breadcrumbPath = canonical;
 
   const jsonLd = [
     {
@@ -111,14 +122,15 @@ export default async function ProductDetailPage({
       name: p.name,
       applicationCategory: 'BusinessApplication',
       description: p.introduction,
-      url: absoluteUrl(`/products/${p.slug}`),
+      url: pageUrl,
       image: absoluteUrl('/brand/logo-mark.png'),
+      dateModified: p.updatedAt || undefined,
       author: { '@id': `${COMPANY.siteUrl}/#organization` },
       publisher: { '@id': `${COMPANY.siteUrl}/#organization` },
       brand: { '@id': `${COMPANY.siteUrl}/#organization` },
       operatingSystem: 'Web',
     },
-    breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Products', path: '/products' }, { name: p.name, path: `/products/${p.slug}` }]),
+    breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Products', path: '/products' }, { name: p.name, path: breadcrumbPath }]),
   ];
 
   return (

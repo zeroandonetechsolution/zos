@@ -18,10 +18,23 @@ import { StaggerGroup, StaggerItem } from '@/components/motion/CinematicReveal';
 export const metadata: Metadata = {
   title: { absolute: 'Support ZERO & ONE | Product-Based Technology Company' },
   description:
-    'Support ZERO & ONE Tech Solution Private Limited, a product-based technology company building software products, AI products, LLM solutions, and intelligent automation systems.',
+    'Support ZERO & ONE Tech Solution Private Limited, a product-based technology company building software, AI, and LLM products.',
   alternates: { canonical: '/donate' },
-  openGraph: { title: 'Support ZERO & ONE — Be Part of What We Build', description: 'Support ZERO & ONE’s independent product development in AI, LLMs, software products, and intelligent automation.', url: '/donate', type: 'website', images: [{ url: '/brand/logo-mark.png', alt: 'Support ZERO & ONE' }] },
-  twitter: { card: 'summary_large_image', title: 'Support ZERO & ONE', description: 'Support ZERO & ONE’s independent product development.', images: ['/brand/logo-mark.png'] },
+  openGraph: {
+    title: 'Support ZERO & ONE | Product-Based Technology Company',
+    description:
+      'Support ZERO & ONE Tech Solution Private Limited, a product-based technology company building software, AI, and LLM products.',
+    url: '/donate',
+    type: 'website',
+    images: [{ url: '/brand/logo-mark.png', alt: 'Support ZERO & ONE' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Support ZERO & ONE | Product-Based Technology Company',
+    description:
+      'Support ZERO & ONE Tech Solution Private Limited, a product-based technology company building software, AI, and LLM products.',
+    images: ['/brand/logo-mark.png'],
+  },
 };
 
 const DEVELOPMENT_PRIORITIES = [

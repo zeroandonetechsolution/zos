@@ -2,30 +2,57 @@ import type { Metadata } from 'next';
 import { CorporatePageView } from '@/components/content/CorporatePageView';
 import { getPublishedPageByPath } from '@/lib/site-content';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { COMPANY, breadcrumbJsonLd } from '@/lib/seo';
+import {
+  COMPANY,
+  absoluteUrl,
+  breadcrumbJsonLd,
+  canonicalPath,
+  withBrandTitle,
+} from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublishedPageByPath('/about');
-  const title = page?.seo?.title || 'About ZERO & ONE | Product-Based Technology Company';
-  const description = page?.seo?.description || page?.excerpt || 'Learn about ZERO & ONE (ZERO & ONE Tech Solution Private Limited), a global product-based technology company building software products, AI products, LLM solutions, technology platforms, and intelligent automation systems.';
+  const title = withBrandTitle(
+    page?.seo?.title || 'About ZERO & ONE | Product-Based Technology Company',
+  );
+  const description =
+    page?.seo?.description ||
+    'Learn about ZERO & ONE Tech Solution Private Limited, a product-based technology company building software, AI, LLM, and automation products.';
+  const canonical = canonicalPath(page?.seo?.canonicalUrl, '/about');
   return {
-    title: { absolute: 'About ZERO & ONE | Product-Based Technology Company' },
+    title: { absolute: title },
     description,
-    alternates: { canonical: page?.seo?.canonicalUrl || '/about' },
-    openGraph: { title, description, url: '/about', type: 'website', images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE' }] },
-    twitter: { card: 'summary_large_image', title, description, images: ['/brand/logo-mark.png'] },
+    alternates: { canonical },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      type: 'website',
+      images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE' }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: ['/brand/logo-mark.png'],
+    },
+    robots: page?.seo?.noIndex
+      ? { index: false, follow: false }
+      : { index: true, follow: true },
   };
 }
 
 export default async function AboutPage() {
   const page = await getPublishedPageByPath('/about');
+  const canonical = canonicalPath(page?.seo?.canonicalUrl, '/about');
+  const pageUrl = absoluteUrl(canonical);
   return (
     <>
       <JsonLd data={[
-        { '@context': 'https://schema.org', '@type': 'AboutPage', '@id': `${COMPANY.siteUrl}/about#webpage`, url: `${COMPANY.siteUrl}/about`, name: 'About ZERO & ONE', description: 'About ZERO & ONE Tech Solution Private Limited, a global product-based technology company.', isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } },
-        breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'About', path: '/about' }]),
+        { '@context': 'https://schema.org', '@type': 'AboutPage', '@id': `${pageUrl}#webpage`, url: pageUrl, name: 'About ZERO & ONE', description: 'About ZERO & ONE Tech Solution Private Limited, a global product-based technology company.', isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } },
+        breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'About', path: canonical }]),
       ]} />
       <CorporatePageView
         showAboutNav

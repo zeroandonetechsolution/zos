@@ -24,10 +24,23 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: { absolute: 'Technology Platforms & AI Capabilities | ZERO & ONE' },
   description:
-    'Explore ZERO & ONE technology platforms: software product development, artificial intelligence products, LLM solutions, AI-powered applications, intelligent automation, and enterprise software products.',
+    'Explore ZERO & ONE technology domains: software products, AI, LLM solutions, intelligent automation, and research.',
   alternates: { canonical: '/technology' },
-  openGraph: { title: 'Technology Platforms & AI Capabilities | ZERO & ONE', description: 'ZERO & ONE builds software products, AI products, LLM solutions, technology platforms, and intelligent automation systems.', url: '/technology', type: 'website', images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE technology' }] },
-  twitter: { card: 'summary_large_image', title: 'Technology Platforms & AI Capabilities | ZERO & ONE', description: 'Software products, AI products, LLM solutions, and intelligent automation by ZERO & ONE.', images: ['/brand/logo-mark.png'] },
+  openGraph: {
+    title: 'Technology Platforms & AI Capabilities | ZERO & ONE',
+    description:
+      'Explore ZERO & ONE technology domains: software products, AI, LLM solutions, intelligent automation, and research.',
+    url: '/technology',
+    type: 'website',
+    images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE technology' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Technology Platforms & AI Capabilities | ZERO & ONE',
+    description:
+      'Explore ZERO & ONE technology domains: software products, AI, LLM solutions, intelligent automation, and research.',
+    images: ['/brand/logo-mark.png'],
+  },
 };
 
 export default async function TechnologyPage() {

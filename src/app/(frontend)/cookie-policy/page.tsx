@@ -1,47 +1,94 @@
 import type { Metadata } from 'next';
 import { CorporatePageView } from '@/components/content/CorporatePageView';
 import { getPublishedPageByPath } from '@/lib/site-content';
+import { JsonLd } from '@/components/seo/JsonLd';
+import {
+  COMPANY,
+  absoluteUrl,
+  breadcrumbJsonLd,
+  canonicalPath,
+  withBrandTitle,
+} from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
+const ROUTE_PATH = '/cookie-policy';
+const FALLBACK_DESCRIPTION =
+  'Cookie Policy for ZERO & ONE Tech Solution Private Limited website.';
+
 export async function generateMetadata(): Promise<Metadata> {
-  const page = await getPublishedPageByPath('/cookie-policy');
-  const title = page?.seo?.title || 'Cookie Policy | ZERO & ONE';
-  const absoluteTitle = title.includes('| ZERO & ONE') ? title : `${title} | ZERO & ONE`;
-  const description = page?.seo?.description || page?.excerpt || 'Cookie Policy for ZERO & ONE Tech Solution Private Limited website.';
+  const page = await getPublishedPageByPath(ROUTE_PATH);
+  const title = withBrandTitle(page?.seo?.title || 'Cookie Policy');
+  const description = page?.seo?.description || page?.excerpt || FALLBACK_DESCRIPTION;
+  const canonical = canonicalPath(page?.seo?.canonicalUrl, ROUTE_PATH);
   return {
-    title: { absolute: absoluteTitle },
+    title: { absolute: title },
     description,
-    alternates: { canonical: page?.seo?.canonicalUrl || '/cookie-policy' },
+    alternates: { canonical },
     openGraph: {
-      title: absoluteTitle,
+      title,
       description,
-      url: '/cookie-policy',
+      url: canonical,
       type: 'website',
       images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE' }],
     },
-    twitter: { card: 'summary_large_image', title: absoluteTitle, description, images: ['/brand/logo-mark.png'] },
-    robots: { index: true, follow: true },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: ['/brand/logo-mark.png'],
+    },
+    robots: page?.seo?.noIndex
+      ? { index: false, follow: false }
+      : { index: true, follow: true },
   };
 }
 
 export default async function CookiePolicyPage() {
-  const page = await getPublishedPageByPath('/cookie-policy');
+  const page = await getPublishedPageByPath(ROUTE_PATH);
+  const canonical = canonicalPath(page?.seo?.canonicalUrl, ROUTE_PATH);
+  const pageUrl = absoluteUrl(canonical);
+  const description =
+    page?.seo?.description ||
+    page?.excerpt ||
+    'Cookie Policy for ZERO & ONE Tech Solution Private Limited website.';
+  const breadcrumbPath = canonical;
+
+  const jsonLd = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: page?.title || 'Cookie Policy',
+      description,
+      isPartOf: { '@id': `${COMPANY.siteUrl}/#website` },
+      about: { '@id': `${COMPANY.siteUrl}/#organization` },
+    },
+    breadcrumbJsonLd([
+      { name: 'Home', path: '/' },
+      { name: 'Cookie Policy', path: breadcrumbPath },
+    ]),
+  ];
+
   return (
-    <CorporatePageView
-      identity="legal"
-      backdropImage="/images/global-horizon.jpg"
-      page={
-        (page as unknown as import('@/components/content/CorporatePageView').CorporatePageData) ?? {
-          title: 'Cookie Policy',
-          kicker: 'LEGAL & COMPLIANCE',
-          heroHeadline: 'Cookie Policy.',
-          heroSubheadline:
-            'Minimal, security-first cookie usage across the ZERO & ONE platform.',
-          bodyMarkdown:
-            'ZERO & ONE uses strictly necessary HTTP-only cookies to maintain secure administrative authentication sessions and CSRF protections. We do not deploy third-party advertising cookies.',
+    <>
+      <JsonLd data={jsonLd} />
+      <CorporatePageView
+        identity="legal"
+        backdropImage="/images/global-horizon.jpg"
+        page={
+          (page as unknown as import('@/components/content/CorporatePageView').CorporatePageData) ?? {
+            title: 'Cookie Policy',
+            kicker: 'LEGAL & COMPLIANCE',
+            heroHeadline: 'Cookie Policy.',
+            heroSubheadline:
+              'Minimal, security-first cookie usage across the ZERO & ONE platform.',
+            bodyMarkdown:
+              'ZERO & ONE uses strictly necessary HTTP-only cookies to maintain secure administrative authentication sessions and CSRF protections. We do not deploy third-party advertising cookies.',
+          }
         }
-      }
-    />
+      />
+    </>
   );
 }

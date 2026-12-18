@@ -16,7 +16,13 @@ import { ReadingProgressBar, StaggerGroup, StaggerItem } from '@/components/moti
 import { ShareBar } from '@/components/newsroom/ShareBar';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { COMPANY, breadcrumbJsonLd, absoluteUrl } from '@/lib/seo';
+import {
+  COMPANY,
+  absoluteUrl,
+  breadcrumbJsonLd,
+  canonicalPath,
+  withBrandTitle,
+} from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,23 +32,37 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const item = await getPublishedNewsBySlug(slug);
-  const title = item?.seo?.title || item?.title || 'Newsroom';
+  const item = (await getPublishedNewsBySlug(slug)) as {
+    title?: string;
+    summary?: string;
+    publishedAt?: string;
+    publishedDate?: string;
+    updatedAt?: string;
+    seo?: { title?: string; description?: string; canonicalUrl?: string; noIndex?: boolean };
+  } | null;
+  const title = withBrandTitle(item?.seo?.title || item?.title || 'Newsroom');
   const description = item?.seo?.description || item?.summary || undefined;
+  const canonical = canonicalPath(item?.seo?.canonicalUrl, `/newsroom/${slug}`);
+  const publishedTime = item?.publishedDate || item?.publishedAt || undefined;
 
   return {
-    title,
+    title: { absolute: title },
     description,
-    alternates: {
-      canonical: item?.seo?.canonicalUrl || `/newsroom/${slug}`,
-    },
+    alternates: { canonical },
     openGraph: {
       title,
       description,
       type: 'article',
-      url: `/newsroom/${slug}`,
-      publishedTime:
-        (item as { publishedDate?: string } | null)?.publishedDate || undefined,
+      url: canonical,
+      publishedTime,
+      modifiedTime: item?.updatedAt || undefined,
+      images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE logo' }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: ['/brand/logo-mark.png'],
     },
     robots: item?.seo?.noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };
@@ -68,7 +88,10 @@ export default async function NewsDetailPage({
     summary: string;
     bodyMarkdown?: string;
     publishedDate?: string;
+    publishedAt?: string;
+    updatedAt?: string;
     featuredImage?: { url?: string | null; alt?: string | null } | number | null;
+    seo?: { canonicalUrl?: string };
   };
 
   const media =
@@ -79,21 +102,27 @@ export default async function NewsDetailPage({
     .filter((doc) => doc.slug !== slug)
     .slice(0, 3);
 
+  const canonical = canonicalPath(n.seo?.canonicalUrl, `/newsroom/${slug}`);
+  const pageUrl = absoluteUrl(canonical);
+  const breadcrumbPath = canonical;
+  const imageUrl = media?.url ? absoluteUrl(media.url) : absoluteUrl('/brand/logo-mark.png');
+
   const jsonLd = [
     {
       '@context': 'https://schema.org',
       '@type': 'NewsArticle',
       headline: n.title,
       description: n.summary,
-      datePublished: n.publishedDate || undefined,
+      datePublished: n.publishedDate || n.publishedAt || undefined,
+      dateModified: n.updatedAt || n.publishedDate || n.publishedAt || undefined,
       articleSection: n.announcementType?.replace(/_/g, ' '),
       author: { '@id': `${COMPANY.siteUrl}/#organization` },
       publisher: { '@id': `${COMPANY.siteUrl}/#organization` },
-      image: absoluteUrl('/brand/logo-mark.png'),
-      url: absoluteUrl(`/newsroom/${slug}`),
-      mainEntityOfPage: absoluteUrl(`/newsroom/${slug}`),
+      image: imageUrl,
+      url: pageUrl,
+      mainEntityOfPage: pageUrl,
     },
-    breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Newsroom', path: '/newsroom' }, { name: n.title, path: `/newsroom/${slug}` }]),
+    breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Newsroom', path: '/newsroom' }, { name: n.title, path: breadcrumbPath }]),
   ];
 
   return (
@@ -140,7 +169,7 @@ export default async function NewsDetailPage({
         }
       >
         <div className="border-t border-gold/20 pt-6">
-          <ShareBar title={n.title} urlPath={`/newsroom/${slug}`} />
+          <ShareBar title={n.title} urlPath={canonical} />
         </div>
       </EditorialHero>
 
@@ -161,6 +190,10 @@ export default async function NewsDetailPage({
                 <img
                   src={media.url}
                   alt={media.alt || n.title}
+                  width={1200}
+                  height={800}
+                  loading="lazy"
+                  decoding="async"
                   className="max-h-[460px] w-full rounded-md object-cover"
                 />
               </div>

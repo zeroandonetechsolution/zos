@@ -144,6 +144,8 @@ export function EditorialMediaPlate({
   aspectClassName = 'aspect-[16/11] lg:aspect-auto',
   imageClassName = 'object-cover',
   priority = false,
+  width = 1376,
+  height = 768,
   children,
 }: {
   src: string;
@@ -155,6 +157,8 @@ export function EditorialMediaPlate({
   aspectClassName?: string;
   imageClassName?: string;
   priority?: boolean;
+  width?: number;
+  height?: number;
   children?: ReactNode;
 }) {
   return (
@@ -164,6 +168,8 @@ export function EditorialMediaPlate({
       <img
         src={src}
         alt={alt}
+        width={width}
+        height={height}
         loading={priority ? 'eager' : 'lazy'}
         decoding="async"
         className={`absolute inset-0 h-full w-full transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03] ${imageClassName}`}
@@ -273,6 +279,10 @@ export function EditorialHero({
           <img
             src={backdropImage}
             alt=""
+            width={1376}
+            height={768}
+            loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover"
             style={{ opacity: backdropOpacity }}
           />

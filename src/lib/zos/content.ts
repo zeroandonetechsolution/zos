@@ -1,5 +1,6 @@
 /* Static public content layer (CMS eliminated). */
 import data from '@/content/site-content.json';
+import { filterInstitutionalSocialLinks } from '@/lib/social-links';
 
 type AnyRow = Record<string, unknown>;
 
@@ -31,9 +32,10 @@ const DEFAULT_SETTINGS = {
   headquartersLabel: undefined as string | undefined,
   socialLinks: [] as Array<{ platform: string; url: string; label?: string }>,
   seoDefaults: {
-    defaultTitle: 'ZERO & ONE | Product-Based Technology Company Building AI Products & LLM Solutions',
+    defaultTitle: 'ZERO & ONE | Product-Based Technology Company',
     titleSuffix: ' | ZERO & ONE',
-    defaultDescription: 'ZERO & ONE (ZERO & ONE Tech Solution Private Limited) is a global product-based technology company building software products, AI products, LLM solutions, technology platforms, and intelligent automation systems. Led by Founder & CEO Jegatheeshwar, Managing Director Angel Rubi, and Director Thanunathan.',
+    defaultDescription:
+      'ZERO & ONE Tech Solution Private Limited is a product-based technology company building software products, AI, LLM solutions, and automation systems.',
   },
 };
 
@@ -52,7 +54,9 @@ export async function getSiteSettings() {
     pressEmail: asStr(row.press_email),
     careersEmail: asStr(row.careers_email),
     headquartersLabel: asStr(row.headquarters_label),
-    socialLinks: links.map((l) => ({ platform: asStr(l.platform) || '', url: asStr(l.url) || '#', label: asStr(l.label) })),
+    socialLinks: filterInstitutionalSocialLinks(
+      links.map((l) => ({ platform: asStr(l.platform) || '', url: asStr(l.url) || '', label: asStr(l.label) })),
+    ),
     seoDefaults: {
       defaultTitle: asStr(row.seo_defaults_default_title) || DEFAULT_SETTINGS.seoDefaults.defaultTitle,
       titleSuffix: asStr(row.seo_defaults_title_suffix) || DEFAULT_SETTINGS.seoDefaults.titleSuffix,
@@ -130,7 +134,7 @@ function mapProduct(row: AnyRow | null) {
     ...row,
     name: asStr(row.name) ?? '', slug: asStr(row.slug) ?? '', tagline: asStr(row.tagline), category: asStr(row.category) ?? '',
     introduction: asStr(row.introduction) ?? '', developmentStatus: asStr(row.development_status) ?? 'in_development',
-    heroImage: row.hero_image_id ?? null, workflowStatus: asStr(row.workflow_status), publishedAt: row.published_at ?? undefined,
+    heroImage: row.hero_image_id ?? null, workflowStatus: asStr(row.workflow_status), publishedAt: row.published_at ?? undefined, updatedAt: row.updated_at ?? undefined,
     problemStatement: asStr(row.problem_statement), vision: asStr(row.vision), architectureSummary: asStr(row.architecture_summary),
     documentationSummary: asStr(row.documentation_summary), releaseInfo: asStr(row.release_info), relatedTechnology,
     features: row.features || [], architectureLayers: row.architectureLayers || [], demonstrations: row.demonstrations || [],
@@ -143,7 +147,7 @@ function mapArticle(row: AnyRow | null) {
     ...row,
     title: asStr(row.title) ?? '', slug: asStr(row.slug) ?? '', excerpt: asStr(row.excerpt), heroHeadline: asStr(row.hero_headline),
     featuredImage: row.featured_image_url ? { url: asStr(row.featured_image_url), alt: asStr(row.featured_image_alt) } : (row.featured_image_id ?? null),
-    workflowStatus: asStr(row.workflow_status), publishedAt: row.published_at ?? undefined, publishedDate: row.published_at || row.published_date,
+    workflowStatus: asStr(row.workflow_status), publishedAt: row.published_at ?? undefined, publishedDate: row.published_at || row.published_date, updatedAt: row.updated_at ?? undefined,
     authorName: asStr(row.author_name), category: row.category_name ? { name: asStr(row.category_name), slug: asStr(row.category_slug) } : null,
     readingTimeMinutes: row.reading_time_minutes == null ? undefined : Number(row.reading_time_minutes),
     summary: asStr(row.summary) ?? asStr(row.excerpt),
@@ -154,11 +158,11 @@ function mapArticle(row: AnyRow | null) {
 }
 function mapNews(row: AnyRow | null) {
   if (!row) return null;
-  return { ...row, title: asStr(row.title) ?? '', slug: asStr(row.slug) ?? '', excerpt: asStr(row.excerpt), summary: asStr(row.summary), announcementType: asStr(row.announcement_type) ?? 'company_news', heroHeadline: asStr(row.hero_headline), featuredImage: row.featured_image_url ? { url: asStr(row.featured_image_url), alt: asStr(row.featured_image_alt) } : (row.featured_image_id ?? null), workflowStatus: asStr(row.workflow_status), publishedDate: row.published_date || row.published_at, publishedAt: row.published_at ?? undefined, bodyMarkdown: asStr(row.body_markdown), seo: { title: asStr(row.seo_title), description: asStr(row.seo_description), canonicalUrl: asStr(row.seo_canonical_url), noIndex: asBool(row.seo_no_index) } };
+  return { ...row, title: asStr(row.title) ?? '', slug: asStr(row.slug) ?? '', excerpt: asStr(row.excerpt), summary: asStr(row.summary), announcementType: asStr(row.announcement_type) ?? 'company_news', heroHeadline: asStr(row.hero_headline), featuredImage: row.featured_image_url ? { url: asStr(row.featured_image_url), alt: asStr(row.featured_image_alt) } : (row.featured_image_id ?? null), workflowStatus: asStr(row.workflow_status), publishedDate: row.published_date || row.published_at, publishedAt: row.published_at ?? undefined, updatedAt: row.updated_at ?? undefined, bodyMarkdown: asStr(row.body_markdown), seo: { title: asStr(row.seo_title), description: asStr(row.seo_description), canonicalUrl: asStr(row.seo_canonical_url), noIndex: asBool(row.seo_no_index) } };
 }
 function mapResearch(row: AnyRow | null) {
   if (!row) return null;
-  return { ...row, title: asStr(row.title) ?? '', slug: asStr(row.slug) ?? '', abstract: asStr(row.abstract), summary: asStr(row.summary), researchArea: asStr(row.research_area), heroHeadline: asStr(row.hero_headline), featuredImage: row.featured_image_id ?? null, workflowStatus: asStr(row.workflow_status), publishedDate: row.published_date || row.published_at, publishedAt: row.published_at ?? undefined, authors: row.authors || [], bodyMarkdown: asStr(row.body_markdown), seo: { title: asStr(row.seo_title), description: asStr(row.seo_description), canonicalUrl: asStr(row.seo_canonical_url), noIndex: asBool(row.seo_no_index) } };
+  return { ...row, title: asStr(row.title) ?? '', slug: asStr(row.slug) ?? '', abstract: asStr(row.abstract), summary: asStr(row.summary), researchArea: asStr(row.research_area), heroHeadline: asStr(row.hero_headline), featuredImage: row.featured_image_id ?? null, workflowStatus: asStr(row.workflow_status), publishedDate: row.published_date || row.published_at, publishedAt: row.published_at ?? undefined, updatedAt: row.updated_at ?? undefined, authors: row.authors || [], bodyMarkdown: asStr(row.body_markdown), seo: { title: asStr(row.seo_title), description: asStr(row.seo_description), canonicalUrl: asStr(row.seo_canonical_url), noIndex: asBool(row.seo_no_index) } };
 }
 function mapTech(row: AnyRow | null) {
   if (!row) return null;
@@ -199,6 +203,7 @@ function mapCareer(row: AnyRow | null) {
       asStr(row.requirements_markdown) ?? asStr(row.requirementsMarkdown),
     workflowStatus: asStr(row.workflow_status),
     publishedAt: row.published_at ?? undefined,
+    updatedAt: row.updated_at ?? undefined,
     bodyMarkdown: asStr(row.body_markdown),
     seo: { title: asStr(row.seo_title), description: asStr(row.seo_description), canonicalUrl: asStr(row.seo_canonical_url), noIndex: asBool(row.seo_no_index) },
   };

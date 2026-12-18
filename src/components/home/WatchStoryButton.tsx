@@ -26,6 +26,10 @@ export function WatchStoryButton() {
             <img
               src="/images/who-we-are-rotunda.jpg"
               alt="ZERO & ONE Classical Rotunda Architectural Vision"
+              width={1376}
+              height={768}
+              loading="lazy"
+              decoding="async"
               className="h-full w-full object-cover opacity-55"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/50 to-transparent" />

@@ -26,10 +26,34 @@ export interface ArticleItemDTO {
 
 const PAGE_SIZE = 6;
 
-export function InsightsExplorer({ items }: { items: ArticleItemDTO[] }) {
+export function filterInsightItems(
+  items: ArticleItemDTO[],
+  activeCategory: string,
+  searchQuery: string,
+): ArticleItemDTO[] {
+  const q = searchQuery.trim().toLowerCase();
+  return items.filter((item) => {
+    const matchesCat =
+      activeCategory === 'all' || item.categorySlug === activeCategory;
+    const matchesQuery =
+      !q ||
+      item.title.toLowerCase().includes(q) ||
+      item.summary.toLowerCase().includes(q) ||
+      (item.authorName || '').toLowerCase().includes(q);
+    return matchesCat && matchesQuery;
+  });
+}
+
+export function InsightsExplorer({
+  items,
+  initialSearch = '',
+}: {
+  items: ArticleItemDTO[];
+  initialSearch?: string;
+}) {
   const prefersReduced = usePrefersReducedMotion();
   const [activeCategory, setActiveCategory] = useState<string>('all');
-  const [searchQuery, setSearchQuery] = useState<string>('');
+  const [searchQuery, setSearchQuery] = useState<string>(initialSearch);
   const [visibleCount, setVisibleCount] = useState<number>(PAGE_SIZE);
 
   const categories = useMemo(() => {
@@ -47,19 +71,10 @@ export function InsightsExplorer({ items }: { items: ArticleItemDTO[] }) {
     [items],
   );
 
-  const filteredItems = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    return items.filter((item) => {
-      const matchesCat =
-        activeCategory === 'all' || item.categorySlug === activeCategory;
-      const matchesQuery =
-        !q ||
-        item.title.toLowerCase().includes(q) ||
-        item.summary.toLowerCase().includes(q) ||
-        (item.authorName || '').toLowerCase().includes(q);
-      return matchesCat && matchesQuery;
-    });
-  }, [items, activeCategory, searchQuery]);
+  const filteredItems = useMemo(
+    () => filterInsightItems(items, activeCategory, searchQuery),
+    [items, activeCategory, searchQuery],
+  );
 
   const showSpotlight =
     Boolean(featuredItem) && activeCategory === 'all' && !searchQuery.trim();
@@ -101,6 +116,10 @@ export function InsightsExplorer({ items }: { items: ArticleItemDTO[] }) {
               <img
                 src={featuredItem.imageUrl || '/images/who-we-are-rotunda.jpg'}
                 alt={featuredItem.imageAlt || featuredItem.title}
+                width={1376}
+                height={768}
+                loading="lazy"
+                decoding="async"
                 className="absolute inset-0 h-full w-full object-cover opacity-80 transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
               />
               <div

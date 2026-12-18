@@ -118,8 +118,10 @@ export function CinematicLogoReveal({
         <img
           src="/brand/zero-and-one-mark.png"
           alt="ZERO & ONE Emblem"
-          width={64}
-          height={46}
+          width={317}
+          height={230}
+          loading="eager"
+          decoding="async"
           className={`${s.mark} object-contain drop-shadow-[0_0_18px_rgba(198,161,91,0.28)]`}
           draggable={false}
         />

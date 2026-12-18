@@ -20,6 +20,8 @@ interface ProductHeroProps {
   meta?: ReactNode;
   imageSrc?: string;
   imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
   /** Extra hero children (e.g. badges). */
   children?: ReactNode;
 }
@@ -42,6 +44,8 @@ export function ProductHero({
   meta,
   imageSrc,
   imageAlt = '',
+  imageWidth = 1200,
+  imageHeight = 1200,
   children,
 }: ProductHeroProps) {
   const prefersReduced = usePrefersReducedMotion();
@@ -70,6 +74,11 @@ export function ProductHero({
       <img
         src={imageSrc}
         alt={imageAlt}
+        width={imageWidth}
+        height={imageHeight}
+        loading="eager"
+        fetchPriority="high"
+        decoding="async"
         className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
       />
       <div

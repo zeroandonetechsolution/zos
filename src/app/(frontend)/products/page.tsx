@@ -18,10 +18,23 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: { absolute: 'Software Products & AI Platforms | ZERO & ONE' },
   description:
-    'Explore software products and AI platforms by ZERO & ONE, a product-based technology company. Discover proprietary technology products including MIRACLE LAMP (In Development).',
+    'Explore software products and AI platforms by ZERO & ONE, a product-based technology company, including MIRACLE LAMP (In Development).',
   alternates: { canonical: '/products' },
-  openGraph: { title: 'Software Products & AI Platforms | ZERO & ONE', description: 'Proprietary software products and AI platforms engineered by ZERO & ONE.', url: '/products', type: 'website', images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE products' }] },
-  twitter: { card: 'summary_large_image', title: 'Software Products & AI Platforms | ZERO & ONE', description: 'Proprietary software products and AI platforms engineered by ZERO & ONE.', images: ['/brand/logo-mark.png'] },
+  openGraph: {
+    title: 'Software Products & AI Platforms | ZERO & ONE',
+    description:
+      'Explore software products and AI platforms by ZERO & ONE, a product-based technology company, including MIRACLE LAMP (In Development).',
+    url: '/products',
+    type: 'website',
+    images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE products' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Software Products & AI Platforms | ZERO & ONE',
+    description:
+      'Explore software products and AI platforms by ZERO & ONE, a product-based technology company, including MIRACLE LAMP (In Development).',
+    images: ['/brand/logo-mark.png'],
+  },
 };
 
 function statusLabel(status?: string) {
@@ -115,6 +128,10 @@ export default async function ProductsPage() {
                           <img
                             src="/images/miracle-lamp-visual.jpg"
                             alt={`${product.name} official product artwork`}
+                            width={1200}
+                            height={1200}
+                            loading="lazy"
+                            decoding="async"
                             className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                           />
                           <div

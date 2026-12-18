@@ -15,7 +15,13 @@ import { ReadingProgressBar, StaggerGroup, StaggerItem } from '@/components/moti
 import { ShareBar } from '@/components/newsroom/ShareBar';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { COMPANY, breadcrumbJsonLd, absoluteUrl } from '@/lib/seo';
+import {
+  COMPANY,
+  absoluteUrl,
+  breadcrumbJsonLd,
+  canonicalPath,
+  withBrandTitle,
+} from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,14 +32,22 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const doc = await getPublishedResearchBySlug(slug);
-  const title = doc?.seo?.title || doc?.title || 'Research Publication';
+  const title = withBrandTitle(doc?.seo?.title || doc?.title || 'Research Publication');
   const description = doc?.seo?.description || doc?.abstract || undefined;
-  const canonical = doc?.seo?.canonicalUrl || `/research/${slug}`;
+  const canonical = canonicalPath(doc?.seo?.canonicalUrl, `/research/${slug}`);
+  const updatedAt = (doc as { updatedAt?: string } | null)?.updatedAt;
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical },
-    openGraph: { title, description, url: canonical, type: 'article', images: [{ url: '/brand/logo-mark.png', alt: `${title} | ZERO & ONE` }] },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      type: 'article',
+      modifiedTime: updatedAt || undefined,
+      images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE logo' }],
+    },
     twitter: { card: 'summary_large_image', title, description, images: ['/brand/logo-mark.png'] },
     robots: doc?.seo?.noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };
@@ -55,13 +69,19 @@ export default async function ResearchDetailPage({
     abstract: string;
     bodyMarkdown?: string;
     publishedDate?: string;
+    updatedAt?: string;
     authors?: Array<{ name: string; role?: string }>;
     publicationDocument?: { url?: string; filename?: string } | null;
+    seo?: { canonicalUrl?: string };
   };
 
+  const canonical = canonicalPath(r.seo?.canonicalUrl, `/research/${slug}`);
+  const pageUrl = absoluteUrl(canonical);
+  const breadcrumbPath = canonical;
+
   const jsonLd = [
-    { '@context': 'https://schema.org', '@type': 'ScholarlyArticle', headline: r.title, description: r.abstract, datePublished: r.publishedDate || undefined, author: (r.authors || []).length ? r.authors?.map(a => ({ '@type': 'Person', name: a.name })) : [{ '@id': `${COMPANY.siteUrl}/#organization` }], publisher: { '@id': `${COMPANY.siteUrl}/#organization` }, url: absoluteUrl(`/research/${slug}`), image: absoluteUrl('/brand/logo-mark.png') },
-    breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Research', path: '/research' }, { name: r.title, path: `/research/${slug}` }]),
+    { '@context': 'https://schema.org', '@type': 'ScholarlyArticle', headline: r.title, description: r.abstract, datePublished: r.publishedDate || undefined, dateModified: r.updatedAt || undefined, author: (r.authors || []).length ? r.authors?.map(a => ({ '@type': 'Person', name: a.name })) : [{ '@id': `${COMPANY.siteUrl}/#organization` }], publisher: { '@id': `${COMPANY.siteUrl}/#organization` }, url: pageUrl, mainEntityOfPage: pageUrl, image: absoluteUrl('/brand/logo-mark.png') },
+    breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Research', path: '/research' }, { name: r.title, path: breadcrumbPath }]),
   ];
 
   return (
@@ -103,7 +123,7 @@ export default async function ResearchDetailPage({
             </div>
           )}
           <div className="lg:col-span-5 lg:justify-self-end">
-            <ShareBar title={r.title} urlPath={`/research/${slug}`} />
+            <ShareBar title={r.title} urlPath={canonical} />
           </div>
         </div>
       </EditorialHero>

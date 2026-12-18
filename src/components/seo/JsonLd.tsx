@@ -6,7 +6,10 @@ export function JsonLd({ data }: { data: unknown | unknown[] }) {
         <script
           key={i}
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(item) }}
+          dangerouslySetInnerHTML={{
+            // Escape `<` so content can never terminate the script element.
+            __html: JSON.stringify(item).replace(/</g, '\\u003c'),
+          }}
         />
       ))}
     </>

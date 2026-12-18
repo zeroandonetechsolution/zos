@@ -24,8 +24,21 @@ export const metadata: Metadata = {
   description:
     'Official newsroom of ZERO & ONE Tech Solution Private Limited: product updates, AI product announcements, engineering updates, and corporate press releases.',
   alternates: { canonical: '/newsroom' },
-  openGraph: { title: 'Newsroom | ZERO & ONE', description: 'Official corporate announcements and product updates from ZERO & ONE.', url: '/newsroom', type: 'website', images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE Newsroom' }] },
-  twitter: { card: 'summary_large_image', title: 'Newsroom | ZERO & ONE', description: 'Official announcements and product updates from ZERO & ONE.', images: ['/brand/logo-mark.png'] },
+  openGraph: {
+    title: 'Newsroom | ZERO & ONE Product-Based Technology Company',
+    description:
+      'Official newsroom of ZERO & ONE Tech Solution Private Limited: product updates, AI product announcements, engineering updates, and corporate press releases.',
+    url: '/newsroom',
+    type: 'website',
+    images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE Newsroom' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Newsroom | ZERO & ONE Product-Based Technology Company',
+    description:
+      'Official newsroom of ZERO & ONE Tech Solution Private Limited: product updates, AI product announcements, engineering updates, and corporate press releases.',
+    images: ['/brand/logo-mark.png'],
+  },
 };
 
 export default async function NewsroomPage() {

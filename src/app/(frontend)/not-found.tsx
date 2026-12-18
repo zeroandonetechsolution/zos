@@ -4,7 +4,10 @@ import { ArrowRight } from 'lucide-react';
 import { CinematicBackground } from '@/components/motion/CinematicBackground';
 import { CosmicGeometry } from '@/components/brand/CosmicGeometry';
 
-export const metadata: Metadata = { title: '404 — Page Not Found' };
+export const metadata: Metadata = {
+  title: '404 — Page Not Found',
+  robots: { index: false, follow: false },
+};
 
 export default function NotFound() {
   return (

@@ -16,7 +16,13 @@ import { ReadingProgressBar, StaggerGroup, StaggerItem } from '@/components/moti
 import { ShareBar } from '@/components/newsroom/ShareBar';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { COMPANY, breadcrumbJsonLd, absoluteUrl } from '@/lib/seo';
+import {
+  COMPANY,
+  absoluteUrl,
+  breadcrumbJsonLd,
+  canonicalPath,
+  withBrandTitle,
+} from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -27,18 +33,26 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const article = (await getPublishedArticleBySlug(slug)) as {
-    title?: string; summary?: string; publishedAt?: string;
+    title?: string; summary?: string; publishedAt?: string; updatedAt?: string;
     seo?: { title?: string; description?: string; canonicalUrl?: string; noIndex?: boolean };
   } | null;
-  const title = article?.seo?.title || article?.title || 'Insight';
+  const title = withBrandTitle(article?.seo?.title || article?.title || 'Insight');
   const description = article?.seo?.description || article?.summary || undefined;
 
-  const canonical = article?.seo?.canonicalUrl || `/insights/${slug}`;
+  const canonical = canonicalPath(article?.seo?.canonicalUrl, `/insights/${slug}`);
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical },
-    openGraph: { title, description, type: 'article', url: canonical, publishedTime: article?.publishedAt || undefined, images: [{ url: '/brand/logo-mark.png', alt: `${title} | ZERO & ONE` }] },
+    openGraph: {
+      title,
+      description,
+      type: 'article',
+      url: canonical,
+      publishedTime: article?.publishedAt || undefined,
+      modifiedTime: article?.updatedAt || undefined,
+      images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE logo' }],
+    },
     twitter: { card: 'summary_large_image', title, description, images: ['/brand/logo-mark.png'] },
     robots: article?.seo?.noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };
@@ -65,8 +79,10 @@ export default async function InsightDetailPage({
     authorName?: string;
     readingTimeMinutes?: number;
     publishedAt?: string;
+    updatedAt?: string;
     category?: { name?: string } | number | null;
     featuredImage?: { url?: string | null; alt?: string | null } | number | null;
+    seo?: { canonicalUrl?: string };
   };
 
   const cat = a.category && typeof a.category === 'object' ? a.category : null;
@@ -74,6 +90,10 @@ export default async function InsightDetailPage({
     a.featuredImage && typeof a.featuredImage === 'object'
       ? a.featuredImage
       : null;
+  const canonical = canonicalPath(a.seo?.canonicalUrl, `/insights/${slug}`);
+  const pageUrl = absoluteUrl(canonical);
+  const breadcrumbPath = canonical;
+  const imageUrl = media?.url ? absoluteUrl(media.url) : absoluteUrl('/brand/logo-mark.png');
 
   const related = allArticles
     .map((doc) => (doc as unknown) as { slug: string; title: string; authorName?: string; readingTimeMinutes?: number })
@@ -87,13 +107,18 @@ export default async function InsightDetailPage({
       headline: a.title,
       description: a.summary,
       datePublished: a.publishedAt || undefined,
-      author: { '@type': 'Organization', name: a.authorName || COMPANY.legalName, '@id': `${COMPANY.siteUrl}/#organization` },
-      url: absoluteUrl(`/insights/${slug}`),
-      image: absoluteUrl('/brand/logo-mark.png'),
+      dateModified: a.updatedAt || undefined,
+      author: {
+        '@type': 'Organization',
+        name: a.authorName || COMPANY.legalName,
+        url: COMPANY.siteUrl,
+      },
+      url: pageUrl,
+      image: imageUrl,
       publisher: { '@id': `${COMPANY.siteUrl}/#organization` },
-      mainEntityOfPage: absoluteUrl(`/insights/${slug}`),
+      mainEntityOfPage: pageUrl,
     },
-    breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Insights', path: '/insights' }, { name: a.title, path: `/insights/${slug}` }]),
+    breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Insights', path: '/insights' }, { name: a.title, path: breadcrumbPath }]),
   ];
 
   return (
@@ -129,7 +154,7 @@ export default async function InsightDetailPage({
         }
       >
         <div className="border-t border-gold/20 pt-6">
-          <ShareBar title={a.title} urlPath={`/insights/${slug}`} />
+          <ShareBar title={a.title} urlPath={canonical} />
         </div>
       </EditorialHero>
 
@@ -150,6 +175,10 @@ export default async function InsightDetailPage({
                 <img
                   src={media.url}
                   alt={media.alt || a.title}
+                  width={1200}
+                  height={800}
+                  loading="lazy"
+                  decoding="async"
                   className="max-h-[460px] w-full rounded-md object-cover"
                 />
               </div>

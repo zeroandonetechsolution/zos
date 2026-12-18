@@ -20,16 +20,23 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: { absolute: 'Contact ZERO & ONE | Product-Based Technology Company' },
   description:
-    'Contact ZERO & ONE Tech Solution Private Limited for software product development, AI products, LLM solutions, technology platforms, partnerships, and corporate enquiries. Leadership: Founder & CEO Jegatheeshwar, Managing Director Angel Rubi, Director Thanunathan.',
+    'Contact ZERO & ONE Tech Solution Private Limited for product, AI, LLM, technology platform, partnership, and corporate enquiries.',
   alternates: { canonical: '/contact' },
   openGraph: {
-    title: 'Contact ZERO & ONE',
-    description: 'Contact ZERO & ONE Tech Solution Private Limited for product development, AI products, LLM solutions, and partnership enquiries.',
+    title: 'Contact ZERO & ONE | Product-Based Technology Company',
+    description:
+      'Contact ZERO & ONE Tech Solution Private Limited for product, AI, LLM, technology platform, partnership, and corporate enquiries.',
     url: '/contact',
     type: 'website',
     images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE' }],
   },
-  twitter: { card: 'summary_large_image', title: 'Contact ZERO & ONE', description: 'Contact ZERO & ONE Tech Solution Private Limited for product, AI, and partnership enquiries.', images: ['/brand/logo-mark.png'] },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Contact ZERO & ONE | Product-Based Technology Company',
+    description:
+      'Contact ZERO & ONE Tech Solution Private Limited for product, AI, LLM, technology platform, partnership, and corporate enquiries.',
+    images: ['/brand/logo-mark.png'],
+  },
 };
 
 export default async function ContactPage() {
@@ -161,10 +168,10 @@ export default async function ContactPage() {
             <StaggerItem>
               <EditorialRow
                 index="—"
-                eyebrow="Follow ZERO & ONE"
-                title="Official Social Channels."
+                eyebrow="Connect Online"
+                title="Social Channels."
                 titleAs="h2"
-                description="Follow the verified ZERO & ONE institutional channels."
+                description="Connect with ZERO & ONE on social platforms."
                 aside={
                   <div className="flex flex-wrap gap-3">
                     {settings.socialLinks.map((s) => (

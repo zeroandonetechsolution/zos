@@ -21,10 +21,23 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: { absolute: 'Careers | Build AI Products & Software at ZERO & ONE' },
   description:
-    'Careers at ZERO & ONE Tech Solution Private Limited. Join a product-based technology company building software products, AI products, LLM solutions, and intelligent automation systems.',
+    'Careers at ZERO & ONE Tech Solution Private Limited. Build software products, AI products, LLM solutions, and intelligent automation.',
   alternates: { canonical: '/careers' },
-  openGraph: { title: 'Careers at ZERO & ONE', description: 'Build software products, AI products, and LLM solutions at ZERO & ONE.', url: '/careers', type: 'website', images: [{ url: '/brand/logo-mark.png', alt: 'Careers at ZERO & ONE' }] },
-  twitter: { card: 'summary_large_image', title: 'Careers at ZERO & ONE', description: 'Build software products and AI products at ZERO & ONE.', images: ['/brand/logo-mark.png'] },
+  openGraph: {
+    title: 'Careers | Build AI Products & Software at ZERO & ONE',
+    description:
+      'Careers at ZERO & ONE Tech Solution Private Limited. Build software products, AI products, LLM solutions, and intelligent automation.',
+    url: '/careers',
+    type: 'website',
+    images: [{ url: '/brand/logo-mark.png', alt: 'Careers at ZERO & ONE' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Careers | Build AI Products & Software at ZERO & ONE',
+    description:
+      'Careers at ZERO & ONE Tech Solution Private Limited. Build software products, AI products, LLM solutions, and intelligent automation.',
+    images: ['/brand/logo-mark.png'],
+  },
 };
 
 export default async function CareersPage() {

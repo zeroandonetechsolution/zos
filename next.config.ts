@@ -15,6 +15,24 @@ const cspDirectives = [
   "form-action 'self'",
 ].join('; ');
 
+const PRIVATE_ROUTE_PATHS = [
+  '/zos',
+  '/zos/:path*',
+  '/control-center',
+  '/control-center/:path*',
+  '/control-room',
+  '/control-room/:path*',
+  '/admin',
+  '/admin/:path*',
+  '/login',
+  '/login/:path*',
+  '/api',
+  '/api/:path*',
+];
+
+const PUBLIC_ASSET_CACHE_CONTROL =
+  'public, max-age=604800, stale-while-revalidate=86400';
+
 const nextConfig: NextConfig = {
   output: 'standalone',
   poweredByHeader: false,
@@ -51,6 +69,26 @@ const nextConfig: NextConfig = {
         source: '/(.*)',
         headers: securityHeaders,
       },
+      {
+        source: '/images/:path*',
+        headers: [{ key: 'Cache-Control', value: PUBLIC_ASSET_CACHE_CONTROL }],
+      },
+      {
+        source: '/brand/:path*',
+        headers: [{ key: 'Cache-Control', value: PUBLIC_ASSET_CACHE_CONTROL }],
+      },
+      {
+        source: '/icon.png',
+        headers: [{ key: 'Cache-Control', value: PUBLIC_ASSET_CACHE_CONTROL }],
+      },
+      {
+        source: '/site.webmanifest',
+        headers: [{ key: 'Cache-Control', value: PUBLIC_ASSET_CACHE_CONTROL }],
+      },
+      ...PRIVATE_ROUTE_PATHS.map((source) => ({
+        source,
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      })),
     ];
   },
 };

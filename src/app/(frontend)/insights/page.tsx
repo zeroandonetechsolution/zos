@@ -19,15 +19,36 @@ import { COMPANY, breadcrumbJsonLd } from '@/lib/seo';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Insights on AI Products, Software Engineering & Technology | ZERO & ONE' },
+  title: { absolute: 'Insights on AI, Software & Product Engineering | ZERO & ONE' },
   description:
-    'Editorial insights from ZERO & ONE, a product-based technology company, on software product development, AI products, LLM solutions, intelligent automation, and digital innovation.',
+    'Editorial insights from ZERO & ONE on AI products, LLM solutions, software engineering, and intelligent automation.',
   alternates: { canonical: '/insights' },
-  openGraph: { title: 'Insights | ZERO & ONE', description: 'Perspectives on AI products, LLM solutions, software engineering, and product-based technology from ZERO & ONE.', url: '/insights', type: 'website', images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE Insights' }] },
-  twitter: { card: 'summary_large_image', title: 'Insights | ZERO & ONE', description: 'Perspectives on AI products, LLM solutions, and software engineering from ZERO & ONE.', images: ['/brand/logo-mark.png'] },
+  openGraph: {
+    title: 'Insights on AI, Software & Product Engineering | ZERO & ONE',
+    description:
+      'Editorial insights from ZERO & ONE on AI products, LLM solutions, software engineering, and intelligent automation.',
+    url: '/insights',
+    type: 'website',
+    images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE Insights' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Insights on AI, Software & Product Engineering | ZERO & ONE',
+    description:
+      'Editorial insights from ZERO & ONE on AI products, LLM solutions, software engineering, and intelligent automation.',
+    images: ['/brand/logo-mark.png'],
+  },
 };
 
-export default async function InsightsPage() {
+export default async function InsightsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ search?: string | string[] }>;
+}) {
+  const { search } = await searchParams;
+  const initialSearch = (Array.isArray(search) ? search[0] : search || '')
+    .trim()
+    .slice(0, 120);
   const articles = await getPublishedArticles(60);
 
   const items: ArticleItemDTO[] = articles.map((item) => {
@@ -134,7 +155,11 @@ export default async function InsightsPage() {
         />
 
         <div className="mt-10">
-          <InsightsExplorer items={items} />
+          <InsightsExplorer
+            key={initialSearch}
+            items={items}
+            initialSearch={initialSearch}
+          />
         </div>
 
         <EditorialPageFooter

@@ -54,33 +54,20 @@ export const COMPANY = {
   // Positioning (factual to website claims)
   identity: 'Global Product-Based Technology Company',
   description:
-    'ZERO & ONE is a global product-based technology company developing software products, AI products, LLM solutions, technology platforms, intelligent automation systems, and enterprise technology products.',
+    'ZERO & ONE is a global product-based technology company developing software products, AI products, LLM solutions, technology platforms, and intelligent automation systems.',
   defaultTitle: 'ZERO & ONE | Product-Based Technology Company',
   titleTemplate: '%s | ZERO & ONE',
   defaultDescription:
-    'ZERO & ONE (ZERO & ONE Tech Solution Private Limited) is a global product-based technology company building software products, AI-powered applications, large language model (LLM) solutions, technology platforms, and intelligent automation systems.',
+    'ZERO & ONE Tech Solution Private Limited is a product-based technology company building software products, AI, LLM solutions, and automation systems.',
   keywords: [
     'ZERO & ONE',
     'ZERO AND ONE',
-    'ZERO & ONE Tech Solution',
     'ZERO & ONE Tech Solution Private Limited',
-    'ZERO & ONE Technology Company',
     'Product-Based Technology Company',
-    'Product Development Company',
     'Software Product Development',
-    'AI Product Development',
-    'Artificial Intelligence Products',
-    'AI-Powered Applications',
-    'LLM Development',
-    'Large Language Model Solutions',
-    'Technology Platforms',
-    'Application Development',
+    'AI Products',
+    'LLM Solutions',
     'Intelligent Automation',
-    'Enterprise Software Products',
-    'Digital Innovation',
-    'Jegatheeshwar Founder & CEO ZERO & ONE',
-    'Angel Rubi Managing Director ZERO & ONE',
-    'Thanunathan Director ZERO & ONE',
   ],
   locale: 'en_IN',
   twitterHandle: undefined as string | undefined, // set when official handle exists
@@ -117,8 +104,140 @@ export const LEADERS: Leader[] = [
 ];
 
 export function absoluteUrl(path: string = '/'): string {
-  const p = path.startsWith('http') ? path : `${SITE_URL}${path.startsWith('/') ? path : `/${path}`}`;
-  return p;
+  const raw = (path || '/').trim();
+  if (/^https?:\/\//i.test(raw)) {
+    try {
+      const parsed = new URL(raw);
+      const hostname = parsed.hostname.toLowerCase();
+      const isSiteHost =
+        hostname === 'zeroandonetechsolution.com' ||
+        hostname === 'www.zeroandonetechsolution.com' ||
+        hostname.endsWith('.vercel.app');
+      if (isSiteHost) {
+        const pathname = parsed.pathname || '/';
+        return `${SITE_URL}${pathname}${parsed.search}${parsed.hash}`;
+      }
+    } catch {
+      // Fall through and return the raw value for caller-side handling.
+    }
+    return raw;
+  }
+  return `${SITE_URL}${raw.startsWith('/') ? raw : `/${raw}`}`;
+}
+
+/**
+ * Normalize a configured canonical value to a same-origin path. Absolute URLs
+ * on the official apex/www hosts or legacy preview hosts (including
+ * `*.vercel.app`) are reduced to their pathname/query so Next metadata resolves
+ * them against the canonical metadataBase. External absolute URLs are kept as
+ * provided; empty or malformed values fall back to the route path.
+ */
+export function canonicalPath(
+  raw: string | undefined | null,
+  fallback: string = '/',
+): string {
+  const value = (raw || '').trim();
+  if (!value) return fallback;
+  let path = value;
+  if (/^https?:\/\//i.test(value)) {
+    try {
+      const parsed = new URL(value);
+      const hostname = parsed.hostname.toLowerCase();
+      const isSiteHost =
+        hostname === 'zeroandonetechsolution.com' ||
+        hostname === 'www.zeroandonetechsolution.com' ||
+        hostname.endsWith('.vercel.app');
+      if (!isSiteHost) return value;
+      path = `${parsed.pathname || '/'}${parsed.search}`;
+    } catch {
+      return fallback;
+    }
+  }
+  if (!path.startsWith('/')) path = `/${path}`;
+  const queryIndex = path.indexOf('?');
+  const base = queryIndex >= 0 ? path.slice(0, queryIndex) : path;
+  const query = queryIndex >= 0 ? path.slice(queryIndex) : '';
+  const normalizedBase = base.length > 1 ? base.replace(/\/+$/, '') : base;
+  return `${normalizedBase}${query}`;
+}
+
+/** Ensure a metadata title carries the brand exactly once. */
+export function withBrandTitle(title: string): string {
+  const trimmed = title.trim();
+  if (!trimmed) return COMPANY.defaultTitle;
+  return /\bZERO\s*&\s*ONE\b/i.test(trimmed) ? trimmed : `${trimmed} | ZERO & ONE`;
+}
+
+const ALLOWED_EMPLOYMENT_TYPES = new Set([
+  'FULL_TIME',
+  'PART_TIME',
+  'CONTRACTOR',
+  'TEMPORARY',
+  'INTERN',
+  'VOLUNTEER',
+  'PER_DIEM',
+  'OTHER',
+]);
+
+/** Convert content employment types (e.g. `full_time`) to schema.org enum values. */
+export function normalizeEmploymentType(raw?: string): string | undefined {
+  if (!raw) return undefined;
+  const normalized = raw.trim().toUpperCase().replace(/[^A-Z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+  return normalized && ALLOWED_EMPLOYMENT_TYPES.has(normalized) ? normalized : undefined;
+}
+
+export interface JobPostingInput {
+  title: string;
+  description: string;
+  urlPath: string;
+  employmentType?: string;
+  datePosted?: string;
+  dateModified?: string;
+  location?: string;
+}
+
+/**
+ * Schema.org JobPosting for an open role. Only publishes factual fields from
+ * the content record; no street address, salary, or verification claims are
+ * invented when the source record does not provide them.
+ */
+export function jobPostingJsonLd(input: JobPostingInput) {
+  const url = absoluteUrl(input.urlPath);
+  const datePosted =
+    input.datePosted && !Number.isNaN(new Date(input.datePosted).getTime())
+      ? input.datePosted
+      : undefined;
+  const dateModified =
+    input.dateModified && !Number.isNaN(new Date(input.dateModified).getTime())
+      ? input.dateModified
+      : undefined;
+  const employmentType = normalizeEmploymentType(input.employmentType);
+
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'JobPosting',
+    title: input.title,
+    description: input.description,
+    ...(datePosted ? { datePosted } : {}),
+    ...(dateModified ? { dateModified } : {}),
+    ...(employmentType ? { employmentType } : {}),
+    hiringOrganization: {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: COMPANY.legalName,
+      url: SITE_URL,
+    },
+    ...(input.location
+      ? {
+          jobLocation: {
+            '@type': 'Place',
+            name: input.location,
+          },
+        }
+      : {}),
+    url,
+    mainEntityOfPage: url,
+  };
 }
 
 export function organizationJsonLd() {

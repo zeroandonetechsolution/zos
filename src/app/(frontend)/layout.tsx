@@ -12,7 +12,7 @@ import { PageTransition } from '@/components/layout/PageTransition';
 import { MotionProvider } from '@/components/motion/MotionProvider';
 import { getNavigationByLocation, getSiteSettings } from '@/lib/site-content';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { COMPANY, SITE_URL, organizationJsonLd, websiteJsonLd, leadershipPersonJsonLd } from '@/lib/seo';
+import { COMPANY, SITE_URL, organizationJsonLd, websiteJsonLd } from '@/lib/seo';
 
 // The public shell reads navigation/settings from the ZOS database at request
 // time. Keeping the segment dynamic prevents builds from touching any database
@@ -147,7 +147,7 @@ export default async function FrontendLayout({
       className={`${cormorant.variable} ${spaceGrotesk.variable} ${inter.variable} ${plexMono.variable}`}
     >
       <body className="min-h-screen bg-midnight text-ivory antialiased flex flex-col">
-        <JsonLd data={[organizationJsonLd(), websiteJsonLd(), ...leadershipPersonJsonLd()]} />
+        <JsonLd data={[organizationJsonLd(), websiteJsonLd()]} />
         <MotionProvider>
           <a
             href="#main-content"

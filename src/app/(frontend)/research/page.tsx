@@ -21,12 +21,25 @@ import { COMPANY, breadcrumbJsonLd } from '@/lib/seo';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Research & Innovation in AI, LLMs & Software Products | ZERO & ONE' },
+  title: { absolute: 'Research & Innovation | ZERO & ONE' },
   description:
-    'Research and innovation from ZERO & ONE, a product-based technology company, across artificial intelligence products, LLM solutions, software engineering, intelligent automation, and digital innovation.',
+    'Research publications from ZERO & ONE on artificial intelligence, LLM solutions, software engineering, and intelligent automation.',
   alternates: { canonical: '/research' },
-  openGraph: { title: 'Research & Innovation | ZERO & ONE', description: 'AI, LLM, software product, and intelligent automation research from ZERO & ONE.', url: '/research', type: 'website', images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE Research' }] },
-  twitter: { card: 'summary_large_image', title: 'Research & Innovation | ZERO & ONE', description: 'AI, LLM, and software product research from ZERO & ONE.', images: ['/brand/logo-mark.png'] },
+  openGraph: {
+    title: 'Research & Innovation | ZERO & ONE',
+    description:
+      'Research publications from ZERO & ONE on artificial intelligence, LLM solutions, software engineering, and intelligent automation.',
+    url: '/research',
+    type: 'website',
+    images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE Research' }],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Research & Innovation | ZERO & ONE',
+    description:
+      'Research publications from ZERO & ONE on artificial intelligence, LLM solutions, software engineering, and intelligent automation.',
+    images: ['/brand/logo-mark.png'],
+  },
 };
 
 const AREAS = [

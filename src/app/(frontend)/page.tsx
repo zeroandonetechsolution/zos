@@ -50,24 +50,31 @@ import { COMPANY, breadcrumbJsonLd } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
-export const metadata: Metadata = {
-  title: 'ZERO & ONE | Product-Based Technology Company Building AI Products & LLM Solutions',
-  description: COMPANY.defaultDescription,
-  alternates: { canonical: '/' },
-  openGraph: {
-    title: 'ZERO & ONE | Product-Based Technology Company',
-    description: COMPANY.defaultDescription,
-    url: '/',
-    type: 'website',
-    images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE logo' }],
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'ZERO & ONE | Product-Based Technology Company',
-    description: COMPANY.defaultDescription,
-    images: ['/brand/logo-mark.png'],
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteSettings();
+  const title = settings.seoDefaults?.defaultTitle || COMPANY.defaultTitle;
+  const description =
+    settings.seoDefaults?.defaultDescription || COMPANY.defaultDescription;
+
+  return {
+    title: { absolute: title },
+    description,
+    alternates: { canonical: '/' },
+    openGraph: {
+      title,
+      description,
+      url: '/',
+      type: 'website',
+      images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE logo' }],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description,
+      images: ['/brand/logo-mark.png'],
+    },
+  };
+}
 
 const RESEARCH_DOMAINS = [
   { label: 'Artificial Intelligence Research', area: 'ai' },
@@ -134,6 +141,11 @@ export default async function HomePage() {
           <img
             src="/images/hero-scene.jpg"
             alt="Classical architectural colonnade under geometric orbital night sky"
+            width={1376}
+            height={768}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             className="h-full w-full object-cover object-center opacity-85"
           />
           <div
@@ -355,6 +367,10 @@ export default async function HomePage() {
             <img
               src="/images/who-we-are-rotunda.jpg"
               alt="Classical marble rotunda with circular glass oculus overlooking skyline"
+              width={1376}
+              height={768}
+              loading="lazy"
+              decoding="async"
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03]"
             />
             <div
@@ -390,6 +406,10 @@ export default async function HomePage() {
               <img
                 src="/images/global-horizon.jpg"
                 alt=""
+                width={1376}
+                height={768}
+                loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover object-bottom"
               />
               <div className="absolute inset-0 bg-gradient-to-b from-midnight via-midnight/60 to-transparent" />
@@ -509,6 +529,10 @@ export default async function HomePage() {
                     <img
                       src="/images/miracle-lamp-visual.jpg"
                       alt="MIRACLE LAMP official product artwork"
+                      width={1200}
+                      height={1200}
+                      loading="lazy"
+                      decoding="async"
                       className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <div
@@ -827,6 +851,10 @@ export default async function HomePage() {
           <img
             src="/images/global-horizon.jpg"
             alt=""
+            width={1376}
+            height={768}
+            loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover object-bottom"
           />
           <div className="absolute inset-0 bg-gradient-to-t from-midnight via-midnight/75 to-midnight" />

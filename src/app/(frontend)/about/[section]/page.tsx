@@ -5,7 +5,14 @@ import { LeadershipPageView } from '@/components/content/LeadershipPageView';
 import { OurStoryPageView } from '@/components/content/OurStoryPageView';
 import { getPublishedPageByPath } from '@/lib/site-content';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { COMPANY, breadcrumbJsonLd } from '@/lib/seo';
+import {
+  COMPANY,
+  absoluteUrl,
+  breadcrumbJsonLd,
+  canonicalPath,
+  leadershipPersonJsonLd,
+  withBrandTitle,
+} from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -68,17 +75,18 @@ export async function generateMetadata({
   const { section } = await params;
   const page = await getPublishedPageByPath(`/about/${section}`);
   const fb = ABOUT_FALLBACKS[section];
-  const title = page?.seo?.title || (section === 'leadership'
-    ? 'Leadership | Jegatheeshwar, Angel Rubi & Thanunathan | ZERO & ONE'
+  const rawTitle = page?.seo?.title || (section === 'leadership'
+    ? 'Leadership | ZERO & ONE'
     : fb?.title ? `${fb.title} | ZERO & ONE` : 'About | ZERO & ONE');
+  const title = withBrandTitle(rawTitle);
   const description =
     page?.seo?.description ||
     (section === 'leadership'
       ? 'Leadership of ZERO & ONE Tech Solution Private Limited: Jegatheeshwar (Founder & CEO), Angel Rubi (Managing Director), and Thanunathan (Director).'
       : page?.excerpt || fb?.heroSubheadline || COMPANY.defaultDescription);
-  const canonical = page?.seo?.canonicalUrl || `/about/${section}`;
+  const canonical = canonicalPath(page?.seo?.canonicalUrl, `/about/${section}`);
   return {
-    title: { absolute: title.endsWith(' | ZERO & ONE') ? title : `${title} | ZERO & ONE` },
+    title: { absolute: title },
     description,
     alternates: { canonical },
     openGraph: { title, description, url: canonical, type: 'website', images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE' }] },
@@ -105,12 +113,15 @@ export default async function AboutSectionPage({
   const isOurStory = section === 'our-story';
   const pageTitle = page?.title || fallback?.title || section;
   const pageDesc = page?.excerpt || fallback?.heroSubheadline || COMPANY.defaultDescription;
+  const canonical = canonicalPath(page?.seo?.canonicalUrl, routePath);
+  const pageUrl = absoluteUrl(canonical);
+  const breadcrumbPath = canonical;
   const jsonLd: unknown[] = [
     {
       '@context': 'https://schema.org',
       '@type': isLeadership ? 'ProfilePage' : 'WebPage',
-      '@id': `${COMPANY.siteUrl}${routePath}#webpage`,
-      url: `${COMPANY.siteUrl}${routePath}`,
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
       name: pageTitle,
       description: pageDesc,
       isPartOf: { '@id': `${COMPANY.siteUrl}/#website` },
@@ -120,11 +131,12 @@ export default async function AboutSectionPage({
     breadcrumbJsonLd([
       { name: 'Home', path: '/' },
       { name: 'About', path: '/about' },
-      { name: pageTitle.replace(' | ZERO & ONE', ''), path: routePath },
+      { name: pageTitle, path: breadcrumbPath },
     ]),
+    // Person entities are only emitted on the leadership page where they are
+    // referenced by ProfilePage.mainEntity, avoiding duplicate global nodes.
+    ...(isLeadership ? leadershipPersonJsonLd() : []),
   ];
-  // Person entities are emitted globally by the root layout with stable @id values.
-  // Keep mainEntity references on ProfilePage to avoid duplicate entity definitions.
 
   return (
     <>

@@ -31,9 +31,11 @@ export function BrandLogo({
         <div className="rounded-xl border border-gold/25 bg-ivory/95 p-3 shadow-lg">
           <img
             src="/brand/zero-and-one-logo-tight.png"
-            alt="ZERO & ONE Tech Solutions Pvt Ltd Official Logo"
-            width={180}
-            height={166}
+            alt="ZERO & ONE Tech Solution Private Limited logo"
+            width={362}
+            height={335}
+            loading="eager"
+            decoding="async"
             className="h-28 w-auto object-contain"
           />
         </div>
@@ -43,8 +45,10 @@ export function BrandLogo({
         <img
           src="/brand/zero-and-one-mark.png"
           alt="ZERO & ONE Emblem"
-          width={64}
-          height={46}
+          width={317}
+          height={230}
+          loading="eager"
+          decoding="async"
           className={`${markSizes[size]} shrink-0 object-contain`}
         />
         <div className="flex flex-col leading-none">
@@ -56,7 +60,7 @@ export function BrandLogo({
             <span className="text-emerald">ONE</span>
           </span>
           <span className="mt-1 whitespace-nowrap font-mono text-[8px] tracking-[0.16em] text-gold/90 uppercase sm:text-[9px] sm:tracking-[0.21em]">
-            TECH SOLUTIONS PVT LTD
+            TECH SOLUTION PRIVATE LIMITED
           </span>
         </div>
       </div>

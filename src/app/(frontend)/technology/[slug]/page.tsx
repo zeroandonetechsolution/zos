@@ -18,7 +18,13 @@ import {
 import { StaggerGroup, StaggerItem } from '@/components/motion/CinematicReveal';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { COMPANY, breadcrumbJsonLd, absoluteUrl } from '@/lib/seo';
+import {
+  COMPANY,
+  absoluteUrl,
+  breadcrumbJsonLd,
+  canonicalPath,
+  withBrandTitle,
+} from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -29,14 +35,14 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const tech = await getPublishedTechnologyBySlug(slug);
-  const title = tech?.seo?.title || tech?.name || 'Technology';
+  const title = withBrandTitle(tech?.seo?.title || tech?.name || 'Technology');
   const description = tech?.seo?.description || tech?.summary || undefined;
-  const canonical = tech?.seo?.canonicalUrl || `/technology/${slug}`;
+  const canonical = canonicalPath(tech?.seo?.canonicalUrl, `/technology/${slug}`);
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical },
-    openGraph: { title, description, url: canonical, type: 'website', images: [{ url: '/brand/logo-mark.png', alt: `${title} | ZERO & ONE` }] },
+    openGraph: { title, description, url: canonical, type: 'website', images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE logo' }] },
     twitter: { card: 'summary_large_image', title, description, images: ['/brand/logo-mark.png'] },
     robots: tech?.seo?.noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };
@@ -67,7 +73,12 @@ export default async function TechnologyDetailPage({
     capabilities?: Array<{ title: string; description: string }>;
     researchFocus?: string;
     relatedProducts?: Array<{ slug: string; name: string; category?: string }>;
+    seo?: { canonicalUrl?: string };
   };
+
+  const canonical = canonicalPath(typed.seo?.canonicalUrl, `/technology/${typed.slug}`);
+  const pageUrl = absoluteUrl(canonical);
+  const breadcrumbPath = canonical;
 
   const activeIndex = allTechnologies.findIndex(
     (item) => ((item as unknown) as { slug: string }).slug === typed.slug,
@@ -81,8 +92,8 @@ export default async function TechnologyDetailPage({
     `${String(position).padStart(2, '0')} / ${String(detailRowTotal).padStart(2, '0')}`;
 
   const jsonLd = [
-    { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${COMPANY.siteUrl}/technology/${typed.slug}#webpage`, url: absoluteUrl(`/technology/${typed.slug}`), name: typed.name, description: typed.summary || undefined, isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } },
-    breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Technology', path: '/technology' }, { name: typed.name, path: `/technology/${typed.slug}` }]),
+    { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${pageUrl}#webpage`, url: pageUrl, name: typed.name, description: typed.summary || undefined, isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } },
+    breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Technology', path: '/technology' }, { name: typed.name, path: breadcrumbPath }]),
   ];
 
   return (

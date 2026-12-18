@@ -15,7 +15,12 @@ import { StaggerGroup, StaggerItem } from '@/components/motion/CinematicReveal';
 import { IlluminatedPath } from '@/components/brand/IlluminatedPath';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
 import { JsonLd } from '@/components/seo/JsonLd';
-import { COMPANY, breadcrumbJsonLd, absoluteUrl } from '@/lib/seo';
+import {
+  breadcrumbJsonLd,
+  canonicalPath,
+  jobPostingJsonLd,
+  withBrandTitle,
+} from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
@@ -26,14 +31,20 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const career = await getPublishedCareerBySlug(slug);
-  const title = career?.seo?.title || career?.title || 'Career Opportunity';
+  const title = withBrandTitle(career?.seo?.title || career?.title || 'Career Opportunity');
   const description = career?.seo?.description || career?.summary || undefined;
-  const canonical = career?.seo?.canonicalUrl || `/careers/${slug}`;
+  const canonical = canonicalPath(career?.seo?.canonicalUrl, `/careers/${slug}`);
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical },
-    openGraph: { title, description, url: canonical, type: 'website', images: [{ url: '/brand/logo-mark.png', alt: `${title} | ZERO & ONE` }] },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      type: 'website',
+      images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE logo' }],
+    },
     twitter: { card: 'summary_large_image', title, description, images: ['/brand/logo-mark.png'] },
     robots: career?.seo?.noIndex ? { index: false, follow: false } : { index: true, follow: true },
   };
@@ -50,6 +61,7 @@ export default async function CareerDetailPage({
   if (!career) notFound();
 
   const c = (career as unknown) as {
+    slug: string;
     title: string;
     department: string;
     location: string;
@@ -57,13 +69,26 @@ export default async function CareerDetailPage({
     summary: string;
     responsibilitiesMarkdown?: string;
     requirementsMarkdown?: string;
+    publishedAt?: string;
+    updatedAt?: string;
+    seo?: { canonicalUrl?: string };
   };
 
   const employmentLabel = c.employmentType.replace(/_/g, ' ');
+  const canonical = canonicalPath(c.seo?.canonicalUrl, `/careers/${slug}`);
+  const breadcrumbPath = canonical;
 
   const jsonLd = [
-    { '@context': 'https://schema.org', '@type': 'JobPosting', title: c.title, description: c.summary, hiringOrganization: { '@id': `${COMPANY.siteUrl}/#organization`, name: COMPANY.legalName, sameAs: COMPANY.siteUrl }, employmentType: c.employmentType?.toUpperCase().replace(/[^A-Z_]/g,'_') || undefined, jobLocation: c.location ? { '@type': 'Place', address: c.location } : undefined, url: absoluteUrl(`/careers/${slug}`) },
-    breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Careers', path: '/careers' }, { name: c.title, path: `/careers/${slug}` }]),
+    jobPostingJsonLd({
+      title: c.title,
+      description: c.summary,
+      urlPath: canonical,
+      employmentType: c.employmentType,
+      datePosted: c.publishedAt,
+      dateModified: c.updatedAt,
+      location: c.location,
+    }),
+    breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Careers', path: '/careers' }, { name: c.title, path: breadcrumbPath }]),
   ];
 
   return (
