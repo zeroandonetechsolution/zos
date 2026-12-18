@@ -47,14 +47,13 @@ export function ProductHero({
   const prefersReduced = usePrefersReducedMotion();
   const textFirst = atmosphere.heroVariant !== 'split-reverse';
 
-  const fade = (delay: number, y = 22) =>
-    prefersReduced
-      ? { initial: false as const }
-      : {
-          initial: { opacity: 0, y },
-          animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.9, delay, ease: EASE_INSTITUTIONAL },
-        };
+  const fade = (delay: number, y = 22) => ({
+    initial: prefersReduced ? (false as const) : { opacity: 0, y },
+    animate: { opacity: 1, y: 0 },
+    transition: prefersReduced
+      ? { duration: 0 }
+      : { duration: 0.9, delay, ease: EASE_INSTITUTIONAL },
+  });
 
   const media = imageSrc ? (
     <motion.div

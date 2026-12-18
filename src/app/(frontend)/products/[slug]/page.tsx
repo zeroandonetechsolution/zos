@@ -152,7 +152,7 @@ export default async function ProductDetailPage({
           subtitle={p.tagline}
           intro={p.introduction}
           imageSrc="/images/miracle-lamp-visual.jpg"
-          imageAlt={`${p.name} conceptual geometry`}
+          imageAlt={`${p.name} official product artwork`}
           meta={
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/45">
               <span>Official Product Dossier</span>

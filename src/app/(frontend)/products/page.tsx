@@ -114,7 +114,7 @@ export default async function ProductsPage() {
                         >
                           <img
                             src="/images/miracle-lamp-visual.jpg"
-                            alt={`${product.name} architectural visualization`}
+                            alt={`${product.name} official product artwork`}
                             className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                           />
                           <div

@@ -508,7 +508,7 @@ export default async function HomePage() {
                   <div className="relative min-h-[340px] overflow-hidden border-b border-gold/20 bg-midnight lg:col-span-5 lg:min-h-[520px] lg:border-b-0 lg:border-r">
                     <img
                       src="/images/miracle-lamp-visual.jpg"
-                      alt="MIRACLE LAMP sculptural obsidian and gold analytical prism"
+                      alt="MIRACLE LAMP official product artwork"
                       className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
                     <div
