@@ -14,7 +14,7 @@ project dashboard for production deployment.
 
 | Variable | Environment | Value Source | Notes |
 |----------|-------------|--------------|-------|
-| `NEXT_PUBLIC_SITE_URL` | Production | Your Vercel domain or custom domain | No trailing slash. Example: `https://zeroandonetech.example.com` |
+| `NEXT_PUBLIC_SITE_URL` | Production | Official canonical origin | No trailing slash. Use `https://www.zeroandonetechsolution.com` |
 | `NEXT_PUBLIC_APP_NAME` | Production | `"ZERO & ONE"` | Required |
 | `PORT` | Production | `3000` | Vercel sets this automatically; kept for parity |
 | `PAYLOAD_SECRET` | Production | Locally generated (64 hex chars) | See `.env.production` — **never commit** |
@@ -110,4 +110,4 @@ The production `DATABASE_URI` has been configured locally in `.env.production`. 
    ```
    npx payload migrate
    ```
-5. Log in to CMS Studio at `https://your-domain.vercel.app/cms-studio` using `ADMIN_SEED_EMAIL` / `ADMIN_SEED_PASSWORD` and change the password immediately.
+5. Log in to ZOS Studio at `https://www.zeroandonetechsolution.com/zos/login` using `ADMIN_SEED_EMAIL` / `ADMIN_SEED_PASSWORD` and change the password immediately.

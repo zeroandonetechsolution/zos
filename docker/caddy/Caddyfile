@@ -1,6 +1,6 @@
 # ZERO & ONE Corporate Platform — Caddy Reverse Proxy Configuration
 # Automatic HTTPS via Let's Encrypt for production domains.
-# Replace {$SITE_DOMAIN} with your production domain (e.g., zeroandonetech.com).
+# Replace {$SITE_DOMAIN} with your production domain (e.g., www.zeroandonetechsolution.com).
 
 {$SITE_DOMAIN:localhost} {
 	encode zstd gzip

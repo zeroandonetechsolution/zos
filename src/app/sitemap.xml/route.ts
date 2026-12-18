@@ -12,7 +12,9 @@ import { SITE_URL } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
-// Canonical origin comes from src/lib/seo.ts (NEXT_PUBLIC_SITE_URL). Do not hardcode domains.
+// Canonical origin comes from src/lib/seo.ts (verified official www domain;
+// stale NEXT_PUBLIC_SITE_URL host values are normalized away). Do not hardcode
+// domains here.
 const BASE_URL = SITE_URL;
 
 const STATIC_PATHS: string[] = [

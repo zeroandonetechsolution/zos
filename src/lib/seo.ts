@@ -4,12 +4,46 @@
  */
 
 /**
- * Canonical site origin.
- * MUST be set via NEXT_PUBLIC_SITE_URL in each environment to the exact property origin
- * submitted in Google Search Console / Bing (scheme + host, no trailing slash).
- * Do not hardcode an unverified custom domain here.
+ * Verified canonical public origin. Search Console requires every sitemap
+ * <loc> to share this host; the apex host is normalized to the preferred www
+ * origin. Keep this as the production fallback so stale preview/legacy Vercel
+ * values cannot leak into sitemap, robots, canonical, Open Graph or JSON-LD.
  */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/$/, '');
+export const CANONICAL_SITE_URL = 'https://www.zeroandonetechsolution.com';
+
+const LOCAL_HOSTNAMES = new Set(['localhost', '127.0.0.1', '::1', '[::1]']);
+
+/**
+ * Resolve the effective public origin.
+ *
+ * - Local hosts are preserved for local development (`http://localhost:3000`).
+ * - The official apex/www hosts normalize to CANONICAL_SITE_URL.
+ * - Any other configured host (legacy `*.vercel.app` preview aliases, trailing
+ *   paths, invalid values) falls back to CANONICAL_SITE_URL so production SEO
+ *   output never advertises a non-canonical origin.
+ */
+export function resolveSiteUrl(raw: string | undefined | null): string {
+  if (!raw) return CANONICAL_SITE_URL;
+  let parsed: URL;
+  try {
+    parsed = new URL(raw.trim());
+  } catch {
+    return CANONICAL_SITE_URL;
+  }
+  if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
+    return CANONICAL_SITE_URL;
+  }
+  const hostname = parsed.hostname.toLowerCase();
+  if (LOCAL_HOSTNAMES.has(hostname)) {
+    return parsed.origin;
+  }
+  if (hostname === 'zeroandonetechsolution.com' || hostname === 'www.zeroandonetechsolution.com') {
+    return CANONICAL_SITE_URL;
+  }
+  return CANONICAL_SITE_URL;
+}
+
+export const SITE_URL = resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 
 export const COMPANY = {
   brandName: 'ZERO & ONE',

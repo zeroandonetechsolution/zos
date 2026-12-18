@@ -63,12 +63,12 @@
 - **Data model/migrations:** single initial migration `20261130_092028_initial` (+ index) committed; creates 52 tables including core collections, version tables, relations, `users_sessions`, `payload_migrations`. No other migrations.
 - **Local DB (read-only):** local Postgres contains all 52 tables; `payload_migrations` has `20261130_092028_initial` (batch 1) and `dev` (batch -1). Local published technology/product records exist (incl. `large-language-models`).
 - **Production DB (reported, not directly inspectable):** `/cms-studio/login` produced `42P01 relation "users" does not exist` on production — confirms production DB schema/migrations not applied (or wrong DB). No prod DB credentials used.
-- **Infra:** Docker compose has postgres/minio/app/prometheus/grafana; Caddyfile present. Prometheus config scrapes `app:3000/api/metrics` and `postgres:9187` but no postgres exporter service exists in compose. Vercel (read-only evidence): `zeroone` (zos, `main`) has outputDirectory null in project settings but failing deploy reports effective output `"N/A"` / `NEXT_OUTPUT_DIR_MISSING`; alias `zeroone-phi` points to old READY deploy from different repo `ZeroOne`. `zero-and-one-tech-solutions` (zos, `main`) READY for `faaa7bf` but shows CMS-empty/404 symptom (DB/runtime data issue). Neon/B2 configured via env var names only.
+- **Infra:** Docker compose has postgres/minio/app/prometheus/grafana; Caddyfile present. Prometheus config scrapes `app:3000/api/metrics` and `postgres:9187` but no postgres exporter service exists in compose. Vercel (read-only evidence): `zeroone` (zos, `main`) has outputDirectory null in project settings but failing deploy reports effective output `"N/A"` / `NEXT_OUTPUT_DIR_MISSING`; legacy preview alias points to old READY deploy from different repo `ZeroOne` (superseded by canonical `https://www.zeroandonetechsolution.com`). A legacy Vercel project (zos, `main`) was READY for `faaa7bf` but showed CMS-empty/404 symptom (DB/runtime data issue). Neon/B2 configured via env var names only.
 
 ### Confirmed issues
 - Production CMS schema missing on deployed DB target (`users` missing) / CMS runtime cannot read published content => deployed detail pages 404 and listings empty.
 - Vercel `zeroone` project deploy fails post-build with Output Directory resolved to `"N/A"`.
-- Vercel project/domain identity mismatch: `zeroone-phi` alias serves old non-zos deployment.
+- Vercel project/domain identity mismatch: legacy preview alias serves old non-zos deployment; canonical production domain is `https://www.zeroandonetechsolution.com`.
 - `vitest.config.*` missing in workspace (deleted earlier) while scripts/tests exist — unscoped test runs unsafe.
 - Prometheus scrapes postgres exporter target not present in compose.
 - Security docs claim MFA/audit/rate limiting broadly; TOTP primitives exist but no verified end-to-end MFA enrollment/challenge flow wired in audited UI/routes (treat as partial/unverified).
@@ -77,7 +77,7 @@
 ### Unverified hypotheses
 - Exact production `DATABASE_URI` target (Neon project/branch/db) and whether it is empty vs partial vs wrong DB.
 - Whether Vercel `zeroone` output-directory `"N/A"` is stale UI/API state or an environment-specific override.
-- Whether `zero-and-one-tech-solutions` is the intended production project/domain.
+- Whether a legacy Vercel project/domain was the intended production target (canonical domain is now `https://www.zeroandonetechsolution.com`).
 
 
 
@@ -257,9 +257,9 @@ Complete Phase 1 durable worker acceptance proof + exhaustive Phase 2 RBAC/CSRF/
 | Repo | `https://github.com/zeroandonetechsolution/zos.git`, `main`, HEAD `e9e2f09` |
 | Vercel `zeroone` | `prj_SdpQZaD5huizwugLCdc0j4NvFMWD`, framework nextjs, node 24.x, root null, build `npm run build` (override), install `npm install` (override), project `outputDirectory=null`. Linked to `zos` main. Latest prod deploys ERROR (`dpl_CrqCEe...`, `dpl_2YZ4...`) for `zos@faaa7bf`. |
 | `zeroone` failure | Build log: Next 15.4.11 compiled/linted/typechecked/generated 11/11 pages; then `NEXT_OUTPUT_DIR_MISSING` looking for `/vercel/path0/N/A`. Deployment projectSettings show `outputDirectory:"N/A"`. |
-| `zeroone-phi` alias | Alias points to older READY deploy `dpl_Ep2TCH...` from different repo `ZeroOne` (sha `25ea3ff...`, "chore: update software development and designing prices"), not `zos`. |
-| Vercel `zero-and-one-tech-solutions` | `prj_AAJSDNqVTpJAJo9gDMO1F912wgLO`, nextjs, node 26.x, outputDirectory null, build/install overrides same, linked to `zos` main (sourceless), createDeployments disabled. Prod READY `dpl_4vMFF...` for `zos@faaa7bf` on `zero-and-one-tech-solutions.vercel.app`. |
-| Live behavior | `zero-and-one-tech-solutions` (READY zos): `/products` shows "No products are currently published in the CMS"; `/technology` has no CMS detail cards in main; detail slugs (`/technology/large-language-models`, `/products/miracle-lamp`, careers detail) return 404; `/api/v1/search?q=large` returns empty. `zeroone-phi` (old ZeroOne deploy) shows same CMS-empty/404 symptoms for tested CMS-backed routes. |
+| Legacy Vercel preview alias | Alias points to older READY deploy `dpl_Ep2TCH...` from different repo `ZeroOne` (sha `25ea3ff...`, "chore: update software development and designing prices"), not `zos`; superseded by `https://www.zeroandonetechsolution.com`. |
+| Legacy Vercel project | `prj_AAJSDNqVTpJAJo9gDMO1F912wgLO`, nextjs, node 26.x, outputDirectory null, build/install overrides same, linked to `zos` main (sourceless), createDeployments disabled. Prod READY `dpl_4vMFF...` for `zos@faaa7bf` (legacy preview host superseded by `https://www.zeroandonetechsolution.com`). |
+| Live behavior | Legacy zos READY deployment: `/products` shows "No products are currently published in the CMS"; `/technology` has no CMS detail cards in main; detail slugs (`/technology/large-language-models`, `/products/miracle-lamp`, careers detail) return 404; `/api/v1/search?q=large` returns empty. Legacy ZeroOne preview deployment shows same CMS-empty/404 symptoms for tested CMS-backed routes. |
 
 ### DB/migration findings
 - Local read-only: 52 tables present; `payload_migrations` has `20261130_092028_initial` (batch 1) and `dev` (batch -1); published tech/product records exist.
@@ -359,6 +359,6 @@ Complete Phase 1 durable worker acceptance proof + exhaustive Phase 2 RBAC/CSRF/
 - `payload_migrations` table retained as historical record (2 rows); not actively used.
 - Historical docs (`CMS_GUIDE.md`, control-room planning docs) remain as reference; not removed.
 - Vercel dashboard redeployment pending (NODE_ENV env var removal, outputDirectory fix).
-- `zero-and-one-tech-solutions.vercel.app` and `zeroone.vercel.app` domain identity issue unresolved.
+- Legacy Vercel preview domains (superseded by `https://www.zeroandonetechsolution.com`) domain identity issue unresolved.
 - `vitest.config.*` missing from workspace (deleted earlier); unit tests use default vitest config.
 - Some `payload_*` DB tables remain as historical records (not dropped to avoid risky cleanup without full dependency audit). Kept with documentation.
