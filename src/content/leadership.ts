@@ -19,7 +19,8 @@ export interface LeadershipProfile {
    * Set this to the real photograph once supplied. Until then the page renders
    * a typographic portrait plate rather than a substitute or generated person.
    *
-   * Required assets (4:5 portrait, min. 1600 × 2000 px):
+   * Approved portrait assets (4:5 preferred; use the highest-resolution
+   * original available):
    * - /images/leadership/jegatheeshwar.jpg
    * - /images/leadership/angel-rubi.jpg
    * - /images/leadership/thanunathan.jpg
@@ -53,7 +54,10 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
     initials: 'AR',
     summary:
       'Serves as Managing Director of ZERO & ONE, supporting organizational direction and the company’s mission to build impactful digital technology products.',
-    portrait: null,
+    portrait: {
+      src: '/images/leadership/angel-rubi.jpg',
+      alt: 'Angel Rubi, Managing Director of ZERO & ONE TECH SOLUTION PRIVATE LIMITED',
+    },
   },
   {
     slug: 'thanunathan',
