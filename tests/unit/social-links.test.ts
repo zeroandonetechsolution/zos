@@ -46,8 +46,30 @@ describe('institutional social link filtering', () => {
     ]);
   });
 
-  it('does not expose placeholder social channels from site settings', async () => {
+  it('exposes the verified official social profiles from site settings', async () => {
     const settings = await getSiteSettings();
-    expect(settings.socialLinks).toEqual([]);
+    expect(settings.socialLinks).toEqual([
+      {
+        platform: 'instagram',
+        url: 'https://www.instagram.com/zos_itwing/',
+        label: 'Instagram',
+      },
+      {
+        platform: 'youtube',
+        url: 'https://www.youtube.com/@zos_itwing',
+        label: 'YouTube',
+      },
+      {
+        platform: 'x',
+        url: 'https://x.com/zos_itwing',
+        label: 'X (Twitter)',
+      },
+    ]);
+  });
+
+  it('exposes the official company contact channels from site settings', async () => {
+    const settings = await getSiteSettings();
+    expect(settings.contactEmail).toBe('info@zeroandonetechsolution.com');
+    expect(settings.contactPhone).toBe('+91 9514518197');
   });
 });

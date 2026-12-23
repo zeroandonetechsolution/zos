@@ -59,6 +59,13 @@ export const COMPANY = {
   titleTemplate: '%s | ZERO & ONE',
   defaultDescription:
     'ZERO & ONE Tech Solution Private Limited is a product-based technology company building software products, AI, LLM solutions, and automation systems.',
+  contactEmail: 'info@zeroandonetechsolution.com',
+  contactPhone: '+91 9514518197',
+  socialProfiles: [
+    'https://www.instagram.com/zos_itwing/',
+    'https://www.youtube.com/@zos_itwing',
+    'https://x.com/zos_itwing',
+  ],
   keywords: [
     'ZERO & ONE',
     'ZERO AND ONE',
@@ -255,6 +262,19 @@ export function organizationJsonLd() {
     image: `${SITE_URL}/brand/logo-mark.png`,
     description: COMPANY.description,
     slogan: COMPANY.slogan,
+    email: COMPANY.contactEmail,
+    telephone: COMPANY.contactPhone,
+    contactPoint: [
+      {
+        '@type': 'ContactPoint',
+        contactType: 'corporate enquiries',
+        email: COMPANY.contactEmail,
+        telephone: COMPANY.contactPhone,
+        url: `${SITE_URL}/contact`,
+        availableLanguage: ['English'],
+      },
+    ],
+    sameAs: [...COMPANY.socialProfiles],
     // No physical office/location invented. Global product-based positioning is expressed in description/knowsAbout.
     knowsAbout: [
       'Software Product Development',

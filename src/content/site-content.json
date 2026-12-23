@@ -8,7 +8,8 @@
     "hero_headline": "Engineering the Intelligence for a Better Tomorrow.",
     "hero_supporting_text": "ZERO & ONE is a global product-based technology company developing software products, artificial intelligence products, large language model (LLM) solutions, AI-powered applications, technology platforms, intelligent automation systems, and enterprise technology products.",
     "closing_headline": "The Future Is Not Simply Built. It Is Engineered.",
-    "contact_email": null,
+    "contact_email": "info@zeroandonetechsolution.com",
+    "contact_phone": "+91 9514518197",
     "press_email": null,
     "careers_email": null,
     "headquarters_label": "Global Digital Operations",
@@ -19,7 +20,23 @@
     "analytics_umami_id": null,
     "updated_at": "2026-12-06T08:26:29.779Z",
     "created_at": "2026-11-30T09:21:32.974Z",
-    "socialLinks": []
+    "socialLinks": [
+      {
+        "platform": "instagram",
+        "url": "https://www.instagram.com/zos_itwing/",
+        "label": "Instagram"
+      },
+      {
+        "platform": "youtube",
+        "url": "https://www.youtube.com/@zos_itwing",
+        "label": "YouTube"
+      },
+      {
+        "platform": "x",
+        "url": "https://x.com/zos_itwing",
+        "label": "X (Twitter)"
+      }
+    ]
   },
   "navigation": [
     {

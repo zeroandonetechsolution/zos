@@ -77,13 +77,29 @@ describe('structured data helpers', () => {
 
     expect(organization.url).toBe(CANONICAL_SITE_URL);
     expect(organization.name).toBe(COMPANY.legalName);
+    expect(organization.email).toBe('info@zeroandonetechsolution.com');
+    expect(organization.telephone).toBe('+91 9514518197');
+    expect(organization.contactPoint).toEqual([
+      {
+        '@type': 'ContactPoint',
+        contactType: 'corporate enquiries',
+        email: 'info@zeroandonetechsolution.com',
+        telephone: '+91 9514518197',
+        url: `${CANONICAL_SITE_URL}/contact`,
+        availableLanguage: ['English'],
+      },
+    ]);
+    expect(organization.sameAs).toEqual([
+      'https://www.instagram.com/zos_itwing/',
+      'https://www.youtube.com/@zos_itwing',
+      'https://x.com/zos_itwing',
+    ]);
     expect(website.url).toBe(CANONICAL_SITE_URL);
     expect(website.potentialAction.target.urlTemplate).toBe(
       `${CANONICAL_SITE_URL}/insights?search={search_term_string}`,
     );
     expect(serialized).not.toContain('vercel.app');
     expect(organization).not.toHaveProperty('address');
-    expect(organization).not.toHaveProperty('telephone');
   });
 
   it('normalizes supported employment types and rejects unknown values', () => {

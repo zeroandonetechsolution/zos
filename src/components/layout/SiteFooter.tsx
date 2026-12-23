@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { BrandLogo } from '@/components/brand/BrandLogo';
 import { InfinityLightTrail } from '@/components/brand/InfinityLightTrail';
 import { FadeReveal } from '@/components/motion/CinematicReveal';
+import { SocialLinks } from '@/components/layout/SocialLinks';
 import type { NavigationItemDTO, SiteSettingsDTO } from '@/lib/site-content';
 
 interface SiteFooterProps {
@@ -83,16 +84,34 @@ export function SiteFooter({
             <p className="max-w-sm text-xs leading-relaxed text-muted/80">
               Leadership: Jegatheeshwar (Founder &amp; CEO), Angel Rubi (Managing Director), Thanunathan (Director).
             </p>
-            {settings.contactEmail && (
-              <p className="font-mono text-xs text-ivory/80">
-                Institutional Desk:{' '}
-                <a
-                  href={`mailto:${settings.contactEmail}`}
-                  className="text-champagne hover:underline"
-                >
-                  {settings.contactEmail}
-                </a>
-              </p>
+            {(settings.contactEmail || settings.contactPhone) && (
+              <div className="space-y-1.5 font-mono text-xs text-ivory/80">
+                {settings.contactEmail && (
+                  <p>
+                    Institutional Desk:{' '}
+                    <a
+                      href={`mailto:${settings.contactEmail}`}
+                      className="text-champagne hover:underline"
+                    >
+                      {settings.contactEmail}
+                    </a>
+                  </p>
+                )}
+                {settings.contactPhone && (
+                  <p>
+                    Phone:{' '}
+                    <a
+                      href={`tel:${settings.contactPhone.replace(/[^\d+]/g, '')}`}
+                      className="text-champagne hover:underline"
+                    >
+                      {settings.contactPhone}
+                    </a>
+                  </p>
+                )}
+              </div>
+            )}
+            {settings.socialLinks && settings.socialLinks.length > 0 && (
+              <SocialLinks links={settings.socialLinks} size="sm" className="pt-1" />
             )}
           </div>
 
