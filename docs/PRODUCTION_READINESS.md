@@ -1,6 +1,6 @@
 # ZERO & ONE — Production Readiness, Security & Recovery Guide
 
-**Project:** ZERO & ONE Technology Platform (`ZERO & ONE TECH SOLUTION PRIVATE LIMITED`)  
+**Project:** ZERO & ONE Technology Platform (`Zero & One Tech Solution Pvt., Ltd.`)  
 **Last Updated:** 2026-12-01  
 
 ---

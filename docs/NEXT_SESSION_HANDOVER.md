@@ -6,7 +6,7 @@
 ---
 
 ## 1. Company & Project Context
-- **Company:** ZERO & ONE TECH SOLUTION PRIVATE LIMITED
+- **Company:** Zero & One Tech Solution Pvt., Ltd.
 - **Platform:** ZERO & ONE Multi-Product Technology Platform
 
 ## 2. Exact Project Directory

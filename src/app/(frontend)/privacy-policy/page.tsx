@@ -14,7 +14,7 @@ export const dynamic = 'force-dynamic';
 
 const ROUTE_PATH = '/privacy-policy';
 const FALLBACK_DESCRIPTION =
-  'Privacy Policy for ZERO & ONE Tech Solution Private Limited website.';
+  'Privacy Policy for Zero & One Tech Solution Pvt., Ltd. website.';
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublishedPageByPath(ROUTE_PATH);
@@ -51,7 +51,7 @@ export default async function PrivacyPolicyPage() {
   const description =
     page?.seo?.description ||
     page?.excerpt ||
-    'Privacy Policy for ZERO & ONE Tech Solution Private Limited website.';
+    'Privacy Policy for Zero & One Tech Solution Pvt., Ltd. website.';
   const breadcrumbPath = canonical;
 
   const jsonLd = [
@@ -83,9 +83,9 @@ export default async function PrivacyPolicyPage() {
             kicker: 'LEGAL & COMPLIANCE',
             heroHeadline: 'Privacy Policy.',
             heroSubheadline:
-              'How ZERO & ONE TECH SOLUTION PRIVATE LIMITED handles, protects, and minimizes personal information.',
+              'How Zero & One Tech Solution Pvt., Ltd. handles, protects, and minimizes personal information.',
             bodyMarkdown:
-              'ZERO & ONE TECH SOLUTION PRIVATE LIMITED respects individual privacy and practices strict data minimization across our corporate website and digital platforms.',
+              'Zero & One Tech Solution Pvt., Ltd. respects individual privacy and practices strict data minimization across our corporate website and digital platforms.',
           }
         }
       />

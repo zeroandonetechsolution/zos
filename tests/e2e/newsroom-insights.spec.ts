@@ -70,7 +70,7 @@ test.describe('Newsroom, Insights & Control Center', () => {
 
   test('header has 2-line logo, About->Contact, and Insights->Careers', async ({ page, isMobile }) => {
     await page.goto('/');
-    const line2Box = await page.locator('header').getByText('TECH SOLUTIONS PVT LTD').boundingBox();
+    const line2Box = await page.locator('header').getByText('Zero & One Tech Solution Pvt., Ltd.').boundingBox();
     expect(line2Box).not.toBeNull();
     // Single-line text height should stay compact (< 22px), never wrapping onto a 3rd line
     expect(line2Box!.height).toBeLessThan(22);

@@ -173,7 +173,7 @@ export function LeadershipPageView({ page }: { page: CorporatePageData }) {
   const headline = page.heroHeadline || 'Leadership Driving Product Innovation.';
   const subheadline =
     page.heroSubheadline ||
-    'The leadership team of ZERO & ONE TECH SOLUTION PRIVATE LIMITED, responsible for product vision, company direction, and technology execution.';
+    'The leadership team of Zero & One Tech Solution Pvt., Ltd., responsible for product vision, company direction, and technology execution.';
 
   return (
     <div className="bg-midnight text-ivory" data-page-identity="origin">

@@ -14,7 +14,7 @@ export const dynamic = 'force-dynamic';
 
 const ROUTE_PATH = '/terms-and-conditions';
 const FALLBACK_DESCRIPTION =
-  'Terms and Conditions for ZERO & ONE Tech Solution Private Limited website.';
+  'Terms and Conditions for Zero & One Tech Solution Pvt., Ltd. website.';
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublishedPageByPath(ROUTE_PATH);
@@ -51,7 +51,7 @@ export default async function TermsPage() {
   const description =
     page?.seo?.description ||
     page?.excerpt ||
-    'Terms and Conditions for ZERO & ONE Tech Solution Private Limited website.';
+    'Terms and Conditions for Zero & One Tech Solution Pvt., Ltd. website.';
   const breadcrumbPath = canonical;
 
   const jsonLd = [
@@ -85,7 +85,7 @@ export default async function TermsPage() {
             heroSubheadline:
               'Governing terms for accessing the ZERO & ONE corporate digital platform.',
             bodyMarkdown:
-              'By accessing this corporate website operated by ZERO & ONE TECH SOLUTION PRIVATE LIMITED, you agree to comply with these Terms & Conditions.',
+              'By accessing this corporate website operated by Zero & One Tech Solution Pvt., Ltd., you agree to comply with these Terms & Conditions.',
           }
         }
       />

@@ -20,8 +20,8 @@ function published(row: AnyRow) { return row.workflow_status === 'published'; }
 function bySlug(rows: AnyRow[], slug: string) { return rows.find((r) => r.slug === slug && published(r)) || null; }
 
 const DEFAULT_SETTINGS = {
-  companyName: 'ZERO & ONE',
-  legalName: 'ZERO & ONE TECH SOLUTION PRIVATE LIMITED',
+  companyName: 'Zero & One Tech Solution Pvt., Ltd.',
+  legalName: 'Zero & One Tech Solution Pvt., Ltd.',
   slogan: 'Build From Zero, Powered By Innovation.',
   heroHeadline: 'Engineering the Intelligence for a Better Tomorrow.',
   heroSupportingText: 'ZERO & ONE is a global product-based technology company developing software products, artificial intelligence products, large language model (LLM) solutions, AI-powered applications, technology platforms, intelligent automation systems, and enterprise technology products.',
@@ -36,7 +36,7 @@ const DEFAULT_SETTINGS = {
     defaultTitle: 'ZERO & ONE | Product-Based Technology Company',
     titleSuffix: ' | ZERO & ONE',
     defaultDescription:
-      'ZERO & ONE Tech Solution Private Limited is a product-based technology company building software products, AI, LLM solutions, and automation systems.',
+      'Zero & One Tech Solution Pvt., Ltd. is a product-based technology company building software products, AI, LLM solutions, and automation systems.',
   },
 };
 

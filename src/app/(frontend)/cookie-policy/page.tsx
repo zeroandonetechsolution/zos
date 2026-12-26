@@ -14,7 +14,7 @@ export const dynamic = 'force-dynamic';
 
 const ROUTE_PATH = '/cookie-policy';
 const FALLBACK_DESCRIPTION =
-  'Cookie Policy for ZERO & ONE Tech Solution Private Limited website.';
+  'Cookie Policy for Zero & One Tech Solution Pvt., Ltd. website.';
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublishedPageByPath(ROUTE_PATH);
@@ -51,7 +51,7 @@ export default async function CookiePolicyPage() {
   const description =
     page?.seo?.description ||
     page?.excerpt ||
-    'Cookie Policy for ZERO & ONE Tech Solution Private Limited website.';
+    'Cookie Policy for Zero & One Tech Solution Pvt., Ltd. website.';
   const breadcrumbPath = canonical;
 
   const jsonLd = [

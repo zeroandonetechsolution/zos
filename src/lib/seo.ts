@@ -48,7 +48,7 @@ export const SITE_URL = resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 export const COMPANY = {
   brandName: 'ZERO & ONE',
   brandNameAlt: 'ZERO AND ONE',
-  legalName: 'ZERO & ONE TECH SOLUTION PRIVATE LIMITED',
+  legalName: 'Zero & One Tech Solution Pvt., Ltd.',
   slogan: 'Build From Zero, Powered By Innovation.',
   siteUrl: SITE_URL,
   // Positioning (factual to website claims)
@@ -58,7 +58,7 @@ export const COMPANY = {
   defaultTitle: 'ZERO & ONE | Product-Based Technology Company',
   titleTemplate: '%s | ZERO & ONE',
   defaultDescription:
-    'ZERO & ONE Tech Solution Private Limited is a product-based technology company building software products, AI, LLM solutions, and automation systems.',
+    'Zero & One Tech Solution Pvt., Ltd. is a product-based technology company building software products, AI, LLM solutions, and automation systems.',
   contactEmail: 'info@zeroandonetechsolution.com',
   contactPhone: '+91 9514518197',
   socialProfiles: [
@@ -69,7 +69,7 @@ export const COMPANY = {
   keywords: [
     'ZERO & ONE',
     'ZERO AND ONE',
-    'ZERO & ONE Tech Solution Private Limited',
+    'Zero & One Tech Solution Pvt., Ltd.',
     'Product-Based Technology Company',
     'Software Product Development',
     'AI Products',
@@ -80,7 +80,12 @@ export const COMPANY = {
   twitterHandle: undefined as string | undefined, // set when official handle exists
 } as const;
 
-export type LeaderRole = 'Founder & CEO' | 'Managing Director' | 'Director';
+export type LeaderRole =
+  | 'Founder & CEO'
+  | 'Managing Director'
+  | 'Chief Technical Officer'
+  | 'Chief Operating Officer'
+  | 'Director';
 
 export interface Leader {
   name: string;
@@ -93,19 +98,31 @@ export const LEADERS: Leader[] = [
   {
     name: 'Jegatheeshwar',
     role: 'Founder & CEO',
-    roleLong: 'Founder & CEO of ZERO & ONE TECH SOLUTION PRIVATE LIMITED',
+    roleLong: 'Founder & CEO of Zero & One Tech Solution Pvt., Ltd.',
     organization: COMPANY.legalName,
   },
   {
     name: 'Angel Rubi',
     role: 'Managing Director',
-    roleLong: 'Managing Director (MD) of ZERO & ONE TECH SOLUTION PRIVATE LIMITED',
+    roleLong: 'Managing Director (MD) of Zero & One Tech Solution Pvt., Ltd.',
+    organization: COMPANY.legalName,
+  },
+  {
+    name: 'Jai Surya',
+    role: 'Chief Technical Officer',
+    roleLong: 'Chief Technical Officer (CTO) of Zero & One Tech Solution Pvt., Ltd.',
+    organization: COMPANY.legalName,
+  },
+  {
+    name: 'Sham Prathik',
+    role: 'Chief Operating Officer',
+    roleLong: 'Chief Operating Officer (COO) of Zero & One Tech Solution Pvt., Ltd.',
     organization: COMPANY.legalName,
   },
   {
     name: 'Thanunathan',
     role: 'Director',
-    roleLong: 'Director of ZERO & ONE TECH SOLUTION PRIVATE LIMITED',
+    roleLong: 'Director of Zero & One Tech Solution Pvt., Ltd.',
     organization: COMPANY.legalName,
   },
 ];
@@ -303,6 +320,20 @@ export function organizationJsonLd() {
       },
       {
         '@type': 'Person',
+        '@id': `${SITE_URL}/#person-jai-surya`,
+        name: 'Jai Surya',
+        jobTitle: 'Chief Technical Officer',
+        worksFor: { '@id': `${SITE_URL}/#organization` },
+      },
+      {
+        '@type': 'Person',
+        '@id': `${SITE_URL}/#person-sham-prathik`,
+        name: 'Sham Prathik',
+        jobTitle: 'Chief Operating Officer',
+        worksFor: { '@id': `${SITE_URL}/#organization` },
+      },
+      {
+        '@type': 'Person',
         '@id': `${SITE_URL}/#person-thanunathan`,
         name: 'Thanunathan',
         jobTitle: 'Director',
@@ -312,6 +343,8 @@ export function organizationJsonLd() {
     member: [
       { '@id': `${SITE_URL}/#person-jegatheeshwar` },
       { '@id': `${SITE_URL}/#person-angel-rubi` },
+      { '@id': `${SITE_URL}/#person-jai-surya` },
+      { '@id': `${SITE_URL}/#person-sham-prathik` },
       { '@id': `${SITE_URL}/#person-thanunathan` },
     ],
   };
@@ -347,7 +380,7 @@ export function leadershipPersonJsonLd() {
       '@id': `${SITE_URL}/#person-jegatheeshwar`,
       name: 'Jegatheeshwar',
       jobTitle: 'Founder & CEO',
-      description: 'Jegatheeshwar is the Founder & CEO of ZERO & ONE TECH SOLUTION PRIVATE LIMITED.',
+      description: 'Jegatheeshwar is the Founder & CEO of Zero & One Tech Solution Pvt., Ltd.',
       image: absoluteUrl('/images/leadership/jegatheeshwar.jpg'),
       worksFor: { '@id': `${SITE_URL}/#organization` },
       memberOf: { '@id': `${SITE_URL}/#organization` },
@@ -358,8 +391,28 @@ export function leadershipPersonJsonLd() {
       '@id': `${SITE_URL}/#person-angel-rubi`,
       name: 'Angel Rubi',
       jobTitle: 'Managing Director',
-      description: 'Angel Rubi is the Managing Director (MD) of ZERO & ONE TECH SOLUTION PRIVATE LIMITED.',
+      description: 'Angel Rubi is the Managing Director (MD) of Zero & One Tech Solution Pvt., Ltd.',
       image: absoluteUrl('/images/leadership/angel-rubi.jpg'),
+      worksFor: { '@id': `${SITE_URL}/#organization` },
+      memberOf: { '@id': `${SITE_URL}/#organization` },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      '@id': `${SITE_URL}/#person-jai-surya`,
+      name: 'Jai Surya',
+      jobTitle: 'Chief Technical Officer',
+      description: 'Jai Surya is the Chief Technical Officer (CTO) of Zero & One Tech Solution Pvt., Ltd.',
+      worksFor: { '@id': `${SITE_URL}/#organization` },
+      memberOf: { '@id': `${SITE_URL}/#organization` },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      '@id': `${SITE_URL}/#person-sham-prathik`,
+      name: 'Sham Prathik',
+      jobTitle: 'Chief Operating Officer',
+      description: 'Sham Prathik is the Chief Operating Officer (COO) of Zero & One Tech Solution Pvt., Ltd.',
       worksFor: { '@id': `${SITE_URL}/#organization` },
       memberOf: { '@id': `${SITE_URL}/#organization` },
     },
@@ -369,7 +422,7 @@ export function leadershipPersonJsonLd() {
       '@id': `${SITE_URL}/#person-thanunathan`,
       name: 'Thanunathan',
       jobTitle: 'Director',
-      description: 'Thanunathan is a Director of ZERO & ONE TECH SOLUTION PRIVATE LIMITED.',
+      description: 'Thanunathan is a Director of Zero & One Tech Solution Pvt., Ltd.',
       worksFor: { '@id': `${SITE_URL}/#organization` },
       memberOf: { '@id': `${SITE_URL}/#organization` },
     },

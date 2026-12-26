@@ -172,7 +172,20 @@ describe('homepage and about metadata', () => {
     const mainEntity = profilePage?.mainEntity;
 
     expect(profilePage?.url).toBe(`${CANONICAL_SITE_URL}/about/leadership`);
-    expect(people).toHaveLength(3);
+    expect(people).toHaveLength(5);
+    expect(people.map((person) => person.name)).toEqual([
+      'Jegatheeshwar',
+      'Angel Rubi',
+      'Jai Surya',
+      'Sham Prathik',
+      'Thanunathan',
+    ]);
+    expect(people.find((person) => person.name === 'Jai Surya')?.jobTitle).toBe(
+      'Chief Technical Officer',
+    );
+    expect(people.find((person) => person.name === 'Sham Prathik')?.jobTitle).toBe(
+      'Chief Operating Officer',
+    );
     expect(Array.isArray(mainEntity)).toBe(true);
     const personIds = new Set(people.map((person) => person['@id']));
     for (const reference of mainEntity as JsonNode[]) {

@@ -44,7 +44,7 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
       'Leads ZERO & ONE as Founder & CEO, guiding the company’s product-based technology vision across software products, AI products, LLM solutions, technology platforms, and intelligent automation systems.',
     portrait: {
       src: '/images/leadership/jegatheeshwar.jpg',
-      alt: 'Jegatheeshwar, Founder & CEO of ZERO & ONE TECH SOLUTION PRIVATE LIMITED',
+      alt: 'Jegatheeshwar, Founder & CEO of Zero & One Tech Solution Pvt., Ltd.',
     },
   },
   {
@@ -56,8 +56,26 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
       'Serves as Managing Director of ZERO & ONE, supporting organizational direction and the company’s mission to build impactful digital technology products.',
     portrait: {
       src: '/images/leadership/angel-rubi.jpg',
-      alt: 'Angel Rubi, Managing Director of ZERO & ONE TECH SOLUTION PRIVATE LIMITED',
+      alt: 'Angel Rubi, Managing Director of Zero & One Tech Solution Pvt., Ltd.',
     },
+  },
+  {
+    slug: 'jai-surya',
+    name: 'Jai Surya',
+    role: 'Chief Technical Officer',
+    initials: 'JS',
+    summary:
+      'Serves as Chief Technical Officer of ZERO & ONE, contributing to technology leadership and the advancement of its product-based technology initiatives.',
+    portrait: null,
+  },
+  {
+    slug: 'sham-prathik',
+    name: 'Sham Prathik',
+    role: 'Chief Operating Officer',
+    initials: 'SP',
+    summary:
+      'Serves as Chief Operating Officer of ZERO & ONE, contributing to operational leadership and the advancement of its product-based technology initiatives.',
+    portrait: null,
   },
   {
     slug: 'thanunathan',

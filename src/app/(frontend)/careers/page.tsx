@@ -21,12 +21,12 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: { absolute: 'Careers | Build AI Products & Software at ZERO & ONE' },
   description:
-    'Careers at ZERO & ONE Tech Solution Private Limited. Build software products, AI products, LLM solutions, and intelligent automation.',
+    'Careers at Zero & One Tech Solution Pvt., Ltd. Build software products, AI products, LLM solutions, and intelligent automation.',
   alternates: { canonical: '/careers' },
   openGraph: {
     title: 'Careers | Build AI Products & Software at ZERO & ONE',
     description:
-      'Careers at ZERO & ONE Tech Solution Private Limited. Build software products, AI products, LLM solutions, and intelligent automation.',
+      'Careers at Zero & One Tech Solution Pvt., Ltd. Build software products, AI products, LLM solutions, and intelligent automation.',
     url: '/careers',
     type: 'website',
     images: [{ url: '/brand/logo-mark.png', alt: 'Careers at ZERO & ONE' }],
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Careers | Build AI Products & Software at ZERO & ONE',
     description:
-      'Careers at ZERO & ONE Tech Solution Private Limited. Build software products, AI products, LLM solutions, and intelligent automation.',
+      'Careers at Zero & One Tech Solution Pvt., Ltd. Build software products, AI products, LLM solutions, and intelligent automation.',
     images: ['/brand/logo-mark.png'],
   },
 };
@@ -53,7 +53,7 @@ export default async function CareersPage() {
         compact
         kicker="The Possibilities"
         title="Build With Us. Engineer What Matters."
-        deck="ZERO & ONE TECH SOLUTION PRIVATE LIMITED welcomes engineers, researchers, and architects who prefer first-principles thinking over comfortable convention."
+        deck="Zero & One Tech Solution Pvt., Ltd. welcomes engineers, researchers, and architects who prefer first-principles thinking over comfortable convention."
         indexLabel={careers.length > 0 ? `${total} Open Roles` : 'Open Positions'}
         atmosphere={{ intensity: 'subtle', geometry: null }}
         decor={
@@ -63,7 +63,7 @@ export default async function CareersPage() {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/50">
             <span className="text-gold">Research &amp; Engineering</span>
             <span aria-hidden="true" className="hidden h-3 w-px bg-gold/30 sm:block" />
-            <span>ZERO &amp; ONE TECH SOLUTION PRIVATE LIMITED</span>
+            <span>Zero &amp; One Tech Solution Pvt., Ltd.</span>
           </div>
         }
       />

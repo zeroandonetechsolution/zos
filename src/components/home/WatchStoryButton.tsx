@@ -51,7 +51,7 @@ export function WatchStoryButton() {
                 Build From Zero, Powered By Innovation.
               </Dialog.Title>
               <Dialog.Description className="mt-2 max-w-2xl text-sm leading-relaxed text-ivory/85">
-                ZERO &amp; ONE TECH SOLUTION PRIVATE LIMITED was founded on a straightforward architectural conviction: lasting technological capability must be engineered from first principles, owned end-to-end, and governed with institutional clarity.
+                Zero &amp; One Tech Solution Pvt., Ltd. was founded on a straightforward architectural conviction: lasting technological capability must be engineered from first principles, owned end-to-end, and governed with institutional clarity.
               </Dialog.Description>
             </div>
           </div>

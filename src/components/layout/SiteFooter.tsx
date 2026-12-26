@@ -82,7 +82,7 @@ export function SiteFooter({
               {settings.legalName} — a product-based technology company building software products, AI products, LLM solutions, technology platforms, and intelligent automation systems.
             </p>
             <p className="max-w-sm text-xs leading-relaxed text-muted/80">
-              Leadership: Jegatheeshwar (Founder &amp; CEO), Angel Rubi (Managing Director), Thanunathan (Director).
+              Leadership: Jegatheeshwar (Founder &amp; CEO), Angel Rubi (Managing Director), Jai Surya (Chief Technical Officer), Sham Prathik (Chief Operating Officer), Thanunathan (Director).
             </p>
             {(settings.contactEmail || settings.contactPhone) && (
               <div className="space-y-1.5 font-mono text-xs text-ivory/80">

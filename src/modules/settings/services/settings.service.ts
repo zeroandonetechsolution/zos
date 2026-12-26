@@ -14,7 +14,7 @@ export const SETTING_KEYS = [
 export type SettingKey = (typeof SETTING_KEYS)[number];
 
 const DEFAULTS: Record<SettingKey, string> = {
-  organization_name: 'ZERO & ONE',
+  organization_name: 'Zero & One Tech Solution Pvt., Ltd.',
   support_email: '',
   public_site_url: '',
   session_ttl_hours: '12',

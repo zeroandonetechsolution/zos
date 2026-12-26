@@ -77,7 +77,7 @@ export default async function ProductsPage() {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/50">
             <span className="text-gold">Proprietary Platforms</span>
             <span aria-hidden="true" className="hidden h-3 w-px bg-gold/30 sm:block" />
-            <span>ZERO &amp; ONE TECH SOLUTION PRIVATE LIMITED</span>
+            <span>Zero &amp; One Tech Solution Pvt., Ltd.</span>
           </div>
         }
       />

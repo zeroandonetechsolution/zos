@@ -74,7 +74,7 @@ export default async function ZosCompanyPage() {
 
       <CompanyConsole
         profile={{
-          company_name: String(settings.company_name ?? 'ZERO & ONE'),
+          company_name: String(settings.company_name ?? 'Zero & One Tech Solution Pvt., Ltd.'),
           legal_name: String(settings.legal_name ?? ''),
           slogan: String(settings.slogan ?? ''),
           contact_email: String(settings.contact_email ?? ''),

@@ -1,6 +1,6 @@
 # ZERO & ONE — Corporate Digital Platform
 
-**Legal Entity:** ZERO & ONE TECH SOLUTION PRIVATE LIMITED  
+**Legal Entity:** Zero & One Tech Solution Pvt., Ltd.  
 **Official Slogan:** *"Build From Zero, Powered By Innovation."*  
 **Platform Stack:** Next.js 15 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · ZOS Studio v3 · PostgreSQL · MinIO/S3 · Prometheus & Grafana
 

@@ -876,7 +876,7 @@ export default async function HomePage() {
             {settings.closingHeadline}
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted">
-            Discover how ZERO &amp; ONE TECH SOLUTION PRIVATE LIMITED architects independent software, artificial intelligence, and decision intelligence platforms.
+            Discover how Zero &amp; One Tech Solution Pvt., Ltd. architects independent software, artificial intelligence, and decision intelligence platforms.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-4">
             <Link

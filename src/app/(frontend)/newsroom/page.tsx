@@ -22,12 +22,12 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: { absolute: 'Newsroom | ZERO & ONE Product-Based Technology Company' },
   description:
-    'Official newsroom of ZERO & ONE Tech Solution Private Limited: product updates, AI product announcements, engineering updates, and corporate press releases.',
+    'Official newsroom of Zero & One Tech Solution Pvt., Ltd.: product updates, AI product announcements, engineering updates, and corporate press releases.',
   alternates: { canonical: '/newsroom' },
   openGraph: {
     title: 'Newsroom | ZERO & ONE Product-Based Technology Company',
     description:
-      'Official newsroom of ZERO & ONE Tech Solution Private Limited: product updates, AI product announcements, engineering updates, and corporate press releases.',
+      'Official newsroom of Zero & One Tech Solution Pvt., Ltd.: product updates, AI product announcements, engineering updates, and corporate press releases.',
     url: '/newsroom',
     type: 'website',
     images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE Newsroom' }],
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Newsroom | ZERO & ONE Product-Based Technology Company',
     description:
-      'Official newsroom of ZERO & ONE Tech Solution Private Limited: product updates, AI product announcements, engineering updates, and corporate press releases.',
+      'Official newsroom of Zero & One Tech Solution Pvt., Ltd.: product updates, AI product announcements, engineering updates, and corporate press releases.',
     images: ['/brand/logo-mark.png'],
   },
 };
@@ -81,7 +81,7 @@ export default async function NewsroomPage() {
         compact
         kicker="The Chronicle"
         title="Corporate Announcements & Official Dispatches."
-        deck="Verified announcements, product milestones, engineering updates, and official press releases from ZERO & ONE TECH SOLUTION PRIVATE LIMITED."
+        deck="Verified announcements, product milestones, engineering updates, and official press releases from Zero & One Tech Solution Pvt., Ltd."
         indexLabel="Official Newsroom"
         atmosphere={{ intensity: 'subtle', geometry: null, grid: false }}
         decor={
@@ -97,7 +97,7 @@ export default async function NewsroomPage() {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/50">
             <span className="text-teal">Corporate Communications</span>
             <span aria-hidden="true" className="hidden h-3 w-px bg-gold/30 sm:block" />
-            <span>ZERO &amp; ONE TECH SOLUTION PRIVATE LIMITED</span>
+            <span>Zero &amp; One Tech Solution Pvt., Ltd.</span>
           </div>
         }
         actions={

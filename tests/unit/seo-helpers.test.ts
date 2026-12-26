@@ -65,7 +65,7 @@ describe('SEO URL and title helpers', () => {
   it('keeps default metadata lengths concise', () => {
     expect(COMPANY.defaultTitle.length).toBeLessThanOrEqual(60);
     expect(COMPANY.defaultDescription.length).toBeLessThanOrEqual(160);
-    expect(COMPANY.defaultDescription).toContain('ZERO & ONE Tech Solution Private Limited');
+    expect(COMPANY.defaultDescription).toContain('Zero & One Tech Solution Pvt., Ltd.');
   });
 });
 

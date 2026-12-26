@@ -231,7 +231,7 @@ export default async function CareerDetailPage({
         </StaggerGroup>
 
         <EditorialPageFooter
-          note="ZERO & ONE TECH SOLUTION PRIVATE LIMITED · Product-Based Technology Company."
+          note="Zero & One Tech Solution Pvt., Ltd. · Product-Based Technology Company."
           links={[
             { label: 'All Open Roles', href: '/careers' },
             { label: 'Leadership', href: '/about/leadership' },

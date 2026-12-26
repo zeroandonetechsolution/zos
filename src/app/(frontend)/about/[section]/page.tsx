@@ -27,7 +27,7 @@ const ABOUT_FALLBACKS: Record<
     heroSubheadline:
       'How an independent conviction in first-principles engineering shaped ZERO & ONE as a product-based technology company.',
     bodyMarkdown:
-      'Every meaningful system begins at zero—with an unanswered question and the discipline to examine assumptions from the ground up. ZERO & ONE TECH SOLUTION PRIVATE LIMITED was established to build and own technology products: software products, AI-powered applications, large language model (LLM) solutions, technology platforms, and intelligent automation systems.\n\nZERO & ONE focuses on product development and long-term digital innovation, building proprietary technology that solves real-world challenges.',
+      'Every meaningful system begins at zero—with an unanswered question and the discipline to examine assumptions from the ground up. Zero & One Tech Solution Pvt., Ltd. was established to build and own technology products: software products, AI-powered applications, large language model (LLM) solutions, technology platforms, and intelligent automation systems.\n\nZERO & ONE focuses on product development and long-term digital innovation, building proprietary technology that solves real-world challenges.',
   },
   'vision-and-mission': {
     title: 'Vision & Mission',
@@ -52,18 +52,18 @@ const ABOUT_FALLBACKS: Record<
     kicker: 'STEWARDSHIP',
     heroHeadline: 'Leadership Driving Product Innovation.',
     heroSubheadline:
-      'The leadership team of ZERO & ONE TECH SOLUTION PRIVATE LIMITED, responsible for product vision, company direction, and technology execution.',
+      'The leadership team of Zero & One Tech Solution Pvt., Ltd., responsible for product vision, company direction, and technology execution.',
     bodyMarkdown:
-      'ZERO & ONE TECH SOLUTION PRIVATE LIMITED is led by a leadership team responsible for company direction, product vision, and technology execution.\n\n## Jegatheeshwar\n**Founder & CEO of ZERO & ONE TECH SOLUTION PRIVATE LIMITED**\n\nJegatheeshwar is the Founder & CEO of ZERO & ONE (ZERO & ONE Tech Solution Private Limited). He leads the company’s product-based technology vision across software product development, artificial intelligence products, AI-powered applications, large language model (LLM) solutions, technology platforms, and intelligent automation systems.\n\n## Angel Rubi\n**Managing Director (MD) of ZERO & ONE TECH SOLUTION PRIVATE LIMITED**\n\nAngel Rubi is the Managing Director (MD) of ZERO & ONE (ZERO & ONE Tech Solution Private Limited). She supports organizational direction and the company’s mission to build impactful digital technology products and enterprise software products.\n\n## Thanunathan\n**Director of ZERO & ONE TECH SOLUTION PRIVATE LIMITED**\n\nThanunathan is a Director of ZERO & ONE (ZERO & ONE Tech Solution Private Limited). He contributes to company leadership and the advancement of ZERO & ONE’s product-based technology initiatives in AI product development, software products, and digital innovation.\n\n---\n\nOnly verified, officially authorized leadership information is published on this page. ZERO & ONE does not publish unverified personal biographies or claims.',
+      'Zero & One Tech Solution Pvt., Ltd. is led by a leadership team responsible for company direction, product vision, and technology execution.\n\n## Jegatheeshwar\n**Founder & CEO of Zero & One Tech Solution Pvt., Ltd.**\n\nJegatheeshwar is the Founder & CEO of ZERO & ONE (Zero & One Tech Solution Pvt., Ltd.). He leads the company’s product-based technology vision across software product development, artificial intelligence products, AI-powered applications, large language model (LLM) solutions, technology platforms, and intelligent automation systems.\n\n## Angel Rubi\n**Managing Director (MD) of Zero & One Tech Solution Pvt., Ltd.**\n\nAngel Rubi is the Managing Director (MD) of ZERO & ONE (Zero & One Tech Solution Pvt., Ltd.). She supports organizational direction and the company’s mission to build impactful digital technology products and enterprise software products.\n\n## Jai Surya\n**Chief Technical Officer (CTO) of Zero & One Tech Solution Pvt., Ltd.**\n\nJai Surya is the Chief Technical Officer (CTO) of ZERO & ONE (Zero & One Tech Solution Pvt., Ltd.), contributing to technology leadership and the advancement of ZERO & ONE’s product-based technology initiatives.\n\n## Sham Prathik\n**Chief Operating Officer (COO) of Zero & One Tech Solution Pvt., Ltd.**\n\nSham Prathik is the Chief Operating Officer (COO) of ZERO & ONE (Zero & One Tech Solution Pvt., Ltd.), contributing to operational leadership and the advancement of ZERO & ONE’s product-based technology initiatives.\n\n## Thanunathan\n**Director of Zero & One Tech Solution Pvt., Ltd.**\n\nThanunathan is a Director of ZERO & ONE (Zero & One Tech Solution Pvt., Ltd.). He contributes to company leadership and the advancement of ZERO & ONE’s product-based technology initiatives in AI product development, software products, and digital innovation.\n\n---\n\nOnly verified, officially authorized leadership information is published on this page. ZERO & ONE does not publish unverified personal biographies or claims.',
   },
   'company-profile': {
     title: 'Company Profile',
     kicker: 'CORPORATE IDENTITY',
-    heroHeadline: 'ZERO & ONE TECH SOLUTION PRIVATE LIMITED.',
+    heroHeadline: 'Zero & One Tech Solution Pvt., Ltd.',
     heroSubheadline:
       'An independent global product-based technology company building software products, AI products, LLM solutions, and intelligent automation systems.',
     bodyMarkdown:
-      '- **Brand Name:** ZERO & ONE (ZERO AND ONE)\n- **Legal Entity:** ZERO & ONE TECH SOLUTION PRIVATE LIMITED\n- **Business Identity:** Global Product-Based Technology Company / Product Development Company\n- **Official Slogan:** Build From Zero, Powered By Innovation.\n- **Core Domains:** Software Product Development, AI Product Development, Artificial Intelligence Products, AI-Powered Applications, LLM Development, Large Language Model Solutions, Technology Platforms, Intelligent Automation, Enterprise Software Products, Digital Innovation\n- **Leadership:** Jegatheeshwar (Founder & CEO), Angel Rubi (Managing Director / MD), Thanunathan (Director)\n- **Flagship Product (In Development):** MIRACLE LAMP',
+      '- **Brand Name:** ZERO & ONE (ZERO AND ONE)\n- **Legal Entity:** Zero & One Tech Solution Pvt., Ltd.\n- **Business Identity:** Global Product-Based Technology Company / Product Development Company\n- **Official Slogan:** Build From Zero, Powered By Innovation.\n- **Core Domains:** Software Product Development, AI Product Development, Artificial Intelligence Products, AI-Powered Applications, LLM Development, Large Language Model Solutions, Technology Platforms, Intelligent Automation, Enterprise Software Products, Digital Innovation\n- **Leadership:** Jegatheeshwar (Founder & CEO), Angel Rubi (Managing Director / MD), Jai Surya (Chief Technical Officer / CTO), Sham Prathik (Chief Operating Officer / COO), Thanunathan (Director)\n- **Flagship Product (In Development):** MIRACLE LAMP',
   },
 };
 
@@ -82,7 +82,7 @@ export async function generateMetadata({
   const description =
     page?.seo?.description ||
     (section === 'leadership'
-      ? 'Leadership of ZERO & ONE Tech Solution Private Limited: Jegatheeshwar (Founder & CEO), Angel Rubi (Managing Director), and Thanunathan (Director).'
+      ? 'Leadership of Zero & One Tech Solution Pvt., Ltd.: Founder & CEO Jegatheeshwar, MD Angel Rubi, CTO Jai Surya, COO Sham Prathik, Director Thanunathan.'
       : page?.excerpt || fb?.heroSubheadline || COMPANY.defaultDescription);
   const canonical = canonicalPath(page?.seo?.canonicalUrl, `/about/${section}`);
   return {
@@ -126,7 +126,7 @@ export default async function AboutSectionPage({
       description: pageDesc,
       isPartOf: { '@id': `${COMPANY.siteUrl}/#website` },
       about: { '@id': `${COMPANY.siteUrl}/#organization` },
-      ...(isLeadership ? { mainEntity: [{ '@id': `${COMPANY.siteUrl}/#person-jegatheeshwar` }, { '@id': `${COMPANY.siteUrl}/#person-angel-rubi` }, { '@id': `${COMPANY.siteUrl}/#person-thanunathan` }] } : {}),
+      ...(isLeadership ? { mainEntity: [{ '@id': `${COMPANY.siteUrl}/#person-jegatheeshwar` }, { '@id': `${COMPANY.siteUrl}/#person-angel-rubi` }, { '@id': `${COMPANY.siteUrl}/#person-jai-surya` }, { '@id': `${COMPANY.siteUrl}/#person-sham-prathik` }, { '@id': `${COMPANY.siteUrl}/#person-thanunathan` }] } : {}),
     },
     breadcrumbJsonLd([
       { name: 'Home', path: '/' },

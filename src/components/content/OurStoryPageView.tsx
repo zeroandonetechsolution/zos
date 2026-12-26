@@ -87,7 +87,7 @@ export function OurStoryPageView({ page }: { page: CorporatePageData }) {
       title: 'A Permanent Home for Independent Inquiry.',
       content:
         institutionalCopy ||
-        'ZERO & ONE TECH SOLUTION PRIVATE LIMITED was established to serve as a permanent home for independent technological inquiry and product-based technology development.',
+        'Zero & One Tech Solution Pvt., Ltd. was established to serve as a permanent home for independent technological inquiry and product-based technology development.',
     },
     {
       label: 'First-Principles Thinking',
@@ -118,7 +118,7 @@ export function OurStoryPageView({ page }: { page: CorporatePageData }) {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/50">
             <span className="text-teal">Institutional Record</span>
             <span aria-hidden="true" className="hidden h-3 w-px bg-gold/30 sm:block" />
-            <span>ZERO &amp; ONE TECH SOLUTION PRIVATE LIMITED</span>
+            <span>Zero &amp; One Tech Solution Pvt., Ltd.</span>
           </div>
         }
       >

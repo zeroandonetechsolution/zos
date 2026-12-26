@@ -1,6 +1,6 @@
 # ZERO & ONE — Phase 4 Quality Assurance Report
 
-**Project:** ZERO & ONE Technology Platform (`ZERO & ONE TECH SOLUTION PRIVATE LIMITED`)  
+**Project:** ZERO & ONE Technology Platform (`Zero & One Tech Solution Pvt., Ltd.`)  
 **Phase:** Phase 4 — Quality Assurance, Visual Experience & Optimization  
 **Date:** 2026-12-01  
 

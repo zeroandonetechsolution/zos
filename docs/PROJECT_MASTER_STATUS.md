@@ -1,6 +1,6 @@
 # ZERO & ONE — PROJECT MASTER STATUS
 
-**Project:** ZERO & ONE Technology Platform (`ZERO & ONE TECH SOLUTION PRIVATE LIMITED`)  
+**Project:** ZERO & ONE Technology Platform (`Zero & One Tech Solution Pvt., Ltd.`)  
 **Platform Direction (approved 2026-12-05):** **ZOS Studio** — unified proprietary operating platform (not CMS-only). It incorporates Command Centre, Company Office, Product Directorate, Website Directorate (proprietary CMS), Infrastructure Directorate, Security & Governance, Intelligence & Reports, Automation Office, and Integration Registry. Modular monolith + API-first; Payload remains until parity/migration/verification.  
 **Repository / Workspace:** `/home/rabbit/Desktop/zos/Updated`  
 **Last Updated:** 2026-12-05

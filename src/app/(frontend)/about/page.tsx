@@ -19,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
   );
   const description =
     page?.seo?.description ||
-    'Learn about ZERO & ONE Tech Solution Private Limited, a product-based technology company building software, AI, LLM, and automation products.';
+    'Learn about Zero & One Tech Solution Pvt., Ltd., a product-based technology company building software, AI, LLM, and automation products.';
   const canonical = canonicalPath(page?.seo?.canonicalUrl, '/about');
   return {
     title: { absolute: title },
@@ -51,7 +51,7 @@ export default async function AboutPage() {
   return (
     <>
       <JsonLd data={[
-        { '@context': 'https://schema.org', '@type': 'AboutPage', '@id': `${pageUrl}#webpage`, url: pageUrl, name: 'About ZERO & ONE', description: 'About ZERO & ONE Tech Solution Private Limited, a global product-based technology company.', isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } },
+        { '@context': 'https://schema.org', '@type': 'AboutPage', '@id': `${pageUrl}#webpage`, url: pageUrl, name: 'About ZERO & ONE', description: 'About Zero & One Tech Solution Pvt., Ltd., a global product-based technology company.', isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } },
         breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'About', path: canonical }]),
       ]} />
       <CorporatePageView
@@ -66,7 +66,7 @@ export default async function AboutPage() {
             heroSubheadline:
               'We are a global product-based technology company building software products, AI products, LLM solutions, technology platforms, and intelligent automation systems that empower individuals, businesses, and industries worldwide.',
             bodyMarkdown:
-              'ZERO & ONE TECH SOLUTION PRIVATE LIMITED is an independent global product-based technology company focused on software product development, AI product development, large language model (LLM) solutions, AI-powered applications, technology platforms, intelligent automation, and enterprise technology products.\n\n## Leadership\n\nZERO & ONE is led by Founder & CEO Jegatheeshwar, Managing Director Angel Rubi, and Director Thanunathan.\n\n[Learn more about our leadership](/about/leadership).',
+              'Zero & One Tech Solution Pvt., Ltd. is an independent global product-based technology company focused on software product development, AI product development, large language model (LLM) solutions, AI-powered applications, technology platforms, intelligent automation, and enterprise technology products.\n\n## Leadership\n\nZERO & ONE is led by Founder & CEO Jegatheeshwar, Managing Director Angel Rubi, Chief Technical Officer Jai Surya, Chief Operating Officer Sham Prathik, and Director Thanunathan.\n\n[Learn more about our leadership](/about/leadership).',
           }
         }
       />

@@ -21,12 +21,12 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: { absolute: 'Contact ZERO & ONE | Product-Based Technology Company' },
   description:
-    'Contact ZERO & ONE Tech Solution Private Limited for product, AI, LLM, technology platform, partnership, and corporate enquiries.',
+    'Contact Zero & One Tech Solution Pvt., Ltd. for product, AI, LLM, technology platform, partnership, and corporate enquiries.',
   alternates: { canonical: '/contact' },
   openGraph: {
     title: 'Contact ZERO & ONE | Product-Based Technology Company',
     description:
-      'Contact ZERO & ONE Tech Solution Private Limited for product, AI, LLM, technology platform, partnership, and corporate enquiries.',
+      'Contact Zero & One Tech Solution Pvt., Ltd. for product, AI, LLM, technology platform, partnership, and corporate enquiries.',
     url: '/contact',
     type: 'website',
     images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE' }],
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Contact ZERO & ONE | Product-Based Technology Company',
     description:
-      'Contact ZERO & ONE Tech Solution Private Limited for product, AI, LLM, technology platform, partnership, and corporate enquiries.',
+      'Contact Zero & One Tech Solution Pvt., Ltd. for product, AI, LLM, technology platform, partnership, and corporate enquiries.',
     images: ['/brand/logo-mark.png'],
   },
 };
@@ -44,7 +44,7 @@ export default async function ContactPage() {
   const settings = await getSiteSettings();
 
   const jsonLd = [
-    { '@context': 'https://schema.org', '@type': 'ContactPage', '@id': `${COMPANY.siteUrl}/contact#webpage`, url: `${COMPANY.siteUrl}/contact`, name: 'Contact ZERO & ONE', description: 'Contact ZERO & ONE Tech Solution Private Limited.', isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } },
+    { '@context': 'https://schema.org', '@type': 'ContactPage', '@id': `${COMPANY.siteUrl}/contact#webpage`, url: `${COMPANY.siteUrl}/contact`, name: 'Contact ZERO & ONE', description: 'Contact Zero & One Tech Solution Pvt., Ltd.', isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } },
     breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }]),
   ];
 
@@ -110,7 +110,7 @@ export default async function ContactPage() {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/50">
             <span className="text-teal">Institutional Communications</span>
             <span aria-hidden="true" className="hidden h-3 w-px bg-gold/30 sm:block" />
-            <span>ZERO &amp; ONE TECH SOLUTION PRIVATE LIMITED</span>
+            <span>Zero &amp; One Tech Solution Pvt., Ltd.</span>
           </div>
         }
       />

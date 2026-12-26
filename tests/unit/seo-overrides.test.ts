@@ -12,7 +12,7 @@ const fixtures = vi.hoisted(() => ({
       heroHeadline: 'A Global Product-Based Technology Company.',
       heroSubheadline: 'Factual company overview.',
       excerpt: 'Factual company overview.',
-      bodyMarkdown: 'ZERO & ONE TECH SOLUTION PRIVATE LIMITED.',
+      bodyMarkdown: 'Zero & One Tech Solution Pvt., Ltd.',
       seo: {
         title: 'About ZERO & ONE | Product-Based Technology Company',
         description: 'Factual company overview.',
