@@ -8,54 +8,54 @@ import Link from 'next/link';
 
 const PILLARS = [
   {
-    code: '01',
-    title: 'Build from zero.',
-    description:
-      'Originate foundational software and intelligence architectures without relying on fragile derivative shortcuts.',
+    marker: '0',
+    name: 'Zero',
+    title: 'Build From Zero',
+    description: 'The courage to begin.',
     detail:
-      'Starting from zero means owning the core data model, security boundaries, and domain logic—ensuring our platforms remain maintainable, auditable, and independent across decades.',
+      'Every enduring platform starts from zero — with the courage to question assumptions and build the foundation ourselves.',
     href: '/about/our-story',
     cta: 'Read Our Story',
   },
   {
-    code: '02',
-    title: 'Think independently.',
-    description:
-      'Question conventional orthodoxy through first-principles inquiry, empirical discipline, and intellectual clarity.',
+    marker: '1',
+    name: 'One',
+    title: 'Be the One in a Million',
+    description: 'The ambition to be extraordinary.',
     detail:
-      'Every product thesis begins by stripping away market noise and evaluating the actual problem structure—from epistemic grounding in AI to risk visibility in decision intelligence.',
-    href: '/research',
-    cta: 'Explore Research',
+      'We pursue extraordinary standards and outcomes, choosing the uncommon path over the ordinary.',
+    href: '/about/vision-and-mission',
+    cta: 'See Our Vision',
   },
   {
-    code: '03',
-    title: 'Engineer intelligently.',
-    description:
-      'Unite modular software systems, verifiable AI, and zero-trust security into cohesive long-lived platforms.',
+    marker: 'Tech',
+    name: 'Tech',
+    title: 'Power Through Technology',
+    description: 'Empowering technology through intelligence & innovation.',
     detail:
-      'Typed contracts, role-enforced access control, isolated compute kernels, and deterministic orchestration are engineered into the foundation rather than bolted on later.',
+      'We combine intelligence and innovation to build technology that expands what people and institutions can achieve.',
     href: '/technology',
     cta: 'Inspect Technology',
   },
   {
-    code: '04',
-    title: 'Innovate responsibly.',
-    description:
-      'Preserve human accountability, auditability, and epistemic rigor across every automated decision pipeline.',
+    marker: 'Solution',
+    name: 'Solution',
+    title: 'Solutions for Every Challenge',
+    description: 'Turning technology into meaningful answers.',
     detail:
-      'Automation and language intelligence must amplify human judgment—never obscure uncertainty or claim unverified certainty in high-consequence environments.',
-    href: '/about/values',
-    cta: 'Examine Values',
-  },
-  {
-    code: '05',
-    title: 'Create lasting impact.',
-    description:
-      'Design proprietary technology products built to serve institutions and industries across decades.',
-    detail:
-      'From foundational software systems to MIRACLE LAMP (In Development), we build enduring products with long-horizon stewardship.',
+      'We translate technological capability into meaningful answers for real-world challenges.',
     href: '/products',
     cta: 'View Product Ecosystem',
+  },
+  {
+    marker: 'Mindset',
+    name: 'Mindset',
+    title: 'Do or Die',
+    description: 'Unbreakable commitment to our vision.',
+    detail:
+      'A mindset, a mission, a movement — our commitment to the vision is unbreakable.',
+    href: '/about/values',
+    cta: 'Examine Our Principles',
   },
 ];
 
@@ -69,14 +69,14 @@ export function InteractivePhilosophy() {
       <div className="lg:col-span-7">
         <div
           role="tablist"
-          aria-label="ZERO & ONE Five Core Principles"
+          aria-label="ZERO & ONE Company Principles"
           className="divide-y divide-gold/20 border-y border-gold/20"
         >
           {PILLARS.map((pillar, idx) => {
             const active = selected === idx;
             return (
               <button
-                key={pillar.code}
+                key={pillar.name}
                 type="button"
                 role="tab"
                 aria-selected={active}
@@ -97,7 +97,7 @@ export function InteractivePhilosophy() {
                     active ? 'text-champagne' : 'text-gold/80'
                   }`}
                 >
-                  {pillar.code} / PRINCIPLE
+                  {pillar.marker} / PRINCIPLE
                 </div>
                 <div
                   className={`font-display text-xl leading-tight tracking-[-0.015em] transition-colors duration-300 sm:col-span-4 sm:text-2xl ${
@@ -119,7 +119,7 @@ export function InteractivePhilosophy() {
         <div className="editorial-surface flex h-full flex-col justify-between rounded-lg p-7 sm:p-9">
           <AnimatePresence mode="wait">
             <motion.div
-              key={current.code}
+              key={current.name}
               initial={prefersReduced ? false : { opacity: 0, y: 14, filter: 'blur(3px)' }}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
               exit={prefersReduced ? undefined : { opacity: 0, y: -10, filter: 'blur(2px)' }}
@@ -127,10 +127,10 @@ export function InteractivePhilosophy() {
             >
               <div className="flex items-center justify-between gap-3">
                 <div className="font-mono text-[10px] uppercase tracking-[0.22em] text-teal">
-                  {current.code} / Starting From Zero
+                  {current.name} / Principle
                 </div>
-                <span className="font-mono text-[10px] tracking-[0.2em] text-ivory/35">
-                  {current.code}
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/35">
+                  {current.marker}
                 </span>
               </div>
               <h3 className="mt-4 font-display text-3xl leading-tight tracking-[-0.02em] text-ivory sm:text-4xl">

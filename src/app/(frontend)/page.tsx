@@ -365,10 +365,10 @@ export default async function HomePage() {
           {/* Left Architectural Rotunda Visual + Quote */}
           <ImageReveal className="relative min-h-[460px] border-b border-gold/20 lg:col-span-5 lg:min-h-[640px] lg:border-b-0 lg:border-r">
             <img
-              src="/images/who-we-are-rotunda.jpg"
-              alt="Classical marble rotunda with circular glass oculus overlooking skyline"
-              width={1376}
-              height={768}
+              src="/images/institutional-inquiry.jpg"
+              alt="Vintage engraving-style illustration of a scholar gazing at a ringed planet through an arched observatory window, beside a brass telescope, armillary sphere, and old library books"
+              width={1400}
+              height={1400}
               loading="lazy"
               decoding="async"
               className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-[1.03]"
@@ -487,17 +487,17 @@ export default async function HomePage() {
         <div className="relative mx-auto max-w-[1440px] space-y-10 px-4 sm:px-8">
           <EditorialSectionHeader
             index="03"
-            kicker="Corporate Philosophy"
+            kicker="Company Principles"
             title={
               <>
-                Question. Explore.{' '}
-                <em className="font-normal italic text-champagne">Discover.</em>
+                A Mindset. A Mission.{' '}
+                <em className="font-normal italic text-champagne">A Movement.</em>
               </>
             }
-            description="Intellectual independence is the prerequisite of original engineering. Select any principle below to see how starting from zero guides our platforms."
+            description="Zero. One. Tech. Solution. Mindset. Five principles shaping how we build from zero, power through technology, and turn commitment into meaningful answers."
             action={
               <EditorialLegendLink href="/about/values">
-                Examine Our Values
+                Explore Our Principles
               </EditorialLegendLink>
             }
           />

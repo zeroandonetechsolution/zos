@@ -69,9 +69,9 @@ const ROUTE_EDITORIAL: Record<
   },
   '/about/values': {
     index: '04',
-    sectionLabel: 'Institutional Principles',
+    sectionLabel: 'Company Principles',
     mediaLabel: 'Core Values',
-    mediaCaption: 'Five commitments governing engineering, AI and governance.',
+    mediaCaption: 'A mindset, a mission, a movement — five principles.',
     image: '/images/ecosystem-infinity.jpg',
   },
   '/about/company-profile': {
@@ -320,7 +320,7 @@ export function CorporatePageView({
               <StaggerItem key={row.title}>
                 <EditorialRow
                   index={`${String(index + 1).padStart(2, '0')} / ${String(valueRows.length).padStart(2, '0')}`}
-                  eyebrow="Institutional Principle"
+                  eyebrow="Company Principle"
                   title={row.title}
                   titleAs="h2"
                   description={row.description}

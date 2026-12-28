@@ -40,12 +40,12 @@ const ABOUT_FALLBACKS: Record<
   },
   values: {
     title: 'Core Values',
-    kicker: 'INSTITUTIONAL PRINCIPLES',
-    heroHeadline: 'Principles That Outlast Cycles.',
+    kicker: 'COMPANY PRINCIPLES',
+    heroHeadline: 'A Mindset. A Mission. A Movement.',
     heroSubheadline:
-      'Five foundational commitments governing every line of code and every product decision.',
+      'Zero. One. Tech. Solution. Mindset. Five principles shaping how we build from zero, power through technology, and turn commitment into meaningful answers.',
     bodyMarkdown:
-      '1. **Build From Zero** — We refuse intellectual shortcuts and superficial wrappers.\n2. **Think Independently** — True innovation requires questioning consensus with empirical rigor.\n3. **Engineer Intelligently** — Clean architecture, security, and maintainability are non-negotiable.\n4. **Innovate Responsibly** — AI and automation must amplify human accountability and transparency.\n5. **Create Lasting Impact** — We measure progress by enduring utility rather than transient attention.',
+      '1. **Zero — Build From Zero** — The courage to begin.\n2. **One — Be the One in a Million** — The ambition to be extraordinary.\n3. **Tech — Power Through Technology** — Empowering technology through intelligence & innovation.\n4. **Solution — Solutions for Every Challenge** — Turning technology into meaningful answers.\n5. **Mindset — Do or Die** — Unbreakable commitment to our vision.',
   },
   leadership: {
     title: 'Leadership & Governance',
