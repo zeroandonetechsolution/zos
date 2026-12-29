@@ -390,7 +390,7 @@ export default async function HomePage() {
                   &ldquo;The more you know, the more you realize what you don&rsquo;t know.&rdquo;
                 </p>
                 <cite className="mt-2 font-mono text-[10px] uppercase tracking-[0.22em] text-gold not-italic">
-                  Institutional Inquiry
+                  Eyes Wide Shut
                 </cite>
               </blockquote>
             </FadeReveal>
