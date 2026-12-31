@@ -46,7 +46,7 @@ All names and roles below are `FOUNDER CONFIRMED`; directorship status is not in
 | Jai Surya | Chief Technology Officer; proposed Independent Director | CTO role founder-provided; Independent Director role is `PROPOSED` and not a confirmed legal appointment |
 | Sham Prathick | Chief Operating Officer; Vice Chairman | Founder-provided roles; board designation not independently verified |
 
-Biographies, qualifications, prior experience, and ages are `UNKNOWN` and intentionally omitted. Jegatheeshwar S, Angel Rubi, and Mani Bharathi have approved portrait assets; others use typographic plates.
+Biographies, qualifications, prior experience, and ages are `UNKNOWN` and intentionally omitted. Jegatheeshwar S, Angel Rubi, and Thanunathan have approved portrait assets; others use typographic plates.
 
 ## Technology domains
 

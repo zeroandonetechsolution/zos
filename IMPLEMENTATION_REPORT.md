@@ -116,7 +116,7 @@ All public frontend routes and components were inspected:
 - Mani Bharathi — Chief Strategy Officer & Non-Executive Director (founder-confirmed)
 - Jai Surya — Chief Technology Officer
 - Sham Prathick — Chief Operating Officer
-- Governance notes on every profile; no bios, qualifications, or achievements invented. Approved portraits are used for Jegatheeshwar S, Angel Rubi, and Mani Bharathi.
+- Governance notes on every profile; no bios, qualifications, or achievements invented. Approved portraits are used for Jegatheeshwar S, Angel Rubi, and Thanunathan.
 
 **Product initiatives (transparent lifecycle):**
 - MIRACLE LAMP — AI-Powered Financial Decision Intelligence (in_development; no guaranteed returns/predictions).
@@ -190,7 +190,7 @@ The following items could not be verified and are appropriately flagged or omitt
 1. **Phone number:** Master prompt specifies `+91 9514518197` (used throughout). Some prior context referenced `+91 4514518197`; this conflict was resolved in favor of the master prompt value.
 2. **Proposed legal name registration:** `ZERO & ONE Tech Solution Private Limited` is referenced only as "proposed; subject to confirmation" — never asserted as registered.
 3. **Leadership statutory appointments:** Roles are founder-provided; Mani Bharathi's role as Chief Strategy Officer & Non-Executive Director is founder-confirmed. Statutory corporate records are not published on the website and have not been independently verified against registry filings.
-4. **Leadership portraits:** Jegatheeshwar S, Angel Rubi, and Mani Bharathi have approved photographs. Thanunathan, Jai Surya, and Sham Prathick use typographic portrait plates (no invented/substituted portraits).
+4. **Leadership portraits:** Jegatheeshwar S, Angel Rubi, and Thanunathan have approved photographs. Mani Bharathi, Jai Surya, and Sham Prathick use typographic portrait plates (no invented/substituted portraits).
 5. **Product release status:** MIRACLE LAMP (in_development), HUMANITY LINK and ZOS PLANNER & MONITOR (planned) — none claimed as launched or commercially available.
 6. **Research publication status:** Only actual published research appears; no peer-review claims made.
 7. **Partnerships/jobs:** No partnerships or job vacancies claimed; careers remain draft (no confirmed vacancies).

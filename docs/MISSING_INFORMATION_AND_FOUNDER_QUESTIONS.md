@@ -29,7 +29,7 @@ Each question notes where the answer would be published and which repository fil
 9. Has Jai Surya’s Independent Director role been formally appointed (board/shareholder resolution and statutory filing) or is it still proposed? If appointed, from what date and in what capacity?
 10. Are the Chairperson, Managing Director, Vice Chairman and Executive Director titles statutory or functional/managerial? How should the governance note be worded?
 11. Provide approved biographies (short and long), qualifications, prior experience, and city/country of role for each leader — currently `UNKNOWN` and intentionally omitted.
-12. Provide approved, authentic portraits for Thanunathan, Jai Surya, and Sham Prathick (currently placeholder typographic plates; Jegatheeshwar, Angel Rubi, and Mani Bharathi have supplied images).
+12. Provide approved, authentic portraits for Mani Bharathi, Jai Surya, and Sham Prathick (currently placeholder typographic plates; Jegatheeshwar, Angel Rubi, and Thanunathan have supplied images).
 13. Which individual is authorised to approve public statements, press releases, and research notes? Who is the media/press contact (currently `press_email: null`)?
 14. Is there a board committee, advisory board, or company secretary? (Currently `UNKNOWN`.)
 

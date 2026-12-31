@@ -78,13 +78,13 @@ Top-level keys:
 Six profiles match `LEADERS` in `src/lib/seo.ts`:
 - Jegatheeshwar S — Founder & Chief Executive Officer (portrait supplied)
 - Angel Rubi — President & Managing Director (portrait supplied)
-- Thanunathan — Director (typographic plate)
-- Mani Bharathi — Chief Strategy Officer & Non-Executive Director (portrait supplied)
+- Thanunathan — Director (portrait supplied)
+- Mani Bharathi — Chief Strategy Officer & Non-Executive Director (typographic plate)
 - Jai Surya — Chief Technology Officer (typographic plate)
 - Sham Prathick — Chief Operating Officer (typographic plate)
 
 Portrait guardrails:
-- Only authentic founder-supplied portraits in `public/images/leadership/` (`jegatheeshwar.jpg`, `angel-rubi.jpg`, `mani-bharathi-portrait.jpg`).
+- Only authentic founder-supplied portraits in `public/images/leadership/` (`jegatheeshwar.jpg`, `angel-rubi.jpg`, `thanunathan-portrait.jpg`).
 - Never generate, substitute, or stock-fill portraits; `portrait: null` renders an initials plate.
 - Do not add biographies/qualifications without founder approval.
 

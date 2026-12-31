@@ -68,7 +68,10 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
     initials: 'T',
     summary:
       'Serves as Director of ZERO & ONE, contributing to company leadership and product initiatives.',
-    portrait: null,
+    portrait: {
+      src: '/images/leadership/thanunathan-portrait.jpg',
+      alt: 'Thanunathan, Director of ZERO & ONE',
+    },
   },
   {
     slug: 'mani-bharathi',
@@ -79,10 +82,7 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
     initials: 'MB',
     summary:
       'Serves as Chief Strategy Officer and Non-Executive Director, contributing to strategy, governance and company direction.',
-    portrait: {
-      src: '/images/leadership/mani-bharathi-portrait.jpg',
-      alt: 'Mani Bharathi, Chief Strategy Officer & Non-Executive Director of ZERO & ONE',
-    },
+    portrait: null,
   },
   {
     slug: 'jai-surya',

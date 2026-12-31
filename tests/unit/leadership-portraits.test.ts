@@ -12,17 +12,17 @@ describe('leadership profiles', () => {
   it('uses approved portrait assets with factual alt text', () => {
     const ceo = LEADERSHIP_PROFILES.find((profile) => profile.slug === 'jegatheeshwar');
     const md = LEADERSHIP_PROFILES.find((profile) => profile.slug === 'angel-rubi');
-    const cs = LEADERSHIP_PROFILES.find((profile) => profile.slug === 'mani-bharathi');
+    const director = LEADERSHIP_PROFILES.find((profile) => profile.slug === 'thanunathan');
 
     expect(ceo?.portrait?.src).toBe('/images/leadership/jegatheeshwar.jpg');
     expect(md?.portrait?.src).toBe('/images/leadership/angel-rubi.jpg');
-    expect(cs?.portrait?.src).toBe('/images/leadership/mani-bharathi-portrait.jpg');
+    expect(director?.portrait?.src).toBe('/images/leadership/thanunathan-portrait.jpg');
     expect(md?.portrait?.alt).toContain('Managing Director');
     expect(md?.portrait?.alt).toContain('ZERO & ONE');
-    expect(cs?.portrait?.alt).toContain('Non-Executive Director');
-    expect(cs?.portrait?.alt).toContain('ZERO & ONE');
+    expect(director?.portrait?.alt).toContain('Director');
+    expect(director?.portrait?.alt).toContain('ZERO & ONE');
 
-    for (const profile of [ceo, md, cs]) {
+    for (const profile of [ceo, md, director]) {
       const portrait = profile?.portrait;
       expect(portrait, profile?.slug).toBeTruthy();
       if (!portrait) continue;
@@ -39,7 +39,7 @@ describe('leadership profiles', () => {
       if (
         profile.slug === 'jegatheeshwar' ||
         profile.slug === 'angel-rubi' ||
-        profile.slug === 'mani-bharathi'
+        profile.slug === 'thanunathan'
       ) {
         continue;
       }
@@ -88,6 +88,7 @@ describe('leadership profiles', () => {
     const people = leadershipPersonJsonLd();
     const ceo = people.find((person) => person.name === 'Jegatheeshwar S');
     const md = people.find((person) => person.name === 'Angel Rubi');
+    const director = people.find((person) => person.name === 'Thanunathan');
     const cs = people.find((person) => person.name === 'Mani Bharathi');
 
     expect(people).toHaveLength(6);
@@ -97,9 +98,10 @@ describe('leadership profiles', () => {
     expect(md?.image).toBe(
       `${CANONICAL_SITE_URL}/images/leadership/angel-rubi.jpg`,
     );
-    expect(cs?.image).toBe(
-      `${CANONICAL_SITE_URL}/images/leadership/mani-bharathi-portrait.jpg`,
+    expect(director?.image).toBe(
+      `${CANONICAL_SITE_URL}/images/leadership/thanunathan-portrait.jpg`,
     );
+    expect(cs).not.toHaveProperty('image');
     expect(JSON.stringify(people)).not.toContain('vercel.app');
     expect(cs?.description).toMatch(/founder-confirmed role/i);
     expect(cs?.description).not.toMatch(/not independently verified/i);
@@ -142,7 +144,7 @@ describe('leadership profiles', () => {
       jobTitle: 'Director',
     });
 
-    for (const person of [cto, coo, director]) {
+    for (const person of [cto, coo, cs]) {
       expect(person).not.toHaveProperty('image');
     }
 

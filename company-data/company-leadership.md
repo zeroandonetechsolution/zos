@@ -12,8 +12,8 @@ No biographies, qualifications, prior experience, ages, or achievements have bee
 | --- | --- | --- | --- |
 | Jegatheeshwar S | Founder & Chief Executive Officer | Founder-provided executive title; statutory appointments separate and not independently verified | `public/images/leadership/jegatheeshwar.jpg` — approved portrait |
 | Angel Rubi | President & Managing Director | Founder-provided executive title; statutory appointments separate and not independently verified | `public/images/leadership/angel-rubi.jpg` — approved portrait |
-| Thanunathan | Director | Founder-provided leadership title; does not assert a verified statutory appointment | None — typographic plate |
-| Mani Bharathi | Chief Strategy Officer & Non-Executive Director | `FOUNDER CONFIRMED` role | `public/images/leadership/mani-bharathi-portrait.jpg` — approved portrait |
+| Thanunathan | Director | Founder-provided leadership title; does not assert a verified statutory appointment | `public/images/leadership/thanunathan-portrait.jpg` — approved portrait |
+| Mani Bharathi | Chief Strategy Officer & Non-Executive Director | `FOUNDER CONFIRMED` role | None — typographic plate |
 | Jai Surya | Chief Technology Officer | Founder-provided executive title; statutory appointments separate and not independently verified | None — typographic plate |
 | Sham Prathick | Chief Operating Officer | Founder-provided executive title; statutory appointments separate and not independently verified | None — typographic plate |
 
