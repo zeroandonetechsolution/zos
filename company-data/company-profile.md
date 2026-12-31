@@ -41,12 +41,12 @@ All names and roles below are `FOUNDER CONFIRMED`; directorship status is not in
 | --- | --- | --- |
 | Jegatheeshwar S | Founder & CEO; Chairman of the Board of Directors | Founder-provided role; directorship status not independently verified |
 | Angel Rubi | President & Managing Director | Founder-provided role; directorship status not independently verified |
-| Thanunathan | Executive Director | Founder-provided role; directorship status not independently verified |
+| Thanunadhan K | Executive Director | Founder-provided role; directorship status not independently verified |
 | Mani Bharathi | Chief Strategy Officer & Non-Executive Director | Founder-confirmed role |
 | Jai Surya | Chief Technology Officer; proposed Independent Director | CTO role founder-provided; Independent Director role is `PROPOSED` and not a confirmed legal appointment |
 | Sham Prathick | Chief Operating Officer; Vice Chairman | Founder-provided roles; board designation not independently verified |
 
-Biographies, qualifications, prior experience, and ages are `UNKNOWN` and intentionally omitted. Jegatheeshwar S, Angel Rubi, and Thanunathan have approved portrait assets; others use typographic plates.
+Biographies, qualifications, prior experience, and ages are `UNKNOWN` and intentionally omitted. Jegatheeshwar S, Angel Rubi, Thanunadhan K, and Mani Bharathi have approved portrait assets; Jai Surya and Sham Prathick use typographic plates.
 
 ## Technology domains
 

@@ -12,17 +12,21 @@ describe('leadership profiles', () => {
   it('uses approved portrait assets with factual alt text', () => {
     const ceo = LEADERSHIP_PROFILES.find((profile) => profile.slug === 'jegatheeshwar');
     const md = LEADERSHIP_PROFILES.find((profile) => profile.slug === 'angel-rubi');
-    const director = LEADERSHIP_PROFILES.find((profile) => profile.slug === 'thanunathan');
+    const director = LEADERSHIP_PROFILES.find((profile) => profile.slug === 'thanunadhan-k');
+    const cs = LEADERSHIP_PROFILES.find((profile) => profile.slug === 'mani-bharathi');
 
     expect(ceo?.portrait?.src).toBe('/images/leadership/jegatheeshwar.jpg');
     expect(md?.portrait?.src).toBe('/images/leadership/angel-rubi.jpg');
-    expect(director?.portrait?.src).toBe('/images/leadership/thanunathan-portrait.jpg');
+    expect(director?.portrait?.src).toBe('/images/leadership/thanunadhan-k-portrait.jpg');
+    expect(cs?.portrait?.src).toBe('/images/leadership/mani-bharathi-portrait.jpg');
     expect(md?.portrait?.alt).toContain('Managing Director');
     expect(md?.portrait?.alt).toContain('ZERO & ONE');
     expect(director?.portrait?.alt).toContain('Director');
     expect(director?.portrait?.alt).toContain('ZERO & ONE');
+    expect(cs?.portrait?.alt).toContain('Non-Executive Director');
+    expect(cs?.portrait?.alt).toContain('ZERO & ONE');
 
-    for (const profile of [ceo, md, director]) {
+    for (const profile of [ceo, md, director, cs]) {
       const portrait = profile?.portrait;
       expect(portrait, profile?.slug).toBeTruthy();
       if (!portrait) continue;
@@ -39,7 +43,8 @@ describe('leadership profiles', () => {
       if (
         profile.slug === 'jegatheeshwar' ||
         profile.slug === 'angel-rubi' ||
-        profile.slug === 'thanunathan'
+        profile.slug === 'thanunadhan-k' ||
+        profile.slug === 'mani-bharathi'
       ) {
         continue;
       }
@@ -51,7 +56,7 @@ describe('leadership profiles', () => {
     expect(LEADERSHIP_PROFILES.map((profile) => profile.name)).toEqual([
       'Jegatheeshwar S',
       'Angel Rubi',
-      'Thanunathan',
+      'Thanunadhan K',
       'Mani Bharathi',
       'Jai Surya',
       'Sham Prathick',
@@ -67,7 +72,7 @@ describe('leadership profiles', () => {
     expect(bySlug['jegatheeshwar']?.governanceNote).toMatch(/not been independently verified/i);
 
     expect(bySlug['angel-rubi']?.role).toBe('President & Managing Director');
-    expect(bySlug['thanunathan']?.role).toBe('Director');
+    expect(bySlug['thanunadhan-k']?.role).toBe('Director');
     expect(bySlug['mani-bharathi']?.role).toBe(
       'Chief Strategy Officer & Non-Executive Director',
     );
@@ -88,7 +93,7 @@ describe('leadership profiles', () => {
     const people = leadershipPersonJsonLd();
     const ceo = people.find((person) => person.name === 'Jegatheeshwar S');
     const md = people.find((person) => person.name === 'Angel Rubi');
-    const director = people.find((person) => person.name === 'Thanunathan');
+    const director = people.find((person) => person.name === 'Thanunadhan K');
     const cs = people.find((person) => person.name === 'Mani Bharathi');
 
     expect(people).toHaveLength(6);
@@ -99,9 +104,11 @@ describe('leadership profiles', () => {
       `${CANONICAL_SITE_URL}/images/leadership/angel-rubi.jpg`,
     );
     expect(director?.image).toBe(
-      `${CANONICAL_SITE_URL}/images/leadership/thanunathan-portrait.jpg`,
+      `${CANONICAL_SITE_URL}/images/leadership/thanunadhan-k-portrait.jpg`,
     );
-    expect(cs).not.toHaveProperty('image');
+    expect(cs?.image).toBe(
+      `${CANONICAL_SITE_URL}/images/leadership/mani-bharathi-portrait.jpg`,
+    );
     expect(JSON.stringify(people)).not.toContain('vercel.app');
     expect(cs?.description).toMatch(/founder-confirmed role/i);
     expect(cs?.description).not.toMatch(/not independently verified/i);
@@ -112,12 +119,12 @@ describe('leadership profiles', () => {
     const cto = people.find((person) => person.name === 'Jai Surya');
     const coo = people.find((person) => person.name === 'Sham Prathick');
     const cs = people.find((person) => person.name === 'Mani Bharathi');
-    const director = people.find((person) => person.name === 'Thanunathan');
+    const director = people.find((person) => person.name === 'Thanunadhan K');
 
     expect(people.map((person) => person.name)).toEqual([
       'Jegatheeshwar S',
       'Angel Rubi',
-      'Thanunathan',
+      'Thanunadhan K',
       'Mani Bharathi',
       'Jai Surya',
       'Sham Prathick',
@@ -140,11 +147,11 @@ describe('leadership profiles', () => {
     });
     expect(cs?.description).toMatch(/founder-confirmed role/i);
     expect(director).toMatchObject({
-      '@id': `${CANONICAL_SITE_URL}/#person-thanunathan`,
+      '@id': `${CANONICAL_SITE_URL}/#person-thanunadhan-k`,
       jobTitle: 'Director',
     });
 
-    for (const person of [cto, coo, cs]) {
+    for (const person of [cto, coo]) {
       expect(person).not.toHaveProperty('image');
     }
 
@@ -156,7 +163,7 @@ describe('leadership profiles', () => {
     });
     expect(organization.employee.map((person) => person.name)).toEqual([
       'Angel Rubi',
-      'Thanunathan',
+      'Thanunadhan K',
       'Mani Bharathi',
       'Jai Surya',
       'Sham Prathick',

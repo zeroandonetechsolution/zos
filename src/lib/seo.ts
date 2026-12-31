@@ -124,7 +124,7 @@ export const LEADERS: Leader[] = [
       'Founder-provided executive title. Statutory appointments are separate and have not been independently verified.',
   },
   {
-    name: 'Thanunathan',
+    name: 'Thanunadhan K',
     role: 'Director',
     roleLong: 'Director of ZERO & ONE (founder-provided leadership title; not a verified statutory appointment)',
     organization: COMPANY.brandName,
@@ -297,7 +297,7 @@ export function jobPostingJsonLd(input: JobPostingInput) {
 const LEADER_DESCRIPTIONS: Record<string, string> = {
   'jegatheeshwar': 'Founder & Chief Executive Officer of ZERO & ONE (founder-provided executive role).',
   'angel-rubi': 'President & Managing Director of ZERO & ONE (founder-provided executive role).',
-  'thanunathan': 'Director of ZERO & ONE (founder-provided leadership title; not a verified statutory appointment).',
+  'thanunadhan-k': 'Director of ZERO & ONE (founder-provided leadership title; not a verified statutory appointment).',
   'mani-bharathi': 'Chief Strategy Officer & Non-Executive Director of ZERO & ONE (founder-confirmed role).',
   'jai-surya': 'Chief Technology Officer of ZERO & ONE (founder-provided executive role).',
   'sham-prathick': 'Chief Operating Officer of ZERO & ONE (founder-provided executive role).',
@@ -306,7 +306,7 @@ const LEADER_DESCRIPTIONS: Record<string, string> = {
 const LEADER_SLUGS: Record<string, string> = {
   'Jegatheeshwar S': 'jegatheeshwar',
   'Angel Rubi': 'angel-rubi',
-  'Thanunathan': 'thanunathan',
+  'Thanunadhan K': 'thanunadhan-k',
   'Mani Bharathi': 'mani-bharathi',
   'Jai Surya': 'jai-surya',
   'Sham Prathick': 'sham-prathick',
@@ -404,9 +404,11 @@ export function leadershipPersonJsonLd() {
         ? absoluteUrl('/images/leadership/jegatheeshwar.jpg')
         : slug === 'angel-rubi'
           ? absoluteUrl('/images/leadership/angel-rubi.jpg')
-          : slug === 'thanunathan'
-            ? absoluteUrl('/images/leadership/thanunathan-portrait.jpg')
-            : undefined;
+          : slug === 'thanunadhan-k'
+            ? absoluteUrl('/images/leadership/thanunadhan-k-portrait.jpg')
+            : slug === 'mani-bharathi'
+              ? absoluteUrl('/images/leadership/mani-bharathi-portrait.jpg')
+              : undefined;
     const description =
       slug === 'mani-bharathi'
         ? `${leader.name} is ${LEADER_DESCRIPTIONS[slug]}`

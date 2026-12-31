@@ -10,7 +10,7 @@ No statutory governance documents, board charters, committee terms of reference,
 
 - Jegatheeshwar S — Founder & Chief Executive Officer (founder-provided executive title).
 - Angel Rubi — President & Managing Director.
-- Thanunathan — Director.
+- Thanunadhan K — Director.
 - Mani Bharathi — Chief Strategy Officer & Non-Executive Director (founder-confirmed).
 - Jai Surya — Chief Technology Officer.
 - Sham Prathick — Chief Operating Officer.

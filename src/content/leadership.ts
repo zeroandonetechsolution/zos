@@ -60,17 +60,17 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
     },
   },
   {
-    slug: 'thanunathan',
-    name: 'Thanunathan',
+    slug: 'thanunadhan-k',
+    name: 'Thanunadhan K',
     role: 'Director',
     governanceNote:
       'Founder-provided leadership title. This does not assert a statutory board appointment or directorship verified against corporate records.',
-    initials: 'T',
+    initials: 'TK',
     summary:
       'Serves as Director of ZERO & ONE, contributing to company leadership and product initiatives.',
     portrait: {
-      src: '/images/leadership/thanunathan-portrait.jpg',
-      alt: 'Thanunathan, Director of ZERO & ONE',
+      src: '/images/leadership/thanunadhan-k-portrait.jpg',
+      alt: 'Thanunadhan K, Director of ZERO & ONE',
     },
   },
   {
@@ -82,7 +82,10 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
     initials: 'MB',
     summary:
       'Serves as Chief Strategy Officer and Non-Executive Director, contributing to strategy, governance and company direction.',
-    portrait: null,
+    portrait: {
+      src: '/images/leadership/mani-bharathi-portrait.jpg',
+      alt: 'Mani Bharathi, Chief Strategy Officer & Non-Executive Director of ZERO & ONE',
+    },
   },
   {
     slug: 'jai-surya',

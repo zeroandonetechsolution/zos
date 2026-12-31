@@ -339,8 +339,8 @@ export const LEADERS: GazetteLeader[] = [
       'Serves as President & Managing Director, supporting organizational direction and the company’s mission to build technology products. Founder-provided role.',
   },
   {
-    initials: 'T',
-    name: 'Thanunathan',
+    initials: 'TK',
+    name: 'Thanunadhan K',
     role: 'Director',
     description:
       'Serves as Director of ZERO & ONE, contributing to company leadership and product initiatives.',

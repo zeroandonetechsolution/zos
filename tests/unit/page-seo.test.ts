@@ -176,7 +176,7 @@ describe('homepage and about metadata', () => {
     expect(people.map((person) => person.name)).toEqual([
       'Jegatheeshwar S',
       'Angel Rubi',
-      'Thanunathan',
+      'Thanunadhan K',
       'Mani Bharathi',
       'Jai Surya',
       'Sham Prathick',
