@@ -84,7 +84,7 @@ Six profiles match `LEADERS` in `src/lib/seo.ts`:
 - Sham Prathick — Chief Operating Officer (typographic plate)
 
 Portrait guardrails:
-- Only authentic founder-supplied portraits in `public/images/leadership/` (`jegatheeshwar.jpg`, `angel-rubi.jpg`, `mani-bharathi.jpg`).
+- Only authentic founder-supplied portraits in `public/images/leadership/` (`jegatheeshwar.jpg`, `angel-rubi.jpg`, `mani-bharathi-portrait.jpg`).
 - Never generate, substitute, or stock-fill portraits; `portrait: null` renders an initials plate.
 - Do not add biographies/qualifications without founder approval.
 

@@ -405,7 +405,7 @@ export function leadershipPersonJsonLd() {
         : slug === 'angel-rubi'
           ? absoluteUrl('/images/leadership/angel-rubi.jpg')
           : slug === 'mani-bharathi'
-            ? absoluteUrl('/images/leadership/mani-bharathi.jpg')
+            ? absoluteUrl('/images/leadership/mani-bharathi-portrait.jpg')
             : undefined;
     const description =
       slug === 'mani-bharathi'

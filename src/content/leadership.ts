@@ -80,7 +80,7 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
     summary:
       'Serves as Chief Strategy Officer and Non-Executive Director, contributing to strategy, governance and company direction.',
     portrait: {
-      src: '/images/leadership/mani-bharathi.jpg',
+      src: '/images/leadership/mani-bharathi-portrait.jpg',
       alt: 'Mani Bharathi, Chief Strategy Officer & Non-Executive Director of ZERO & ONE',
     },
   },

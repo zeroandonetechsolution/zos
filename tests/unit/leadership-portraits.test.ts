@@ -16,7 +16,7 @@ describe('leadership profiles', () => {
 
     expect(ceo?.portrait?.src).toBe('/images/leadership/jegatheeshwar.jpg');
     expect(md?.portrait?.src).toBe('/images/leadership/angel-rubi.jpg');
-    expect(cs?.portrait?.src).toBe('/images/leadership/mani-bharathi.jpg');
+    expect(cs?.portrait?.src).toBe('/images/leadership/mani-bharathi-portrait.jpg');
     expect(md?.portrait?.alt).toContain('Managing Director');
     expect(md?.portrait?.alt).toContain('ZERO & ONE');
     expect(cs?.portrait?.alt).toContain('Non-Executive Director');
@@ -98,7 +98,7 @@ describe('leadership profiles', () => {
       `${CANONICAL_SITE_URL}/images/leadership/angel-rubi.jpg`,
     );
     expect(cs?.image).toBe(
-      `${CANONICAL_SITE_URL}/images/leadership/mani-bharathi.jpg`,
+      `${CANONICAL_SITE_URL}/images/leadership/mani-bharathi-portrait.jpg`,
     );
     expect(JSON.stringify(people)).not.toContain('vercel.app');
     expect(cs?.description).toMatch(/founder-confirmed role/i);
