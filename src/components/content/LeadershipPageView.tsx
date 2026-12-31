@@ -39,7 +39,7 @@ function PortraitPlate({ profile }: { profile: LeadershipProfile }) {
         alt={profile.portrait.alt}
         fill
         sizes="(min-width: 768px) 42vw, 100vw"
-        className="object-cover object-center transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+        className="object-contain object-center transition-[filter] duration-500 ease-out group-hover:brightness-105"
       />
     );
   }
@@ -102,10 +102,14 @@ function LeaderSection({
           style={{ borderColor: atmosphere.accentSoft }}
         >
           <div
-            className="relative aspect-[4/5] overflow-hidden border-b border-gold/20 bg-midnight md:col-span-5 md:aspect-auto md:h-full md:min-h-[500px] md:border-b-0 md:border-r lg:min-h-[560px]"
-            style={{
-              backgroundImage: `radial-gradient(ellipse at 32% 18%, ${atmosphere.glowColor}, transparent 62%)`,
-            }}
+            className="relative aspect-[3/4] overflow-hidden border-b border-gold/20 bg-midnight md:col-span-5 md:border-b-0 md:border-r"
+            style={
+              profile.portrait
+                ? undefined
+                : {
+                    backgroundImage: `radial-gradient(ellipse at 32% 18%, ${atmosphere.glowColor}, transparent 62%)`,
+                  }
+            }
           >
             <PortraitPlate profile={profile} />
             <div
