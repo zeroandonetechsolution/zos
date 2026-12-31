@@ -16,23 +16,23 @@ import { COMPANY, breadcrumbJsonLd } from '@/lib/seo';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Software Products & AI Platforms | ZERO & ONE' },
+  title: { absolute: 'Product Directions | ZERO & ONE' },
   description:
-    'Explore software products and AI platforms by ZERO & ONE, a product-based technology company, including MIRACLE LAMP (In Development).',
+    'Explore ZERO & ONE product directions: MIRACLE LAMP (In Development), HUMANITY LINK (Planned), and ZOS PLANNER & MONITOR (Planned).',
   alternates: { canonical: '/products' },
   openGraph: {
-    title: 'Software Products & AI Platforms | ZERO & ONE',
+    title: 'Product Directions | ZERO & ONE',
     description:
-      'Explore software products and AI platforms by ZERO & ONE, a product-based technology company, including MIRACLE LAMP (In Development).',
+      'Explore ZERO & ONE product directions: MIRACLE LAMP (In Development), HUMANITY LINK (Planned), and ZOS PLANNER & MONITOR (Planned).',
     url: '/products',
     type: 'website',
     images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE products' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Software Products & AI Platforms | ZERO & ONE',
+    title: 'Product Directions | ZERO & ONE',
     description:
-      'Explore software products and AI platforms by ZERO & ONE, a product-based technology company, including MIRACLE LAMP (In Development).',
+      'Explore ZERO & ONE product directions: MIRACLE LAMP (In Development), HUMANITY LINK (Planned), and ZOS PLANNER & MONITOR (Planned).',
     images: ['/brand/logo-mark.png'],
   },
 };
@@ -47,10 +47,12 @@ function statusLabel(status?: string) {
       return 'Beta';
     case 'released':
       return 'Released';
+    case 'planned':
+      return 'Planned';
     case 'discontinued':
       return 'Discontinued';
     default:
-      return 'In Development';
+      return 'Status to be confirmed';
   }
 }
 
@@ -60,7 +62,7 @@ export default async function ProductsPage() {
   return (
     <div className="bg-midnight text-ivory" data-page-identity="creations">
       <JsonLd data={[
-        { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${COMPANY.siteUrl}/products#webpage`, url: `${COMPANY.siteUrl}/products`, name: 'Software Products & AI Platforms | ZERO & ONE', description: 'Software products and AI platforms by ZERO & ONE.', isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } },
+        { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${COMPANY.siteUrl}/products#webpage`, url: `${COMPANY.siteUrl}/products`, name: 'Product Directions | ZERO & ONE', description: 'Product directions by ZERO & ONE across software, AI, and automation.', isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } },
         breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Products', path: '/products' }]),
       ]} />
 
@@ -68,16 +70,16 @@ export default async function ProductsPage() {
         identity="creations"
         kicker="The Creations"
         title="Technology Designed to Make a Difference."
-        deck="ZERO & ONE builds and owns original technology platforms. Product lifecycle stages are transparently governed and published through authorized institutional release processes."
-        indexLabel="Product Ecosystem"
+        deck="ZERO & ONE develops multiple product directions at different lifecycle stages. Each direction is labelled Planned or In Development; none is presented as launched unless verified."
+        indexLabel="Product Directions"
         backdropImage="/images/miracle-lamp-visual.jpg"
         backdropOpacity={0.16}
         atmosphere={{ intensity: 'subtle' }}
         meta={
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/50">
-            <span className="text-gold">Proprietary Platforms</span>
+            <span className="text-gold">Product Directions</span>
             <span aria-hidden="true" className="hidden h-3 w-px bg-gold/30 sm:block" />
-            <span>Zero &amp; One Tech Solution Pvt., Ltd.</span>
+            <span>ZERO &amp; ONE</span>
           </div>
         }
       />
@@ -93,9 +95,9 @@ export default async function ProductsPage() {
           <>
             <EditorialSectionHeader
               index="01"
-              kicker="Product Dossiers"
-              title="Published Products."
-              description="Official product records, lifecycle status and architectural direction."
+              kicker="Product Records"
+              title="Product Directions."
+              description="Product direction records, lifecycle status, and summarized scope."
             />
 
             <StaggerGroup staggerDelay={0.08} className="mt-10 space-y-10">
@@ -111,6 +113,7 @@ export default async function ProductsPage() {
                   vision?: string;
                 };
                 const atmosphere = getProductAtmosphere(product.slug, product.category);
+                const hasProductVisual = product.slug === 'miracle-lamp';
                 return (
                   <StaggerItem key={product.slug}>
                     <InteractiveCard className="group" intensity={4}>
@@ -125,15 +128,31 @@ export default async function ProductsPage() {
                             backgroundImage: `radial-gradient(ellipse at 30% 20%, ${atmosphere.glowColor}, transparent 60%)`,
                           }}
                         >
-                          <img
-                            src="/images/miracle-lamp-visual.jpg"
-                            alt={`${product.name} official product artwork`}
-                            width={1200}
-                            height={1200}
-                            loading="lazy"
-                            decoding="async"
-                            className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
-                          />
+                          {hasProductVisual ? (
+                            <img
+                              src="/images/miracle-lamp-visual.jpg"
+                              alt={`${product.name} official product artwork`}
+                              width={1200}
+                              height={1200}
+                              loading="lazy"
+                              decoding="async"
+                              className="absolute inset-0 h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
+                            />
+                          ) : (
+                            <div className="absolute inset-0 flex flex-col items-center justify-center px-8 text-center">
+                              <Sparkles className="h-7 w-7 text-gold/80" aria-hidden="true" />
+                              <span className="mt-5 font-mono text-[10px] uppercase tracking-[0.22em] text-ivory/55">
+                                Product Direction
+                              </span>
+                              <span className="mt-4 max-w-[16ch] font-display text-4xl leading-none tracking-[-0.02em] text-ivory/85 sm:text-5xl">
+                                {product.name}
+                              </span>
+                              <span className="mt-5 h-px w-12 bg-gold/45" aria-hidden="true" />
+                              <span className="mt-4 font-mono text-[10px] uppercase tracking-[0.22em] text-gold/75">
+                                ZERO &amp; ONE
+                              </span>
+                            </div>
+                          )}
                           <div
                             aria-hidden="true"
                             className="pointer-events-none absolute inset-0 bg-gradient-to-t from-midnight/90 via-midnight/10 to-transparent"
@@ -145,7 +164,7 @@ export default async function ProductsPage() {
                           {product.featured && (
                             <div className="absolute left-5 top-5 inline-flex items-center gap-2 rounded-full border border-teal/50 bg-midnight/85 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-teal backdrop-blur-sm">
                               <Sparkles className="h-3 w-3" />
-                              <span>Flagship Platform</span>
+                              <span>Featured Direction</span>
                             </div>
                           )}
                           <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between px-5 pb-5 sm:px-6">
@@ -196,13 +215,13 @@ export default async function ProductsPage() {
 
                           <div className="mt-9 flex flex-wrap items-center justify-between gap-4 border-t border-gold/20 pt-5">
                             <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-                              Official Product Dossier
+                              Product Direction Dossier
                             </span>
                             <Link
                               href={`/products/${product.slug}`}
                               className="inline-flex items-center gap-2 rounded-full bg-gold px-6 py-2.5 text-sm font-medium text-midnight transition-all duration-300 hover:bg-champagne hover:shadow-[0_0_0_1px_rgba(229,196,122,0.35)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-midnight"
                             >
-                              <span>View Full Product Dossier</span>
+                              <span>View Product Direction</span>
                               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
                             </Link>
                           </div>
@@ -219,8 +238,9 @@ export default async function ProductsPage() {
         <FadeReveal delay={0.1}>
           <div className="mt-14 flex flex-col gap-4 border-t border-gold/20 pt-6 sm:flex-row sm:items-center sm:justify-between">
             <p className="max-w-2xl text-xs leading-relaxed text-muted">
-              Products designated as Research or In Development represent active engineering
-              initiatives and do not constitute commercial offerings or financial advice.
+              Product directions labelled Planned, Research, or In Development represent
+              proposed or ongoing activities and do not constitute commercial offerings,
+              available products, or financial advice.
             </p>
             <div className="flex flex-wrap gap-6 font-mono text-[10px] uppercase tracking-[0.18em]">
               <Link

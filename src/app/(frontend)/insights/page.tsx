@@ -128,7 +128,7 @@ export default async function InsightsPage({
               className="inline-flex items-center gap-2 rounded-full border border-gold/25 bg-midnight/60 px-4 py-2 font-mono text-[10px] uppercase tracking-[0.16em] text-ivory/85 transition-colors hover:border-champagne hover:text-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne"
             >
               <FileText className="h-3.5 w-3.5 text-gold" />
-              <span>Research Publications</span>
+              <span>Research Notes</span>
               <ArrowRight className="h-3 w-3" />
             </Link>
           </>

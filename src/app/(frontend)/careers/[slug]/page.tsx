@@ -107,7 +107,7 @@ export default async function CareerDetailPage({
         }
         title={c.title}
         deck={c.summary}
-        indexLabel="Open Position"
+        indexLabel="Role Details"
         atmosphere={{ intensity: 'subtle', geometry: null }}
         decor={
           <IlluminatedPath className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[130px] w-full opacity-50 lg:block" />
@@ -216,7 +216,7 @@ export default async function CareerDetailPage({
               eyebrow="Application"
               title="Apply for This Position."
               titleAs="h2"
-              description="To apply, send your CV and a brief architectural statement to our careers team. We respond to every serious application within our review cycle."
+              description="To apply, send your CV and a brief note about your interest through the ZERO & ONE contact page."
               aside={
                 <Link
                   href="/contact"
@@ -231,9 +231,9 @@ export default async function CareerDetailPage({
         </StaggerGroup>
 
         <EditorialPageFooter
-          note="Zero & One Tech Solution Pvt., Ltd. · Product-Based Technology Company."
+          note="ZERO & ONE · Independent Multi-Product Technology Company."
           links={[
-            { label: 'All Open Roles', href: '/careers' },
+            { label: 'All Careers', href: '/careers' },
             { label: 'Leadership', href: '/about/leadership' },
             { label: 'Contact', href: '/contact' },
           ]}

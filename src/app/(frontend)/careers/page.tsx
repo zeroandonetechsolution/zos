@@ -19,23 +19,23 @@ import { COMPANY, breadcrumbJsonLd } from '@/lib/seo';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Careers | Build AI Products & Software at ZERO & ONE' },
+  title: { absolute: 'Careers | ZERO & ONE' },
   description:
-    'Careers at Zero & One Tech Solution Pvt., Ltd. Build software products, AI products, LLM solutions, and intelligent automation.',
+    'Careers and speculative enquiries at ZERO & ONE, an independent multi-product technology company.',
   alternates: { canonical: '/careers' },
   openGraph: {
-    title: 'Careers | Build AI Products & Software at ZERO & ONE',
+    title: 'Careers | ZERO & ONE',
     description:
-      'Careers at Zero & One Tech Solution Pvt., Ltd. Build software products, AI products, LLM solutions, and intelligent automation.',
+      'Careers and speculative enquiries at ZERO & ONE, an independent multi-product technology company.',
     url: '/careers',
     type: 'website',
     images: [{ url: '/brand/logo-mark.png', alt: 'Careers at ZERO & ONE' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Careers | Build AI Products & Software at ZERO & ONE',
+    title: 'Careers | ZERO & ONE',
     description:
-      'Careers at Zero & One Tech Solution Pvt., Ltd. Build software products, AI products, LLM solutions, and intelligent automation.',
+      'Careers and speculative enquiries at ZERO & ONE, an independent multi-product technology company.',
     images: ['/brand/logo-mark.png'],
   },
 };
@@ -53,8 +53,8 @@ export default async function CareersPage() {
         compact
         kicker="The Possibilities"
         title="Build With Us. Engineer What Matters."
-        deck="Zero & One Tech Solution Pvt., Ltd. welcomes engineers, researchers, and architects who prefer first-principles thinking over comfortable convention."
-        indexLabel={careers.length > 0 ? `${total} Open Roles` : 'Open Positions'}
+        deck="ZERO & ONE welcomes speculative enquiries from engineers, researchers, and builders interested in its product directions. Active vacancies are published only when confirmed."
+        indexLabel={careers.length > 0 ? `${total} Open Roles` : 'No Confirmed Vacancies'}
         atmosphere={{ intensity: 'subtle', geometry: null }}
         decor={
           <IlluminatedPath className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-[150px] w-full opacity-70 lg:block" />
@@ -63,7 +63,7 @@ export default async function CareersPage() {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/50">
             <span className="text-gold">Research &amp; Engineering</span>
             <span aria-hidden="true" className="hidden h-3 w-px bg-gold/30 sm:block" />
-            <span>Zero &amp; One Tech Solution Pvt., Ltd.</span>
+            <span>ZERO &amp; ONE</span>
           </div>
         }
       />
@@ -73,7 +73,7 @@ export default async function CareersPage() {
       <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8 sm:py-20">
         {careers.length === 0 ? (
           <div className="editorial-surface rounded-lg p-10 text-center text-muted">
-            <p>No open positions are currently listed. Check back or send a speculative enquiry.</p>
+            <p>No confirmed vacancies are currently listed. Check back or send a speculative enquiry.</p>
             <Link
               href="/contact"
               className="mt-6 inline-flex items-center gap-2 rounded-full border border-gold/40 px-6 py-2.5 text-sm text-champagne hover:border-champagne"
@@ -86,9 +86,9 @@ export default async function CareersPage() {
           <>
             <EditorialSectionHeader
               index="01"
-              kicker="Open Positions"
+              kicker="Careers & Enquiries"
               title="Current Opportunities."
-              description="Open roles across engineering, applied research, and product architecture."
+              description="Confirmed open roles across engineering, applied research, and product direction."
             />
 
             <StaggerGroup staggerDelay={0.07} className="mt-10 space-y-5">

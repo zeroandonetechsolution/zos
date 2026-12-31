@@ -1,10 +1,10 @@
 import Link from 'next/link';
 
 export const ABOUT_SECTION_LINKS = [
-  { label: 'Overview', href: '/about' },
+  { label: 'About ZERO & ONE', href: '/about' },
   { label: 'Our Story', href: '/about/our-story' },
   { label: 'Vision & Mission', href: '/about/vision-and-mission' },
-  { label: 'Values', href: '/about/values' },
+  { label: 'Core Values', href: '/about/values' },
   { label: 'Leadership', href: '/about/leadership' },
   { label: 'Company Profile', href: '/about/company-profile' },
 ] as const;

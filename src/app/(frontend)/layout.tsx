@@ -62,9 +62,9 @@ export async function generateMetadata(): Promise<Metadata> {
     description,
     applicationName: COMPANY.brandName,
     keywords: [...COMPANY.keywords],
-    authors: [{ name: COMPANY.legalName, url: baseUrl }],
-    creator: COMPANY.legalName,
-    publisher: COMPANY.legalName,
+    authors: [{ name: COMPANY.brandName, url: baseUrl }],
+    creator: COMPANY.brandName,
+    publisher: COMPANY.brandName,
     category: 'technology',
     alternates: {
       canonical: '/',
@@ -73,7 +73,7 @@ export async function generateMetadata(): Promise<Metadata> {
       type: 'website',
       locale: COMPANY.locale,
       url: baseUrl,
-      siteName: COMPANY.legalName,
+      siteName: COMPANY.brandName,
       title,
       description,
       images: [
@@ -131,6 +131,8 @@ export default async function FrontendLayout({
     footerProducts,
     footerResearch,
     footerLegal,
+    footerInitiatives,
+    footerConnect,
   ] = await Promise.all([
     getSiteSettings(),
     getNavigationByLocation('header'),
@@ -139,6 +141,8 @@ export default async function FrontendLayout({
     getNavigationByLocation('footer_products'),
     getNavigationByLocation('footer_research'),
     getNavigationByLocation('footer_legal'),
+    getNavigationByLocation('footer_initiatives'),
+    getNavigationByLocation('footer_connect'),
   ]);
 
   return (
@@ -166,6 +170,8 @@ export default async function FrontendLayout({
             productLinks={footerProducts}
             researchLinks={footerResearch}
             legalLinks={footerLegal}
+            initiativesLinks={footerInitiatives}
+            connectLinks={footerConnect}
           />
         </MotionProvider>
       </body>

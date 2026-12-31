@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Mail, Phone, Globe2 } from 'lucide-react';
+import { Mail, Phone, Building2 } from 'lucide-react';
 import { getSiteSettings } from '@/lib/site-content';
 import { ContactForm } from '@/components/contact/ContactForm';
 import { SocialLinks } from '@/components/layout/SocialLinks';
@@ -19,23 +19,23 @@ import { COMPANY, breadcrumbJsonLd } from '@/lib/seo';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Contact ZERO & ONE | Product-Based Technology Company' },
+  title: { absolute: 'Contact ZERO & ONE | Multi-Product Technology Company' },
   description:
-    'Contact Zero & One Tech Solution Pvt., Ltd. for product, AI, LLM, technology platform, partnership, and corporate enquiries.',
+    'Contact ZERO & ONE for corporate, product, research, media, and general enquiries.',
   alternates: { canonical: '/contact' },
   openGraph: {
-    title: 'Contact ZERO & ONE | Product-Based Technology Company',
+    title: 'Contact ZERO & ONE | Multi-Product Technology Company',
     description:
-      'Contact Zero & One Tech Solution Pvt., Ltd. for product, AI, LLM, technology platform, partnership, and corporate enquiries.',
+      'Contact ZERO & ONE for corporate, product, research, media, and general enquiries.',
     url: '/contact',
     type: 'website',
     images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Contact ZERO & ONE | Product-Based Technology Company',
+    title: 'Contact ZERO & ONE | Multi-Product Technology Company',
     description:
-      'Contact Zero & One Tech Solution Pvt., Ltd. for product, AI, LLM, technology platform, partnership, and corporate enquiries.',
+      'Contact ZERO & ONE for corporate, product, research, media, and general enquiries.',
     images: ['/brand/logo-mark.png'],
   },
 };
@@ -44,7 +44,7 @@ export default async function ContactPage() {
   const settings = await getSiteSettings();
 
   const jsonLd = [
-    { '@context': 'https://schema.org', '@type': 'ContactPage', '@id': `${COMPANY.siteUrl}/contact#webpage`, url: `${COMPANY.siteUrl}/contact`, name: 'Contact ZERO & ONE', description: 'Contact Zero & One Tech Solution Pvt., Ltd.', isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } },
+    { '@context': 'https://schema.org', '@type': 'ContactPage', '@id': `${COMPANY.siteUrl}/contact#webpage`, url: `${COMPANY.siteUrl}/contact`, name: 'Contact ZERO & ONE', description: 'Contact ZERO & ONE for corporate, product, research, media, and general enquiries.', isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } },
     breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Contact', path: '/contact' }]),
   ];
 
@@ -98,7 +98,7 @@ export default async function ContactPage() {
         compact
         kicker="The Connection"
         title="Contact — Connect with ZERO & ONE."
-        deck="For corporate enquiries, product information, research collaboration, strategic partnerships, and media contacts."
+        deck="For corporate enquiries, product direction information, research questions, media contacts, and general correspondence."
         indexLabel="Institutional Desk"
         backdropImage="/images/global-horizon.jpg"
         backdropOpacity={0.2}
@@ -110,7 +110,7 @@ export default async function ContactPage() {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/50">
             <span className="text-teal">Institutional Communications</span>
             <span aria-hidden="true" className="hidden h-3 w-px bg-gold/30 sm:block" />
-            <span>Zero &amp; One Tech Solution Pvt., Ltd.</span>
+            <span>ZERO &amp; ONE</span>
           </div>
         }
       />
@@ -122,7 +122,7 @@ export default async function ContactPage() {
           index="01"
           kicker="Enquiries"
           title="Submit an Enquiry."
-          description="All submissions are secured and reviewed by our institutional team. We acknowledge every serious enquiry."
+          description="Submissions are reviewed by the ZERO & ONE team. Do not include sensitive personal or financial information."
         />
 
         <StaggerGroup staggerDelay={0.06} className="mt-10 space-y-5">
@@ -187,13 +187,13 @@ export default async function ContactPage() {
                 index={`${String(directChannels.length + 1).padStart(2, '0')} / ${String(
                   directChannels.length + 1,
                 ).padStart(2, '0')}`}
-                eyebrow="Operations"
+                eyebrow="Company"
                 title={settings.headquartersLabel}
                 titleClassName="mt-4 font-display text-2xl font-normal leading-tight tracking-[-0.02em] text-ivory sm:text-3xl"
                 aside={
                   <span className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-teal">
-                    <Globe2 className="h-4 w-4" />
-                    Operations
+                    <Building2 className="h-4 w-4" />
+                    Identity
                   </span>
                 }
               />
@@ -215,7 +215,7 @@ export default async function ContactPage() {
         </StaggerGroup>
 
         <EditorialPageFooter
-          note="All submissions are stored securely and reviewed by the ZERO & ONE institutional desk."
+          note="Submissions are reviewed by the ZERO & ONE institutional desk. Please avoid sharing sensitive information."
           links={[
             { label: 'About', href: '/about' },
             { label: 'Careers', href: '/careers' },

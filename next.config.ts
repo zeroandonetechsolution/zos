@@ -70,6 +70,10 @@ const nextConfig: NextConfig = {
         headers: securityHeaders,
       },
       {
+        source: '/newsletter',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+      },
+      {
         source: '/images/:path*',
         headers: [{ key: 'Cache-Control', value: PUBLIC_ASSET_CACHE_CONTROL }],
       },

@@ -22,23 +22,23 @@ import { COMPANY, breadcrumbJsonLd } from '@/lib/seo';
 export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Technology Platforms & AI Capabilities | ZERO & ONE' },
+  title: { absolute: 'Technology Domains | ZERO & ONE' },
   description:
-    'Explore ZERO & ONE technology domains: software products, AI, LLM solutions, intelligent automation, and research.',
+    'ZERO & ONE technology domains: software, AI, LLM, intelligent automation, FinTech, technology platforms, and R&D.',
   alternates: { canonical: '/technology' },
   openGraph: {
-    title: 'Technology Platforms & AI Capabilities | ZERO & ONE',
+    title: 'Technology Domains | ZERO & ONE',
     description:
-      'Explore ZERO & ONE technology domains: software products, AI, LLM solutions, intelligent automation, and research.',
+      'ZERO & ONE technology domains: software, AI, LLM, intelligent automation, FinTech, technology platforms, and R&D.',
     url: '/technology',
     type: 'website',
     images: [{ url: '/brand/logo-mark.png', alt: 'ZERO & ONE technology' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Technology Platforms & AI Capabilities | ZERO & ONE',
+    title: 'Technology Domains | ZERO & ONE',
     description:
-      'Explore ZERO & ONE technology domains: software products, AI, LLM solutions, intelligent automation, and research.',
+      'ZERO & ONE technology domains: software, AI, LLM, intelligent automation, FinTech, technology platforms, and R&D.',
     images: ['/brand/logo-mark.png'],
   },
 };
@@ -50,7 +50,7 @@ export default async function TechnologyPage() {
   return (
     <div className="bg-midnight text-ivory" data-page-identity="intelligence">
       <JsonLd data={[
-        { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${COMPANY.siteUrl}/technology#webpage`, url: `${COMPANY.siteUrl}/technology`, name: 'Technology Platforms & AI Capabilities | ZERO & ONE', description: 'Technology platforms and AI capabilities by ZERO & ONE.', isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } },
+        { '@context': 'https://schema.org', '@type': 'CollectionPage', '@id': `${COMPANY.siteUrl}/technology#webpage`, url: `${COMPANY.siteUrl}/technology`, name: 'Technology Domains | ZERO & ONE', description: 'ZERO & ONE technology domains: software products, AI applications, LLM-based systems, intelligent automation, and research.', isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } },
         breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Technology', path: '/technology' }]),
       ]} />
 
@@ -59,7 +59,7 @@ export default async function TechnologyPage() {
         compact
         kicker="The Intelligence"
         title="A Convergence of Technology."
-        deck="From intelligent software to advanced AI, ZERO & ONE builds a unified ecosystem of innovation engineered for long-term institutional impact."
+        deck="ZERO & ONE develops software products, AI applications, LLM-based systems, intelligent automation platforms, FinTech and Decision Intelligence, technology platforms, and R&D across eight technology domains."
         indexLabel={`${total} Technology Domains`}
         backdropImage="/images/ecosystem-infinity.jpg"
         backdropOpacity={0.18}
@@ -68,7 +68,7 @@ export default async function TechnologyPage() {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/50">
             <span className="text-teal">Engineering Disciplines</span>
             <span aria-hidden="true" className="hidden h-3 w-px bg-gold/30 sm:block" />
-            <span>Applied Research &amp; Platforms</span>
+            <span>Applied Research &amp; Product Domains</span>
           </div>
         }
       />
@@ -80,13 +80,13 @@ export default async function TechnologyPage() {
           index="01"
           kicker="Capability Architecture"
           title="Connected Technology Domains."
-          description="Explore the platforms and applied research disciplines that constitute the ZERO & ONE technology ecosystem."
+          description="Explore the technology domains and applied research areas that constitute the ZERO & ONE product ecosystem."
           action={
             <Link
               href="/research"
               className="editorial-link inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.18em] text-champagne"
             >
-              <span>Research Publications</span>
+              <span>Research Notes</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
           }
@@ -142,8 +142,8 @@ export default async function TechnologyPage() {
                   Product Ecosystem
                 </span>
               }
-              title="Technology applied as proprietary products."
-              description="Explore the product ecosystem built on the ZERO & ONE technology foundation."
+              title="Technology applied to product directions."
+              description="Explore the ZERO & ONE product directions and their lifecycle status."
               aside={<EditorialRowAction>Explore Products</EditorialRowAction>}
             />
           </StaggerItem>
@@ -160,7 +160,7 @@ export default async function TechnologyPage() {
                 </span>
               }
               title="Inquiry that precedes architecture."
-              description="Read the technical notes and architectural studies behind the technology ecosystem."
+              description="Read exploratory technical notes and architectural studies across the technology domains."
               aside={<EditorialRowAction>View Research</EditorialRowAction>}
             />
           </StaggerItem>

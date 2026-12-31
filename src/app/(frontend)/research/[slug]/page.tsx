@@ -32,7 +32,7 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const doc = await getPublishedResearchBySlug(slug);
-  const title = withBrandTitle(doc?.seo?.title || doc?.title || 'Research Publication');
+  const title = withBrandTitle(doc?.seo?.title || doc?.title || 'Technical Note');
   const description = doc?.seo?.description || doc?.abstract || undefined;
   const canonical = canonicalPath(doc?.seo?.canonicalUrl, `/research/${slug}`);
   const updatedAt = (doc as { updatedAt?: string } | null)?.updatedAt;
@@ -80,7 +80,7 @@ export default async function ResearchDetailPage({
   const breadcrumbPath = canonical;
 
   const jsonLd = [
-    { '@context': 'https://schema.org', '@type': 'ScholarlyArticle', headline: r.title, description: r.abstract, datePublished: r.publishedDate || undefined, dateModified: r.updatedAt || undefined, author: (r.authors || []).length ? r.authors?.map(a => ({ '@type': 'Person', name: a.name })) : [{ '@id': `${COMPANY.siteUrl}/#organization` }], publisher: { '@id': `${COMPANY.siteUrl}/#organization` }, url: pageUrl, mainEntityOfPage: pageUrl, image: absoluteUrl('/brand/logo-mark.png') },
+    { '@context': 'https://schema.org', '@type': 'TechArticle', headline: r.title, description: r.abstract, datePublished: r.publishedDate || undefined, dateModified: r.updatedAt || undefined, author: (r.authors || []).length ? r.authors?.map(a => ({ '@type': 'Person', name: a.name })) : [{ '@id': `${COMPANY.siteUrl}/#organization` }], publisher: { '@id': `${COMPANY.siteUrl}/#organization` }, url: pageUrl, mainEntityOfPage: pageUrl, image: absoluteUrl('/brand/logo-mark.png') },
     breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Research', path: '/research' }, { name: r.title, path: breadcrumbPath }]),
   ];
 
@@ -107,7 +107,7 @@ export default async function ResearchDetailPage({
                 month: 'long',
                 day: 'numeric',
               })}`
-            : 'Research Publication'
+            : 'Technical Note'
         }
         atmosphere={{ intensity: 'subtle', geometry: null }}
       >
@@ -133,7 +133,7 @@ export default async function ResearchDetailPage({
       <EditorialPageSection>
         <EditorialSectionHeader
           index="01"
-          kicker="Publication Record"
+          kicker="Technical Note Record"
           title="Abstract & Metadata."
           description={r.abstract}
         />
@@ -159,7 +159,7 @@ export default async function ResearchDetailPage({
                   {r.publishedDate && (
                     <div className="border-t border-gold/10 pt-3">
                       <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-ivory/40">
-                        Published
+                        Date
                       </div>
                       <div className="mt-1 text-ivory/85">
                         {new Date(r.publishedDate).toLocaleDateString('en-US', {
@@ -195,7 +195,7 @@ export default async function ResearchDetailPage({
           <StaggerItem>
             <EditorialRow
               index="02 / 03"
-              eyebrow="Full Paper"
+              eyebrow="Working Note"
               title="Technical Note."
               titleAs="h2"
               align="start"
@@ -225,7 +225,7 @@ export default async function ResearchDetailPage({
             <EditorialRow
               index="03 / 03"
               eyebrow="Research Index"
-              title="Explore Additional Publications."
+              title="Explore Additional Notes."
               titleAs="h2"
               description="Review the full research record or continue into the technology ecosystem."
               aside={
@@ -242,7 +242,7 @@ export default async function ResearchDetailPage({
         </StaggerGroup>
 
         <EditorialPageFooter
-          note="This publication is part of the ZERO & ONE research record."
+          note="This technical note is part of the ZERO & ONE research record and is not a peer-reviewed publication."
           links={[
             { label: 'Research', href: '/research' },
             { label: 'Technology', href: '/technology' },

@@ -1,15 +1,15 @@
 /**
  * Central SEO / brand identity constants for ZERO & ONE.
- * Keep factual: do not invent personal bios, qualifications, achievements, or photos.
+ * Keep factual: do not invent personal bios, qualifications, achievements,
+ * offices, registrations, or partnerships.
  */
 
 /**
- * Verified canonical public origin. Search Console requires every sitemap
- * <loc> to share this host; the apex host is normalized to the preferred www
- * origin. Keep this as the production fallback so stale preview/legacy Vercel
- * values cannot leak into sitemap, robots, canonical, Open Graph or JSON-LD.
+ * Canonical public origin used by canonical tags, sitemap, robots, Open Graph
+ * and structured data. Both the apex and www hosts are normalized to this apex
+ * origin so stale preview or legacy host values cannot leak into production SEO.
  */
-export const CANONICAL_SITE_URL = 'https://www.zeroandonetechsolution.com';
+export const CANONICAL_SITE_URL = 'https://zeroandonetechsolution.com';
 
 const LOCAL_HOSTNAMES = new Set(['localhost', '127.0.0.1', '::1', '[::1]']);
 
@@ -48,17 +48,23 @@ export const SITE_URL = resolveSiteUrl(process.env.NEXT_PUBLIC_SITE_URL);
 export const COMPANY = {
   brandName: 'ZERO & ONE',
   brandNameAlt: 'ZERO AND ONE',
-  legalName: 'Zero & One Tech Solution Pvt., Ltd.',
+  /** Public-facing brand used in metadata and structured data. */
+  legalName: 'ZERO & ONE',
+  /** Proposed legal name; subject to founder confirmation. Never asserted as registered. */
+  proposedLegalName: 'ZERO & ONE Tech Solution Private Limited',
   slogan: 'Build From Zero, Powered By Innovation.',
   siteUrl: SITE_URL,
-  // Positioning (factual to website claims)
-  identity: 'Global Product-Based Technology Company',
+  category: 'Multi-Product Technology Company',
+  businessModel: 'Product-Based Technology Company',
+  identity: 'Multi-Product Technology Company',
+  positioning:
+    'Emerging multi-product technology company developing software products, AI applications, LLM-based systems, intelligent automation platforms, fintech and other innovative digital products.',
   description:
-    'ZERO & ONE is a global product-based technology company developing software products, AI products, LLM solutions, technology platforms, and intelligent automation systems.',
-  defaultTitle: 'ZERO & ONE | Product-Based Technology Company',
+    'ZERO & ONE is an emerging multi-product technology company developing software products, AI applications, LLM-based systems, intelligent automation platforms, fintech and other innovative digital products.',
+  defaultTitle: 'ZERO & ONE | Multi-Product Technology Company',
   titleTemplate: '%s | ZERO & ONE',
   defaultDescription:
-    'Zero & One Tech Solution Pvt., Ltd. is a product-based technology company building software products, AI, LLM solutions, and automation systems.',
+    'ZERO & ONE is an emerging multi-product technology company developing software products, AI applications, LLM-based systems, intelligent automation and fintech.',
   contactEmail: 'info@zeroandonetechsolution.com',
   contactPhone: '+91 9514518197',
   socialProfiles: [
@@ -69,61 +75,85 @@ export const COMPANY = {
   keywords: [
     'ZERO & ONE',
     'ZERO AND ONE',
-    'Zero & One Tech Solution Pvt., Ltd.',
+    'Multi-Product Technology Company',
     'Product-Based Technology Company',
     'Software Product Development',
-    'AI Products',
-    'LLM Solutions',
+    'AI Applications',
+    'Large Language Models',
     'Intelligent Automation',
+    'FinTech and Decision Intelligence',
+    'MIRACLE LAMP',
+    'HUMANITY LINK',
+    'ZOS PLANNER & MONITOR',
   ],
   locale: 'en_IN',
   twitterHandle: undefined as string | undefined, // set when official handle exists
 } as const;
 
 export type LeaderRole =
-  | 'Founder & CEO'
-  | 'Managing Director'
-  | 'Chief Technical Officer'
-  | 'Chief Operating Officer'
-  | 'Director';
+  | 'Founder & Chief Executive Officer'
+  | 'President & Managing Director'
+  | 'Director'
+  | 'Chief Strategy Officer & Non-Executive Director'
+  | 'Chief Technology Officer'
+  | 'Chief Operating Officer';
 
 export interface Leader {
   name: string;
   role: LeaderRole;
-  roleLong: string; // exact official designation as requested
+  roleLong: string;
   organization: string;
+  governanceNote?: string;
 }
 
 export const LEADERS: Leader[] = [
   {
-    name: 'Jegatheeshwar',
-    role: 'Founder & CEO',
-    roleLong: 'Founder & CEO of Zero & One Tech Solution Pvt., Ltd.',
-    organization: COMPANY.legalName,
+    name: 'Jegatheeshwar S',
+    role: 'Founder & Chief Executive Officer',
+    roleLong: 'Founder & Chief Executive Officer of ZERO & ONE (founder-provided role)',
+    organization: COMPANY.brandName,
+    governanceNote:
+      'Founder-provided executive title. Statutory appointments are separate and have not been independently verified.',
   },
   {
     name: 'Angel Rubi',
-    role: 'Managing Director',
-    roleLong: 'Managing Director (MD) of Zero & One Tech Solution Pvt., Ltd.',
-    organization: COMPANY.legalName,
-  },
-  {
-    name: 'Jai Surya',
-    role: 'Chief Technical Officer',
-    roleLong: 'Chief Technical Officer (CTO) of Zero & One Tech Solution Pvt., Ltd.',
-    organization: COMPANY.legalName,
-  },
-  {
-    name: 'Sham Prathik',
-    role: 'Chief Operating Officer',
-    roleLong: 'Chief Operating Officer (COO) of Zero & One Tech Solution Pvt., Ltd.',
-    organization: COMPANY.legalName,
+    role: 'President & Managing Director',
+    roleLong: 'President & Managing Director of ZERO & ONE (founder-provided role)',
+    organization: COMPANY.brandName,
+    governanceNote:
+      'Founder-provided executive title. Statutory appointments are separate and have not been independently verified.',
   },
   {
     name: 'Thanunathan',
     role: 'Director',
-    roleLong: 'Director of Zero & One Tech Solution Pvt., Ltd.',
-    organization: COMPANY.legalName,
+    roleLong: 'Director of ZERO & ONE (founder-provided leadership title; not a verified statutory appointment)',
+    organization: COMPANY.brandName,
+    governanceNote:
+      'Founder-provided leadership title. This does not assert a statutory board appointment or directorship verified against corporate records.',
+  },
+  {
+    name: 'Mani Bharathi',
+    role: 'Chief Strategy Officer & Non-Executive Director',
+    roleLong: 'Chief Strategy Officer & Non-Executive Director of ZERO & ONE (founder-confirmed role)',
+    organization: COMPANY.brandName,
+    governanceNote:
+      'Founder-confirmed role as Chief Strategy Officer and Non-Executive Director.',
+  },
+  {
+    name: 'Jai Surya',
+    role: 'Chief Technology Officer',
+    roleLong: 'Chief Technology Officer of ZERO & ONE (founder-provided role)',
+    organization: COMPANY.brandName,
+    governanceNote:
+      'Founder-provided executive title. Statutory appointments are separate and have not been independently verified.',
+  },
+  {
+    name: 'Sham Prathick',
+    role: 'Chief Operating Officer',
+    roleLong: 'Chief Operating Officer of ZERO & ONE (founder-provided role)',
+    organization: COMPANY.brandName,
+    governanceNote:
+      'Founder-provided executive title. Statutory appointments are separate and have not been independently verified.',
   },
 ];
 
@@ -248,7 +278,7 @@ export function jobPostingJsonLd(input: JobPostingInput) {
     hiringOrganization: {
       '@type': 'Organization',
       '@id': `${SITE_URL}/#organization`,
-      name: COMPANY.legalName,
+      name: COMPANY.brandName,
       url: SITE_URL,
     },
     ...(input.location
@@ -264,13 +294,31 @@ export function jobPostingJsonLd(input: JobPostingInput) {
   };
 }
 
+const LEADER_DESCRIPTIONS: Record<string, string> = {
+  'jegatheeshwar': 'Founder & Chief Executive Officer of ZERO & ONE (founder-provided executive role).',
+  'angel-rubi': 'President & Managing Director of ZERO & ONE (founder-provided executive role).',
+  'thanunathan': 'Director of ZERO & ONE (founder-provided leadership title; not a verified statutory appointment).',
+  'mani-bharathi': 'Chief Strategy Officer & Non-Executive Director of ZERO & ONE (founder-confirmed role).',
+  'jai-surya': 'Chief Technology Officer of ZERO & ONE (founder-provided executive role).',
+  'sham-prathick': 'Chief Operating Officer of ZERO & ONE (founder-provided executive role).',
+};
+
+const LEADER_SLUGS: Record<string, string> = {
+  'Jegatheeshwar S': 'jegatheeshwar',
+  'Angel Rubi': 'angel-rubi',
+  'Thanunathan': 'thanunathan',
+  'Mani Bharathi': 'mani-bharathi',
+  'Jai Surya': 'jai-surya',
+  'Sham Prathick': 'sham-prathick',
+};
+
 export function organizationJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     '@id': `${SITE_URL}/#organization`,
-    name: COMPANY.legalName,
-    alternateName: [COMPANY.brandName, COMPANY.brandNameAlt, 'ZERO & ONE Tech Solution'],
+    name: COMPANY.brandName,
+    alternateName: [COMPANY.brandNameAlt, 'ZERO & ONE Tech Solution'],
     url: SITE_URL,
     logo: {
       '@type': 'ImageObject',
@@ -292,61 +340,37 @@ export function organizationJsonLd() {
       },
     ],
     sameAs: [...COMPANY.socialProfiles],
-    // No physical office/location invented. Global product-based positioning is expressed in description/knowsAbout.
+    // No physical office, registration number, legal entity assertion, or unverified
+    // statutory directorship is invented in structured data.
     knowsAbout: [
-      'Software Product Development',
-      'Artificial Intelligence Products',
-      'AI-Powered Applications',
-      'Large Language Model Solutions',
-      'Technology Platforms',
+      'Software Products and Applications',
+      'Artificial Intelligence',
+      'Large Language Models',
       'Intelligent Automation',
-      'Enterprise Software Products',
-      'Digital Innovation',
+      'FinTech and Decision Intelligence',
+      'Technology Platforms',
+      'Research and Development',
+      'Technology Education and Academic Collaboration',
     ],
     founder: {
       '@type': 'Person',
       '@id': `${SITE_URL}/#person-jegatheeshwar`,
-      name: 'Jegatheeshwar',
-      jobTitle: 'Founder & CEO',
+      name: 'Jegatheeshwar S',
+      jobTitle: 'Founder & Chief Executive Officer',
+      description: LEADER_DESCRIPTIONS['jegatheeshwar'],
       worksFor: { '@id': `${SITE_URL}/#organization` },
     },
-    employee: [
-      {
-        '@type': 'Person',
-        '@id': `${SITE_URL}/#person-angel-rubi`,
-        name: 'Angel Rubi',
-        jobTitle: 'Managing Director',
-        worksFor: { '@id': `${SITE_URL}/#organization` },
-      },
-      {
-        '@type': 'Person',
-        '@id': `${SITE_URL}/#person-jai-surya`,
-        name: 'Jai Surya',
-        jobTitle: 'Chief Technical Officer',
-        worksFor: { '@id': `${SITE_URL}/#organization` },
-      },
-      {
-        '@type': 'Person',
-        '@id': `${SITE_URL}/#person-sham-prathik`,
-        name: 'Sham Prathik',
-        jobTitle: 'Chief Operating Officer',
-        worksFor: { '@id': `${SITE_URL}/#organization` },
-      },
-      {
-        '@type': 'Person',
-        '@id': `${SITE_URL}/#person-thanunathan`,
-        name: 'Thanunathan',
-        jobTitle: 'Director',
-        worksFor: { '@id': `${SITE_URL}/#organization` },
-      },
-    ],
-    member: [
-      { '@id': `${SITE_URL}/#person-jegatheeshwar` },
-      { '@id': `${SITE_URL}/#person-angel-rubi` },
-      { '@id': `${SITE_URL}/#person-jai-surya` },
-      { '@id': `${SITE_URL}/#person-sham-prathik` },
-      { '@id': `${SITE_URL}/#person-thanunathan` },
-    ],
+    employee: LEADERS.filter((leader) => leader.name !== 'Jegatheeshwar S').map((leader) => ({
+      '@type': 'Person',
+      '@id': `${SITE_URL}/#person-${LEADER_SLUGS[leader.name]}`,
+      name: leader.name,
+      jobTitle: leader.role,
+      description: LEADER_DESCRIPTIONS[LEADER_SLUGS[leader.name]],
+      worksFor: { '@id': `${SITE_URL}/#organization` },
+    })),
+    member: LEADERS.map((leader) => ({
+      '@id': `${SITE_URL}/#person-${LEADER_SLUGS[leader.name]}`,
+    })),
   };
 }
 
@@ -356,7 +380,7 @@ export function websiteJsonLd() {
     '@type': 'WebSite',
     '@id': `${SITE_URL}/#website`,
     name: COMPANY.brandName,
-    alternateName: COMPANY.legalName,
+    alternateName: COMPANY.brandNameAlt,
     url: SITE_URL,
     description: COMPANY.defaultDescription,
     publisher: { '@id': `${SITE_URL}/#organization` },
@@ -373,60 +397,32 @@ export function websiteJsonLd() {
 }
 
 export function leadershipPersonJsonLd() {
-  return [
-    {
+  return LEADERS.map((leader) => {
+    const slug = LEADER_SLUGS[leader.name];
+    const image =
+      slug === 'jegatheeshwar'
+        ? absoluteUrl('/images/leadership/jegatheeshwar.jpg')
+        : slug === 'angel-rubi'
+          ? absoluteUrl('/images/leadership/angel-rubi.jpg')
+          : slug === 'mani-bharathi'
+            ? absoluteUrl('/images/leadership/mani-bharathi.jpg')
+            : undefined;
+    const description =
+      slug === 'mani-bharathi'
+        ? `${leader.name} is ${LEADER_DESCRIPTIONS[slug]}`
+        : `${leader.name} is ${leader.role} of ZERO & ONE (founder-provided role; statutory appointments are separate and not independently verified).`;
+    return {
       '@context': 'https://schema.org',
       '@type': 'Person',
-      '@id': `${SITE_URL}/#person-jegatheeshwar`,
-      name: 'Jegatheeshwar',
-      jobTitle: 'Founder & CEO',
-      description: 'Jegatheeshwar is the Founder & CEO of Zero & One Tech Solution Pvt., Ltd.',
-      image: absoluteUrl('/images/leadership/jegatheeshwar.jpg'),
+      '@id': `${SITE_URL}/#person-${slug}`,
+      name: leader.name,
+      jobTitle: leader.role,
+      description,
+      ...(image ? { image } : {}),
       worksFor: { '@id': `${SITE_URL}/#organization` },
       memberOf: { '@id': `${SITE_URL}/#organization` },
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': `${SITE_URL}/#person-angel-rubi`,
-      name: 'Angel Rubi',
-      jobTitle: 'Managing Director',
-      description: 'Angel Rubi is the Managing Director (MD) of Zero & One Tech Solution Pvt., Ltd.',
-      image: absoluteUrl('/images/leadership/angel-rubi.jpg'),
-      worksFor: { '@id': `${SITE_URL}/#organization` },
-      memberOf: { '@id': `${SITE_URL}/#organization` },
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': `${SITE_URL}/#person-jai-surya`,
-      name: 'Jai Surya',
-      jobTitle: 'Chief Technical Officer',
-      description: 'Jai Surya is the Chief Technical Officer (CTO) of Zero & One Tech Solution Pvt., Ltd.',
-      worksFor: { '@id': `${SITE_URL}/#organization` },
-      memberOf: { '@id': `${SITE_URL}/#organization` },
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': `${SITE_URL}/#person-sham-prathik`,
-      name: 'Sham Prathik',
-      jobTitle: 'Chief Operating Officer',
-      description: 'Sham Prathik is the Chief Operating Officer (COO) of Zero & One Tech Solution Pvt., Ltd.',
-      worksFor: { '@id': `${SITE_URL}/#organization` },
-      memberOf: { '@id': `${SITE_URL}/#organization` },
-    },
-    {
-      '@context': 'https://schema.org',
-      '@type': 'Person',
-      '@id': `${SITE_URL}/#person-thanunathan`,
-      name: 'Thanunathan',
-      jobTitle: 'Director',
-      description: 'Thanunathan is a Director of Zero & One Tech Solution Pvt., Ltd.',
-      worksFor: { '@id': `${SITE_URL}/#organization` },
-      memberOf: { '@id': `${SITE_URL}/#organization` },
-    },
-  ];
+    };
+  });
 }
 
 export function breadcrumbJsonLd(items: Array<{ name: string; path: string }>) {

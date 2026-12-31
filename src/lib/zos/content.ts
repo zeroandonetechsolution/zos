@@ -20,12 +20,13 @@ function published(row: AnyRow) { return row.workflow_status === 'published'; }
 function bySlug(rows: AnyRow[], slug: string) { return rows.find((r) => r.slug === slug && published(r)) || null; }
 
 const DEFAULT_SETTINGS = {
-  companyName: 'Zero & One Tech Solution Pvt., Ltd.',
-  legalName: 'Zero & One Tech Solution Pvt., Ltd.',
+  companyName: 'ZERO & ONE',
+  legalName: 'ZERO & ONE',
+  proposedLegalName: 'ZERO & ONE Tech Solution Private Limited',
   slogan: 'Build From Zero, Powered By Innovation.',
-  heroHeadline: 'Engineering the Intelligence for a Better Tomorrow.',
-  heroSupportingText: 'ZERO & ONE is a global product-based technology company developing software products, artificial intelligence products, large language model (LLM) solutions, AI-powered applications, technology platforms, intelligent automation systems, and enterprise technology products.',
-  closingHeadline: 'The Future Is Not Simply Built. It Is Engineered.',
+  heroHeadline: 'Turning Ideas Into Practical Technology.',
+  heroSupportingText: 'ZERO & ONE is an emerging multi-product technology company developing software products, AI applications, LLM-based systems, intelligent automation platforms, fintech and other innovative digital products.',
+  closingHeadline: 'Every Meaningful Product Begins at Zero.',
   contactEmail: undefined as string | undefined,
   contactPhone: undefined as string | undefined,
   pressEmail: undefined as string | undefined,
@@ -33,10 +34,10 @@ const DEFAULT_SETTINGS = {
   headquartersLabel: undefined as string | undefined,
   socialLinks: [] as Array<{ platform: string; url: string; label?: string }>,
   seoDefaults: {
-    defaultTitle: 'ZERO & ONE | Product-Based Technology Company',
+    defaultTitle: 'ZERO & ONE | Multi-Product Technology Company',
     titleSuffix: ' | ZERO & ONE',
     defaultDescription:
-      'Zero & One Tech Solution Pvt., Ltd. is a product-based technology company building software products, AI, LLM solutions, and automation systems.',
+      'ZERO & ONE is an emerging multi-product technology company developing software products, AI applications, LLM-based systems, intelligent automation and fintech.',
   },
 };
 
@@ -47,6 +48,7 @@ export async function getSiteSettings() {
   return {
     companyName: asStr(row.company_name) || DEFAULT_SETTINGS.companyName,
     legalName: asStr(row.legal_name) || DEFAULT_SETTINGS.legalName,
+    proposedLegalName: asStr(row.proposed_legal_name) || DEFAULT_SETTINGS.proposedLegalName,
     slogan: asStr(row.slogan) || DEFAULT_SETTINGS.slogan,
     heroHeadline: asStr(row.hero_headline) || DEFAULT_SETTINGS.heroHeadline,
     heroSupportingText: asStr(row.hero_supporting_text) || DEFAULT_SETTINGS.heroSupportingText,

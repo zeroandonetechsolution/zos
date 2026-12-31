@@ -44,10 +44,12 @@ function formatStatus(status?: string) {
       return 'Beta';
     case 'released':
       return 'Released';
+    case 'planned':
+      return 'Planned';
     case 'discontinued':
       return 'Discontinued';
     default:
-      return 'In Development';
+      return 'Status to be confirmed';
   }
 }
 
@@ -125,6 +127,14 @@ export default async function ProductDetailPage({
       url: pageUrl,
       image: absoluteUrl('/brand/logo-mark.png'),
       dateModified: p.updatedAt || undefined,
+      creativeWorkStatus:
+        p.developmentStatus === 'released'
+          ? 'Published'
+          : p.developmentStatus === 'planned'
+            ? 'Planned'
+            : p.developmentStatus === 'in_development'
+              ? 'InDevelopment'
+              : 'Unpublished',
       author: { '@id': `${COMPANY.siteUrl}/#organization` },
       publisher: { '@id': `${COMPANY.siteUrl}/#organization` },
       brand: { '@id': `${COMPANY.siteUrl}/#organization` },
@@ -163,11 +173,11 @@ export default async function ProductDetailPage({
           title={p.name}
           subtitle={p.tagline}
           intro={p.introduction}
-          imageSrc="/images/miracle-lamp-visual.jpg"
-          imageAlt={`${p.name} official product artwork`}
+          imageSrc={isMiracleLamp ? '/images/miracle-lamp-visual.jpg' : undefined}
+          imageAlt={isMiracleLamp ? `${p.name} official product artwork` : undefined}
           meta={
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/45">
-              <span>Official Product Dossier</span>
+              <span>Product Direction Dossier</span>
               <span aria-hidden="true" className="hidden h-3 w-px bg-gold/30 sm:block" />
               <span>ZERO &amp; ONE</span>
             </div>
@@ -225,11 +235,12 @@ export default async function ProductDetailPage({
               />
               {p.developmentStatus !== 'released' && (
                 <p className="mt-4 max-w-3xl text-sm leading-relaxed text-muted">
-                  The capabilities and architectural layers below represent active engineering
-                  tracks currently in{' '}
-                  <span className="text-champagne">{formatStatus(p.developmentStatus)}</span>.
-                  Analytical outputs are designed for structured decision support and risk
-                  visibility—never as guaranteed returns or financial advice.
+                  The capabilities and architectural layers below describe a product direction at
+                  the <span className="text-champagne">{formatStatus(p.developmentStatus)}</span>{' '}
+                  stage and are not verified current features.
+                  {isMiracleLamp
+                    ? ' Analytical outputs are intended for structured decision support and risk visibility—never as guaranteed returns, predictions, or financial advice.'
+                    : ''}
                 </p>
               )}
               <StaggerGroup
@@ -327,7 +338,8 @@ export default async function ProductDetailPage({
                       ))
                     ) : (
                       <p className="text-sm text-muted">
-                        Interactive demonstrations will be published upon beta readiness.
+                        No public demonstrations are available yet. Contact the company to
+                        register interest.
                       </p>
                     )}
                   </div>
@@ -343,7 +355,7 @@ export default async function ProductDetailPage({
                   <div aria-hidden="true" className="editorial-rule my-4" />
                   <p className="text-sm leading-relaxed text-muted">
                     {p.documentationSummary ||
-                      'Technical specifications are maintained internally during active development.'}
+                      'No public technical documentation is available for this product direction.'}
                   </p>
                   {p.relatedTechnology?.slug && (
                     <Link
@@ -367,7 +379,7 @@ export default async function ProductDetailPage({
                   </div>
                   <p className="mt-4 text-sm leading-relaxed text-muted">
                     {p.releaseInfo ||
-                      'Status is updated strictly upon passing formal internal validation.'}
+                      'Lifecycle status is shown as confirmed by the company; no launch date is assumed.'}
                   </p>
                 </div>
               </FadeReveal>

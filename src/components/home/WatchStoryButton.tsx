@@ -51,7 +51,7 @@ export function WatchStoryButton() {
                 Build From Zero, Powered By Innovation.
               </Dialog.Title>
               <Dialog.Description className="mt-2 max-w-2xl text-sm leading-relaxed text-ivory/85">
-                Zero &amp; One Tech Solution Pvt., Ltd. was founded on a straightforward architectural conviction: lasting technological capability must be engineered from first principles, owned end-to-end, and governed with institutional clarity.
+                ZERO & ONE was founded on a straightforward architectural conviction: lasting technological capability must be engineered from first principles, owned end-to-end, and governed with institutional clarity.
               </Dialog.Description>
             </div>
           </div>
@@ -70,7 +70,7 @@ export function WatchStoryButton() {
                 02 / Explore
               </div>
               <p className="mt-2 text-sm text-muted">
-                Unite software engineering, AI, LLMs, and decision intelligence into cohesive platforms.
+                Unite software engineering, AI, LLMs, and decision intelligence across product directions.
               </p>
             </div>
             <div>
@@ -78,7 +78,7 @@ export function WatchStoryButton() {
                 03 / Discover
               </div>
               <p className="mt-2 text-sm text-muted">
-                Deliver resilient products—beginning with MIRACLE LAMP (In Development)—built for enduring impact.
+                Develop resilient product directions—beginning with MIRACLE LAMP (In Development)—built for enduring impact.
               </p>
             </div>
           </div>

@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-const CANONICAL_ORIGIN = 'https://www.zeroandonetechsolution.com';
+const CANONICAL_ORIGIN = 'https://zeroandonetechsolution.com';
 
 describe('sitemap and robots canonical domain', () => {
   beforeEach(() => {

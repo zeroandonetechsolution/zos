@@ -9,12 +9,12 @@ test.describe('Root and About route separation', () => {
     const response = await page.goto('/');
     expect(response?.status()).toBe(200);
 
-    await expect(page.getByRole('heading', { level: 1, name: /Engineering the Intelligence for a Better Tomorrow/i })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: /Building from zero/i })).toBeVisible();
     await expect(page.locator('[data-page-identity]')).toHaveAttribute('data-page-identity', 'universe');
-    await expect(page).toHaveTitle('ZERO & ONE | Product-Based Technology Company');
+    await expect(page).toHaveTitle('ZERO & ONE | Multi-Product Technology Company');
     expect(currentPath(page)).toBe('/');
     expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toBe(
-      'https://www.zeroandonetechsolution.com',
+      'https://zeroandonetechsolution.com',
     );
   });
 
@@ -22,18 +22,18 @@ test.describe('Root and About route separation', () => {
     const response = await page.goto('/about');
     expect(response?.status()).toBe(200);
 
-    await expect(page.getByRole('heading', { level: 1, name: /A Global Product-Based Technology Company/i })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: /A Multi-Product Technology Company Built From Zero/i })).toBeVisible();
     await expect(page.locator('[data-page-identity]')).toHaveAttribute('data-page-identity', 'origin');
-    await expect(page).toHaveTitle('About ZERO & ONE | Product-Based Technology Company');
+    await expect(page).toHaveTitle('About ZERO & ONE | Multi-Product Technology Company');
     expect(currentPath(page)).toBe('/about');
     expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toBe(
-      'https://www.zeroandonetechsolution.com/about',
+      'https://zeroandonetechsolution.com/about',
     );
   });
 
   test('Home navigation returns from About to the Home page', async ({ page, isMobile }) => {
     await page.goto('/about');
-    await expect(page.getByRole('heading', { level: 1, name: /A Global Product-Based Technology Company/i })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: /A Multi-Product Technology Company Built From Zero/i })).toBeVisible();
 
     if (isMobile) {
       await page.getByRole('button', { name: /Open navigation menu/i }).click();
@@ -44,6 +44,6 @@ test.describe('Root and About route separation', () => {
 
     await expect(page).toHaveURL(/\/$/);
     await expect(page.locator('[data-page-identity]')).toHaveAttribute('data-page-identity', 'universe');
-    await expect(page.getByRole('heading', { level: 1, name: /Engineering the Intelligence for a Better Tomorrow/i })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 1, name: /Building from zero/i })).toBeVisible();
   });
 });

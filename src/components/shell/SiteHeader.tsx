@@ -10,7 +10,6 @@ import {
   Menu,
   X,
   Loader2,
-  HeartHandshake,
 } from 'lucide-react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { AnimatePresence, motion } from 'motion/react';
@@ -21,23 +20,21 @@ import type { NavigationItemDTO } from '@/lib/site-content';
 const FALLBACK_NAV: NavigationItemDTO[] = [
   { label: 'Home', href: '/' },
   {
-    label: 'About',
+    label: 'Corporate',
     href: '/about',
     children: [
-      { label: 'Overview', href: '/about' },
+      { label: 'About ZERO & ONE', href: '/about' },
       { label: 'Our Story', href: '/about/our-story' },
       { label: 'Vision & Mission', href: '/about/vision-and-mission' },
-      { label: 'Values', href: '/about/values' },
+      { label: 'Core Values', href: '/about/values' },
       { label: 'Leadership', href: '/about/leadership' },
       { label: 'Company Profile', href: '/about/company-profile' },
-      { label: 'Contact', href: '/contact', description: 'Institutional enquiries & desk' },
     ],
   },
   {
     label: 'Technology',
     href: '/technology',
     children: [
-      { label: 'Ecosystem Overview', href: '/technology' },
       { label: 'Software Products', href: '/technology/software' },
       { label: 'Artificial Intelligence', href: '/technology/artificial-intelligence' },
       { label: 'Large Language Models', href: '/technology/large-language-models' },
@@ -51,78 +48,42 @@ const FALLBACK_NAV: NavigationItemDTO[] = [
     href: '/products',
     children: [
       { label: 'Product Ecosystem', href: '/products' },
-      { label: 'Miracle Lamp', href: '/products/miracle-lamp' },
+      { label: 'MIRACLE LAMP', href: '/products/miracle-lamp' },
+      { label: 'HUMANITY LINK', href: '/products/humanity-link' },
+      { label: 'ZOS PLANNER & MONITOR', href: '/products/planner-monitor' },
     ],
   },
   {
-    label: 'Research',
-    href: '/research',
+    label: 'Initiatives',
+    href: '/initiatives',
     children: [
-      { label: 'Research Publications', href: '/research' },
-      { label: 'R&D Lab Focus', href: '/technology/research-and-development' },
+      { label: 'International Collaboration', href: '/initiatives/international-collaboration' },
+      { label: 'Academic Collaboration', href: '/initiatives/academic-collaboration' },
+      { label: 'Technology Education', href: '/initiatives/technology-education' },
+      { label: 'Workshops and Training', href: '/initiatives/workshops-and-training' },
     ],
   },
   {
     label: 'Insights',
     href: '/insights',
     children: [
-      { label: 'Editorial Insights', href: '/insights' },
+      { label: 'Research & Publications', href: '/research' },
+      { label: 'Technology Insights', href: '/insights' },
+      { label: 'Company Announcements', href: '/announcements' },
       { label: 'Newsroom', href: '/newsroom' },
-      { label: 'Careers', href: '/careers', description: 'Open engineering & research roles' },
     ],
   },
-  { label: 'Donate', href: '/donate' },
+  {
+    label: 'Connect',
+    href: '/contact',
+    children: [
+      { label: 'Contact', href: '/contact' },
+      { label: 'Business Enquiries', href: '/business-enquiries' },
+      { label: 'Partnership Enquiries', href: '/partnership-enquiries' },
+      { label: 'Careers', href: '/careers' },
+    ],
+  },
 ];
-
-function reorganizeNavItems(rawItems: NavigationItemDTO[]): NavigationItemDTO[] {
-  const source = rawItems.length > 0 ? rawItems : FALLBACK_NAV;
-  const filtered = source.filter(
-    (item) =>
-      item.href !== '/contact' &&
-      item.href !== '/careers' &&
-      item.href !== '/donate',
-  );
-
-  const normalized = filtered.map((item) => {
-    if (item.href === '/about') {
-      const existing = item.children ?? [];
-      const hasContact = existing.some((c) => c.href === '/contact');
-      return {
-        ...item,
-        children: hasContact
-          ? existing
-          : [
-              ...existing,
-              {
-                label: 'Contact',
-                href: '/contact',
-                description: 'Institutional enquiries & desk',
-              },
-            ],
-      };
-    }
-    if (item.href === '/insights') {
-      const existing = item.children ?? [];
-      const hasCareers = existing.some((c) => c.href === '/careers');
-      return {
-        ...item,
-        children: hasCareers
-          ? existing
-          : [
-              ...existing,
-              {
-                label: 'Careers',
-                href: '/careers',
-                description: 'Open engineering & research roles',
-              },
-            ],
-      };
-    }
-    return item;
-  });
-
-  return [...normalized, { label: 'Donate', href: '/donate' }];
-}
 
 interface SearchResultItem {
   type: string;
@@ -134,7 +95,7 @@ interface SearchResultItem {
 export function SiteHeader({ navItems }: { navItems: NavigationItemDTO[] }) {
   const pathname = usePathname();
   const prefersReduced = usePrefersReducedMotion();
-  const items = useMemo(() => reorganizeNavItems(navItems), [navItems]);
+  const items = useMemo(() => navItems.length > 0 ? navItems : FALLBACK_NAV, [navItems]);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [expandedMobile, setExpandedMobile] = useState<Record<string, boolean>>({});
@@ -195,25 +156,6 @@ export function SiteHeader({ navItems }: { navItems: NavigationItemDTO[] }) {
           {items.map((item) => {
             const hasChildren = Boolean(item.children && item.children.length > 0);
             const active = isActive(item.href);
-            const isDonate = item.href === '/donate';
-
-            if (isDonate) {
-              return (
-                <Link
-                  key={item.label}
-                  href="/donate"
-                  aria-current={active ? 'page' : undefined}
-                  className={`ml-1 inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-4 py-1.5 font-mono text-[11px] uppercase tracking-[0.16em] transition-all ${
-                    active
-                      ? 'border-gold bg-gold text-midnight font-semibold shadow-md'
-                      : 'border-gold/45 bg-gold/10 text-champagne hover:border-champagne hover:bg-gold/20'
-                  }`}
-                >
-                  <HeartHandshake className="h-3.5 w-3.5" aria-hidden="true" />
-                  <span>{item.label}</span>
-                </Link>
-              );
-            }
 
             return (
               <div
@@ -391,7 +333,7 @@ export function SiteHeader({ navItems }: { navItems: NavigationItemDTO[] }) {
             href="/contact"
             className="hidden items-center gap-2 whitespace-nowrap rounded-full border border-gold/55 bg-midnight/70 px-4 py-2 text-xs font-medium tracking-wider text-champagne transition-all hover:border-champagne hover:bg-gold/15 xl:inline-flex xl:px-5"
           >
-            <span>Building Tomorrow</span>
+            <span>Contact Us</span>
             <ArrowRight className="h-3.5 w-3.5" />
           </Link>
 
@@ -421,23 +363,7 @@ export function SiteHeader({ navItems }: { navItems: NavigationItemDTO[] }) {
             <ul className="space-y-3">
               {items.map((item) => {
                 const hasChildren = Boolean(item.children && item.children.length > 0);
-                const isDonate = item.href === '/donate';
                 const isExpanded = Boolean(expandedMobile[item.label]);
-
-                if (isDonate) {
-                  return (
-                    <li key={item.label} className="border-b border-gold/10 pb-3">
-                      <Link
-                        href="/donate"
-                        onClick={() => setMobileOpen(false)}
-                        className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-gold/55 bg-gold/15 px-5 py-2.5 font-mono text-xs uppercase tracking-[0.18em] text-champagne transition-colors hover:bg-gold/25"
-                      >
-                        <HeartHandshake className="h-4 w-4" aria-hidden="true" />
-                        <span>{item.label}</span>
-                      </Link>
-                    </li>
-                  );
-                }
 
                 return (
                   <li key={item.label} className="border-b border-gold/10 pb-3">
@@ -505,7 +431,7 @@ export function SiteHeader({ navItems }: { navItems: NavigationItemDTO[] }) {
                 onClick={() => setMobileOpen(false)}
                 className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-gold/60 px-5 py-2.5 text-sm font-medium text-champagne"
               >
-                Building Tomorrow
+                Contact Us
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>

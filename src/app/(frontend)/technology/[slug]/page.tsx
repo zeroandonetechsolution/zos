@@ -118,7 +118,7 @@ export default async function TechnologyDetailPage({
         atmosphere={{ intensity: 'subtle', geometry: null }}
         meta={
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/50">
-            <span className="text-gold">Technology Platform</span>
+            <span className="text-gold">Technology Domain</span>
             <span aria-hidden="true" className="hidden h-3 w-px bg-gold/30 sm:block" />
             <span>ZERO &amp; ONE</span>
           </div>
@@ -236,9 +236,9 @@ export default async function TechnologyDetailPage({
             <EditorialRow
               index={detailRowIndex(capabilityCount + 3)}
               eyebrow="Institutional Desk"
-              title="Discuss Technology Collaboration."
+              title="Discuss Technology & Product Enquiries."
               titleAs="h2"
-              description="Discuss technology collaboration, architecture, or applied research with ZERO & ONE."
+              description="Contact ZERO & ONE with questions about its technology domains, product directions, or research notes."
               aside={
                 <Link
                   href="/contact"

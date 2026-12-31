@@ -23,6 +23,7 @@ export interface SiteSettingsDTO {
   companyName: string; legalName: string; slogan: string; heroHeadline: string; heroSupportingText: string; closingHeadline: string;
   contactEmail?: string;
   contactPhone?: string;
+  proposedLegalName?: string;
   pressEmail?: string; careersEmail?: string; headquartersLabel?: string;
   socialLinks: Array<{ platform: string; url: string; label?: string }>;
   analyticsUmamiId?: string;

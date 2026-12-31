@@ -8,7 +8,8 @@ const ENQUIRY_TYPES = [
   { value: 'general', label: 'General Institutional Enquiry' },
   { value: 'product', label: 'Product Inquiry' },
   { value: 'research', label: 'Research Collaboration' },
-  { value: 'partnership', label: 'Strategic Partnership' },
+  { value: 'business', label: 'Business Enquiry' },
+  { value: 'partnership', label: 'Partnership Enquiry' },
   { value: 'careers', label: 'Careers Enquiry' },
   { value: 'media', label: 'Media & Press' },
 ];
@@ -17,14 +18,26 @@ const clientSchema = z.object({
   fullName: z.string().min(2, 'Full name is required').max(120),
   email: z.string().email('A valid email address is required'),
   organization: z.string().max(140).optional(),
-  enquiryType: z.enum(['general', 'product', 'research', 'partnership', 'careers', 'media']),
+  enquiryType: z.enum([
+    'general',
+    'product',
+    'research',
+    'business',
+    'partnership',
+    'careers',
+    'media',
+  ]),
   subject: z.string().min(4, 'Subject is required').max(180),
   message: z.string().min(20, 'Message must be at least 20 characters').max(5000),
 });
 
 type FormState = 'idle' | 'submitting' | 'success' | 'error';
 
-export function ContactForm() {
+export function ContactForm({
+  defaultEnquiryType = 'general',
+}: {
+  defaultEnquiryType?: (typeof ENQUIRY_TYPES)[number]['value'];
+}) {
   const [state, setState] = useState<FormState>('idle');
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [serverMsg, setServerMsg] = useState('');
@@ -163,7 +176,7 @@ export function ContactForm() {
             name="enquiryType"
             required
             disabled={state === 'submitting'}
-            defaultValue="general"
+            defaultValue={defaultEnquiryType}
             className={inputClass}
             aria-describedby={errors.enquiryType ? 'enquiryType-error' : undefined}
           >

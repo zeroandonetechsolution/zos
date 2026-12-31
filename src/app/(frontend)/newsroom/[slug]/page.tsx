@@ -250,7 +250,7 @@ export default async function NewsDetailPage({
               eyebrow="Continue Reading"
               title="More from the Newsroom."
               titleAs="h2"
-              description="Return to the official corporate newsroom for additional verified dispatches."
+              description="Return to the official corporate newsroom for additional dispatches."
               aside={
                 <Link
                   href="/newsroom"

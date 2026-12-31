@@ -1,5 +1,6 @@
 /* Static public content layer (CMS eliminated). */
 import data from '@/content/site-content.json';
+import { filterInstitutionalSocialLinks } from '@/lib/social-links';
 
 type AnyRow = Record<string, unknown>;
 
@@ -19,12 +20,13 @@ function published(row: AnyRow) { return row.workflow_status === 'published'; }
 function bySlug(rows: AnyRow[], slug: string) { return rows.find((r) => r.slug === slug && published(r)) || null; }
 
 const DEFAULT_SETTINGS = {
-  companyName: 'Zero & One Tech Solution Pvt., Ltd.',
-  legalName: 'Zero & One Tech Solution Pvt., Ltd.',
+  companyName: 'ZERO & ONE',
+  legalName: 'ZERO & ONE',
+  proposedLegalName: 'ZERO & ONE Tech Solution Private Limited',
   slogan: 'Build From Zero, Powered By Innovation.',
-  heroHeadline: 'Engineering the Intelligence for a Better Tomorrow.',
-  heroSupportingText: 'ZERO & ONE is a product-based technology company developing software products, artificial intelligence products, large language model (LLM) solutions, AI-powered applications, technology platforms, intelligent automation systems, and digital technology solutions.',
-  closingHeadline: 'The Future Is Not Simply Built. It Is Engineered.',
+  heroHeadline: 'Turning Ideas Into Practical Technology.',
+  heroSupportingText: 'ZERO & ONE is an emerging multi-product technology company developing software products, AI applications, LLM-based systems, intelligent automation platforms, fintech and other innovative digital products.',
+  closingHeadline: 'Every Meaningful Product Begins at Zero.',
   contactEmail: undefined as string | undefined,
   contactPhone: undefined as string | undefined,
   pressEmail: undefined as string | undefined,
@@ -32,9 +34,10 @@ const DEFAULT_SETTINGS = {
   headquartersLabel: undefined as string | undefined,
   socialLinks: [] as Array<{ platform: string; url: string; label?: string }>,
   seoDefaults: {
-    defaultTitle: 'ZERO & ONE | Product-Based Technology Company Building AI Products & LLM Solutions',
+    defaultTitle: 'ZERO & ONE | Multi-Product Technology Company',
     titleSuffix: ' | ZERO & ONE',
-    defaultDescription: 'ZERO & ONE (Zero & One Tech Solution Pvt., Ltd.) is a product-based technology company building software products, AI products, LLM solutions, technology platforms, and intelligent automation systems. Led by Founder & CEO Jegatheeshwar, Managing Director Angel Rubi, CTO Jai Surya, COO Sham Prathik, and Director Thanunathan.',
+    defaultDescription:
+      'ZERO & ONE is an emerging multi-product technology company developing software products, AI applications, LLM-based systems, intelligent automation and fintech.',
   },
 };
 
@@ -45,6 +48,7 @@ export async function getSiteSettings() {
   return {
     companyName: asStr(row.company_name) || DEFAULT_SETTINGS.companyName,
     legalName: asStr(row.legal_name) || DEFAULT_SETTINGS.legalName,
+    proposedLegalName: asStr(row.proposed_legal_name) || DEFAULT_SETTINGS.proposedLegalName,
     slogan: asStr(row.slogan) || DEFAULT_SETTINGS.slogan,
     heroHeadline: asStr(row.hero_headline) || DEFAULT_SETTINGS.heroHeadline,
     heroSupportingText: asStr(row.hero_supporting_text) || DEFAULT_SETTINGS.heroSupportingText,
@@ -54,7 +58,9 @@ export async function getSiteSettings() {
     pressEmail: asStr(row.press_email),
     careersEmail: asStr(row.careers_email),
     headquartersLabel: asStr(row.headquarters_label),
-    socialLinks: links.map((l) => ({ platform: asStr(l.platform) || '', url: asStr(l.url) || '#', label: asStr(l.label) })),
+    socialLinks: filterInstitutionalSocialLinks(
+      links.map((l) => ({ platform: asStr(l.platform) || '', url: asStr(l.url) || '#', label: asStr(l.label) })),
+    ),
     seoDefaults: {
       defaultTitle: asStr(row.seo_defaults_default_title) || DEFAULT_SETTINGS.seoDefaults.defaultTitle,
       titleSuffix: asStr(row.seo_defaults_title_suffix) || DEFAULT_SETTINGS.seoDefaults.titleSuffix,
@@ -116,13 +122,25 @@ export async function getPublishedPagesForSitemap() {
 
 function mapProduct(row: AnyRow | null) {
   if (!row) return null;
+  const relatedTechnologyId = row.related_technology_id;
+  const relatedTechRow =
+    relatedTechnologyId == null
+      ? null
+      : technologies.find((t) => t.id === relatedTechnologyId && published(t)) || null;
+  const relatedTechnology = relatedTechRow
+    ? {
+        id: relatedTechRow.id,
+        slug: asStr(relatedTechRow.slug) ?? '',
+        name: asStr(relatedTechRow.name) ?? '',
+      }
+    : null;
   return {
     ...row,
     name: asStr(row.name) ?? '', slug: asStr(row.slug) ?? '', tagline: asStr(row.tagline), category: asStr(row.category) ?? '',
     introduction: asStr(row.introduction) ?? '', developmentStatus: asStr(row.development_status) ?? 'in_development',
     heroImage: row.hero_image_id ?? null, workflowStatus: asStr(row.workflow_status), publishedAt: row.published_at ?? undefined,
     problemStatement: asStr(row.problem_statement), vision: asStr(row.vision), architectureSummary: asStr(row.architecture_summary),
-    documentationSummary: asStr(row.documentation_summary), releaseInfo: asStr(row.release_info), relatedTechnology: row.related_technology_id ?? null,
+    documentationSummary: asStr(row.documentation_summary), releaseInfo: asStr(row.release_info), relatedTechnology,
     features: row.features || [], architectureLayers: row.architectureLayers || [], demonstrations: row.demonstrations || [],
     seo: { title: asStr(row.seo_title), description: asStr(row.seo_description), canonicalUrl: asStr(row.seo_canonical_url), noIndex: asBool(row.seo_no_index) },
   };
@@ -152,7 +170,24 @@ function mapResearch(row: AnyRow | null) {
 }
 function mapTech(row: AnyRow | null) {
   if (!row) return null;
-  return { ...row, name: asStr(row.name) ?? '', slug: asStr(row.slug) ?? '', summary: asStr(row.summary), description: asStr(row.description), heroHeadline: asStr(row.hero_headline), heroImage: row.hero_image_id ?? null, workflowStatus: asStr(row.workflow_status), publishedAt: row.published_at ?? undefined, capabilities: row.capabilities || [], bodyMarkdown: asStr(row.body_markdown), seo: { title: asStr(row.seo_title), description: asStr(row.seo_description), canonicalUrl: asStr(row.seo_canonical_url), noIndex: asBool(row.seo_no_index) } };
+  return {
+    ...row,
+    name: asStr(row.name) ?? '',
+    slug: asStr(row.slug) ?? '',
+    shortTagline: asStr(row.short_tagline) ?? asStr(row.shortTagline),
+    iconKey: asStr(row.icon_key) ?? asStr(row.iconKey),
+    summary: asStr(row.summary),
+    description: asStr(row.description),
+    overviewMarkdown: asStr(row.overview_markdown) ?? asStr(row.overviewMarkdown),
+    researchFocus: asStr(row.research_focus) ?? asStr(row.researchFocus),
+    heroHeadline: asStr(row.hero_headline),
+    heroImage: row.hero_image_id ?? null,
+    workflowStatus: asStr(row.workflow_status),
+    publishedAt: row.published_at ?? undefined,
+    capabilities: row.capabilities || [],
+    bodyMarkdown: asStr(row.body_markdown),
+    seo: { title: asStr(row.seo_title), description: asStr(row.seo_description), canonicalUrl: asStr(row.seo_canonical_url), noIndex: asBool(row.seo_no_index) },
+  };
 }
 function mapCareer(row: AnyRow | null) {
   if (!row) return null;

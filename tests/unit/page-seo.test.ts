@@ -152,7 +152,7 @@ describe('homepage and about metadata', () => {
   it('avoids duplicate brand suffixes and resolves canonical about metadata', async () => {
     const meta = await aboutMetadata();
     expect(absoluteTitle(meta)).toBe(
-      'About ZERO & ONE | Product-Based Technology Company',
+      'About ZERO & ONE | Multi-Product Technology Company',
     );
     expect(String(meta.alternates?.canonical)).toBe('/about');
     expect(String(meta.openGraph?.url)).toBe('/about');
@@ -172,19 +172,26 @@ describe('homepage and about metadata', () => {
     const mainEntity = profilePage?.mainEntity;
 
     expect(profilePage?.url).toBe(`${CANONICAL_SITE_URL}/about/leadership`);
-    expect(people).toHaveLength(5);
+    expect(people).toHaveLength(6);
     expect(people.map((person) => person.name)).toEqual([
-      'Jegatheeshwar',
+      'Jegatheeshwar S',
       'Angel Rubi',
-      'Jai Surya',
-      'Sham Prathik',
       'Thanunathan',
+      'Mani Bharathi',
+      'Jai Surya',
+      'Sham Prathick',
     ]);
     expect(people.find((person) => person.name === 'Jai Surya')?.jobTitle).toBe(
-      'Chief Technical Officer',
+      'Chief Technology Officer',
     );
-    expect(people.find((person) => person.name === 'Sham Prathik')?.jobTitle).toBe(
+    expect(people.find((person) => person.name === 'Sham Prathick')?.jobTitle).toBe(
       'Chief Operating Officer',
+    );
+    expect(people.find((person) => person.name === 'Mani Bharathi')?.jobTitle).toBe(
+      'Chief Strategy Officer & Non-Executive Director',
+    );
+    expect(people.find((person) => person.name === 'Jai Surya')?.description).toMatch(
+      /founder-provided role/i,
     );
     expect(Array.isArray(mainEntity)).toBe(true);
     const personIds = new Set(people.map((person) => person['@id']));
@@ -211,7 +218,7 @@ describe('dynamic newsroom and career detail SEO', () => {
     const title = absoluteTitle(meta);
     const canonical = `/newsroom/${newsSlug}`;
 
-    expect(title).toBe('MIRACLE LAMP Development Progress Update | ZERO & ONE');
+    expect(title).toBe('MIRACLE LAMP Development Status | ZERO & ONE');
     expect(String(meta.alternates?.canonical)).toBe(canonical);
     expect(String(meta.openGraph?.url)).toBe(canonical);
     expect(String(meta.openGraph?.title)).toBe(title);
@@ -234,32 +241,21 @@ describe('dynamic newsroom and career detail SEO', () => {
     expect(JSON.stringify(data)).not.toContain('vercel.app');
   });
 
-  it('aligns career metadata and emits a factual JobPosting schema', async () => {
+  it('keeps unconfirmed career roles unpublished and out of public detail routes', async () => {
     const meta = await careerMetadata({ params: Promise.resolve({ slug: careerSlug }) });
-    const title = absoluteTitle(meta);
     const canonical = `/careers/${careerSlug}`;
 
-    expect(title).toBe('Applied AI & Decision Intelligence Engineer | ZERO & ONE');
+    // The founder list no longer confirms active vacancies, so draft rows are hidden.
+    expect(meta.title).toBeTruthy();
     expect(String(meta.alternates?.canonical)).toBe(canonical);
     expect(String(meta.openGraph?.url)).toBe(canonical);
-    expect(String(meta.openGraph?.title)).toBe(title);
-    expect(meta.twitter?.title).toBe(title);
-    expect(meta.robots).toMatchObject({ index: true, follow: true });
+    expect(JSON.stringify(meta)).not.toContain('vercel.app');
 
-    const page = await CareerDetailPage({
-      params: Promise.resolve({ slug: careerSlug }),
-    });
-    const data = collectJsonLd(page);
-    const posting = data.find((item) => item['@type'] === 'JobPosting');
-    const organization = posting?.hiringOrganization as JsonNode;
-
-    expect(posting?.url).toBe(`${CANONICAL_SITE_URL}${canonical}`);
-    expect(posting?.datePosted).toBeTruthy();
-    expect(posting?.employmentType).toBe('FULL_TIME');
-    expect(organization).not.toHaveProperty('sameAs');
-    expect(organization.name).toBe(COMPANY.legalName);
-    expect(posting?.jobLocation).toEqual({ '@type': 'Place', name: 'Remote / Hybrid' });
-    expect(JSON.stringify(data)).not.toContain('vercel.app');
+    const { getPublishedCareerBySlug } = await import('@/lib/site-content');
+    expect(await getPublishedCareerBySlug(careerSlug)).toBeNull();
+    await expect(
+      CareerDetailPage({ params: Promise.resolve({ slug: careerSlug }) }),
+    ).rejects.toThrow();
   });
 });
 

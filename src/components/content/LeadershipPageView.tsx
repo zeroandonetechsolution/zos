@@ -152,6 +152,11 @@ function LeaderSection({
               <p className="mt-8 max-w-2xl text-base leading-relaxed text-ivory/85">
                 {profile.summary}
               </p>
+              {profile.governanceNote && (
+                <p className="mt-4 max-w-2xl border-l border-gold/35 pl-4 text-xs leading-relaxed text-muted">
+                  Governance note: {profile.governanceNote}
+                </p>
+              )}
             </div>
 
             <div className="mt-10 flex items-center justify-between border-t border-gold/20 pt-5">
@@ -173,7 +178,7 @@ export function LeadershipPageView({ page }: { page: CorporatePageData }) {
   const headline = page.heroHeadline || 'Leadership Driving Product Innovation.';
   const subheadline =
     page.heroSubheadline ||
-    'The leadership team of Zero & One Tech Solution Pvt., Ltd., responsible for product vision, company direction, and technology execution.';
+    'The founder-provided leadership of ZERO & ONE, guiding product direction, engineering, strategy and operations.';
 
   return (
     <div className="bg-midnight text-ivory" data-page-identity="origin">
@@ -213,8 +218,9 @@ export function LeadershipPageView({ page }: { page: CorporatePageData }) {
 
         <div className="mt-12 flex flex-col gap-4 border-t border-gold/20 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-2xl text-xs leading-relaxed text-muted">
-            Only verified, officially authorized leadership information is published on this
-            page.
+            Leadership names and titles reflect founder confirmation; statutory corporate records
+            are not published on this website. Personal biographies, qualifications, and prior
+            experience are omitted pending founder confirmation.
           </p>
           <div className="flex flex-wrap gap-6 font-mono text-[10px] uppercase tracking-[0.18em]">
             <Link

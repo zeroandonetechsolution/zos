@@ -224,7 +224,7 @@ export function CorporatePageView({
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.18em] text-ivory/45">
               <span className="inline-flex items-center gap-2 text-gold/80">
                 <FileText className="h-3.5 w-3.5" />
-                Zero &amp; One Tech Solution Pvt., Ltd.
+                Zero &amp; ONE
               </span>
               <span aria-hidden="true" className="hidden h-3 w-px bg-gold/25 sm:block" />
               <span>Legal &amp; Compliance</span>
@@ -233,7 +233,7 @@ export function CorporatePageView({
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/50">
               <span className="text-teal">Institutional Record</span>
               <span aria-hidden="true" className="hidden h-3 w-px bg-gold/30 sm:block" />
-              <span>Zero &amp; One Tech Solution Pvt., Ltd.</span>
+              <span>ZERO &amp; ONE</span>
             </div>
           )
         }
@@ -277,7 +277,7 @@ export function CorporatePageView({
                 <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
                   <BrandLogo variant="stacked" href="" />
                   <p className="max-w-md text-sm leading-relaxed text-muted">
-                    The official identity of Zero &amp; One Tech Solution Pvt., Ltd.
+                    The official identity of ZERO &amp; ONE.
                   </p>
                 </div>
               </EditorialRow>
@@ -476,8 +476,8 @@ export function CorporatePageView({
         <EditorialPageFooter
           note={
             isLegal
-              ? 'Official legal and compliance documentation for Zero & One Tech Solution Pvt., Ltd.'
-              : 'Only verified, officially authorized corporate information is published on this site.'
+              ? 'Official legal and compliance documentation for ZERO &amp; ONE.'
+              : 'Corporate information is published with source notes, lifecycle labels, and governance notes where confirmation is pending.'
           }
           links={footerLinks}
         />

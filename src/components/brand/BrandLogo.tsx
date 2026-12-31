@@ -31,7 +31,7 @@ export function BrandLogo({
         <div className="rounded-xl border border-gold/25 bg-ivory/95 p-3 shadow-lg">
           <img
             src="/brand/zero-and-one-logo-tight.png"
-            alt="Zero & One Tech Solution Pvt., Ltd. logo"
+            alt="ZERO & ONE logo"
             width={362}
             height={335}
             loading="eager"
@@ -60,7 +60,7 @@ export function BrandLogo({
             <span className="text-emerald">ONE</span>
           </span>
           <span className="mt-1 whitespace-nowrap font-mono text-[8px] tracking-[0.12em] text-gold/90 sm:text-[9px] sm:tracking-[0.16em]">
-            Zero &amp; One Tech Solution Pvt., Ltd.
+            ZERO &amp; ONE
           </span>
         </div>
       </div>

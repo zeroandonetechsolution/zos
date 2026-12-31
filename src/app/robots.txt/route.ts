@@ -3,7 +3,7 @@ import { SITE_URL } from '@/lib/seo';
 
 export function GET(): NextResponse {
   const baseUrl = SITE_URL;
-  const robots = `# ZERO & ONE — Product-Based Technology Company
+  const robots = `# ZERO & ONE — Multi-Product Technology Company
 # Official site: ${baseUrl}
 User-agent: *
 Allow: /

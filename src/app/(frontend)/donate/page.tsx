@@ -16,23 +16,23 @@ import { COMPANY, breadcrumbJsonLd } from '@/lib/seo';
 import { StaggerGroup, StaggerItem } from '@/components/motion/CinematicReveal';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Support ZERO & ONE | Product-Based Technology Company' },
+  title: { absolute: 'Support ZERO & ONE | Independent Multi-Product Technology Company' },
   description:
-    'Support Zero & One Tech Solution Pvt., Ltd., a product-based technology company building software, AI, and LLM products.',
+    'Support independent research and product engineering at ZERO & ONE, an independent multi-product technology company.',
   alternates: { canonical: '/donate' },
   openGraph: {
-    title: 'Support ZERO & ONE | Product-Based Technology Company',
+    title: 'Support ZERO & ONE | Independent Multi-Product Technology Company',
     description:
-      'Support Zero & One Tech Solution Pvt., Ltd., a product-based technology company building software, AI, and LLM products.',
+      'Support independent research and product engineering at ZERO & ONE, an independent multi-product technology company.',
     url: '/donate',
     type: 'website',
     images: [{ url: '/brand/logo-mark.png', alt: 'Support ZERO & ONE' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Support ZERO & ONE | Product-Based Technology Company',
+    title: 'Support ZERO & ONE | Independent Multi-Product Technology Company',
     description:
-      'Support Zero & One Tech Solution Pvt., Ltd., a product-based technology company building software, AI, and LLM products.',
+      'Support independent research and product engineering at ZERO & ONE, an independent multi-product technology company.',
     images: ['/brand/logo-mark.png'],
   },
 };
@@ -48,13 +48,13 @@ const DEVELOPMENT_PRIORITIES = [
     icon: Layers,
     title: 'MIRACLE LAMP Engineering',
     description:
-      'Advancing our flagship financial decision intelligence and risk-visibility platform currently in active development.',
+      'Advancing the in-development decision-intelligence product direction for financial market analysis and risk management.',
   },
   {
     icon: Compass,
-    title: 'Open Technical Publications',
+    title: 'Public Technical Notes',
     description:
-      'Publishing verifiable engineering notes, architectural studies, and transparent system documentation.',
+      'Sharing exploratory engineering notes and architectural studies as product directions progress.',
   },
 ];
 
@@ -139,13 +139,13 @@ export default function DonatePage() {
             >
               <ul className="space-y-3 text-sm leading-relaxed text-muted">
                 <li className="border-t border-gold/10 pt-3 first:border-t-0 first:pt-0">
-                  <strong className="text-ivory">Legal Entity:</strong> Zero &amp; One Tech Solution Pvt., Ltd. is a private technology company, not a registered charity, NGO, or nonprofit organization.
+                  <strong className="text-ivory">Legal Entity:</strong> ZERO &amp; ONE is a private technology company, not a registered charity, NGO, or nonprofit organization.
                 </li>
                 <li className="border-t border-gold/10 pt-3">
                   <strong className="text-ivory">Tax Status:</strong> Voluntary contributions are not tax-deductible and do not qualify for charitable or CSR tax exemptions.
                 </li>
                 <li className="border-t border-gold/10 pt-3">
-                  <strong className="text-ivory">Handling:</strong> Contributions carry no equity, governance rights, or commercial product guarantees, and are allocated at the company&rsquo;s discretion toward R&amp;D and platform development.
+                  <strong className="text-ivory">Handling:</strong> Contributions carry no equity, governance rights, or commercial product guarantees, and are intended to support research and product engineering at the company&rsquo;s discretion.
                 </li>
               </ul>
             </EditorialRow>
@@ -157,10 +157,10 @@ export default function DonatePage() {
               eyebrow="Transparency"
               title="Product Lifecycle Disclosure."
               titleAs="h2"
-              description="Product lifecycle status is published transparently through authorized institutional release processes."
+              description="Product directions carry transparent lifecycle labels. Planned and in-development concepts are not commercial offerings."
               aside={
                 <EditorialLegendLink href="/products/miracle-lamp">
-                  Inspect MIRACLE LAMP (In Development)
+                  View MIRACLE LAMP (In Development)
                 </EditorialLegendLink>
               }
             />

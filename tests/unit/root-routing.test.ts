@@ -49,7 +49,7 @@ describe('root and About route separation', () => {
       identity?: string;
     };
     expect(viewProps.page?.routePath).toBe('/about');
-    expect(viewProps.page?.heroHeadline).toBe('A Global Product-Based Technology Company.');
+    expect(viewProps.page?.heroHeadline).toBe('A Multi-Product Technology Company Built From Zero.');
     expect(viewProps.identity).toBeUndefined();
   });
 });

@@ -14,7 +14,7 @@ export const dynamic = 'force-dynamic';
 
 const ROUTE_PATH = '/cookie-policy';
 const FALLBACK_DESCRIPTION =
-  'Cookie Policy for Zero & One Tech Solution Pvt., Ltd. website.';
+  'Cookie Policy for ZERO & ONE website.';
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublishedPageByPath(ROUTE_PATH);
@@ -51,7 +51,7 @@ export default async function CookiePolicyPage() {
   const description =
     page?.seo?.description ||
     page?.excerpt ||
-    'Cookie Policy for Zero & One Tech Solution Pvt., Ltd. website.';
+    'Cookie Policy for ZERO & ONE website.';
   const breadcrumbPath = canonical;
 
   const jsonLd = [
@@ -83,9 +83,9 @@ export default async function CookiePolicyPage() {
             kicker: 'LEGAL & COMPLIANCE',
             heroHeadline: 'Cookie Policy.',
             heroSubheadline:
-              'Minimal, security-first cookie usage across the ZERO & ONE platform.',
+              'Minimal, privacy-conscious cookie usage across the ZERO & ONE platform.',
             bodyMarkdown:
-              'ZERO & ONE uses strictly necessary HTTP-only cookies to maintain secure administrative authentication sessions and CSRF protections. We do not deploy third-party advertising cookies.',
+              'ZERO & ONE uses strictly necessary HTTP-only cookies to maintain secure authentication sessions and security protections on administrative routes. We do not deploy third-party advertising cookies or cross-site behavioral trackers.',
           }
         }
       />

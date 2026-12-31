@@ -54,7 +54,7 @@ function hash(input: string): number {
   return h >>> 0;
 }
 
-// Distinct, hand-tuned signature for the flagship in-development product.
+// Distinct, hand-tuned signature for the featured in-development product direction.
 const MIRACLE_LAMP: ProductAtmosphere = {
   tone: 'gold',
   accentTone: 'teal',
@@ -78,12 +78,14 @@ export function getProductAtmosphere(slug?: string, category?: string | null): P
 
   const h = hash(key);
   const tone = TONES[h % TONES.length];
-  const accent = ACCENTS[(h >> 4) % ACCENTS.length];
-  const geometry = GEOMETRIES[(h >> 8) % GEOMETRIES.length];
+  // Use unsigned shifts so hashes with the high bit set never index with a
+  // negative offset and return undefined.
+  const accent = ACCENTS[(h >>> 4) % ACCENTS.length];
+  const geometry = GEOMETRIES[(h >>> 8) % GEOMETRIES.length];
   const heroVariants: ProductHeroVariant[] = ['split', 'split-reverse', 'showcase'];
-  const heroVariant = heroVariants[(h >> 12) % heroVariants.length];
-  const accentTone = TONES[(h >> 16) % TONES.length];
-  const placement = PLACEMENTS[(h >> 20) % PLACEMENTS.length];
+  const heroVariant = heroVariants[(h >>> 12) % heroVariants.length];
+  const accentTone = TONES[(h >>> 16) % TONES.length];
+  const placement = PLACEMENTS[(h >>> 20) % PLACEMENTS.length];
 
   return {
     tone,
@@ -92,7 +94,7 @@ export function getProductAtmosphere(slug?: string, category?: string | null): P
     accentColor: accent.accentColor,
     accentSoft: accent.accentSoft,
     glowColor: accent.glowColor,
-    gradient: `radial-gradient(ellipse at ${(h % 70) + 12}% ${((h >> 7) % 60) + 12}%, ${accent.glowColor}, transparent 54%)`,
+    gradient: `radial-gradient(ellipse at ${(h % 70) + 12}% ${((h >>> 7) % 60) + 12}%, ${accent.glowColor}, transparent 54%)`,
     heroVariant,
     geometryPlacement: placement,
   };

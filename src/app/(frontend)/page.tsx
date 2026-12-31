@@ -2,8 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import {
   ArrowRight,
-  Globe2,
-  Infinity as InfinityIcon,
+  Layers,
   ShieldCheck,
   Sparkles,
   FileText,
@@ -76,15 +75,6 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const RESEARCH_DOMAINS = [
-  { label: 'Artificial Intelligence Research', area: 'ai' },
-  { label: 'LLM Research', area: 'llm' },
-  { label: 'Software Engineering', area: 'software' },
-  { label: 'Intelligent Automation', area: 'automation' },
-  { label: 'Decision Intelligence', area: 'decision_intelligence' },
-  { label: 'Emerging Technologies', area: 'emerging' },
-];
-
 function formatDevStatus(status?: string) {
   switch (status) {
     case 'research':
@@ -95,10 +85,12 @@ function formatDevStatus(status?: string) {
       return 'Beta';
     case 'released':
       return 'Released';
+    case 'planned':
+      return 'Planned';
     case 'discontinued':
       return 'Discontinued';
     default:
-      return 'In Development';
+      return 'Status to be confirmed';
   }
 }
 
@@ -113,13 +105,12 @@ export default async function HomePage() {
       getPublishedNews(3),
     ]);
 
-  const primaryTechnologies = technologies.filter(
-    (t) => (t as { slug?: string }).slug !== 'research-and-development',
-  ).slice(0, 5);
-
-  const flagshipProduct =
+  const featuredProduct =
     products.find((p) => (p as { slug?: string }).slug === 'miracle-lamp') ||
     products[0];
+  const otherProducts = products.filter(
+    (p) => (p as { slug?: string }).slug !== (featuredProduct as { slug?: string } | undefined)?.slug,
+  );
 
   return (
     <div
@@ -127,7 +118,7 @@ export default async function HomePage() {
       data-page-identity="universe"
     >
       <JsonLd data={[
-        { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${COMPANY.siteUrl}/#webpage-home`, url: COMPANY.siteUrl, name: 'ZERO & ONE | Product-Based Technology Company', description: COMPANY.defaultDescription, isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } },
+        { '@context': 'https://schema.org', '@type': 'WebPage', '@id': `${COMPANY.siteUrl}/#webpage-home`, url: COMPANY.siteUrl, name: 'ZERO & ONE | Multi-Product Technology Company', description: COMPANY.defaultDescription, isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } },
         breadcrumbJsonLd([{ name: 'Home', path: '/' }]),
       ]} />
       <ReadingProgressBar />
@@ -187,7 +178,7 @@ export default async function HomePage() {
                       ZERO <span className="text-gold">&amp;</span> ONE
                     </p>
                     <p className="mt-1 font-mono text-[10px] tracking-[0.2em] text-gold/80 uppercase">
-                      Product-Based Technology Company
+                      Independent Multi-Product Technology Company
                     </p>
                   </div>
                 </div>
@@ -200,8 +191,8 @@ export default async function HomePage() {
               </FadeReveal>
 
               <CinematicHeadline
-                before="Engineering the intelligence for a better"
-                emphasis="tomorrow."
+                before="Building from"
+                emphasis="zero."
                 delay={0.32}
                 className="mt-6 font-display text-5xl font-normal leading-[1.03] tracking-[-0.025em] text-ivory sm:text-6xl lg:text-[4.4rem]"
               />
@@ -240,9 +231,9 @@ export default async function HomePage() {
               aria-hidden="true"
               className="hidden flex-col items-end justify-end self-end pb-4 text-right font-mono text-[11px] uppercase tracking-[0.28em] text-gold/85 xl:flex"
             >
-              <span>Question.</span>
-              <span className="mt-1">Explore.</span>
-              <span className="mt-1 text-champagne">Discover.</span>
+              <span>Begin.</span>
+              <span className="mt-1">Build.</span>
+              <span className="mt-1 text-champagne">Power.</span>
             </div>
           </div>
 
@@ -281,12 +272,12 @@ export default async function HomePage() {
               </EditorialLegendLink>
             </FadeReveal>
 
-            {/* Luminous Infinity Visual + Travelling Light Trail */}
+            {/* Luminous Convergence Visual */}
             <FadeReveal delay={0.08} className="lg:col-span-3">
               <div className="mx-auto w-full max-w-[360px] lg:max-w-none">
                 <EditorialMediaPlate
                   src="/images/ecosystem-infinity.jpg"
-                  alt="Electric teal and antique gold luminous infinity convergence"
+                  alt="Antique gold and restrained blue luminous technology convergence"
                   label="Convergence"
                   index="Teal & Gold"
                   aspectClassName="aspect-[4/3]"
@@ -302,20 +293,23 @@ export default async function HomePage() {
               </div>
             </FadeReveal>
 
-            {/* 5 Connected Technology Columns */}
+            {/* 8 Connected Technology Columns */}
             <div className="lg:col-span-6">
               <StaggerGroup
                 staggerDelay={0.06}
-                className="editorial-surface grid grid-cols-1 divide-y divide-gold/15 overflow-hidden rounded-lg sm:grid-cols-5 sm:divide-x sm:divide-y-0"
+                className="editorial-surface grid grid-cols-1 divide-y divide-gold/15 overflow-hidden rounded-lg sm:grid-cols-8 sm:divide-x sm:divide-y-0"
               >
-                {(primaryTechnologies.length > 0
-                  ? primaryTechnologies
+                {(technologies.length > 0
+                  ? technologies
                   : [
                       { name: 'Software Products', slug: 'software', shortTagline: 'Build. Scale. Transform.', iconKey: 'cpu' },
                       { name: 'Artificial Intelligence', slug: 'artificial-intelligence', shortTagline: 'Think Deeper.', iconKey: 'brain' },
                       { name: 'Large Language Models', slug: 'large-language-models', shortTagline: 'Understand More.', iconKey: 'cube' },
                       { name: 'Intelligent Automation', slug: 'automation', shortTagline: 'Achieve More.', iconKey: 'cog' },
                       { name: 'FinTech & Decision Intelligence', slug: 'fintech', shortTagline: 'Decide Smarter.', iconKey: 'chart' },
+                      { name: 'Research & Development', slug: 'research-and-development', shortTagline: 'Explore Further.', iconKey: 'flask' },
+                      { name: 'Technology Platforms', slug: 'technology-platforms', shortTagline: 'Scale Together.', iconKey: 'layers' },
+                      { name: 'Technology Education & Academic Collaboration', slug: 'technology-education', shortTagline: 'Learn & Share.', iconKey: 'graduation-cap' },
                     ]
                 ).map((tech, index) => {
                   const t = tech as {
@@ -339,11 +333,11 @@ export default async function HomePage() {
                           className="mt-4 h-7 w-7 text-gold transition-transform duration-300 group-hover:scale-110 group-hover:text-champagne"
                         />
                         <div className="mt-4">
-                          <h3 className="font-display text-[1.35rem] font-normal leading-tight text-ivory transition-colors group-hover:text-champagne">
+                          <h3 className="font-display text-[1.1rem] font-normal leading-tight text-ivory transition-colors group-hover:text-champagne">
                             {t.name}
                           </h3>
                           <div className="mx-auto my-2.5 h-px w-8 bg-gold/40 transition-all duration-300 group-hover:w-12 group-hover:bg-champagne/70" />
-                          <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-muted">
+                          <p className="font-mono text-[9px] uppercase tracking-[0.14em] text-muted">
                             {t.shortTagline}
                           </p>
                         </div>
@@ -358,7 +352,7 @@ export default async function HomePage() {
       </section>
 
       {/* ====================================================================
-          SECTION 3 — WHO WE ARE ("A Product-Based Technology Company.")
+          SECTION 3 — WHO WE ARE ("An Independent Multi-Product Technology Company.")
       ==================================================================== */}
       <section className="relative overflow-hidden border-b border-gold/25">
         <div className="grid grid-cols-1 lg:grid-cols-12">
@@ -387,10 +381,10 @@ export default async function HomePage() {
             <FadeReveal delay={0.2} y={20} className="absolute bottom-8 left-6 right-6 max-w-sm sm:left-8">
               <blockquote className="border-l-2 border-gold pl-4">
                 <p className="font-display italic text-2xl leading-snug text-ivory sm:text-3xl">
-                  &ldquo;The more you know, the more you realize what you don&rsquo;t know.&rdquo;
+                  &ldquo;Every meaningful creation begins somewhere. Ours begins at ZERO.&rdquo;
                 </p>
                 <cite className="mt-2 font-mono text-[10px] uppercase tracking-[0.22em] text-gold not-italic">
-                  Eyes Wide Shut
+                  ZERO &amp; ONE Founding Perspective
                 </cite>
               </blockquote>
             </FadeReveal>
@@ -425,11 +419,11 @@ export default async function HomePage() {
                   <span>Institutional Profile</span>
                 </div>
                 <h2 className="mt-7 font-display text-4xl leading-[1.05] tracking-[-0.02em] text-ivory sm:text-5xl">
-                  A Product-Based Technology Company.
+                  An Independent Multi-Product Technology Company.
                 </h2>
                 <div aria-hidden="true" className="editorial-rule mt-6 max-w-md" />
                 <p className="mt-6 max-w-xl text-base leading-relaxed text-ivory/80">
-                  We are a technology company with a long-term vision to build, own and deliver innovative products that empower individuals, businesses and industries worldwide.
+                  ZERO & ONE develops software products, AI applications, LLM-based systems, intelligent automation platforms, fintech and other innovative digital products. We build and own product directions at different lifecycle stages with transparent labels.
                 </p>
                 <div className="mt-7">
                   <Link
@@ -458,21 +452,21 @@ export default async function HomePage() {
               </StaggerItem>
               <StaggerItem className="p-6 text-center sm:p-8">
                 <div className="flex justify-center text-champagne">
-                  <InfinityIcon className="h-9 w-9" strokeWidth={1.35} />
+                  <Layers className="h-9 w-9" strokeWidth={1.35} />
                 </div>
                 <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-gold">
-                  Possibilities
+                  Multi-Product
                 </div>
-                <p className="mt-2 text-xs text-muted">Without limits.</p>
+                <p className="mt-2 text-xs text-muted">Across software, AI &amp; automation.</p>
               </StaggerItem>
               <StaggerItem className="p-6 text-center sm:p-8">
                 <div className="flex justify-center text-champagne">
-                  <Globe2 className="h-9 w-9" strokeWidth={1.35} />
+                  <ShieldCheck className="h-9 w-9" strokeWidth={1.35} />
                 </div>
                 <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-gold">
-                  Global
+                  Responsible
                 </div>
-                <p className="mt-2 text-xs text-muted">For a smarter world.</p>
+                <p className="mt-2 text-xs text-muted">Emerging technologies applied with care.</p>
               </StaggerItem>
             </StaggerGroup>
           </div>
@@ -480,7 +474,7 @@ export default async function HomePage() {
       </section>
 
       {/* ====================================================================
-          SECTION 4 — CORPORATE PHILOSOPHY ("Question. Explore. Discover.")
+          SECTION 4 — CORPORATE PHILOSOPHY
       ==================================================================== */}
       <section className="relative overflow-hidden border-b border-gold/25 bg-charcoal/40 py-16 sm:py-20">
         <PageAtmosphere identity="universe" intensity="subtle" />
@@ -521,7 +515,7 @@ export default async function HomePage() {
             }
           />
 
-          {flagshipProduct && (
+          {featuredProduct && (
             <FadeReveal className="mt-10">
               <InteractiveCard className="group">
                 <div className="glass-card grid grid-cols-1 overflow-hidden rounded-lg lg:grid-cols-12">
@@ -542,7 +536,7 @@ export default async function HomePage() {
                     <div className="absolute inset-x-5 top-5 flex items-center justify-between gap-3">
                       <span className="inline-flex items-center gap-2 rounded-full border border-teal/50 bg-midnight/85 px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-teal">
                         <Sparkles className="h-3 w-3" />
-                        <span>Flagship Initiative</span>
+                        <span>Featured Product Direction</span>
                       </span>
                       <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold/80">
                         01
@@ -554,45 +548,45 @@ export default async function HomePage() {
                     <div>
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-gold">
-                          {(flagshipProduct as { category?: string }).category ||
+                          {(featuredProduct as { category?: string }).category ||
                             'AI-Powered Decision Intelligence'}
                         </span>
                         <span className="inline-flex items-center gap-1.5 rounded-full border border-champagne/45 bg-gold/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-champagne">
                           <ShieldCheck className="h-3.5 w-3.5" />
                           {formatDevStatus(
-                            (flagshipProduct as { developmentStatus?: string })
+                            (featuredProduct as { developmentStatus?: string })
                               .developmentStatus,
                           )}
                         </span>
                       </div>
 
                       <h3 className="mt-5 font-display text-4xl leading-none tracking-[-0.025em] text-ivory sm:text-5xl">
-                        {(flagshipProduct as { name?: string }).name || 'MIRACLE LAMP'}
+                        {(featuredProduct as { name?: string }).name || 'MIRACLE LAMP'}
                       </h3>
                       <p className="mt-3 font-display text-xl italic leading-snug text-champagne/90 sm:text-2xl">
-                        {(flagshipProduct as { tagline?: string }).tagline}
+                        {(featuredProduct as { tagline?: string }).tagline}
                       </p>
 
                       <div aria-hidden="true" className="editorial-rule my-6" />
 
                       <p className="max-w-2xl text-base leading-relaxed text-ivory/85">
-                        {(flagshipProduct as { introduction?: string }).introduction ||
+                        {(featuredProduct as { introduction?: string }).introduction ||
                           'An intelligent technology platform focused on financial decision intelligence, market analysis and risk management.'}
                       </p>
 
-                      {(flagshipProduct as { vision?: string }).vision && (
+                      {(featuredProduct as { vision?: string }).vision && (
                         <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
-                          {(flagshipProduct as { vision?: string }).vision}
+                          {(featuredProduct as { vision?: string }).vision}
                         </p>
                       )}
                     </div>
 
                     <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-gold/20 pt-6">
                       <span className="max-w-xs font-mono text-[10px] uppercase tracking-[0.16em] text-muted">
-                        Status governed by institutional release authorization.
+                        Product directions carry transparent lifecycle status labels.
                       </span>
                       <Link
-                        href={`/products/${(flagshipProduct as { slug?: string }).slug || 'miracle-lamp'}`}
+                        href={`/products/${(featuredProduct as { slug?: string }).slug || 'miracle-lamp'}`}
                         className="group/link inline-flex items-center gap-2 rounded-full bg-gold px-6 py-2.5 text-sm font-medium text-midnight transition-colors hover:bg-champagne focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-midnight"
                       >
                         <span>Explore Architecture</span>
@@ -603,6 +597,69 @@ export default async function HomePage() {
                 </div>
               </InteractiveCard>
             </FadeReveal>
+          )}
+
+          {otherProducts.length > 0 && (
+            <div className="mt-10">
+              <div className="flex items-end justify-between gap-4 border-b border-gold/20 pb-4">
+                <div>
+                  <div className="kicker-line">Product Directions</div>
+                  <h3 className="mt-3 font-display text-2xl text-ivory sm:text-3xl">
+                    Planned Directions.
+                  </h3>
+                </div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/40">
+                  Not launched
+                </span>
+              </div>
+              <StaggerGroup staggerDelay={0.08} className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+                {otherProducts.map((item) => {
+                  const product = (item as unknown) as {
+                    slug: string;
+                    name: string;
+                    tagline?: string;
+                    category: string;
+                    developmentStatus: string;
+                    introduction: string;
+                  };
+                  return (
+                    <StaggerItem key={product.slug} className="h-full">
+                      <Link
+                        href={`/products/${product.slug}`}
+                        className="glass-card group flex h-full flex-col justify-between rounded-lg p-6 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne sm:p-8"
+                      >
+                        <div>
+                          <div className="flex flex-wrap items-center justify-between gap-3">
+                            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold">
+                              {product.category}
+                            </span>
+                            <span className="inline-flex items-center gap-1.5 rounded-full border border-champagne/45 bg-gold/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-champagne">
+                              <ShieldCheck className="h-3.5 w-3.5" />
+                              {formatDevStatus(product.developmentStatus)}
+                            </span>
+                          </div>
+                          <h4 className="mt-5 font-display text-3xl leading-none tracking-[-0.02em] text-ivory transition-colors group-hover:text-champagne">
+                            {product.name}
+                          </h4>
+                          {product.tagline && (
+                            <p className="mt-3 font-heading italic text-base text-champagne/90">
+                              {product.tagline}
+                            </p>
+                          )}
+                          <p className="mt-4 text-sm leading-relaxed text-muted">
+                            {product.introduction}
+                          </p>
+                        </div>
+                        <div className="mt-6 flex items-center justify-between border-t border-gold/15 pt-4 font-mono text-[10px] uppercase tracking-[0.18em] text-gold">
+                          <span>Product Direction</span>
+                          <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+                        </div>
+                      </Link>
+                    </StaggerItem>
+                  );
+                })}
+              </StaggerGroup>
+            </div>
           )}
         </div>
       </section>
@@ -615,12 +672,12 @@ export default async function HomePage() {
         <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8">
           <EditorialSectionHeader
             index="05"
-            kicker="Research & Innovation"
+            kicker="Research & Technical Notes"
             title="Beyond What Exists. Into What Is Possible."
-            description="Our research groups examine foundational intelligence, language reasoning, autonomous orchestration, and risk geometry before advancing architectures into products."
+            description="Exploratory technical notes examine language systems, decision intelligence, software architecture, and automation before directions advance into product engineering."
             action={
               <EditorialLegendLink href="/research">
-                View All Publications
+                View All Research Notes
               </EditorialLegendLink>
             }
           />
@@ -631,7 +688,14 @@ export default async function HomePage() {
                 Research Domains
               </div>
               <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
-                {RESEARCH_DOMAINS.map((domain, index) => (
+                {[
+                  { label: 'Artificial Intelligence Research', area: 'ai' },
+                  { label: 'LLM Research', area: 'llm' },
+                  { label: 'Software Engineering', area: 'software' },
+                  { label: 'Intelligent Automation', area: 'automation' },
+                  { label: 'Decision Intelligence', area: 'decision_intelligence' },
+                  { label: 'Emerging Technologies', area: 'emerging' },
+                ].map((domain, index) => (
                   <Link
                     key={domain.area}
                     href={`/research?area=${domain.area}`}
@@ -655,7 +719,7 @@ export default async function HomePage() {
                   Published Technical Notes
                 </h3>
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/35">
-                  {String(researchDocs.length).padStart(2, '0')} Publications
+                  {String(researchDocs.length).padStart(2, '0')} Notes
                 </span>
               </div>
 
@@ -876,7 +940,7 @@ export default async function HomePage() {
             {settings.closingHeadline}
           </h2>
           <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted">
-            Discover how Zero &amp; One Tech Solution Pvt., Ltd. architects independent software, artificial intelligence, and decision intelligence platforms.
+            ZERO & ONE develops software products, AI applications, LLM-based systems, intelligent automation platforms, fintech and other innovative digital products.
           </p>
           <div className="mt-9 flex flex-wrap justify-center gap-4">
             <Link
@@ -900,9 +964,9 @@ export default async function HomePage() {
             </Link>
           </div>
           <div className="mx-auto mt-12 flex max-w-2xl flex-wrap items-center justify-center gap-x-5 gap-y-2 border-t border-gold/15 pt-5 font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/40">
-            <span>{settings.legalName}</span>
+            <span>ZERO &amp; ONE</span>
             <span aria-hidden="true" className="hidden h-3 w-px bg-gold/25 sm:block" />
-            <span>Product-Based Technology Company</span>
+            <span>Independent Multi-Product Technology Company</span>
           </div>
         </FadeReveal>
       </section>

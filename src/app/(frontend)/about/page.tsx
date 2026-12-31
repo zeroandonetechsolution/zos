@@ -15,11 +15,11 @@ export const dynamic = 'force-dynamic';
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublishedPageByPath('/about');
   const title = withBrandTitle(
-    page?.seo?.title || 'About ZERO & ONE | Product-Based Technology Company',
+    page?.seo?.title || 'About ZERO & ONE | Multi-Product Technology Company',
   );
   const description =
     page?.seo?.description ||
-    'Learn about Zero & One Tech Solution Pvt., Ltd., a product-based technology company building software, AI, LLM, and automation products.';
+    'Learn about ZERO & ONE, an emerging multi-product technology company building software, AI, LLM, automation and fintech products.';
   const canonical = canonicalPath(page?.seo?.canonicalUrl, '/about');
   return {
     title: { absolute: title },
@@ -50,10 +50,25 @@ export default async function AboutPage() {
   const pageUrl = absoluteUrl(canonical);
   return (
     <>
-      <JsonLd data={[
-        { '@context': 'https://schema.org', '@type': 'AboutPage', '@id': `${pageUrl}#webpage`, url: pageUrl, name: 'About ZERO & ONE', description: 'About Zero & One Tech Solution Pvt., Ltd., a global product-based technology company.', isPartOf: { '@id': `${COMPANY.siteUrl}/#website` }, about: { '@id': `${COMPANY.siteUrl}/#organization` } },
-        breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'About', path: canonical }]),
-      ]} />
+      <JsonLd
+        data={[
+          {
+            '@context': 'https://schema.org',
+            '@type': 'AboutPage',
+            '@id': `${pageUrl}#webpage`,
+            url: pageUrl,
+            name: 'About ZERO & ONE',
+            description:
+              'About ZERO & ONE, an emerging multi-product technology company.',
+            isPartOf: { '@id': `${COMPANY.siteUrl}/#website` },
+            about: { '@id': `${COMPANY.siteUrl}/#organization` },
+          },
+          breadcrumbJsonLd([
+            { name: 'Home', path: '/' },
+            { name: 'About', path: canonical },
+          ]),
+        ]}
+      />
       <CorporatePageView
         showAboutNav
         showStackedLogo
@@ -62,11 +77,11 @@ export default async function AboutPage() {
             title: 'About ZERO & ONE',
             routePath: '/about',
             kicker: 'WHO WE ARE',
-            heroHeadline: 'A Global Product-Based Technology Company.',
+            heroHeadline: 'A Multi-Product Technology Company Built From Zero.',
             heroSubheadline:
-              'We are a global product-based technology company building software products, AI products, LLM solutions, technology platforms, and intelligent automation systems that empower individuals, businesses, and industries worldwide.',
+              'ZERO & ONE is an emerging multi-product technology company developing software products, AI applications, LLM-based systems, intelligent automation platforms, fintech and other innovative digital products.',
             bodyMarkdown:
-              'Zero & One Tech Solution Pvt., Ltd. is an independent global product-based technology company focused on software product development, AI product development, large language model (LLM) solutions, AI-powered applications, technology platforms, intelligent automation, and enterprise technology products.\n\n## Leadership\n\nZERO & ONE is led by Founder & CEO Jegatheeshwar, Managing Director Angel Rubi, Chief Technical Officer Jai Surya, Chief Operating Officer Sham Prathik, and Director Thanunathan.\n\n[Learn more about our leadership](/about/leadership).',
+              'ZERO & ONE is an emerging multi-product technology company developing software products, AI applications, LLM-based systems, intelligent automation platforms, fintech and other innovative digital products. As a product-based technology company, our work begins with a problem worth solving and moves through research, design, engineering and responsible testing toward practical, scalable products.\n\n## Our Name\n\nZERO & ONE reflects a simple idea. ZERO is the courage to begin — to build independently, question assumptions, and create opportunities without limitations. ONE is the ambition to be among the best — through innovation, determination, excellence, and execution. Together, ZERO & ONE represents the binary foundation of digital technology and the philosophy of building meaningful technology from zero.\n\n## What We Build\n\nWe develop software products, AI applications, LLM-based systems, intelligent automation platforms, fintech and other innovative digital products. Our long-term ambition is an independent technology ecosystem of multiple products serving individuals, businesses, educational institutions and industries across international markets.\n\n## Product Lifecycle\n\nProduct concepts are published with transparent lifecycle labels and are not presented as launched unless verified. MIRACLE LAMP is in development; HUMANITY LINK and ZOS PLANNER & MONITOR are planned.\n\n[Learn more about our leadership](/about/leadership).\n\n[Explore our technology domains](/technology).',
           }
         }
       />

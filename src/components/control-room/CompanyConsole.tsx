@@ -198,7 +198,7 @@ export function CompanyConsole({
           <Row label="Contact" value={profile.contact_email || '—'} />
           <Row label="Press" value={profile.press_email || '—'} />
           <Row label="Careers" value={profile.careers_email || '—'} />
-          <Row label="Headquarters" value={profile.headquarters_label || '—'} />
+          <Row label="Company Identity" value={profile.headquarters_label || '—'} />
         </div>
       </section>
 

@@ -23,47 +23,47 @@ const ABOUT_FALLBACKS: Record<
   'our-story': {
     title: 'Our Story',
     kicker: 'ORIGINS & ETHOS',
-    heroHeadline: 'Question. Explore. Discover.',
+    heroHeadline: 'Every Meaningful Creation Begins Somewhere. Ours Begins at ZERO.',
     heroSubheadline:
-      'How an independent conviction in first-principles engineering shaped ZERO & ONE as a product-based technology company.',
+      'The founding perspective behind ZERO & ONE — independence, first-principles thinking, and a commitment to building practical technology.',
     bodyMarkdown:
-      'Every meaningful system begins at zero—with an unanswered question and the discipline to examine assumptions from the ground up. Zero & One Tech Solution Pvt., Ltd. was established to build and own technology products: software products, AI-powered applications, large language model (LLM) solutions, technology platforms, and intelligent automation systems.\n\nZERO & ONE focuses on product development and long-term digital innovation, building proprietary technology that solves real-world challenges.',
+      'Every meaningful creation begins somewhere. Ours begins at ZERO.\\n\\nZERO & ONE is an emerging multi-product technology company developing software products, AI applications, LLM-based systems, intelligent automation platforms, fintech and other innovative digital products. Rather than starting with no legacy systems or pre-existing assumptions, we began from first principles to identify modern technological challenges and transform ideas into practical, scalable technology products.\\n\\nOur ambition is to build an independent technology ecosystem of multiple products serving individuals, businesses, educational institutions and industries across international markets.\\n\\n## Product Directions\\n\\n- MIRACLE LAMP — AI-powered Financial Decision Intelligence (In Development)\\n- HUMANITY LINK — Human Connection and Communication Technology (Planned)\\n- ZOS PLANNER & MONITOR — AI-powered Planning and Monitoring Platform (Planned)\\n\\nProduct concepts are published with transparent lifecycle labels and are not presented as launched unless verified.',
   },
   'vision-and-mission': {
     title: 'Vision & Mission',
     kicker: 'LONG-TERM DIRECTION',
-    heroHeadline: 'Engineering the Intelligence for a Better Tomorrow.',
+    heroHeadline: 'A Recognised Multi-Product Technology Company.',
     heroSubheadline:
-      'Our vision and mission define how we research, architect, and deliver product-based technology.',
+      'Our vision and mission set the direction for what we build, how we build it, and the value we intend to create.',
     bodyMarkdown:
-      '## Corporate Vision\nTo become a globally respected product-based technology company whose software products, artificial intelligence products, LLM solutions, and intelligent automation systems empower clearer thinking and stronger organizations worldwide.\n\n## Corporate Mission\nTo build from zero—combining disciplined software product development, independent AI research, and responsible governance to create proprietary technology platforms and AI-powered applications that solve consequential real-world challenges.',
+      '## Vision\nTo establish ZERO & ONE as a recognised multi-product technology company, creating innovative products that contribute to technological advancement and solve meaningful real-world challenges.\n\n## Mission\nTo transform ideas into practical technology products through innovation, engineering, research, and responsible application of emerging technologies.\n\nThese statements describe long-term direction and do not represent verified market position, revenue, or scale.',
   },
   values: {
     title: 'Core Values',
     kicker: 'COMPANY PRINCIPLES',
     heroHeadline: 'A Mindset. A Mission. A Movement.',
     heroSubheadline:
-      'Zero. One. Tech. Solution. Mindset. Five principles shaping how we build from zero, power through technology, and turn commitment into meaningful answers.',
+      'Five principles drawn from the ZERO & ONE name — the courage to begin, the ambition to be among the best, the binary foundation of technology, and a Do or Die commitment to meaningful work.',
     bodyMarkdown:
-      '1. **Zero — Build From Zero** — The courage to begin.\n2. **One — Be the One in a Million** — The ambition to be extraordinary.\n3. **Tech — Power Through Technology** — Empowering technology through intelligence & innovation.\n4. **Solution — Solutions for Every Challenge** — Turning technology into meaningful answers.\n5. **Mindset — Do or Die** — Unbreakable commitment to our vision.',
+      '1. **Zero — Start From Zero** — The courage to begin, build independently, and create opportunities from first principles.\n2. **One — Aim for the Best** — The ambition to be among the best — built on ZERO and ONE, the binary foundation from which complex systems are built.\n3. **Tech — Power Through Technology** — Developing software products, AI applications, LLM-based systems, intelligent automation platforms, fintech and other innovative digital products.\n4. **Solution — Meaningful Real-World Impact** — Creating practical technology that solves meaningful real-world challenges.\n5. **Mindset — Do or Die** — An unbreakable commitment to building from zero and powering through innovation.',
   },
   leadership: {
     title: 'Leadership & Governance',
     kicker: 'STEWARDSHIP',
-    heroHeadline: 'Leadership Driving Product Innovation.',
+    heroHeadline: 'Leadership Across Product, Technology and Operations.',
     heroSubheadline:
-      'The leadership team of Zero & One Tech Solution Pvt., Ltd., responsible for product vision, company direction, and technology execution.',
+      'Founder-provided leadership of ZERO & ONE, guiding product direction, engineering, strategy and operations.',
     bodyMarkdown:
-      'Zero & One Tech Solution Pvt., Ltd. is led by a leadership team responsible for company direction, product vision, and technology execution.\n\n## Jegatheeshwar\n**Founder & CEO of Zero & One Tech Solution Pvt., Ltd.**\n\nJegatheeshwar is the Founder & CEO of ZERO & ONE (Zero & One Tech Solution Pvt., Ltd.). He leads the company’s product-based technology vision across software product development, artificial intelligence products, AI-powered applications, large language model (LLM) solutions, technology platforms, and intelligent automation systems.\n\n## Angel Rubi\n**Managing Director (MD) of Zero & One Tech Solution Pvt., Ltd.**\n\nAngel Rubi is the Managing Director (MD) of ZERO & ONE (Zero & One Tech Solution Pvt., Ltd.). She supports organizational direction and the company’s mission to build impactful digital technology products and enterprise software products.\n\n## Jai Surya\n**Chief Technical Officer (CTO) of Zero & One Tech Solution Pvt., Ltd.**\n\nJai Surya is the Chief Technical Officer (CTO) of ZERO & ONE (Zero & One Tech Solution Pvt., Ltd.), contributing to technology leadership and the advancement of ZERO & ONE’s product-based technology initiatives.\n\n## Sham Prathik\n**Chief Operating Officer (COO) of Zero & One Tech Solution Pvt., Ltd.**\n\nSham Prathik is the Chief Operating Officer (COO) of ZERO & ONE (Zero & One Tech Solution Pvt., Ltd.), contributing to operational leadership and the advancement of ZERO & ONE’s product-based technology initiatives.\n\n## Thanunathan\n**Director of Zero & One Tech Solution Pvt., Ltd.**\n\nThanunathan is a Director of ZERO & ONE (Zero & One Tech Solution Pvt., Ltd.). He contributes to company leadership and the advancement of ZERO & ONE’s product-based technology initiatives in AI product development, software products, and digital innovation.\n\n---\n\nOnly verified, officially authorized leadership information is published on this page. ZERO & ONE does not publish unverified personal biographies or claims.',
+      'ZERO & ONE is guided by a founder-provided leadership team responsible for product direction, engineering, strategy and operations.\n\n## Jegatheeshwar S\n**Founder & Chief Executive Officer**\n\nLeads ZERO & ONE as Founder and Chief Executive Officer, guiding the company’s product direction and long-term development.\n\n## Angel Rubi\n**President & Managing Director**\n\nServes as President and Managing Director, contributing to organisational direction and the company’s product mission.\n\n## Thanunathan\n**Director**\n\nServes as Director of ZERO & ONE, contributing to company leadership and product initiatives.\n\n## Mani Bharathi\n**Chief Strategy Officer & Non-Executive Director**\n\nServes as Chief Strategy Officer and Non-Executive Director, contributing to strategy, governance and company direction.\n\n## Jai Surya\n**Chief Technology Officer**\n\nServes as Chief Technology Officer, contributing to technology leadership and product engineering.\n\n## Sham Prathick\n**Chief Operating Officer**\n\nServes as Chief Operating Officer, contributing to operational leadership and company execution.\n\n---\n\nLeadership names, titles, and designations are founder-provided; Mani Bharathi’s role as Chief Strategy Officer and Non-Executive Director is founder-confirmed. Statutory corporate records are not published on this website. Personal biographies, qualifications, and prior experience are omitted pending founder confirmation.',
   },
   'company-profile': {
     title: 'Company Profile',
     kicker: 'CORPORATE IDENTITY',
-    heroHeadline: 'Zero & One Tech Solution Pvt., Ltd.',
+    heroHeadline: 'ZERO & ONE.',
     heroSubheadline:
-      'An independent global product-based technology company building software products, AI products, LLM solutions, and intelligent automation systems.',
+      'ZERO & ONE is an emerging multi-product technology company developing software products, AI applications, LLM-based systems, intelligent automation platforms, fintech and other innovative digital products.',
     bodyMarkdown:
-      '- **Brand Name:** ZERO & ONE (ZERO AND ONE)\n- **Legal Entity:** Zero & One Tech Solution Pvt., Ltd.\n- **Business Identity:** Global Product-Based Technology Company / Product Development Company\n- **Official Slogan:** Build From Zero, Powered By Innovation.\n- **Core Domains:** Software Product Development, AI Product Development, Artificial Intelligence Products, AI-Powered Applications, LLM Development, Large Language Model Solutions, Technology Platforms, Intelligent Automation, Enterprise Software Products, Digital Innovation\n- **Leadership:** Jegatheeshwar (Founder & CEO), Angel Rubi (Managing Director / MD), Jai Surya (Chief Technical Officer / CTO), Sham Prathik (Chief Operating Officer / COO), Thanunathan (Director)\n- **Flagship Product (In Development):** MIRACLE LAMP',
+      '- **Brand Name:** ZERO & ONE\n- **Proposed Legal Name:** ZERO & ONE Tech Solution Private Limited (proposed; subject to confirmation and not asserted as a registered legal entity on this website)\n- **Official Slogan:** Build From Zero, Powered By Innovation.\n- **Company Category:** Multi-Product Technology Company\n- **Business Model:** Product-Based Technology Company\n- **Core Domains:** Software Products and Applications, Artificial Intelligence, Large Language Models, Intelligent Automation, FinTech and Decision Intelligence, Technology Platforms, Research and Development, Technology Education and Academic Collaboration\n- **Leadership (Founder-Provided):** Jegatheeshwar S (Founder & Chief Executive Officer), Angel Rubi (President & Managing Director), Thanunathan (Director), Mani Bharathi (Chief Strategy Officer & Non-Executive Director), Jai Surya (Chief Technology Officer), Sham Prathick (Chief Operating Officer)\n- **Governance Status:** Leadership titles are founder-provided; Mani Bharathi’s role as Chief Strategy Officer and Non-Executive Director is founder-confirmed. Statutory corporate records are not published on this website.\n- **Product Directions:** MIRACLE LAMP (In Development), HUMANITY LINK (Planned), ZOS PLANNER & MONITOR (Planned)\n- **Contact:** info@zeroandonetechsolution.com | +91 9514518197 | https://zeroandonetechsolution.com',
   },
 };
 
@@ -82,7 +82,7 @@ export async function generateMetadata({
   const description =
     page?.seo?.description ||
     (section === 'leadership'
-      ? 'Leadership of Zero & One Tech Solution Pvt., Ltd.: Founder & CEO Jegatheeshwar, MD Angel Rubi, CTO Jai Surya, COO Sham Prathik, Director Thanunathan.'
+      ? 'Founder-provided leadership of ZERO & ONE across product direction, engineering, strategy and operations.'
       : page?.excerpt || fb?.heroSubheadline || COMPANY.defaultDescription);
   const canonical = canonicalPath(page?.seo?.canonicalUrl, `/about/${section}`);
   return {
@@ -126,7 +126,7 @@ export default async function AboutSectionPage({
       description: pageDesc,
       isPartOf: { '@id': `${COMPANY.siteUrl}/#website` },
       about: { '@id': `${COMPANY.siteUrl}/#organization` },
-      ...(isLeadership ? { mainEntity: [{ '@id': `${COMPANY.siteUrl}/#person-jegatheeshwar` }, { '@id': `${COMPANY.siteUrl}/#person-angel-rubi` }, { '@id': `${COMPANY.siteUrl}/#person-jai-surya` }, { '@id': `${COMPANY.siteUrl}/#person-sham-prathik` }, { '@id': `${COMPANY.siteUrl}/#person-thanunathan` }] } : {}),
+      ...(isLeadership ? { mainEntity: [{ '@id': `${COMPANY.siteUrl}/#person-jegatheeshwar` }, { '@id': `${COMPANY.siteUrl}/#person-angel-rubi` }, { '@id': `${COMPANY.siteUrl}/#person-thanunathan` }, { '@id': `${COMPANY.siteUrl}/#person-mani-bharathi` }, { '@id': `${COMPANY.siteUrl}/#person-jai-surya` }, { '@id': `${COMPANY.siteUrl}/#person-sham-prathick` }] } : {}),
     },
     breadcrumbJsonLd([
       { name: 'Home', path: '/' },

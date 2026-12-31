@@ -6,7 +6,7 @@ test.describe('ZERO & ONE Corporate Homepage', () => {
 
     // Hero headline and slogan
     await expect(
-      page.getByRole('heading', { name: /Engineering the Intelligence for a Better Tomorrow/i })
+      page.getByRole('heading', { name: /Building from zero/i })
     ).toBeVisible();
 
     // Official brand logo image is present and loaded
@@ -27,7 +27,7 @@ test.describe('ZERO & ONE Corporate Homepage', () => {
     await page.goto('/');
 
     await expect(page.getByRole('heading', { name: /A Convergence of Technology/i })).toBeVisible();
-    await expect(page.getByRole('heading', { name: /A Product-Based Technology Company/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /An Independent Multi-Product Technology Company/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /A Mindset\. A Mission\. A Movement\./i })).toBeVisible();
     await expect(page.getByRole('tablist', { name: /ZERO & ONE Company Principles/i })).toBeVisible();
     await expect(page.getByRole('heading', { name: /Technology Designed to Make a Difference/i })).toBeVisible();

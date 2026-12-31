@@ -14,6 +14,7 @@ const enquirySchema = z.object({
     'general',
     'product',
     'research',
+    'business',
     'partnership',
     'careers',
     'media',

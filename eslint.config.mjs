@@ -17,6 +17,7 @@ const eslintConfig = [
       'node_modules/**',
       'playwright-report/**',
       'test-results/**',
+      'backups/**',
       'src/app/(payload)/**',
       'src/migrations/**',
     ],

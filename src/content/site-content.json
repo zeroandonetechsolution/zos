@@ -2,20 +2,20 @@
   "siteSettings": {
     "id": 1,
     "key": "default",
-    "company_name": "Zero & One Tech Solution Pvt., Ltd.",
-    "legal_name": "Zero & One Tech Solution Pvt., Ltd.",
+    "company_name": "ZERO & ONE",
+    "legal_name": "ZERO & ONE",
     "slogan": "Build From Zero, Powered By Innovation.",
-    "hero_headline": "Engineering the Intelligence for a Better Tomorrow.",
-    "hero_supporting_text": "ZERO & ONE is a global product-based technology company developing software products, artificial intelligence products, large language model (LLM) solutions, AI-powered applications, technology platforms, intelligent automation systems, and enterprise technology products.",
-    "closing_headline": "The Future Is Not Simply Built. It Is Engineered.",
+    "hero_headline": "Turning Ideas Into Practical Technology.",
+    "hero_supporting_text": "ZERO & ONE is an emerging multi-product technology company developing software products, AI applications, LLM-based systems, intelligent automation platforms, fintech and other innovative digital products.",
+    "closing_headline": "Every Meaningful Product Begins at Zero.",
     "contact_email": "info@zeroandonetechsolution.com",
     "contact_phone": "+91 9514518197",
     "press_email": null,
     "careers_email": null,
-    "headquarters_label": "Global Digital Operations",
-    "seo_defaults_default_title": "ZERO & ONE | Product-Based Technology Company",
+    "headquarters_label": "Multi-Product Technology Company",
+    "seo_defaults_default_title": "ZERO & ONE | Multi-Product Technology Company",
     "seo_defaults_title_suffix": " | ZERO & ONE",
-    "seo_defaults_default_description": "Zero & One Tech Solution Pvt., Ltd. is a product-based technology company building software products, AI, LLM solutions, and automation systems.",
+    "seo_defaults_default_description": "ZERO & ONE is an emerging multi-product technology company developing software products, AI applications, LLM-based systems, intelligent automation and fintech.",
     "seo_defaults_default_og_image_id": null,
     "analytics_umami_id": null,
     "updated_at": "2026-12-06T08:26:29.779Z",
@@ -36,7 +36,8 @@
         "url": "https://x.com/zos_itwing",
         "label": "X (Twitter)"
       }
-    ]
+    ],
+    "proposed_legal_name": "ZERO & ONE Tech Solution Private Limited"
   },
   "navigation": [
     {
@@ -45,9 +46,366 @@
       "location": "header",
       "order": "1",
       "is_active": true,
-      "updated_at": "2026-12-06T08:28:52.893Z",
+      "updated_at": "2026-12-30T12:00:00.000Z",
       "created_at": "2026-11-30T09:21:32.987Z",
-      "items": []
+      "items": [
+        {
+          "_order": 1,
+          "_parent_id": 1,
+          "id": "nav-header-1",
+          "label": "Home",
+          "href": "/",
+          "description": null,
+          "is_external": false,
+          "children": []
+        },
+        {
+          "_order": 2,
+          "_parent_id": 1,
+          "id": "nav-header-2",
+          "label": "Corporate",
+          "href": "/about",
+          "description": null,
+          "is_external": false,
+          "children": [
+            {
+              "_order": 1,
+              "_parent_id": "nav-header-2",
+              "id": "nav-header-2-1",
+              "label": "About ZERO & ONE",
+              "href": "/about",
+              "description": null,
+              "is_external": false,
+              "children": []
+            },
+            {
+              "_order": 2,
+              "_parent_id": "nav-header-2",
+              "id": "nav-header-2-2",
+              "label": "Our Story",
+              "href": "/about/our-story",
+              "description": null,
+              "is_external": false,
+              "children": []
+            },
+            {
+              "_order": 3,
+              "_parent_id": "nav-header-2",
+              "id": "nav-header-2-3",
+              "label": "Vision & Mission",
+              "href": "/about/vision-and-mission",
+              "description": null,
+              "is_external": false,
+              "children": []
+            },
+            {
+              "_order": 4,
+              "_parent_id": "nav-header-2",
+              "id": "nav-header-2-4",
+              "label": "Core Values",
+              "href": "/about/values",
+              "description": null,
+              "is_external": false,
+              "children": []
+            },
+            {
+              "_order": 5,
+              "_parent_id": "nav-header-2",
+              "id": "nav-header-2-5",
+              "label": "Leadership",
+              "href": "/about/leadership",
+              "description": null,
+              "is_external": false,
+              "children": []
+            },
+            {
+              "_order": 6,
+              "_parent_id": "nav-header-2",
+              "id": "nav-header-2-6",
+              "label": "Company Profile",
+              "href": "/about/company-profile",
+              "description": null,
+              "is_external": false,
+              "children": []
+            }
+          ]
+        },
+        {
+          "_order": 3,
+          "_parent_id": 1,
+          "id": "nav-header-3",
+          "label": "Technology",
+          "href": "/technology",
+          "description": null,
+          "is_external": false,
+          "children": [
+            {
+              "_order": 1,
+              "_parent_id": "nav-header-3",
+              "id": "nav-header-3-1",
+              "label": "Software Products",
+              "href": "/technology/software",
+              "description": null,
+              "is_external": false,
+              "children": []
+            },
+            {
+              "_order": 2,
+              "_parent_id": "nav-header-3",
+              "id": "nav-header-3-2",
+              "label": "Artificial Intelligence",
+              "href": "/technology/artificial-intelligence",
+              "description": null,
+              "is_external": false,
+              "children": []
+            },
+            {
+              "_order": 3,
+              "_parent_id": "nav-header-3",
+              "id": "nav-header-3-3",
+              "label": "Large Language Models",
+              "href": "/technology/large-language-models",
+              "description": null,
+              "is_external": false,
+              "children": []
+            },
+            {
+              "_order": 4,
+              "_parent_id": "nav-header-3",
+              "id": "nav-header-3-4",
+              "label": "Intelligent Automation",
+              "href": "/technology/automation",
+              "description": null,
+              "is_external": false,
+              "children": []
+            },
+            {
+              "_order": 5,
+              "_parent_id": "nav-header-3",
+              "id": "nav-header-3-5",
+              "label": "FinTech & Decision Intelligence",
+              "href": "/technology/fintech",
+              "description": null,
+              "is_external": false,
+              "children": []
+            },
+            {
+              "_order": 6,
+              "_parent_id": "nav-header-3",
+              "id": "nav-header-3-6",
+              "label": "Research & Development",
+              "href": "/technology/research-and-development",
+              "description": null,
+              "is_external": false,
+              "children": []
+            }
+          ]
+        },
+        {
+          "_order": 4,
+          "_parent_id": 1,
+          "id": "nav-header-4",
+          "label": "Products",
+          "href": "/products",
+          "description": null,
+          "is_external": false,
+          "children": [
+            {
+              "_order": 1,
+              "_parent_id": "nav-header-4",
+              "id": "nav-header-4-1",
+              "label": "Product Ecosystem",
+              "href": "/products",
+              "description": null,
+              "is_external": false,
+              "children": []
+            },
+            {
+              "_order": 2,
+              "_parent_id": "nav-header-4",
+              "id": "nav-header-4-2",
+              "label": "MIRACLE LAMP",
+              "href": "/products/miracle-lamp",
+              "description": null,
+              "is_external": false,
+              "children": []
+            },
+            {
+              "_order": 3,
+              "_parent_id": "nav-header-4",
+              "id": "nav-header-4-3",
+              "label": "HUMANITY LINK",
+              "href": "/products/humanity-link",
+              "description": null,
+              "is_external": false,
+              "children": []
+            },
+            {
+              "_order": 4,
+              "_parent_id": "nav-header-4",
+              "id": "nav-header-4-4",
+              "label": "ZOS PLANNER & MONITOR",
+              "href": "/products/planner-monitor",
+              "description": null,
+              "is_external": false,
+              "children": []
+            }
+          ]
+        },
+        {
+          "_order": 5,
+          "_parent_id": 1,
+          "id": "nav-header-5",
+          "label": "Initiatives",
+          "href": "/initiatives",
+          "description": null,
+          "is_external": false,
+          "children": [
+            {
+              "_order": 1,
+              "_parent_id": "nav-header-5",
+              "id": "nav-header-5-1",
+              "label": "International Collaboration",
+              "href": "/initiatives/international-collaboration",
+              "description": null,
+              "is_external": false,
+              "children": []
+            },
+            {
+              "_order": 2,
+              "_parent_id": "nav-header-5",
+              "id": "nav-header-5-2",
+              "label": "Academic Collaboration",
+              "href": "/initiatives/academic-collaboration",
+              "description": null,
+              "is_external": false,
+              "children": []
+            },
+            {
+              "_order": 3,
+              "_parent_id": "nav-header-5",
+              "id": "nav-header-5-3",
+              "label": "Technology Education",
+              "href": "/initiatives/technology-education",
+              "description": null,
+              "is_external": false,
+              "children": []
+            },
+            {
+              "_order": 4,
+              "_parent_id": "nav-header-5",
+              "id": "nav-header-5-4",
+              "label": "Workshops and Training",
+              "href": "/initiatives/workshops-and-training",
+              "description": null,
+              "is_external": false,
+              "children": []
+            }
+          ]
+        },
+        {
+          "_order": 6,
+          "_parent_id": 1,
+          "id": "nav-header-6",
+          "label": "Insights",
+          "href": "/insights",
+          "description": null,
+          "is_external": false,
+          "children": [
+            {
+              "_order": 1,
+              "_parent_id": "nav-header-6",
+              "id": "nav-header-6-1",
+              "label": "Research & Publications",
+              "href": "/research",
+              "description": null,
+              "is_external": false,
+              "children": []
+            },
+            {
+              "_order": 2,
+              "_parent_id": "nav-header-6",
+              "id": "nav-header-6-2",
+              "label": "Technology Insights",
+              "href": "/insights",
+              "description": null,
+              "is_external": false,
+              "children": []
+            },
+            {
+              "_order": 3,
+              "_parent_id": "nav-header-6",
+              "id": "nav-header-6-3",
+              "label": "Company Announcements",
+              "href": "/announcements",
+              "description": null,
+              "is_external": false,
+              "children": []
+            },
+            {
+              "_order": 4,
+              "_parent_id": "nav-header-6",
+              "id": "nav-header-6-4",
+              "label": "Newsroom",
+              "href": "/newsroom",
+              "description": null,
+              "is_external": false,
+              "children": []
+            }
+          ]
+        },
+        {
+          "_order": 7,
+          "_parent_id": 1,
+          "id": "nav-header-7",
+          "label": "Connect",
+          "href": "/contact",
+          "description": null,
+          "is_external": false,
+          "children": [
+            {
+              "_order": 1,
+              "_parent_id": "nav-header-7",
+              "id": "nav-header-7-1",
+              "label": "Contact",
+              "href": "/contact",
+              "description": null,
+              "is_external": false,
+              "children": []
+            },
+            {
+              "_order": 2,
+              "_parent_id": "nav-header-7",
+              "id": "nav-header-7-2",
+              "label": "Business Enquiries",
+              "href": "/business-enquiries",
+              "description": null,
+              "is_external": false,
+              "children": []
+            },
+            {
+              "_order": 3,
+              "_parent_id": "nav-header-7",
+              "id": "nav-header-7-3",
+              "label": "Partnership Enquiries",
+              "href": "/partnership-enquiries",
+              "description": null,
+              "is_external": false,
+              "children": []
+            },
+            {
+              "_order": 4,
+              "_parent_id": "nav-header-7",
+              "id": "nav-header-7-4",
+              "label": "Careers",
+              "href": "/careers",
+              "description": null,
+              "is_external": false,
+              "children": []
+            }
+          ]
+        }
+      ]
     },
     {
       "id": 2,
@@ -55,13 +413,13 @@
       "location": "footer_corporate",
       "order": "2",
       "is_active": true,
-      "updated_at": "2026-11-30T09:21:32.998Z",
-      "created_at": "2026-11-30T09:21:32.998Z",
+      "updated_at": "2026-12-30T12:00:00.000Z",
+      "created_at": "2026-11-30T09:21:32.987Z",
       "items": [
         {
           "_order": 1,
           "_parent_id": 2,
-          "id": "6b0d401cd6c13835bb6e4144",
+          "id": "nav-footer_corporate-1",
           "label": "About ZERO & ONE",
           "href": "/about",
           "description": null,
@@ -71,7 +429,7 @@
         {
           "_order": 2,
           "_parent_id": 2,
-          "id": "6b0d401cd6c13835bb6e4145",
+          "id": "nav-footer_corporate-2",
           "label": "Our Story",
           "href": "/about/our-story",
           "description": null,
@@ -81,7 +439,7 @@
         {
           "_order": 3,
           "_parent_id": 2,
-          "id": "6b0d401cd6c13835bb6e4146",
+          "id": "nav-footer_corporate-3",
           "label": "Vision & Mission",
           "href": "/about/vision-and-mission",
           "description": null,
@@ -91,8 +449,8 @@
         {
           "_order": 4,
           "_parent_id": 2,
-          "id": "6b0d401cd6c13835bb6e4147",
-          "label": "Values",
+          "id": "nav-footer_corporate-4",
+          "label": "Core Values",
           "href": "/about/values",
           "description": null,
           "is_external": false,
@@ -101,9 +459,9 @@
         {
           "_order": 5,
           "_parent_id": 2,
-          "id": "6b0d401cd6c13835bb6e4148",
-          "label": "Company Profile",
-          "href": "/about/company-profile",
+          "id": "nav-footer_corporate-5",
+          "label": "Leadership",
+          "href": "/about/leadership",
           "description": null,
           "is_external": false,
           "children": []
@@ -111,19 +469,9 @@
         {
           "_order": 6,
           "_parent_id": 2,
-          "id": "6b0d401cd6c13835bb6e4149",
-          "label": "Careers",
-          "href": "/careers",
-          "description": null,
-          "is_external": false,
-          "children": []
-        },
-        {
-          "_order": 7,
-          "_parent_id": 2,
-          "id": "6b0d401cd6c13835bb6e414a",
-          "label": "Contact",
-          "href": "/contact",
+          "id": "nav-footer_corporate-6",
+          "label": "Company Profile",
+          "href": "/about/company-profile",
           "description": null,
           "is_external": false,
           "children": []
@@ -136,13 +484,13 @@
       "location": "footer_technology",
       "order": "3",
       "is_active": true,
-      "updated_at": "2026-11-30T09:21:33.004Z",
-      "created_at": "2026-11-30T09:21:33.004Z",
+      "updated_at": "2026-12-30T12:00:00.000Z",
+      "created_at": "2026-11-30T09:21:32.987Z",
       "items": [
         {
           "_order": 1,
           "_parent_id": 3,
-          "id": "6b0d401dd6c13835bb6e414b",
+          "id": "nav-footer_technology-1",
           "label": "Software Products",
           "href": "/technology/software",
           "description": null,
@@ -152,7 +500,7 @@
         {
           "_order": 2,
           "_parent_id": 3,
-          "id": "6b0d401dd6c13835bb6e414c",
+          "id": "nav-footer_technology-2",
           "label": "Artificial Intelligence",
           "href": "/technology/artificial-intelligence",
           "description": null,
@@ -162,7 +510,7 @@
         {
           "_order": 3,
           "_parent_id": 3,
-          "id": "6b0d401dd6c13835bb6e414d",
+          "id": "nav-footer_technology-3",
           "label": "Large Language Models",
           "href": "/technology/large-language-models",
           "description": null,
@@ -172,7 +520,7 @@
         {
           "_order": 4,
           "_parent_id": 3,
-          "id": "6b0d401dd6c13835bb6e414e",
+          "id": "nav-footer_technology-4",
           "label": "Intelligent Automation",
           "href": "/technology/automation",
           "description": null,
@@ -182,7 +530,7 @@
         {
           "_order": 5,
           "_parent_id": 3,
-          "id": "6b0d401dd6c13835bb6e414f",
+          "id": "nav-footer_technology-5",
           "label": "FinTech & Decision Intelligence",
           "href": "/technology/fintech",
           "description": null,
@@ -192,7 +540,7 @@
         {
           "_order": 6,
           "_parent_id": 3,
-          "id": "6b0d401dd6c13835bb6e4150",
+          "id": "nav-footer_technology-6",
           "label": "Research & Development",
           "href": "/technology/research-and-development",
           "description": null,
@@ -207,13 +555,13 @@
       "location": "footer_products",
       "order": "4",
       "is_active": true,
-      "updated_at": "2026-11-30T09:21:33.011Z",
-      "created_at": "2026-11-30T09:21:33.011Z",
+      "updated_at": "2026-12-30T12:00:00.000Z",
+      "created_at": "2026-11-30T09:21:32.987Z",
       "items": [
         {
           "_order": 1,
           "_parent_id": 4,
-          "id": "6b0d401dd6c13835bb6e4151",
+          "id": "nav-footer_products-1",
           "label": "Product Ecosystem",
           "href": "/products",
           "description": null,
@@ -223,9 +571,29 @@
         {
           "_order": 2,
           "_parent_id": 4,
-          "id": "6b0d401dd6c13835bb6e4152",
-          "label": "Miracle Lamp",
+          "id": "nav-footer_products-2",
+          "label": "MIRACLE LAMP",
           "href": "/products/miracle-lamp",
+          "description": null,
+          "is_external": false,
+          "children": []
+        },
+        {
+          "_order": 3,
+          "_parent_id": 4,
+          "id": "nav-footer_products-3",
+          "label": "HUMANITY LINK",
+          "href": "/products/humanity-link",
+          "description": null,
+          "is_external": false,
+          "children": []
+        },
+        {
+          "_order": 4,
+          "_parent_id": 4,
+          "id": "nav-footer_products-4",
+          "label": "ZOS PLANNER & MONITOR",
+          "href": "/products/planner-monitor",
           "description": null,
           "is_external": false,
           "children": []
@@ -234,18 +602,18 @@
     },
     {
       "id": 5,
-      "title": "Footer Research & Insights",
+      "title": "Footer Insights",
       "location": "footer_research",
       "order": "5",
       "is_active": true,
-      "updated_at": "2026-11-30T09:21:33.017Z",
-      "created_at": "2026-11-30T09:21:33.017Z",
+      "updated_at": "2026-12-30T12:00:00.000Z",
+      "created_at": "2026-11-30T09:21:32.987Z",
       "items": [
         {
           "_order": 1,
           "_parent_id": 5,
-          "id": "6b0d401dd6c13835bb6e4153",
-          "label": "Research Publications",
+          "id": "nav-footer_research-1",
+          "label": "Research & Publications",
           "href": "/research",
           "description": null,
           "is_external": false,
@@ -254,8 +622,8 @@
         {
           "_order": 2,
           "_parent_id": 5,
-          "id": "6b0d401dd6c13835bb6e4154",
-          "label": "Insights",
+          "id": "nav-footer_research-2",
+          "label": "Technology Insights",
           "href": "/insights",
           "description": null,
           "is_external": false,
@@ -264,7 +632,17 @@
         {
           "_order": 3,
           "_parent_id": 5,
-          "id": "6b0d401dd6c13835bb6e4155",
+          "id": "nav-footer_research-3",
+          "label": "Company Announcements",
+          "href": "/announcements",
+          "description": null,
+          "is_external": false,
+          "children": []
+        },
+        {
+          "_order": 4,
+          "_parent_id": 5,
+          "id": "nav-footer_research-4",
           "label": "Newsroom",
           "href": "/newsroom",
           "description": null,
@@ -279,13 +657,13 @@
       "location": "footer_legal",
       "order": "6",
       "is_active": true,
-      "updated_at": "2026-11-30T09:21:33.024Z",
-      "created_at": "2026-11-30T09:21:33.024Z",
+      "updated_at": "2026-12-30T12:00:00.000Z",
+      "created_at": "2026-11-30T09:21:32.987Z",
       "items": [
         {
           "_order": 1,
           "_parent_id": 6,
-          "id": "6b0d401dd6c13835bb6e4156",
+          "id": "nav-footer_legal-1",
           "label": "Privacy Policy",
           "href": "/privacy-policy",
           "description": null,
@@ -295,7 +673,7 @@
         {
           "_order": 2,
           "_parent_id": 6,
-          "id": "6b0d401dd6c13835bb6e4157",
+          "id": "nav-footer_legal-2",
           "label": "Terms & Conditions",
           "href": "/terms-and-conditions",
           "description": null,
@@ -305,7 +683,7 @@
         {
           "_order": 3,
           "_parent_id": 6,
-          "id": "6b0d401dd6c13835bb6e4158",
+          "id": "nav-footer_legal-3",
           "label": "Cookie Policy",
           "href": "/cookie-policy",
           "description": null,
@@ -315,9 +693,111 @@
         {
           "_order": 4,
           "_parent_id": 6,
-          "id": "6b0d401dd6c13835bb6e4159",
+          "id": "nav-footer_legal-4",
           "label": "Sitemap",
           "href": "/sitemap.xml",
+          "description": null,
+          "is_external": false,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Footer Initiatives",
+      "location": "footer_initiatives",
+      "order": "7",
+      "is_active": true,
+      "updated_at": "2026-12-30T12:00:00.000Z",
+      "created_at": "2026-11-30T09:21:32.987Z",
+      "items": [
+        {
+          "_order": 1,
+          "_parent_id": 7,
+          "id": "nav-footer_initiatives-1",
+          "label": "International Collaboration",
+          "href": "/initiatives/international-collaboration",
+          "description": null,
+          "is_external": false,
+          "children": []
+        },
+        {
+          "_order": 2,
+          "_parent_id": 7,
+          "id": "nav-footer_initiatives-2",
+          "label": "Academic Collaboration",
+          "href": "/initiatives/academic-collaboration",
+          "description": null,
+          "is_external": false,
+          "children": []
+        },
+        {
+          "_order": 3,
+          "_parent_id": 7,
+          "id": "nav-footer_initiatives-3",
+          "label": "Technology Education",
+          "href": "/initiatives/technology-education",
+          "description": null,
+          "is_external": false,
+          "children": []
+        },
+        {
+          "_order": 4,
+          "_parent_id": 7,
+          "id": "nav-footer_initiatives-4",
+          "label": "Workshops and Training",
+          "href": "/initiatives/workshops-and-training",
+          "description": null,
+          "is_external": false,
+          "children": []
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "title": "Footer Connect",
+      "location": "footer_connect",
+      "order": "8",
+      "is_active": true,
+      "updated_at": "2026-12-30T12:00:00.000Z",
+      "created_at": "2026-11-30T09:21:32.987Z",
+      "items": [
+        {
+          "_order": 1,
+          "_parent_id": 8,
+          "id": "nav-footer_connect-1",
+          "label": "Contact",
+          "href": "/contact",
+          "description": null,
+          "is_external": false,
+          "children": []
+        },
+        {
+          "_order": 2,
+          "_parent_id": 8,
+          "id": "nav-footer_connect-2",
+          "label": "Business Enquiries",
+          "href": "/business-enquiries",
+          "description": null,
+          "is_external": false,
+          "children": []
+        },
+        {
+          "_order": 3,
+          "_parent_id": 8,
+          "id": "nav-footer_connect-3",
+          "label": "Partnership Enquiries",
+          "href": "/partnership-enquiries",
+          "description": null,
+          "is_external": false,
+          "children": []
+        },
+        {
+          "_order": 4,
+          "_parent_id": 8,
+          "id": "nav-footer_connect-4",
+          "label": "Careers",
+          "href": "/careers",
           "description": null,
           "is_external": false,
           "children": []
@@ -333,11 +813,11 @@
       "route_path": "/about",
       "section_group": "corporate",
       "kicker": "WHO WE ARE",
-      "hero_headline": "A Global Product-Based Technology Company.",
-      "hero_subheadline": "We are a global product-based technology company with a long-term vision to build, own and deliver software products, AI products, LLM solutions, and intelligent automation systems that empower individuals, businesses, and industries worldwide.",
+      "hero_headline": "A Multi-Product Technology Company Built From Zero.",
+      "hero_subheadline": "ZERO & ONE is an emerging multi-product technology company developing software products, AI applications, LLM-based systems, intelligent automation platforms, fintech and other innovative digital products.",
       "hero_image_id": null,
-      "excerpt": "ZERO & ONE is a global product-based technology company building software products, AI products, LLM solutions, technology platforms, and intelligent automation systems.",
-      "body_markdown": "ZERO & ONE was conceived with a singular institutional conviction: enduring technology is not assembled from fleeting trends—it is engineered from zero with rigor, independence, and clarity of purpose.\n\nUnlike single-feature startups, ZERO & ONE develops, owns, and governs a growing portfolio of interconnected technology platforms spanning foundational software, applied artificial intelligence, large language models, intelligent automation, and decision intelligence.",
+      "excerpt": "ZERO & ONE is an emerging multi-product technology company developing software products, AI applications, LLM-based systems, intelligent automation platforms, fintech and other innovative digital products.",
+      "body_markdown": "ZERO & ONE is an emerging multi-product technology company developing software products, AI applications, LLM-based systems, intelligent automation platforms, fintech and other innovative digital products. As a product-based technology company, our work begins with a problem worth solving and moves through research, design, engineering and responsible testing toward practical, scalable products.\n\nOur name reflects a simple idea. ZERO is the courage to begin — to build independently, question assumptions and create opportunities from first principles. ONE is the ambition to be among the best — to carry an idea through disciplined execution until it becomes dependable and useful. Together, zero and one are also the binary foundation of computing: the simplest elements from which complex systems can be built.\n\n## What We Do\n\nOur business domains span software products and applications; artificial intelligence; large language models; intelligent automation; fintech and decision intelligence; technology platforms; research and development; and technology education and academic collaboration.\n\n## How We Work\n\nWe develop products as structured initiatives, publishing each with an honest lifecycle label. Planned and in-development concepts are presented as such and are not described as launched or commercially available. Our long-term vision is to build an independent technology ecosystem of multiple products serving individuals, businesses, educational institutions and industries across international markets — a future objective rather than a claim of existing global operations.\n\nOur \"Do or Die\" mindset expresses the discipline behind this work: a serious, persistent commitment to seeing meaningful ideas through with responsibility and care.\n\n[Explore our leadership](/about/leadership) · [Read our story](/about/our-story) · [View our product ecosystem](/products)",
       "body": null,
       "workflow_status": "published",
       "published_at": "2026-11-30T09:21:32.548Z",
@@ -345,8 +825,8 @@
       "author_id": 1,
       "approved_by_id": null,
       "approval_notes": null,
-      "seo_title": null,
-      "seo_description": null,
+      "seo_title": "About ZERO & ONE | Multi-Product Technology Company",
+      "seo_description": "Learn about ZERO & ONE, an emerging multi-product, product-based technology company building software, AI, LLM, automation and fintech products.",
       "seo_canonical_url": null,
       "seo_og_image_id": null,
       "seo_no_index": false,
@@ -364,10 +844,10 @@
       "section_group": "legal",
       "kicker": "LEGAL & COMPLIANCE",
       "hero_headline": "Cookie Policy.",
-      "hero_subheadline": "Minimal, security-first cookie usage across the ZERO & ONE platform.",
+      "hero_subheadline": "Minimal, privacy-conscious cookie usage across the ZERO & ONE platform.",
       "hero_image_id": null,
-      "excerpt": "Details on essential session cookies and privacy-conscious analytics.",
-      "body_markdown": "ZERO & ONE uses strictly necessary HTTP-only cookies to maintain secure administrative authentication sessions and CSRF protections. We do not deploy third-party advertising cookies or cross-site behavioral trackers.",
+      "excerpt": "Details on essential cookies and privacy-conscious analytics used on the ZERO & ONE website.",
+      "body_markdown": "ZERO & ONE uses strictly necessary HTTP-only cookies to maintain secure authentication sessions and security protections on administrative routes. We do not deploy third-party advertising cookies or cross-site behavioural trackers.\n\nOptional analytics, if configured for a deployment, is intended to operate without cross-site behavioural profiling.\n\nFor questions about this policy, contact us at info@zeroandonetechsolution.com.",
       "body": null,
       "workflow_status": "published",
       "published_at": "2026-11-30T09:21:32.548Z",
@@ -375,8 +855,8 @@
       "author_id": 1,
       "approved_by_id": null,
       "approval_notes": null,
-      "seo_title": null,
-      "seo_description": null,
+      "seo_title": "Cookie Policy | ZERO & ONE",
+      "seo_description": "How ZERO & ONE uses strictly necessary cookies for secure sessions and how optional analytics, if configured, avoids cross-site behavioural tracking.",
       "seo_canonical_url": null,
       "seo_og_image_id": null,
       "seo_no_index": false,
@@ -396,8 +876,8 @@
       "hero_headline": "Terms & Conditions.",
       "hero_subheadline": "Governing terms for accessing the ZERO & ONE corporate digital platform.",
       "hero_image_id": null,
-      "excerpt": "Terms of use, intellectual property notice, and informational disclaimers.",
-      "body_markdown": "By accessing this corporate website operated by Zero & One Tech Solution Pvt., Ltd., you agree to comply with these Terms & Conditions.\n\n## Intellectual Property\nThe ZERO & ONE name, emblem, circuit-infinity brand identity, editorial content, and product concepts (including MIRACLE LAMP) remain the proprietary intellectual property of Zero & One Tech Solution Pvt., Ltd.\n\n## Product Lifecycle Notices\nProducts designated as \"Research\" or \"In Development\" represent active engineering initiatives and do not constitute commercial offerings, warranties, or financial advice.",
+      "excerpt": "Terms of use, intellectual property notice, and informational disclaimers for the ZERO & ONE corporate website.",
+      "body_markdown": "By accessing this corporate website operated under the ZERO & ONE brand, you agree to comply with these Terms & Conditions. The proposed legal name ZERO & ONE Tech Solution Private Limited is pending confirmation and is referenced only for clarity.\n\n## Intellectual Property\nThe ZERO & ONE name, emblem, brand identity, editorial content, and product initiatives (including MIRACLE LAMP, HUMANITY LINK, and ZOS PLANNER & MONITOR) are used on this website to identify ZERO & ONE and its product initiatives.\n\n## Product Lifecycle Notices\nProduct initiatives labelled \"Planned\", \"Research\", or \"In Development\" represent proposed or ongoing development activities and do not constitute commercial offerings, warranties, or financial advice. MIRACLE LAMP is an in-development financial decision-intelligence initiative; no output should be treated as a guarantee of returns, a prediction of market outcomes, or investment advice.\n\n## Informational Use\nContent on this website is provided for general information about ZERO & ONE and its work. It does not create a client, partnership, employment or investment relationship unless separately agreed in writing.",
       "body": null,
       "workflow_status": "published",
       "published_at": "2026-11-30T09:21:32.548Z",
@@ -405,8 +885,8 @@
       "author_id": 1,
       "approved_by_id": null,
       "approval_notes": null,
-      "seo_title": null,
-      "seo_description": null,
+      "seo_title": "Terms & Conditions | ZERO & ONE",
+      "seo_description": "Terms and conditions for using the ZERO & ONE corporate website, including intellectual property notice and product lifecycle disclaimers.",
       "seo_canonical_url": null,
       "seo_og_image_id": null,
       "seo_no_index": false,
@@ -424,10 +904,10 @@
       "section_group": "legal",
       "kicker": "LEGAL & COMPLIANCE",
       "hero_headline": "Privacy Policy.",
-      "hero_subheadline": "How ZERO & ONE handles, protects, and minimizes personal information.",
+      "hero_subheadline": "How ZERO & ONE handles, protects, and minimises personal information.",
       "hero_image_id": null,
-      "excerpt": "Institutional privacy standards and data minimization commitments.",
-      "body_markdown": "Zero & One Tech Solution Pvt., Ltd. respects individual privacy and practices strict data minimization across our corporate website and digital platforms.\n\n## Information Collected\nWe collect only information you voluntarily submit through our enquiry forms (such as name, email address, organization, and message content) and privacy-conscious operational telemetry configured without invasive cross-site tracking.\n\n## Use & Protection\nSubmitted enquiries are stored securely in encrypted PostgreSQL infrastructure and accessed solely by authorized personnel under role-based access controls and full audit logging.\n\n## Contact\nFor privacy enquiries or data deletion requests, please reach us via our official Contact page.",
+      "excerpt": "Privacy practices and data minimisation commitments for the ZERO & ONE corporate website.",
+      "body_markdown": "ZERO & ONE respects individual privacy and practices data minimisation across this corporate website and related digital platforms. ZERO & ONE is the public brand; the proposed legal name ZERO & ONE Tech Solution Private Limited is pending confirmation and is referenced here only for clarity.\n\n## Information Collected\nWe collect information you voluntarily submit through enquiry forms (such as name, email address, organisation, and message content). Operational telemetry is limited to what is required to operate and secure the website and is not used for cross-site behavioural advertising.\n\n## Use & Protection\nSubmitted enquiries are used to respond to the request and are handled through the website's configured database and access controls. Security controls depend on the deployment environment; we do not publish infrastructure certification claims unless confirmed.\n\n## Contact\nFor privacy enquiries or data deletion requests, please reach us via our official Contact page or at info@zeroandonetechsolution.com.",
       "body": null,
       "workflow_status": "published",
       "published_at": "2026-11-30T09:21:32.548Z",
@@ -435,8 +915,8 @@
       "author_id": 1,
       "approved_by_id": null,
       "approval_notes": null,
-      "seo_title": null,
-      "seo_description": null,
+      "seo_title": "Privacy Policy | ZERO & ONE",
+      "seo_description": "How ZERO & ONE collects, uses and protects personal information submitted through its corporate website, and how to contact us about privacy requests.",
       "seo_canonical_url": null,
       "seo_og_image_id": null,
       "seo_no_index": false,
@@ -453,11 +933,11 @@
       "route_path": "/about/company-profile",
       "section_group": "corporate",
       "kicker": "CORPORATE IDENTITY",
-      "hero_headline": "Zero & One Tech Solution Pvt., Ltd.",
-      "hero_subheadline": "An independent global product-based technology company building software products, AI products, LLM solutions, technology platforms, and intelligent automation systems.",
+      "hero_headline": "ZERO & ONE.",
+      "hero_subheadline": "ZERO & ONE is an emerging multi-product technology company developing software products, AI applications, LLM-based systems, intelligent automation platforms, fintech and other innovative digital products.",
       "hero_image_id": null,
-      "excerpt": "Official corporate profile, brand identity, and technology domain summary.",
-      "body_markdown": "- **Brand Name:** ZERO & ONE\n- **Legal Entity:** Zero & One Tech Solution Pvt., Ltd.\n- **Official Slogan:** Build From Zero, Powered By Innovation.\n- **Business Identity:** Global Product-Based Technology Company\n- **Core Domains:** Software Product Development, AI Product Development, Artificial Intelligence Products, AI-Powered Applications, LLM Development, Large Language Model Solutions, Technology Platforms, Intelligent Automation, Enterprise Software Products, Digital Innovation.\n- **Leadership:** Jegatheeshwar (Founder & CEO), Angel Rubi (Managing Director), Jai Surya (Chief Technical Officer), Sham Prathik (Chief Operating Officer), Thanunathan (Director)\n- **Flagship Product (In Development):** MIRACLE LAMP",
+      "excerpt": "Official corporate profile for ZERO & ONE: brand, proposed legal name, positioning, business domains, product initiatives and contact details.",
+      "body_markdown": "- **Brand Name:** ZERO & ONE\n- **Proposed Legal Name:** ZERO & ONE Tech Solution Private Limited (proposed; subject to confirmation and not asserted as a registered legal entity on this website)\n- **Official Slogan:** Build From Zero, Powered By Innovation.\n- **Company Category:** Multi-Product Technology Company\n- **Business Model:** Product-Based Technology Company\n- **Positioning:** Emerging multi-product technology company developing software products, AI applications, LLM-based systems, intelligent automation platforms, fintech and other innovative digital products.\n- **Business Domains:** Software Products and Applications; Artificial Intelligence; Large Language Models; Intelligent Automation; FinTech and Decision Intelligence; Technology Platforms; Research and Development; Technology Education and Academic Collaboration\n- **Leadership (Founder-Provided):** Jegatheeshwar S (Founder & Chief Executive Officer), Angel Rubi (President & Managing Director), Thanunathan (Director), Mani Bharathi (Chief Strategy Officer & Non-Executive Director), Jai Surya (Chief Technology Officer), Sham Prathick (Chief Operating Officer)\n- **Governance Note:** Executive titles and board designations are founder-provided; Mani Bharathi’s role as Chief Strategy Officer and Non-Executive Director is founder-confirmed. Statutory corporate records are not published on this website.\n- **Product Initiatives:** MIRACLE LAMP (In Development), HUMANITY LINK (Planned), ZOS PLANNER & MONITOR (Planned)\n- **Official Website:** https://zeroandonetechsolution.com\n- **Contact:** info@zeroandonetechsolution.com · +91 9514518197",
       "body": null,
       "workflow_status": "published",
       "published_at": "2026-11-30T09:21:32.548Z",
@@ -465,8 +945,8 @@
       "author_id": 1,
       "approved_by_id": null,
       "approval_notes": null,
-      "seo_title": null,
-      "seo_description": null,
+      "seo_title": "Company Profile | ZERO & ONE",
+      "seo_description": "Company profile for ZERO & ONE: brand identity, proposed legal name, product-based technology model, business domains, product initiatives and contact.",
       "seo_canonical_url": null,
       "seo_og_image_id": null,
       "seo_no_index": false,
@@ -483,11 +963,11 @@
       "route_path": "/about/leadership",
       "section_group": "corporate",
       "kicker": "STEWARDSHIP",
-      "hero_headline": "Leadership Driving Product Innovation.",
-      "hero_subheadline": "The leadership team of Zero & One Tech Solution Pvt., Ltd., responsible for product vision, company direction, and technology execution.",
+      "hero_headline": "Leadership Across Product, Technology and Operations.",
+      "hero_subheadline": "Founder-provided leadership of ZERO & ONE, guiding product direction, engineering, strategy and operations.",
       "hero_image_id": null,
-      "excerpt": "Leadership at ZERO & ONE: Jegatheeshwar, Founder & CEO; Angel Rubi, Managing Director (MD); Jai Surya, Chief Technical Officer (CTO); Sham Prathik, Chief Operating Officer (COO); Thanunathan, Director of Zero & One Tech Solution Pvt., Ltd.",
-      "body_markdown": "Zero & One Tech Solution Pvt., Ltd. is led by a leadership team responsible for product vision, company direction, and technology execution.\n\n## Leadership\n\n### Jegatheeshwar\n**Founder & CEO of Zero & One Tech Solution Pvt., Ltd.**\n\nJegatheeshwar leads ZERO & ONE as Founder & CEO, guiding the company’s product-based technology vision across software products, AI products, LLM solutions, technology platforms, and intelligent automation systems.\n\n### Angel Rubi\n**Managing Director (MD) of Zero & One Tech Solution Pvt., Ltd.**\n\nAngel Rubi serves as Managing Director (MD) of ZERO & ONE, supporting organizational direction and the company’s mission to build impactful digital technology products.\n\n### Jai Surya\n**Chief Technical Officer (CTO) of Zero & One Tech Solution Pvt., Ltd.**\n\nJai Surya serves as Chief Technical Officer (CTO) of ZERO & ONE, contributing to technology leadership and the advancement of its product-based technology initiatives.\n\n### Sham Prathik\n**Chief Operating Officer (COO) of Zero & One Tech Solution Pvt., Ltd.**\n\nSham Prathik serves as Chief Operating Officer (COO) of ZERO & ONE, contributing to operational leadership and the advancement of its product-based technology initiatives.\n\n### Thanunathan\n**Director of Zero & One Tech Solution Pvt., Ltd.**\n\nThanunathan serves as Director of ZERO & ONE, contributing to company leadership and the advancement of its product-based technology initiatives.\n\n_Only verified, officially authorized leadership information is published on this page._",
+      "excerpt": "Founder-provided leadership of ZERO & ONE across product direction, engineering, strategy and operations, with a governance note on statutory appointments.",
+      "body_markdown": "ZERO & ONE is guided by a founder-provided leadership team responsible for product direction, engineering, strategy and operations.\n\n## Jegatheeshwar S\n**Founder & Chief Executive Officer**\n\nLeads ZERO & ONE as Founder & CEO, guiding the company’s product direction and long-term development.\n\n## Angel Rubi\n**President & Managing Director**\n\nServes as President & Managing Director, contributing to organisational direction and the company’s product mission.\n\n## Thanunathan\n**Director**\n\nServes as Director of ZERO & ONE, contributing to company leadership and product initiatives.\n\n## Mani Bharathi\n**Chief Strategy Officer & Non-Executive Director**\n\nServes as Chief Strategy Officer and Non-Executive Director, contributing to strategy, governance and company direction.\n\n## Jai Surya\n**Chief Technology Officer**\n\nServes as Chief Technology Officer, contributing to technology leadership and product engineering.\n\n## Sham Prathick\n**Chief Operating Officer**\n\nServes as Chief Operating Officer, contributing to operational leadership and company execution.\n\n---\n\nGovernance note: leadership titles are founder-provided; Mani Bharathi’s role as Chief Strategy Officer and Non-Executive Director is founder-confirmed. Statutory corporate records are not published on this website. Biographies, qualifications and prior experience are intentionally omitted pending founder confirmation.",
       "body": null,
       "workflow_status": "published",
       "published_at": "2026-11-30T09:21:32.548Z",
@@ -496,7 +976,7 @@
       "approved_by_id": null,
       "approval_notes": null,
       "seo_title": "Leadership | ZERO & ONE",
-      "seo_description": "Leadership of Zero & One Tech Solution Pvt., Ltd.: Founder & CEO Jegatheeshwar, MD Angel Rubi, CTO Jai Surya, COO Sham Prathik, Director Thanunathan.",
+      "seo_description": "Meet the founder-provided leadership of ZERO & ONE: Jegatheeshwar S, Angel Rubi, Thanunathan, Mani Bharathi, Jai Surya and Sham Prathick.",
       "seo_canonical_url": "/about/leadership",
       "seo_og_image_id": null,
       "seo_no_index": false,
@@ -514,10 +994,10 @@
       "section_group": "corporate",
       "kicker": "COMPANY PRINCIPLES",
       "hero_headline": "A Mindset. A Mission. A Movement.",
-      "hero_subheadline": "Zero. One. Tech. Solution. Mindset. Five principles shaping how we build from zero, power through technology, and turn commitment into meaningful answers.",
+      "hero_subheadline": "Five principles drawn from the ZERO & ONE name — the courage to begin, the ambition to be among the best, the binary foundation of technology, and a Do or Die commitment to meaningful work.",
       "hero_image_id": null,
-      "excerpt": "A mindset, a mission, a movement: Build from zero. Be the one in a million. Power through technology. Solutions for every challenge. Do or die.",
-      "body_markdown": "1. **Zero — Build From Zero** — The courage to begin.\n2. **One — Be the One in a Million** — The ambition to be extraordinary.\n3. **Tech — Power Through Technology** — Empowering technology through intelligence & innovation.\n4. **Solution — Solutions for Every Challenge** — Turning technology into meaningful answers.\n5. **Mindset — Do or Die** — Unbreakable commitment to our vision.",
+      "excerpt": "Zero. One. Tech. Solution. Mindset. Five principles shaping how we begin independently, aim for the best and carry meaningful ideas through to completion.",
+      "body_markdown": "1. **Zero — Start From Zero** — The courage to begin, build independently, and create opportunities from first principles.\n2. **One — Aim for the Best** — The ambition to be among the best — built on ZERO and ONE, the binary foundation from which complex systems are built.\n3. **Tech — Power Through Technology** — Applying intelligence, engineering, and responsible innovation to expand what is possible.\n4. **Solution — Solutions for Every Challenge** — Turning technology into practical, scalable answers for real-world needs.\n5. **Mindset — Do or Die** — A disciplined, unbreakable commitment to carrying meaningful ideas through to completion.",
       "body": null,
       "workflow_status": "published",
       "published_at": "2026-11-30T09:21:32.548Z",
@@ -525,8 +1005,8 @@
       "author_id": 1,
       "approved_by_id": null,
       "approval_notes": null,
-      "seo_title": null,
-      "seo_description": null,
+      "seo_title": "Core Values | ZERO & ONE",
+      "seo_description": "The core values of ZERO & ONE: start from zero, aim for the best, power through technology, build real solutions and maintain a Do or Die commitment.",
       "seo_canonical_url": null,
       "seo_og_image_id": null,
       "seo_no_index": false,
@@ -543,11 +1023,11 @@
       "route_path": "/about/vision-and-mission",
       "section_group": "corporate",
       "kicker": "LONG-TERM DIRECTION",
-      "hero_headline": "Engineering the Intelligence for a Better Tomorrow.",
-      "hero_subheadline": "Our vision and mission define how we research, architect, and deliver lasting technology.",
+      "hero_headline": "A Recognised Multi-Product Technology Company.",
+      "hero_subheadline": "Our vision and mission set the direction for what we build, how we build it, and the value we intend to create.",
       "hero_image_id": null,
-      "excerpt": "To build, own, and advance foundational software and artificial intelligence products that elevate human judgment and institutional capability.",
-      "body_markdown": "## Corporate Vision\nTo become a globally respected product-based technology company whose software, artificial intelligence, and decision intelligence platforms empower clearer thinking and stronger organizations worldwide.\n\n## Corporate Mission\nTo build from zero—combining disciplined software engineering, independent AI research, and ethical governance to create proprietary products that solve consequential real-world challenges.",
+      "excerpt": "To establish ZERO & ONE as a recognised multi-product technology company, creating innovative products that contribute to technological advancement and solve meaningful real-world challenges.",
+      "body_markdown": "## Vision\nTo establish ZERO & ONE as a recognised multi-product technology company, creating innovative products that contribute to technological advancement and solve meaningful real-world challenges.\n\n## Mission\nTo transform ideas into practical technology products through innovation, engineering, research, and responsible application of emerging technologies.\n\n## Long-Term Direction\nOur long-term ambition is to build an independent technology ecosystem of multiple products serving individuals, businesses, educational institutions and industries across international markets. This is a future objective. We do not claim existing global operations or international leadership, and any international collaboration will be announced only when it is real and confirmed.\n\n_These statements describe long-term direction and do not represent verified market position, revenue, partnerships, or scale._",
       "body": null,
       "workflow_status": "published",
       "published_at": "2026-11-30T09:21:32.548Z",
@@ -555,8 +1035,8 @@
       "author_id": 1,
       "approved_by_id": null,
       "approval_notes": null,
-      "seo_title": null,
-      "seo_description": null,
+      "seo_title": "Vision & Mission | ZERO & ONE",
+      "seo_description": "The vision and mission of ZERO & ONE: a recognised multi-product technology company creating innovative products that solve meaningful real-world challenges.",
       "seo_canonical_url": null,
       "seo_og_image_id": null,
       "seo_no_index": false,
@@ -573,11 +1053,11 @@
       "route_path": "/about/our-story",
       "section_group": "corporate",
       "kicker": "ORIGINS & ETHOS",
-      "hero_headline": "Question. Explore. Discover.",
-      "hero_subheadline": "How an independent conviction in first-principles engineering shaped ZERO & ONE.",
+      "hero_headline": "Every Meaningful Creation Begins Somewhere. Ours Begins at ZERO.",
+      "hero_subheadline": "The founding perspective behind ZERO & ONE — independence, first-principles thinking, and a commitment to building practical technology.",
       "hero_image_id": null,
-      "excerpt": "Our story is defined by intellectual curiosity, disciplined engineering, and the commitment to build original technology products that stand the test of time.",
-      "body_markdown": "Every meaningful system begins at zero—with an unanswered question and the discipline to examine assumptions from the ground up. Zero & One Tech Solution Pvt., Ltd. was established to serve as a permanent home for independent technological inquiry and product-based technology development — building software products, AI products, LLM solutions, and intelligent automation systems.\n\nRather than chasing short-term trends or superficial hype, our focus remains anchored in creating proprietary systems where precision engineering and human insight converge.",
+      "excerpt": "Every meaningful creation begins somewhere. Ours begins at ZERO.",
+      "body_markdown": "Every meaningful creation begins somewhere. Ours begins at ZERO.\n\nZERO & ONE is an emerging multi-product technology company developing software products, AI applications, LLM-based systems, intelligent automation platforms, fintech and other innovative digital products. Rather than starting with noise, we begin with questions: What problem matters? What would a responsible solution look like? Can it be built to last? That is the starting point for every product initiative we pursue.\n\nZERO is the courage to begin — to build independently, question assumptions and create opportunities from first principles. ONE is the ambition to be among the best — to carry an idea through disciplined engineering until it becomes something useful and dependable. Together, zero and one form the binary foundation of modern computing: a reminder that complex systems can begin with the simplest possible elements.\n\nOur \"Do or Die\" philosophy expresses the seriousness with which we approach that work. It is not a slogan of recklessness; it is a commitment to see meaningful ideas through with discipline, responsibility and persistence — to finish what we begin and to build products that earn their place.\n\nOur focus is on long-term product development, applied research and the responsible use of emerging technologies, with transparent lifecycle labels for every product initiative. We do not present concepts as launched products, and we do not claim partnerships, customers or achievements we cannot substantiate.",
       "body": null,
       "workflow_status": "published",
       "published_at": "2026-11-30T09:21:32.548Z",
@@ -585,8 +1065,8 @@
       "author_id": 1,
       "approved_by_id": null,
       "approval_notes": null,
-      "seo_title": null,
-      "seo_description": null,
+      "seo_title": "Our Story | ZERO & ONE",
+      "seo_description": "The founding perspective behind ZERO & ONE: independence, first-principles thinking and a commitment to turning ideas into practical technology products.",
       "seo_canonical_url": null,
       "seo_og_image_id": null,
       "seo_no_index": false,
@@ -603,16 +1083,16 @@
       "name": "MIRACLE LAMP",
       "slug": "miracle-lamp",
       "tagline": "Illuminating Clarity in Complex Financial Decisions.",
-      "category": "AI-Powered Decision Intelligence",
+      "category": "AI-Powered Financial Decision Intelligence",
       "development_status": "in_development",
       "featured": true,
       "hero_image_id": null,
-      "introduction": "An intelligent technology platform focused on financial decision intelligence, market analysis and risk management.",
-      "problem_statement": "Modern financial and institutional decision-makers operate amidst fragmented market feeds, opaque statistical models, and compressed decision windows. Existing tools often separate quantitative risk analytics from contextual synthesis, forcing teams to reconcile disconnected signals manually.",
-      "vision": "MIRACLE LAMP is being engineered as a unified decision intelligence environment—bringing structured market analysis, scenario evaluation, and disciplined risk management together within an interpretable, high-assurance architectural frame.",
-      "architecture_summary": "MIRACLE LAMP is structured around a decoupled analytical core, separating ingestion normalization, quantitative risk computation, contextual LLM synthesis, and an audited decision presentation layer.",
-      "documentation_summary": "Technical documentation and API integration specifications are maintained internally during active development and will be published progressively as subsystems reach release readiness.",
-      "release_info": "Current Lifecycle Status: In Development. No commercial release date or performance benchmarks are published until validation gates are formally completed.",
+      "introduction": "MIRACLE LAMP is a product development initiative for AI-powered financial decision intelligence, bringing structured market analysis, risk management and decision support into one research-led workflow. It is currently in development and is not commercially available.",
+      "problem_statement": "Modern financial and institutional decision-makers operate amid fragmented market feeds, opaque statistical models and compressed decision windows. Existing tools often separate quantitative risk analytics from contextual synthesis, forcing teams to reconcile disconnected signals manually.",
+      "vision": "MIRACLE LAMP is being researched and developed to explore how historical and live market data, risk analysis and decision-support tools can support clearer financial thinking, with multi-asset coverage as a long-term ambition. Research and testing — including paper-trading/testing — precede any commercial deployment. MIRACLE LAMP does not guarantee returns, predict market outcomes, or provide investment advice.",
+      "architecture_summary": "MIRACLE LAMP is being designed around a decoupled analytical core, separating ingestion normalization, quantitative risk computation, contextual LLM synthesis and an auditable decision presentation layer. Implementation details remain subject to change during development.",
+      "documentation_summary": "Technical documentation and API integration specifications are maintained internally during development and are not publicly released.",
+      "release_info": "Current lifecycle status: In Development. No commercial release date, performance benchmark or predictive-accuracy claim is published. MIRACLE LAMP is intended for decision support and risk management only; it does not guarantee returns or predictions and does not constitute financial or investment advice. Any testing is research/paper-trading rather than live trading, and research and testing precede any commercial deployment.",
       "related_technology_id": 5,
       "workflow_status": "published",
       "published_at": "2026-11-30T09:21:32.548Z",
@@ -632,26 +1112,34 @@
         {
           "_order": 1,
           "_parent_id": 1,
-          "id": "6b0d401dd6c13835bb6e416c",
+          "id": "ml-feature-1",
           "title": "Structured Market Analysis",
-          "description": "Synthesizes multi-dimensional market context and structural indicators into a coherent analytical workspace (under active engineering).",
+          "description": "Explores historical and live market data, structural indicators and multi-dimensional context in a unified analytical workspace, with multi-asset coverage as a long-term ambition (in development).",
           "icon": "compass"
         },
         {
           "_order": 2,
           "_parent_id": 1,
-          "id": "6b0d401dd6c13835bb6e416d",
-          "title": "Risk Management Architecture",
-          "description": "Designed to surface exposure sensitivities, correlation shifts, and scenario boundaries transparently.",
+          "id": "ml-feature-2",
+          "title": "Risk Management",
+          "description": "Intended to surface exposure sensitivities, scenario boundaries and risk considerations transparently.",
           "icon": "shield"
         },
         {
           "_order": 3,
           "_parent_id": 1,
-          "id": "6b0d401dd6c13835bb6e416e",
-          "title": "Decision Provenance",
-          "description": "Every analytical signal is intended to remain traceable to underlying inputs, assumptions, and model states.",
+          "id": "ml-feature-3",
+          "title": "Decision Support & Provenance",
+          "description": "Designed to keep analytical signals traceable to underlying inputs, assumptions and model states.",
           "icon": "layers"
+        },
+        {
+          "_order": 4,
+          "_parent_id": 1,
+          "id": "ml-feature-4",
+          "title": "Research, Paper Trading & Testing",
+          "description": "Designed to support simulated paper-trading and testing before any commercial deployment, so assumptions can be evaluated without executing live trades.",
+          "icon": "chart"
         }
       ],
       "architectureLayers": [
@@ -660,40 +1148,210 @@
           "_parent_id": 1,
           "id": "6b0d401dd6c13835bb6e416f",
           "layer": "01 / Signal Ingestion & Normalization",
-          "description": "Deterministic data validation and schema alignment layer for heterogeneous market and institutional inputs."
+          "description": "Planned data validation and schema alignment layer for heterogeneous historical, live, and institutional inputs."
         },
         {
           "_order": 2,
           "_parent_id": 1,
           "id": "6b0d401dd6c13835bb6e4170",
           "layer": "02 / Quantitative & Risk Kernel",
-          "description": "Isolated analytical compute layer designed for scenario evaluation and risk decomposition."
+          "description": "Planned analytical compute layer for scenario evaluation, risk decomposition, and paper-trading tests."
         },
         {
           "_order": 3,
           "_parent_id": 1,
           "id": "6b0d401dd6c13835bb6e4171",
           "layer": "03 / Reasoning & Synthesis Engine",
-          "description": "Grounded intelligence layer translating structured signals into clear analytical narratives."
+          "description": "Grounded synthesis layer intended to translate structured signals into clear analytical narratives."
         },
         {
           "_order": 4,
           "_parent_id": 1,
           "id": "6b0d401dd6c13835bb6e4172",
           "layer": "04 / Governance & Decision Interface",
-          "description": "High-clarity operator console built with role-based permissions and chronological audit logs."
+          "description": "Planned interface layer for human review, role-based permissions, and traceable decision records."
         }
       ],
       "demonstrations": [
         {
           "_order": 1,
           "_parent_id": 1,
-          "id": "6b0d401dd6c13835bb6e4173",
+          "id": "ml-demo-1",
           "title": "Architecture & Concept Briefing",
-          "description": "MIRACLE LAMP is currently in active development. Institutional briefings and private preview access will be announced upon entering controlled beta.",
-          "url": "/contact"
+          "description": "MIRACLE LAMP is in development. Institutional briefings and preview access are not currently open; contact the company to register interest.",
+          "url": "/business-enquiries"
         }
       ]
+    },
+    {
+      "id": 2,
+      "name": "HUMANITY LINK",
+      "slug": "humanity-link",
+      "tagline": "Connecting People. Enabling Communication.",
+      "category": "Unified Communication & Opportunity Application",
+      "development_status": "planned",
+      "featured": false,
+      "hero_image_id": null,
+      "introduction": "HUMANITY LINK is a planned unified application that combines the original HUMANITY LINK and PROJECT VOICE concepts into one product initiative. It is built on two equal foundations: human connection, support and opportunities, and reducing language and communication barriers.",
+      "problem_statement": "People and communities often navigate fragmented communication, language barriers and disconnected access to support and opportunities.",
+      "vision": "HUMANITY LINK is a planned product initiative. The original HUMANITY LINK and PROJECT VOICE concepts are combined in a single unified application — they are not separate products. Its two equal foundations are human connection, support and access to opportunities, and reducing language and communication barriers through integrated communication capabilities, including PROJECT VOICE.",
+      "architecture_summary": "Planned application architecture integrating communication and language support with community connection, support pathways and opportunity discovery. The original HUMANITY LINK and PROJECT VOICE concepts form equal foundations of one application; implementation details remain subject to confirmation.",
+      "documentation_summary": "No public technical documentation is available for this planned product initiative.",
+      "release_info": "Status: Planned. Not launched or available for use. No release date has been confirmed. HUMANITY LINK is a unified application combining the original HUMANITY LINK and PROJECT VOICE concepts; PROJECT VOICE is not a separate product.",
+      "related_technology_id": 2,
+      "workflow_status": "published",
+      "published_at": "2026-11-30T09:21:32.548Z",
+      "scheduled_publish_at": null,
+      "author_id": 1,
+      "approved_by_id": null,
+      "approval_notes": null,
+      "seo_title": null,
+      "seo_description": null,
+      "seo_canonical_url": null,
+      "seo_og_image_id": null,
+      "seo_no_index": false,
+      "updated_at": "2026-12-30T00:00:00.000Z",
+      "created_at": "2026-11-30T09:21:33.144Z",
+      "_status": "draft",
+      "features": [
+        {
+          "_order": 1,
+          "_parent_id": 2,
+          "id": "hl-feature-1",
+          "title": "Human Connection, Support & Opportunities",
+          "description": "Planned shared application space connecting people and communities around communication, mutual support and access to opportunities.",
+          "icon": "compass"
+        },
+        {
+          "_order": 2,
+          "_parent_id": 2,
+          "id": "hl-feature-2",
+          "title": "Reducing Language & Communication Barriers",
+          "description": "Planned language and communication capabilities integrating PROJECT VOICE to help people connect across languages and communicate more easily.",
+          "icon": "message"
+        },
+        {
+          "_order": 3,
+          "_parent_id": 2,
+          "id": "hl-feature-3",
+          "title": "One Unified Application Experience",
+          "description": "Planned single application bringing both foundations together; the original HUMANITY LINK and PROJECT VOICE concepts are not separate products.",
+          "icon": "layers"
+        }
+      ],
+      "architectureLayers": [
+        {
+          "_order": 1,
+          "_parent_id": 2,
+          "id": "hl-layer-1",
+          "layer": "01 / Unified Application Experience",
+          "description": "Planned single application shell connecting communication, support and opportunities."
+        },
+        {
+          "_order": 2,
+          "_parent_id": 2,
+          "id": "hl-layer-2",
+          "layer": "02 / PROJECT VOICE Integration",
+          "description": "Planned multilingual voice and communication layer integrated inside HUMANITY LINK as an equal foundation for reducing language and communication barriers."
+        },
+        {
+          "_order": 3,
+          "_parent_id": 2,
+          "id": "hl-layer-3",
+          "layer": "03 / Human Connection, Support & Opportunity Pathways",
+          "description": "Planned pathways for human connection, support and opportunity access, subject to founder confirmation."
+        }
+      ],
+      "demonstrations": []
+    },
+    {
+      "id": 3,
+      "name": "ZOS PLANNER & MONITOR",
+      "slug": "planner-monitor",
+      "tagline": "Plan. Monitor. Execute.",
+      "category": "AI-Powered Planning and Monitoring Platform",
+      "development_status": "planned",
+      "featured": false,
+      "hero_image_id": null,
+      "introduction": "ZOS PLANNER & MONITOR is a planned AI-powered planning and monitoring platform designed for universal application. It brings planning and task organisation, progress monitoring, intelligent workflow management, autonomous AI assistance and performance visibility into one environment.",
+      "problem_statement": "Individuals, teams and institutions often manage plans, progress and execution across disconnected tools, making it difficult to maintain visibility from intention to completion.",
+      "vision": "ZOS PLANNER & MONITOR is a planned product initiative with universal scope, intended for individuals, teams and institutions across different domains. Its autonomous AI capability is a product ambition: an assistant that can help organise plans, manage workflows, track progress and surface performance insights while keeping people in control. It is not launched.",
+      "architecture_summary": "Planned architecture combines planning and task organisation, progress monitoring, intelligent workflow management, autonomous AI assistance and performance visibility. Implementation details are not publicly documented.",
+      "documentation_summary": "No public technical documentation is available for this planned product initiative.",
+      "release_info": "Status: Planned. Not launched or available for use. No release date has been confirmed. Autonomous AI capability and intelligent workflow management describe product ambitions, not verified current features. Previously referred to as ZERO & ONE PLANNER & MONITOR; the route /products/planner-monitor is retained.",
+      "related_technology_id": 4,
+      "workflow_status": "published",
+      "published_at": "2026-11-30T09:21:32.548Z",
+      "scheduled_publish_at": null,
+      "author_id": 1,
+      "approved_by_id": null,
+      "approval_notes": null,
+      "seo_title": null,
+      "seo_description": null,
+      "seo_canonical_url": null,
+      "seo_og_image_id": null,
+      "seo_no_index": false,
+      "updated_at": "2026-12-30T00:00:00.000Z",
+      "created_at": "2026-11-30T09:21:33.144Z",
+      "_status": "draft",
+      "features": [
+        {
+          "_order": 1,
+          "_parent_id": 3,
+          "id": "pm-feature-1",
+          "title": "Planning & Task Organisation",
+          "description": "Planned universal planning workspace for goals, tasks, priorities and schedules across personal, professional and institutional contexts.",
+          "icon": "compass"
+        },
+        {
+          "_order": 2,
+          "_parent_id": 3,
+          "id": "pm-feature-2",
+          "title": "Progress Monitoring & Performance Visibility",
+          "description": "Planned monitoring views intended to keep progress visible, track execution and surface performance insights from plan to completion.",
+          "icon": "layers"
+        },
+        {
+          "_order": 3,
+          "_parent_id": 3,
+          "id": "pm-feature-3",
+          "title": "Intelligent Workflow Management",
+          "description": "Planned workflow layer for coordinating steps, dependencies and reviews across different types of work.",
+          "icon": "cog"
+        },
+        {
+          "_order": 4,
+          "_parent_id": 3,
+          "id": "pm-feature-4",
+          "title": "Autonomous AI Assistance",
+          "description": "Planned autonomous AI capability intended to assist with planning, organisation and follow-through while keeping users in control; not a verified current feature.",
+          "icon": "brain"
+        }
+      ],
+      "architectureLayers": [
+        {
+          "_order": 1,
+          "_parent_id": 3,
+          "id": "pm-layer-1",
+          "layer": "01 / Universal Planning & Organisation",
+          "description": "Planned universal planning layer for goals, tasks, priorities and organisation across domains."
+        },
+        {
+          "_order": 2,
+          "_parent_id": 3,
+          "id": "pm-layer-2",
+          "layer": "02 / Monitoring & Performance Visibility",
+          "description": "Planned tracking layer for progress monitoring, performance visibility and status reporting."
+        },
+        {
+          "_order": 3,
+          "_parent_id": 3,
+          "id": "pm-layer-3",
+          "layer": "03 / Intelligent Workflow & Autonomous AI Assistance",
+          "description": "Planned workflow management and autonomous AI assistance layer with human oversight."
+        }
+      ],
+      "demonstrations": []
     }
   ],
   "technologies": [
@@ -704,11 +1362,11 @@
       "order": "1",
       "short_tagline": "Build. Scale. Transform.",
       "icon_key": "cpu",
-      "summary": "Resilient, modular software platforms engineered from first principles for institutional longevity and global scale.",
+      "summary": "Software products and applications developed with modular architecture, typed contracts and maintainable long-term foundations.",
       "hero_image_id": null,
-      "overview_markdown": "ZERO & ONE designs and owns proprietary software systems built with strict architectural discipline, end-to-end observability, and zero-trust security boundaries.\n\nRather than assembling fragile point solutions, our software engineering practice emphasizes composable domain kernels, deterministic state management, and maintainable long-term evolution.",
+      "overview_markdown": "ZERO & ONE develops software products and applications with modular architecture, clear domain boundaries and maintainable foundations. Rather than assembling fragile point solutions, our engineering focus emphasises composable components, deterministic state management and operational clarity.\n\nSoftware products and applications are one of the company’s core business domains. Any capability described here is an engineering focus area unless a product initiative is separately labelled as released.",
       "overview": null,
-      "research_focus": "Formal verification patterns, distributed resilience, and maintainable product foundations for software and AI products.",
+      "research_focus": "Maintainable product foundations, modular architecture and reliable application engineering.",
       "workflow_status": "published",
       "published_at": "2026-11-30T09:21:32.548Z",
       "scheduled_publish_at": null,
@@ -728,22 +1386,22 @@
           "_order": 1,
           "_parent_id": 1,
           "id": "6b0d401dd6c13835bb6e415a",
-          "title": "Modular Platform Engineering",
-          "description": "Cleanly bounded services and data models built to evolve without accumulating architectural debt."
+          "title": "Modular Product Engineering",
+          "description": "Cleanly bounded services and data models designed to evolve over time."
         },
         {
           "_order": 2,
           "_parent_id": 1,
           "id": "6b0d401dd6c13835bb6e415b",
-          "title": "High-Assurance Reliability",
-          "description": "Typed contracts, automated verification suites, and verifiable operational telemetry."
+          "title": "Testable Reliability",
+          "description": "Typed contracts, automated verification suites, and operational telemetry as engineering goals."
         },
         {
           "_order": 3,
           "_parent_id": 1,
           "id": "6b0d401dd6c13835bb6e415c",
-          "title": "Security by Architecture",
-          "description": "Role-enforced access control, cryptographic hygiene, and immutable audit trails built in from day one."
+          "title": "Security-Minded Access Design",
+          "description": "Role-aware access control and audit-oriented design principles for product architectures."
         }
       ]
     },
@@ -754,11 +1412,11 @@
       "order": "2",
       "short_tagline": "Think Deeper.",
       "icon_key": "brain",
-      "summary": "Domain-grounded machine intelligence built for verifiable reasoning, interpretability, and real-world operational rigor.",
+      "summary": "Applied artificial intelligence focused on interpretable reasoning, evaluation and practical product integration.",
       "hero_image_id": null,
-      "overview_markdown": "Artificial intelligence at ZERO & ONE is treated as an engineering discipline rather than spectacle. We focus on architectures where statistical inference pairs with explicit constraints, auditability, and human accountability.\n\nOur applied AI research supports multi-signal synthesis, anomaly detection, and structured analytical workflows across our product ecosystem.",
+      "overview_markdown": "Artificial intelligence at ZERO & ONE is approached as an engineering discipline rather than spectacle. Our focus is on systems where statistical inference pairs with explicit constraints, traceability and human accountability.\n\nApplied AI exploration spans multi-signal synthesis, evaluation and structured analytical workflows across our product initiatives. Capabilities are described as areas of engineering focus, not verified production claims.",
       "overview": null,
-      "research_focus": "Epistemic uncertainty quantification, calibration under distribution shift, and grounded reasoning.",
+      "research_focus": "Grounded reasoning, evaluation under uncertainty and responsible AI integration.",
       "workflow_status": "published",
       "published_at": "2026-11-30T09:21:32.548Z",
       "scheduled_publish_at": null,
@@ -779,21 +1437,21 @@
           "_parent_id": 2,
           "id": "6b0d401dd6c13835bb6e415d",
           "title": "Interpretable Inference Pipelines",
-          "description": "Structured feature attribution and trace inspection for regulated and mission-critical contexts."
+          "description": "Structured feature attribution and trace inspection as design goals for consequential contexts."
         },
         {
           "_order": 2,
           "_parent_id": 2,
           "id": "6b0d401dd6c13835bb6e415e",
           "title": "Multi-Modal Signal Fusion",
-          "description": "Combining structured quantitative series with unstructured institutional knowledge."
+          "description": "Exploring combinations of structured quantitative series with unstructured institutional knowledge."
         },
         {
           "_order": 3,
           "_parent_id": 2,
           "id": "6b0d401dd6c13835bb6e415f",
           "title": "Evaluation & Alignment Harnesses",
-          "description": "Continuous benchmark validation against adversarial edge cases and domain invariants."
+          "description": "Continuous benchmark validation against edge cases and domain constraints as part of product development."
         }
       ]
     },
@@ -804,11 +1462,11 @@
       "order": "3",
       "short_tagline": "Understand More.",
       "icon_key": "cube",
-      "summary": "Specialized language systems, retrieval-augmented synthesis, and governed agentic workflows engineered for precision.",
+      "summary": "LLM-based systems, retrieval-assisted synthesis and governed workflows explored as practical product capabilities.",
       "hero_image_id": null,
-      "overview_markdown": "Large language models unlock unprecedented synthesis across vast corpora, provided they are constrained by rigorous grounding, provenance tracking, and deterministic tool interfaces.\n\nZERO & ONE engineers domain-adapted LLM architectures, hybrid retrieval engines, and structured verification layers that transform unstructured information into auditable insight.",
+      "overview_markdown": "Large language models can support synthesis across large bodies of information when grounded by context, provenance tracking and constrained tool interfaces.\n\nZERO & ONE explores domain-adapted LLM architectures, retrieval approaches and verification layers intended to turn unstructured information into traceable analytical support. LLM-based systems are a core business domain; specific product capabilities remain at the lifecycle stage shown for each product initiative.",
       "overview": null,
-      "research_focus": "Long-context reasoning fidelity, structured extraction accuracy, and verifiable chain-of-evidence.",
+      "research_focus": "Grounded retrieval, structured extraction accuracy and verifiable chain-of-evidence.",
       "workflow_status": "published",
       "published_at": "2026-11-30T09:21:32.548Z",
       "scheduled_publish_at": null,
@@ -829,21 +1487,21 @@
           "_parent_id": 3,
           "id": "6b0d401dd6c13835bb6e4160",
           "title": "Provenance-Grounded Retrieval",
-          "description": "Citation-linked context synthesis eliminating unverified assertions in analytical outputs."
+          "description": "Citation-linked context synthesis aimed at reducing unverified assertions in analytical outputs."
         },
         {
           "_order": 2,
           "_parent_id": 3,
           "id": "6b0d401dd6c13835bb6e4161",
           "title": "Constrained Tool Orchestration",
-          "description": "Schema-validated execution boundaries ensuring predictable model behavior in production."
+          "description": "Schema-validated execution boundaries intended to support predictable model behavior."
         },
         {
           "_order": 3,
           "_parent_id": 3,
           "id": "6b0d401dd6c13835bb6e4162",
-          "title": "Private Deployment Topologies",
-          "description": "Self-hosted and sovereignty-conscious inference architectures protecting proprietary knowledge."
+          "title": "Deployment Flexibility",
+          "description": "Architectural exploration of deployment options for protecting proprietary knowledge."
         }
       ]
     },
@@ -854,11 +1512,11 @@
       "order": "4",
       "short_tagline": "Achieve More.",
       "icon_key": "cog",
-      "summary": "Autonomous yet accountable operational workflows bridging deterministic orchestration and adaptive intelligence.",
+      "summary": "Intelligent automation platforms exploring deterministic orchestration, human-in-the-loop approval and responsible exception handling.",
       "hero_image_id": null,
-      "overview_markdown": "True operational leverage arises when repetitive complexity is automated without surrendering institutional oversight. ZERO & ONE develops intelligent automation frameworks that combine event-driven pipelines, human-in-the-loop approval gates, and adaptive exception handling.",
+      "overview_markdown": "Intelligent automation can increase operational leverage when repetitive complexity is handled without surrendering oversight. ZERO & ONE explores automation approaches that combine event-driven workflows, human-in-the-loop approval gates and exception handling.\n\nIntelligent automation platforms are a core business domain. Descriptions of automation capabilities are development focus areas unless a product initiative is separately labelled as released.",
       "overview": null,
-      "research_focus": "Self-healing execution graphs, policy-constrained autonomy, and latency-predictable orchestration.",
+      "research_focus": "Policy-constrained autonomy, approval workflows and dependable orchestration.",
       "workflow_status": "published",
       "published_at": "2026-11-30T09:21:32.548Z",
       "scheduled_publish_at": null,
@@ -879,21 +1537,21 @@
           "_parent_id": 4,
           "id": "6b0d401dd6c13835bb6e4163",
           "title": "Event-Driven Orchestration",
-          "description": "Resilient state machines with idempotent retries, dead-letter recovery, and full auditability."
+          "description": "State-machine patterns with idempotent retries, dead-letter recovery, and auditability as design goals."
         },
         {
           "_order": 2,
           "_parent_id": 4,
           "id": "6b0d401dd6c13835bb6e4164",
           "title": "Governed Approval Gates",
-          "description": "Policy-aware escalation paths ensuring critical decisions remain under authorized human command."
+          "description": "Policy-aware escalation paths intended to keep critical decisions under authorized human control."
         },
         {
           "_order": 3,
           "_parent_id": 4,
           "id": "6b0d401dd6c13835bb6e4165",
           "title": "Cross-System Integration",
-          "description": "Typed connectors unifying internal data stores, analytical models, and operational interfaces."
+          "description": "Typed connectors intended to unify data stores, analytical models, and operational interfaces."
         }
       ]
     },
@@ -904,11 +1562,11 @@
       "order": "5",
       "short_tagline": "Decide Smarter.",
       "icon_key": "chart",
-      "summary": "Analytical platforms unifying market structure, scenario modeling, and disciplined risk governance.",
+      "summary": "Financial decision intelligence exploring market analysis, risk management, historical and live data, and decision support.",
       "hero_image_id": null,
-      "overview_markdown": "Complex financial and strategic environments demand clarity amid noise. ZERO & ONE builds decision intelligence architectures designed to surface structural risk, synthesize multi-horizon market signals, and support disciplined capital and operational decisions.\n\nThis pillar anchors the architectural foundation of our flagship platform currently in active development: MIRACLE LAMP.",
+      "overview_markdown": "Complex financial and strategic environments demand clarity amid noise. ZERO & ONE explores fintech and decision-intelligence approaches intended to surface structural risk, synthesise market data and support disciplined decisions.\n\nThis domain anchors the architectural foundation of MIRACLE LAMP, an AI-powered financial decision-intelligence product initiative currently in development. MIRACLE LAMP is not released, has no commercial deployment date, and does not guarantee returns, predictions or investment outcomes. Research and testing precede any commercial deployment.",
       "overview": null,
-      "research_focus": "Decision intelligence under uncertainty, structural regime detection, and human-machine analytical synthesis.",
+      "research_focus": "Decision intelligence under uncertainty, risk visibility and human-machine analytical synthesis.",
       "workflow_status": "published",
       "published_at": "2026-11-30T09:21:32.548Z",
       "scheduled_publish_at": null,
@@ -952,13 +1610,13 @@
       "name": "Research & Development",
       "slug": "research-and-development",
       "order": "6",
-      "short_tagline": "Beyond What Exists.",
+      "short_tagline": "Explore Beyond.",
       "icon_key": "compass",
-      "summary": "Independent long-horizon inquiry exploring foundational algorithms, reasoning architectures, and next-generation systems.",
+      "summary": "Exploratory technology research and early product incubation across software, AI, LLMs, automation and decision intelligence.",
       "hero_image_id": null,
-      "overview_markdown": "ZERO & ONE allocates sustained intellectual capital to fundamental engineering inquiry. Our Research & Development group operates with independence from short-term hype cycles, investigating foundational challenges before translating verified breakthroughs into proprietary products.",
+      "overview_markdown": "ZERO & ONE maintains space for exploratory research and early product incubation. Research activities are exploratory and are not represented as peer-reviewed publications or verified breakthroughs.\n\nTechnical working notes and prototypes are used to examine architectural questions before a direction advances into formal product development. R&D is a core business domain and informs how product initiatives are shaped.",
       "overview": null,
-      "research_focus": "Epistemic systems, hybrid neuro-symbolic reasoning, and resilient software primitives.",
+      "research_focus": "Applied AI systems, responsible automation and resilient software foundations.",
       "workflow_status": "published",
       "published_at": "2026-11-30T09:21:32.548Z",
       "scheduled_publish_at": null,
@@ -979,21 +1637,121 @@
           "_parent_id": 6,
           "id": "6b0d401dd6c13835bb6e4169",
           "title": "Exploratory Prototyping",
-          "description": "Rapid empirical validation of architectural hypotheses in isolated research sandboxes."
+          "description": "Empirical validation of architectural hypotheses in isolated research settings."
         },
         {
           "_order": 2,
           "_parent_id": 6,
           "id": "6b0d401dd6c13835bb6e416a",
-          "title": "Technical Publications",
-          "description": "Rigorous internal and public documentation of methodologies, constraints, and findings."
+          "title": "Technical Notes",
+          "description": "Internal and public documentation of methods, constraints, and open questions."
         },
         {
           "_order": 3,
           "_parent_id": 6,
           "id": "6b0d401dd6c13835bb6e416b",
           "title": "Product Incubation",
-          "description": "Graduating validated research architectures into disciplined product engineering tracks."
+          "description": "Gradual advancement of validated directions into disciplined product engineering tracks."
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Technology Platforms",
+      "slug": "technology-platforms",
+      "order": 7,
+      "short_tagline": "Connect. Compose. Scale.",
+      "icon_key": "layers",
+      "summary": "Connected technology platforms and shared foundations that allow products, data and services to work together.",
+      "hero_image_id": null,
+      "overview_markdown": "ZERO & ONE explores technology platforms as shared foundations for its product ecosystem — common services, data layers and integration patterns that allow multiple products to evolve coherently.\n\nPlatform work is approached as an engineering discipline: modular, documented and designed for maintainability. Any platform capabilities described here are development focus areas, not claims of deployed infrastructure or partnerships.",
+      "overview": null,
+      "research_focus": "Composable platform architecture, secure integrations and shared product foundations.",
+      "workflow_status": "published",
+      "published_at": "2026-11-30T09:21:32.548Z",
+      "scheduled_publish_at": null,
+      "author_id": 1,
+      "approved_by_id": null,
+      "approval_notes": null,
+      "seo_title": null,
+      "seo_description": null,
+      "seo_canonical_url": null,
+      "seo_og_image_id": null,
+      "seo_no_index": false,
+      "updated_at": "2026-11-30T09:21:33.127Z",
+      "created_at": "2026-11-30T09:21:33.127Z",
+      "_status": "draft",
+      "capabilities": [
+        {
+          "_order": 1,
+          "_parent_id": 7,
+          "id": "tp-cap-1",
+          "title": "Shared Product Foundations",
+          "description": "Common services, component patterns and data conventions intended to support multiple product initiatives."
+        },
+        {
+          "_order": 2,
+          "_parent_id": 7,
+          "id": "tp-cap-2",
+          "title": "Secure Integration Patterns",
+          "description": "Typed interfaces and permission-aware design explored to connect products and external systems responsibly."
+        },
+        {
+          "_order": 3,
+          "_parent_id": 7,
+          "id": "tp-cap-3",
+          "title": "Platform Extensibility",
+          "description": "Modular architecture intended to let new products and capabilities be added without rebuilding core layers."
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "name": "Technology Education & Academic Collaboration",
+      "slug": "technology-education",
+      "order": 8,
+      "short_tagline": "Learn. Collaborate. Advance.",
+      "icon_key": "book",
+      "summary": "Future-oriented technology education, student training, workshops and academic collaboration.",
+      "hero_image_id": null,
+      "overview_markdown": "ZERO & ONE intends to contribute to technology education and academic collaboration as future objectives. Areas of interest include student training, technology workshops, research collaborations and knowledge exchange with educational institutions.\n\nThese are aspirations and areas of intended engagement. No academic partnerships, programmes or workshops are currently claimed or confirmed.",
+      "overview": null,
+      "research_focus": "Practical technology education, student training and knowledge exchange.",
+      "workflow_status": "published",
+      "published_at": "2026-11-30T09:21:32.548Z",
+      "scheduled_publish_at": null,
+      "author_id": 1,
+      "approved_by_id": null,
+      "approval_notes": null,
+      "seo_title": null,
+      "seo_description": null,
+      "seo_canonical_url": null,
+      "seo_og_image_id": null,
+      "seo_no_index": false,
+      "updated_at": "2026-11-30T09:21:33.127Z",
+      "created_at": "2026-11-30T09:21:33.127Z",
+      "_status": "draft",
+      "capabilities": [
+        {
+          "_order": 1,
+          "_parent_id": 8,
+          "id": "te-cap-1",
+          "title": "Student Training",
+          "description": "Intended learning initiatives focused on practical technology skills and responsible innovation."
+        },
+        {
+          "_order": 2,
+          "_parent_id": 8,
+          "id": "te-cap-2",
+          "title": "Workshops & Technology Sessions",
+          "description": "Future workshop formats exploring software, AI, LLMs, automation and decision intelligence."
+        },
+        {
+          "_order": 3,
+          "_parent_id": 8,
+          "id": "te-cap-3",
+          "title": "Research & Knowledge Exchange",
+          "description": "Future academic collaboration and knowledge-exchange activities, announced only when confirmed."
         }
       ]
     }
@@ -1004,8 +1762,8 @@
       "title": "Constrained Tool Interfaces for Auditable Large Language Model Workflows",
       "slug": "constrained-tool-interfaces-auditable-llms",
       "research_area": "llm",
-      "abstract": "Investigating schema-validated execution boundaries, deterministic state transitions, and cryptographic audit logging for enterprise LLM orchestration.",
-      "body_markdown": "Deploying large language models within institutional environments requires predictability. By binding tool execution to strict Zod-validated schemas, role-enforced permission matrices, and immutable audit records, organizations gain synthesis speed without sacrificing operational governance.",
+      "abstract": "Technical note exploring schema-validated execution boundaries, deterministic state transitions, and audit logging considerations for LLM workflows.",
+      "body_markdown": "_Technical working note — shared for context and subject to founder confirmation; not a peer-reviewed publication._\n\nThis working note explores how schema-validated tool execution, permission-aware design, and audit logging may support predictability in large language model workflows. It describes exploratory considerations, not verified capabilities or production claims.",
       "body": null,
       "featured_image_id": null,
       "publication_document_id": null,
@@ -1017,7 +1775,7 @@
       "approved_by_id": null,
       "approval_notes": null,
       "seo_title": "Constrained Tool Interfaces for Auditable LLMs | ZERO & ONE",
-      "seo_description": "Investigating schema-validated execution boundaries, deterministic state transitions, and cryptographic audit logging for enterprise LLM orchestration.",
+      "seo_description": "Technical note exploring schema-validated execution boundaries, deterministic state transitions, and audit logging considerations for LLM workflows.",
       "seo_canonical_url": null,
       "seo_og_image_id": null,
       "seo_no_index": false,
@@ -1039,8 +1797,8 @@
       "title": "Epistemic Grounding in Multi-Agent Decision Intelligence Architectures",
       "slug": "epistemic-grounding-decision-intelligence",
       "research_area": "decision_intelligence",
-      "abstract": "An architectural examination of separating deterministic quantitative risk kernels from probabilistic language synthesis so analytical platforms maintain full provenance under uncertainty.",
-      "body_markdown": "Modern decision support platforms increasingly combine statistical forecasting with large language models. Without strict architectural separation, generative fluency can obscure numerical uncertainty.\n\nThis technical note outlines a four-tier separation pattern—ingestion validation, deterministic risk evaluation, provenance-constrained synthesis, and audited operator review—informing ongoing engineering inside ZERO & ONE.",
+      "abstract": "Technical note examining separation of deterministic quantitative risk kernels from probabilistic language synthesis to support provenance under uncertainty.",
+      "body_markdown": "_Technical working note — shared for context and subject to founder confirmation; not a peer-reviewed publication._\n\nModern decision support platforms increasingly combine statistical forecasting with large language models. Without strict architectural separation, generative fluency can obscure numerical uncertainty.\n\nThis technical note outlines a four-tier separation pattern—ingestion validation, deterministic risk evaluation, provenance-constrained synthesis, and audited operator review—as an exploratory framework for discussion, not a claim of a deployed system.",
       "body": null,
       "featured_image_id": null,
       "publication_document_id": null,
@@ -1052,7 +1810,7 @@
       "approved_by_id": null,
       "approval_notes": null,
       "seo_title": "Epistemic Grounding in Decision Intelligence | ZERO & ONE",
-      "seo_description": "An architectural examination of separating deterministic risk kernels from probabilistic language synthesis to maintain provenance under uncertainty.",
+      "seo_description": "Technical note examining separation of deterministic quantitative risk kernels from probabilistic language synthesis to support provenance under uncertainty.",
       "seo_canonical_url": null,
       "seo_og_image_id": null,
       "seo_no_index": false,
@@ -1075,8 +1833,8 @@
       "id": 1,
       "title": "Why We Build From Zero: Institutional Engineering in an Era of Wrappers",
       "slug": "why-we-build-from-zero",
-      "summary": "Reflections on architectural independence, first-principles software design, and why enduring technology companies own their foundational layers.",
-      "body_markdown": "Across the contemporary software landscape, speed is frequently confused with depth. Thin interfaces layered atop opaque third-party APIs can produce rapid prototypes, yet they surrender control over reliability, security, and long-term evolution.\n\nAt ZERO & ONE, building from zero means understanding every boundary of the systems we ship—from database schema integrity and role-enforced security to typography and human decision clarity.",
+      "summary": "Reflections on architectural independence, first-principles software design and why a product-based technology company should understand its foundational layers.",
+      "body_markdown": "Across the contemporary software landscape, speed is frequently confused with depth. Thin interfaces layered atop opaque third-party APIs can produce rapid prototypes, yet they surrender control over reliability, security and long-term evolution.\n\nAt ZERO & ONE, building from zero means understanding the boundaries of the systems we design and build — from database schema integrity and role-aware security to typography and human decision clarity. As an emerging multi-product technology company, we are using this discipline to shape software products, AI applications and other digital products as structured development initiatives rather than one-off demonstrations.\n\nBuilding from zero does not mean ignoring existing tools. It means understanding what sits beneath them, choosing dependencies deliberately, and keeping ownership of the decisions that determine how a product behaves over time.",
       "body": null,
       "category_id": 2,
       "author_name": "ZERO & ONE Editorial Board",
@@ -1090,7 +1848,7 @@
       "approved_by_id": null,
       "approval_notes": null,
       "seo_title": "Why We Build From Zero | ZERO & ONE",
-      "seo_description": "Reflections on architectural independence, first-principles software design, and why enduring technology companies own their foundational layers.",
+      "seo_description": "Reflections on architectural independence, first-principles software design, and why product companies should understand their foundational layers.",
       "seo_canonical_url": null,
       "seo_og_image_id": null,
       "seo_no_index": false,
@@ -1119,7 +1877,7 @@
       "title": "Designing Clarity Under Complexity: Lessons Behind Decision Intelligence",
       "slug": "designing-clarity-under-complexity",
       "summary": "How classical institutional aesthetics and disciplined information architecture reduce cognitive overload in high-stakes analytical systems.",
-      "body_markdown": "High-consequence analytical tools do not benefit from visual noise. Borrowing from classical editorial hierarchy—deliberate negative space, legible typography, and restrained contrast—allows operators to focus on structural truth rather than decorative telemetry.",
+      "body_markdown": "High-consequence analytical tools do not benefit from visual noise. Borrowing from classical editorial hierarchy — deliberate negative space, legible typography and restrained contrast — allows operators to focus on structural truth rather than decorative telemetry.\n\nThis perspective informs how we think about financial decision intelligence and the MIRACLE LAMP product initiative: clear presentation of assumptions, risks and evidence matters as much as the underlying computation. Good interfaces do not make uncertainty disappear; they make it easier to see and reason about.",
       "body": null,
       "category_id": 3,
       "author_name": "ZERO & ONE Design & Architecture",
@@ -1156,11 +1914,11 @@
   "news": [
     {
       "id": 2,
-      "title": "Development Progress Update: MIRACLE LAMP Decision Intelligence Architecture",
+      "title": "MIRACLE LAMP Development Status and Architecture Note",
       "slug": "miracle-lamp-development-architecture-update",
       "announcement_type": "product_announcement",
-      "summary": "Core risk modeling and provenance-grounded synthesis layers continue advancing inside the MIRACLE LAMP engineering track (Status: In Development).",
-      "body_markdown": "Engineering work on MIRACLE LAMP—ZERO & ONE’s flagship financial decision intelligence, market analysis, and risk management platform—remains in active development with focus on modular analytical isolation and auditability.",
+      "summary": "MIRACLE LAMP, an AI-powered financial decision-intelligence initiative focused on market analysis, risk management and decision support, remains in development with no confirmed release date.",
+      "body_markdown": "MIRACLE LAMP remains in development as an AI-powered financial decision-intelligence product initiative focused on market analysis, historical and live data, risk management, decision support and paper-trading/testing. Multi-asset coverage is a long-term ambition, and research and testing precede any commercial deployment.\n\nNo release date or performance benchmark has been confirmed. MIRACLE LAMP is intended for decision support and risk management only and does not guarantee returns, predict market outcomes, or provide investment advice.",
       "body": null,
       "featured": false,
       "featured_image_id": null,
@@ -1171,8 +1929,8 @@
       "author_id": 1,
       "approved_by_id": null,
       "approval_notes": null,
-      "seo_title": "MIRACLE LAMP Development Progress Update | ZERO & ONE",
-      "seo_description": "Core risk modeling and provenance-grounded synthesis layers continue advancing inside the MIRACLE LAMP engineering track (Status: In Development).",
+      "seo_title": "MIRACLE LAMP Development Status | ZERO & ONE",
+      "seo_description": "MIRACLE LAMP, an AI-powered financial decision-intelligence initiative for market analysis and risk management, remains in development with no release date.",
       "seo_canonical_url": null,
       "seo_og_image_id": null,
       "seo_no_index": false,
@@ -1184,11 +1942,11 @@
     },
     {
       "id": 1,
-      "title": "ZERO & ONE Launches Unified Corporate Digital Platform & CMS Architecture",
+      "title": "About the ZERO & ONE Corporate Website",
       "slug": "zero-and-one-launches-corporate-digital-platform",
       "announcement_type": "corporate_announcement",
-      "summary": "Zero & One Tech Solution Pvt., Ltd. introduces its unified corporate web platform, research publishing hub, and governed multi-role content infrastructure.",
-      "body_markdown": "ZERO & ONE has deployed its new corporate digital platform designed to unify public corporate communications, product ecosystem documentation, research publications, and administrative governance under a single modular architecture.",
+      "summary": "ZERO & ONE maintains a corporate website presenting its company profile, product initiatives, technology domains and contact channels.",
+      "body_markdown": "The ZERO & ONE corporate website provides public information about the company, its founder-provided leadership, product initiatives at different lifecycle stages, business domains and contact channels.\n\nProduct initiatives are labelled Planned or In Development unless release is separately confirmed. The website does not claim existing international partnerships, global operations or commercial availability of its product initiatives.",
       "body": null,
       "featured": true,
       "featured_image_id": null,
@@ -1199,8 +1957,8 @@
       "author_id": 1,
       "approved_by_id": null,
       "approval_notes": null,
-      "seo_title": "Corporate Digital Platform Launch | ZERO & ONE",
-      "seo_description": "Zero & One Tech Solution Pvt., Ltd. introduces its unified corporate web platform, research hub, and governed content infrastructure.",
+      "seo_title": "About the ZERO & ONE Corporate Website | ZERO & ONE",
+      "seo_description": "About the ZERO & ONE corporate website: company profile, product initiatives, technology domains and contact channels.",
       "seo_canonical_url": null,
       "seo_og_image_id": null,
       "seo_no_index": false,
@@ -1217,15 +1975,15 @@
       "title": "Applied AI & Decision Intelligence Engineer",
       "slug": "applied-ai-decision-intelligence-engineer",
       "department": "Research & Intelligence",
-      "location": "Remote / Hybrid",
+      "location": "To be confirmed",
       "employment_type": "full_time",
-      "is_open": true,
-      "summary": "Build provenance-grounded LLM pipelines and quantitative risk evaluation modules contributing to MIRACLE LAMP and future platforms.",
-      "responsibilities_markdown": "- Engineer reproducible evaluation harnesses and structured synthesis pipelines.\n- Partner with quantitative analysts on scenario modeling and uncertainty framing.",
-      "requirements_markdown": "- Experience with modern ML/LLM engineering, Python/TypeScript tooling, and rigorous testing.",
+      "is_open": false,
+      "summary": "Prospective role profile to be confirmed by the founder; not an active vacancy.",
+      "responsibilities_markdown": null,
+      "requirements_markdown": null,
       "responsibilities": null,
       "requirements": null,
-      "workflow_status": "published",
+      "workflow_status": "draft",
       "published_at": "2026-11-30T09:21:32.548Z",
       "scheduled_publish_at": null,
       "author_id": 1,
@@ -1236,7 +1994,7 @@
       "seo_canonical_url": null,
       "seo_og_image_id": null,
       "seo_no_index": false,
-      "updated_at": "2026-11-30T09:21:33.366Z",
+      "updated_at": "2026-12-30T00:00:00.000Z",
       "created_at": "2026-11-30T09:21:33.365Z",
       "_status": "draft"
     },
@@ -1245,15 +2003,15 @@
       "title": "Principal Systems & Full-Stack Architect",
       "slug": "principal-systems-full-stack-architect",
       "department": "Core Platform Engineering",
-      "location": "Remote / Hybrid",
+      "location": "To be confirmed",
       "employment_type": "full_time",
-      "is_open": true,
-      "summary": "Architect modular TypeScript, Next.js, and PostgreSQL platforms supporting ZERO & ONE’s product-based technology ecosystem.",
-      "responsibilities_markdown": "- Design maintainable, security-hardened full-stack systems.\n- Lead database schema evolution, RBAC architecture, and automated verification.\n- Collaborate directly with AI and decision intelligence researchers.",
-      "requirements_markdown": "- Deep mastery of TypeScript, distributed web systems, and relational databases.\n- Strong security mindset and commitment to clean, testable engineering.",
+      "is_open": false,
+      "summary": "Prospective role profile to be confirmed by the founder; not an active vacancy.",
+      "responsibilities_markdown": null,
+      "requirements_markdown": null,
       "responsibilities": null,
       "requirements": null,
-      "workflow_status": "published",
+      "workflow_status": "draft",
       "published_at": "2026-11-30T09:21:32.548Z",
       "scheduled_publish_at": null,
       "author_id": 1,
@@ -1264,7 +2022,7 @@
       "seo_canonical_url": null,
       "seo_og_image_id": null,
       "seo_no_index": false,
-      "updated_at": "2026-11-30T09:21:33.353Z",
+      "updated_at": "2026-12-30T00:00:00.000Z",
       "created_at": "2026-11-30T09:21:33.353Z",
       "_status": "draft"
     }
@@ -1275,7 +2033,7 @@
       "name": "Artificial Intelligence",
       "slug": "artificial-intelligence",
       "domain": "research",
-      "description": "Foundational research in machine intelligence and reasoning architectures.",
+      "description": "Exploratory research notes on machine intelligence and reasoning architectures.",
       "updated_at": "2026-11-30T09:21:33.031Z",
       "created_at": "2026-11-30T09:21:33.031Z"
     },
@@ -1284,7 +2042,7 @@
       "name": "Decision Intelligence",
       "slug": "decision-intelligence",
       "domain": "research",
-      "description": "Quantitative risk modeling and structured decision support systems.",
+      "description": "Technical notes on risk modeling and structured decision support.",
       "updated_at": "2026-11-30T09:21:33.039Z",
       "created_at": "2026-11-30T09:21:33.039Z"
     },

@@ -14,7 +14,7 @@ test.describe('Newsroom, Insights & Control Center', () => {
     await tabs.first().click();
 
     await page
-      .getByRole('link', { name: /ZERO & ONE Launches Unified Corporate Digital Platform/i })
+      .getByRole('link', { name: /About the ZERO & ONE Corporate Website/i })
       .first()
       .click();
     await expect(page).toHaveURL(/\/newsroom\/zero-and-one-launches-corporate-digital-platform/);
@@ -49,14 +49,9 @@ test.describe('Newsroom, Insights & Control Center', () => {
     await expect(page.getByLabel(/Password/i)).toBeVisible();
   });
 
-  test('donate page is reachable from header and renders amounts, form, and disclosure', async ({ page, isMobile }) => {
+  test('donate page is reachable from footer and renders amounts, form, and disclosure', async ({ page, isMobile }) => {
     await page.goto('/');
-    if (isMobile) {
-      await page.getByRole('button', { name: /Open navigation menu/i }).click();
-      await page.getByRole('navigation', { name: /Mobile Navigation/i }).getByRole('link', { name: /Donate/i }).click();
-    } else {
-      await page.getByRole('navigation', { name: /Primary Navigation/i }).getByRole('link', { name: /Donate/i }).click();
-    }
+    await page.locator('footer').getByRole('link', { name: /Donate/i }).click();
     await expect(page).toHaveURL(/\/donate/);
     await expect(
       page.getByRole('heading', { name: /BE PART OF WHAT WE BUILD/i }),
@@ -68,29 +63,33 @@ test.describe('Newsroom, Insights & Control Center', () => {
     await expect(page.getByText(/not a registered charity/i)).toBeVisible();
   });
 
-  test('header has 2-line logo, About->Contact, and Insights->Careers', async ({ page, isMobile }) => {
+  test('header has logo and primary navigation', async ({ page, isMobile }) => {
     await page.goto('/');
-    const line2Box = await page.locator('header').getByText('Zero & One Tech Solution Pvt., Ltd.').boundingBox();
-    expect(line2Box).not.toBeNull();
-    // Single-line text height should stay compact (< 22px), never wrapping onto a 3rd line
-    expect(line2Box!.height).toBeLessThan(22);
+    const logo = page.locator('header').locator('img[alt*="ZERO & ONE"]').first();
+    await expect(logo).toBeVisible();
+    const nav = page.getByRole('navigation', { name: /Primary Navigation/i });
+    await expect(nav).toBeVisible();
 
     if (isMobile) {
       await page.getByRole('button', { name: /Open navigation menu/i }).click();
-      await page.getByRole('button', { name: /Toggle About submenu/i }).click();
+      await page.getByRole('button', { name: /Toggle Corporate submenu/i }).click();
+      await expect(
+        page.getByRole('navigation', { name: /Mobile Navigation/i }).getByRole('link', { name: 'Company Profile', exact: true }),
+      ).toBeVisible();
+      await page.getByRole('button', { name: /Toggle Connect submenu/i }).click();
       await expect(
         page.getByRole('navigation', { name: /Mobile Navigation/i }).getByRole('link', { name: 'Contact', exact: true }),
       ).toBeVisible();
       await page.getByRole('button', { name: /Toggle Insights submenu/i }).click();
       await expect(
-        page.getByRole('navigation', { name: /Mobile Navigation/i }).getByRole('link', { name: 'Careers', exact: true }),
+        page.getByRole('navigation', { name: /Mobile Navigation/i }).getByRole('link', { name: /Company Announcements/i }),
       ).toBeVisible();
     } else {
       const nav = page.getByRole('navigation', { name: /Primary Navigation/i });
-      await nav.getByRole('link', { name: 'About', exact: true }).hover();
-      await expect(nav.getByRole('link', { name: /Contact/i })).toBeVisible();
+      await nav.getByRole('link', { name: 'Corporate', exact: true }).hover();
+      await expect(nav.getByRole('link', { name: /Company Profile/i })).toBeVisible();
       await nav.getByRole('link', { name: 'Insights', exact: true }).hover();
-      await expect(nav.getByRole('link', { name: /Careers/i })).toBeVisible();
+      await expect(nav.getByRole('link', { name: /Company Announcements/i })).toBeVisible();
     }
   });
 });

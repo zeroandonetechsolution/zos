@@ -2,8 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { CANONICAL_SITE_URL, resolveSiteUrl } from '@/lib/seo';
 
 describe('canonical site URL resolution', () => {
-  it('falls back to the official www origin when unset or invalid', () => {
-    expect(CANONICAL_SITE_URL).toBe('https://www.zeroandonetechsolution.com');
+  it('falls back to the official apex origin when unset or invalid', () => {
+    expect(CANONICAL_SITE_URL).toBe('https://zeroandonetechsolution.com');
     expect(resolveSiteUrl(undefined)).toBe(CANONICAL_SITE_URL);
     expect(resolveSiteUrl(null)).toBe(CANONICAL_SITE_URL);
     expect(resolveSiteUrl('')).toBe(CANONICAL_SITE_URL);
@@ -11,7 +11,7 @@ describe('canonical site URL resolution', () => {
     expect(resolveSiteUrl('javascript:alert(1)')).toBe(CANONICAL_SITE_URL);
   });
 
-  it('normalizes the official apex host and trailing paths to www', () => {
+  it('normalizes both apex and www hosts to the official apex origin', () => {
     expect(resolveSiteUrl('https://zeroandonetechsolution.com')).toBe(CANONICAL_SITE_URL);
     expect(resolveSiteUrl('https://www.zeroandonetechsolution.com/')).toBe(CANONICAL_SITE_URL);
     expect(resolveSiteUrl('https://www.zeroandonetechsolution.com/path?x=1#top')).toBe(

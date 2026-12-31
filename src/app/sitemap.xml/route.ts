@@ -12,7 +12,7 @@ import { SITE_URL } from '@/lib/seo';
 
 export const dynamic = 'force-dynamic';
 
-// Canonical origin comes from src/lib/seo.ts (verified official www domain;
+// Canonical origin comes from src/lib/seo.ts (apex domain;
 // stale NEXT_PUBLIC_SITE_URL host values are normalized away). Do not hardcode
 // domains here.
 const BASE_URL = SITE_URL;
@@ -32,7 +32,17 @@ const STATIC_PATHS: string[] = [
   '/technology/automation',
   '/technology/fintech',
   '/technology/research-and-development',
+  '/technology/technology-platforms',
+  '/technology/technology-education',
   '/products',
+  '/initiatives',
+  '/initiatives/international-collaboration',
+  '/initiatives/academic-collaboration',
+  '/initiatives/technology-education',
+  '/initiatives/workshops-and-training',
+  '/business-enquiries',
+  '/partnership-enquiries',
+  '/announcements',
   '/research',
   '/insights',
   '/newsroom',

@@ -54,8 +54,8 @@ describe('SEO URL and title helpers', () => {
     expect(withBrandTitle('Privacy Policy')).toBe('Privacy Policy | ZERO & ONE');
     expect(withBrandTitle('Leadership | ZERO & ONE')).toBe('Leadership | ZERO & ONE');
     expect(
-      withBrandTitle('About ZERO & ONE | Product-Based Technology Company'),
-    ).toBe('About ZERO & ONE | Product-Based Technology Company');
+      withBrandTitle('About ZERO & ONE | Multi-Product Technology Company'),
+    ).toBe('About ZERO & ONE | Multi-Product Technology Company');
     expect(withBrandTitle('ZERO & ONE Launches Platform')).toBe(
       'ZERO & ONE Launches Platform',
     );
@@ -65,7 +65,7 @@ describe('SEO URL and title helpers', () => {
   it('keeps default metadata lengths concise', () => {
     expect(COMPANY.defaultTitle.length).toBeLessThanOrEqual(60);
     expect(COMPANY.defaultDescription.length).toBeLessThanOrEqual(160);
-    expect(COMPANY.defaultDescription).toContain('Zero & One Tech Solution Pvt., Ltd.');
+    expect(COMPANY.defaultDescription).toContain('emerging multi-product technology company');
   });
 });
 

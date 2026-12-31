@@ -27,6 +27,10 @@ const PRODUCT_DOMAINS = [
   { label: 'Artificial Intelligence', href: '/technology/artificial-intelligence' },
   { label: 'Large Language Models', href: '/technology/large-language-models' },
   { label: 'Intelligent Automation', href: '/technology/automation' },
+  { label: 'FinTech & Decision Intelligence', href: '/technology/fintech' },
+  { label: 'Research & Development', href: '/technology/research-and-development' },
+  { label: 'Technology Platforms', href: '/technology/technology-platforms' },
+  { label: 'Technology Education & Academic Collaboration', href: '/technology/technology-education' },
 ] as const;
 
 const RELATED_SECTIONS = [
@@ -63,7 +67,7 @@ interface StoryRow {
 }
 
 export function OurStoryPageView({ page }: { page: CorporatePageData }) {
-  const headline = page.heroHeadline || 'Question. Explore. Discover.';
+  const headline = page.heroHeadline || 'Every Meaningful Creation Begins Somewhere. Ours Begins at ZERO.';
   const subheadline =
     page.heroSubheadline ||
     'How an independent conviction in first-principles engineering shaped ZERO & ONE.';
@@ -72,7 +76,7 @@ export function OurStoryPageView({ page }: { page: CorporatePageData }) {
   const institutionalCopy = sentences[1];
   const philosophyCopy = sentences.slice(2).join(' ');
   const domainIntro =
-    'Product-based technology development spans four technology domains.';
+    'Product development and applied technology research span eight technology domains.';
 
   const rows: StoryRow[] = [
     {
@@ -87,7 +91,7 @@ export function OurStoryPageView({ page }: { page: CorporatePageData }) {
       title: 'A Permanent Home for Independent Inquiry.',
       content:
         institutionalCopy ||
-        'Zero & One Tech Solution Pvt., Ltd. was established to serve as a permanent home for independent technological inquiry and product-based technology development.',
+        'ZERO & ONE was established as an institutional home for independent technological inquiry and multi-product technology development.',
     },
     {
       label: 'First-Principles Thinking',
@@ -97,8 +101,8 @@ export function OurStoryPageView({ page }: { page: CorporatePageData }) {
         'Rather than chasing short-term trends or superficial hype, our focus remains anchored in creating proprietary systems where precision engineering and human insight converge.',
     },
     {
-      label: 'Product-Based Transformation',
-      title: 'Four Domains of Product Development.',
+      label: 'Product & Technology Directions',
+      title: 'Eight Domains of Technology & Product Development.',
       content: domainIntro,
       domains: true,
     },
@@ -118,7 +122,7 @@ export function OurStoryPageView({ page }: { page: CorporatePageData }) {
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/50">
             <span className="text-teal">Institutional Record</span>
             <span aria-hidden="true" className="hidden h-3 w-px bg-gold/30 sm:block" />
-            <span>Zero &amp; One Tech Solution Pvt., Ltd.</span>
+            <span>ZERO &amp; ONE</span>
           </div>
         }
       >
@@ -188,7 +192,7 @@ export function OurStoryPageView({ page }: { page: CorporatePageData }) {
         </StaggerGroup>
 
         <EditorialPageFooter
-          note="Only verified, officially authorized corporate information is published on this site."
+          note="Corporate information is published with source notes, lifecycle labels, and governance notes where confirmation is pending."
           links={RELATED_SECTIONS}
         />
       </EditorialPageSection>
