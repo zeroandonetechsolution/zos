@@ -101,25 +101,27 @@ function LeaderSection({
           className="glass-card grid grid-cols-1 overflow-hidden rounded-lg md:grid-cols-12"
           style={{ borderColor: atmosphere.accentSoft }}
         >
-          <div className="relative flex aspect-[4/5] flex-col overflow-hidden border-b border-gold/20 bg-midnight p-3 sm:p-4 md:col-span-5 md:border-b-0 md:border-r">
+          <div
+            data-leader-portrait-plate
+            className="relative aspect-[3/4] overflow-hidden border-b border-gold/20 bg-midnight md:col-span-5 md:border-b-0 md:border-r"
+            style={
+              profile.portrait
+                ? undefined
+                : {
+                    backgroundImage: `radial-gradient(ellipse at 32% 18%, ${atmosphere.glowColor}, transparent 62%)`,
+                  }
+            }
+          >
+            <PortraitPlate profile={profile} />
             <div
-              data-leader-portrait-frame
-              className="relative min-h-0 flex-1 overflow-hidden rounded-md border border-gold/25 bg-[#05080b]"
-              style={
-                profile.portrait
-                  ? undefined
-                  : {
-                      backgroundImage: `radial-gradient(ellipse at 32% 18%, ${atmosphere.glowColor}, transparent 62%)`,
-                    }
-              }
-            >
-              <PortraitPlate profile={profile} />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 rounded-md ring-1 ring-inset ring-white/5"
-              />
-            </div>
-            <div className="flex shrink-0 items-center justify-between px-1 pb-0.5 pt-3 sm:px-2 sm:pt-4">
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/5"
+            />
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-midnight/90 via-midnight/30 to-transparent"
+            />
+            <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between px-5 pb-5 sm:px-6">
               <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-ivory/70">
                 ZERO &amp; ONE
               </span>

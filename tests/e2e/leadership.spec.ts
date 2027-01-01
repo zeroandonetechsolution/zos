@@ -18,7 +18,7 @@ test.describe('Leadership & Governance', () => {
     }
   });
 
-  test('shows the complete supplied portraits inside framed, uncropped plates', async ({ page, isMobile }) => {
+  test('shows the complete supplied portraits filling full-bleed plates', async ({ page, isMobile }) => {
     await page.goto('/about/leadership');
 
     for (const name of ['Jegatheeshwar S', 'Angel Rubi A']) {
@@ -41,15 +41,14 @@ test.describe('Leadership & Governance', () => {
 
       const metrics = await card.evaluate((el) => {
         const img = el.querySelector('img');
-        const frame = el.querySelector<HTMLElement>('[data-leader-portrait-frame]');
-        if (!img || !frame) return null;
-        const frameRect = frame.getBoundingClientRect();
+        const plate = el.querySelector<HTMLElement>('[data-leader-portrait-plate]');
+        if (!img || !plate) return null;
+        const plateRect = plate.getBoundingClientRect();
         const imageRect = img.getBoundingClientRect();
         return {
           fit: getComputedStyle(img).objectFit,
-          borderWidth: parseFloat(getComputedStyle(frame).borderTopWidth) || 0,
-          frameWidth: frameRect.width,
-          frameHeight: frameRect.height,
+          plateWidth: plateRect.width,
+          plateHeight: plateRect.height,
           imageWidth: imageRect.width,
           imageHeight: imageRect.height,
         };
@@ -58,11 +57,10 @@ test.describe('Leadership & Governance', () => {
       expect(metrics).not.toBeNull();
       if (!metrics) continue;
       expect(metrics.fit).toBe('contain');
-      expect(metrics.borderWidth).toBeGreaterThanOrEqual(1);
-      expect(metrics.imageWidth).toBeLessThanOrEqual(metrics.frameWidth + 1);
-      expect(metrics.imageHeight).toBeLessThanOrEqual(metrics.frameHeight + 1);
+      expect(metrics.imageWidth).toBeGreaterThanOrEqual(metrics.plateWidth - 1);
+      expect(metrics.imageHeight).toBeGreaterThanOrEqual(metrics.plateHeight - 1);
       if (isMobile) {
-        expect(metrics.imageWidth).toBeGreaterThan(250);
+        expect(metrics.imageWidth).toBeGreaterThan(300);
       }
     }
   });
