@@ -26,7 +26,7 @@ test.describe('Contact & Enquiry Form', () => {
       },
       {
         route: '/donate',
-        alt: 'Golden tree of light rising from a brass ringed foundation toward a radiant sun inside a star-filled arch.',
+        alt: 'A cupped golden hand offering a luminous sapling and seed beneath a radiant sun inside a star-filled arch.',
       },
     ];
 
@@ -63,6 +63,27 @@ test.describe('Contact & Enquiry Form', () => {
         expect(widthShare).toBeLessThan(0.27);
         expect(metrics.imageHeight / metrics.cardHeight).toBeGreaterThan(0.95);
       }
+    }
+
+    if (!isMobile) {
+      await page.setViewportSize({ width: 960, height: 1080 });
+      await page.goto('/donate');
+      const halfScreen = await page.locator('div.glass-card').first().evaluate((el) => {
+        const img = el.querySelector('img');
+        if (!img) return null;
+        const cardRect = el.getBoundingClientRect();
+        const imageRect = img.getBoundingClientRect();
+        return {
+          widthShare: imageRect.width / cardRect.width,
+          heightShare: imageRect.height / cardRect.height,
+          fit: getComputedStyle(img).objectFit,
+        };
+      });
+      expect(halfScreen).not.toBeNull();
+      expect(halfScreen?.fit).toBe('cover');
+      expect(halfScreen?.widthShare ?? 0).toBeGreaterThan(0.23);
+      expect(halfScreen?.widthShare ?? 1).toBeLessThan(0.27);
+      expect(halfScreen?.heightShare ?? 0).toBeGreaterThan(0.95);
     }
   });
 

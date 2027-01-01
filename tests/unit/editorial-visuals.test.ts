@@ -8,11 +8,13 @@ const VISUALS = [
     src: '/images/contact/institutional-connection.jpg',
     minWidth: 900,
     minHeight: 1800,
+    ratio: 2,
   },
   {
-    src: '/images/donate/contribution-horizon.jpg',
+    src: '/images/donate/support-and-growth.jpg',
     minWidth: 900,
-    minHeight: 1800,
+    minHeight: 2900,
+    ratio: 3,
   },
 ];
 
@@ -27,7 +29,7 @@ describe('contact and donation editorial visuals', () => {
       expect(metadata.format).toBe('jpeg');
       expect(metadata.width ?? 0).toBeGreaterThanOrEqual(visual.minWidth);
       expect(metadata.height ?? 0).toBeGreaterThanOrEqual(visual.minHeight);
-      expect((metadata.height ?? 0) / (metadata.width ?? 1)).toBeCloseTo(2, 1);
+      expect((metadata.height ?? 0) / (metadata.width ?? 1)).toBeCloseTo(visual.ratio, 1);
     }
   });
 });
