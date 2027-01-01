@@ -67,7 +67,7 @@ Additional content modules:
 - Open Graph and Twitter titles/descriptions aligned with page metadata.
 - Structured data:
   - Organization with description, slogan, contacts, social `sameAs`, `knowsAbout` domains, six founder-provided member references, and governance notes on employees; no invented address, registration, or awards.
-  - Leadership Person entities only on `/about/leadership`; images only for approved portraits; Jai Surya marked proposed Independent Director.
+  - Leadership Person entities only on `/about/leadership`; images only for approved portraits; Jai Surya S marked proposed Independent Director.
   - Product pages emit `Product`/`CreativeWork` schema with `developmentStatus`/`creativeWorkStatus` matching In Development / Planned; no offers, prices, or ratings.
   - Research notes use `TechArticle`, not `ScholarlyArticle`; copy labels them exploratory working notes.
   - News uses `NewsArticle`, Insights uses `Article`/editorial schema, Careers emits `JobPosting` only for published roles.

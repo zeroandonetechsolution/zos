@@ -18,7 +18,7 @@ The resulting implementation:
 - Uses only `VERIFIED`, `FOUNDER CONFIRMED`, `PLANNED`, `PROPOSED`, or `UNKNOWN` facts in the internal company repository (`company-data/`).
 - Publishes three product directions with truthful status labels: **MIRACLE LAMP (In Development)**, **HUMANITY LINK (Planned; integrates PROJECT VOICE)**, and **ZERO & ONE PLANNER & MONITOR (Planned)**. No product is presented as launched.
 - Replaces unverified “global”, “enterprise”, “high-assurance”, “active engineering”, “production”, and absolute capability claims with grounded, directional language.
-- Publishes founder-provided leadership with visible governance notes, marks Jai Surya’s Independent Director role as proposed, and omits invented biographies and portraits.
+- Publishes founder-provided leadership with visible governance notes, marks Jai Surya S’s Independent Director role as proposed, and omits invented biographies and portraits.
 - Hides unconfirmed career drafts and removes the unverified launch announcement.
 - Preserves the existing Next.js/React/TypeScript/Tailwind stack, brand identity, five pillars, official contact/social channels, authentication, database controls, and all working public/private routes.
 - Preserves and updates the ten-page `/newsletter` Gazette experience with 3D page turns, mobile swipe/paper behaviour, PDF download, print stack, and `noindex, nofollow`.
@@ -85,10 +85,10 @@ Detailed item-by-item evidence and actions are in [`docs/UNSUPPORTED_OR_INACCURA
 
 | Finding | Risk | Resolution |
 | --- | --- | --- |
-| Only five leaders; missing Mani Bharathi | Incomplete public leadership disclosure | Added all six founder-provided leaders with approved roles |
-| Wrong/superseded names and titles: “Jegatheeshwar”, “Sham Prathik”, “Chief Technical Officer”, “Managing Director”, “Director” | Factual inaccuracy | Updated to Jegatheeshwar S, Sham Prathick, CTO, President & Managing Director, Executive Director, etc. |
+| Only five leaders; missing Mani Bharathi P | Incomplete public leadership disclosure | Added all six founder-provided leaders with approved roles |
+| Wrong/superseded names and titles: “Jegatheeshwar”, “Sham Prathik”, “Chief Technical Officer”, “Managing Director”, “Director” | Factual inaccuracy | Updated to Jegatheeshwar S, Sham Prathik T, CTO, President & Managing Director, Executive Director, etc. |
 | Unverified statement “Only verified, officially authorized leadership information is published” | Circular/unsubstantiated verification claim | Replaced with transparent founder-provided governance disclosure |
-| No note that board roles are unverified or proposed | Misrepresented legal appointments | Added governance notes; Jai Surya’s Independent Director role is labelled **Proposed** and not a confirmed legal appointment |
+| No note that board roles are unverified or proposed | Misrepresented legal appointments | Added governance notes; Jai Surya S’s Independent Director role is labelled **Proposed** and not a confirmed legal appointment |
 | No biographies or approved portraits beyond two leaders | Inventing would violate source rules | Biographies/qualifications omitted and marked `UNKNOWN`; authentic portraits used only where provided, typographic plates elsewhere |
 
 ### 3.4 Careers, newsroom, research, and legal content
@@ -179,7 +179,7 @@ Final verification results are recorded in `docs/TESTING_AND_VERIFICATION_REPORT
 The website now avoids inventing unknowns, but cannot answer questions that the founder has not confirmed. Priority open items:
 
 - Statutory registration details, legal jurisdiction, registered office, and incorporation date.
-- Which leadership titles are statutory appointments; DIN details; status/effective date of Jai Surya’s proposed Independent Director role.
+- Which leadership titles are statutory appointments; DIN details; status/effective date of Jai Surya S’s proposed Independent Director role.
 - Approved leadership biographies/qualifications and authentic portraits for four leaders.
 - Product release dates, pricing, availability, target markets, data sources, and any pilot/benchmark evidence.
 - Any real international activity (Japan, China, UAE/Dubai remain strategic interest only).

@@ -38,7 +38,7 @@ Zero & One Tech Solution Pvt., Ltd. `VERIFIED` (source: website configuration; f
 
 ## 8. Who leads the company?
 
-Leadership includes Jegatheeshwar S (Founder & Chief Executive Officer), Angel Rubi (President & Managing Director), Thanunadhan K (Director), Mani Bharathi (Chief Strategy Officer & Non-Executive Director; founder-confirmed), Jai Surya (Chief Technology Officer), and Sham Prathick (Chief Operating Officer). `FOUNDER CONFIRMED`. Statutory corporate records are not published on this website.
+Leadership includes Jegatheeshwar S (Founder & Chief Executive Officer), Angel Rubi A (President & Managing Director), Thanunadhan K (Director), Mani Bharathi P (Chief Strategy Officer & Non-Executive Director; founder-confirmed), Jai Surya S (Chief Technology Officer), and Sham Prathik T (Chief Operating Officer). `FOUNDER CONFIRMED`. Statutory corporate records are not published on this website.
 
 ## 9. Are there open jobs?
 

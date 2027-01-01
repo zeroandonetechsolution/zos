@@ -99,11 +99,11 @@
 - Hero: **Leadership Driving Product Innovation.**
 - Six founder-provided profiles, each with approved role, governance note, and only founder-supplied portraits:
   1. **Jegatheeshwar S** — Founder & Chief Executive Officer. Note: founder-provided executive title; statutory appointments separate and not independently verified. Portrait: `/images/leadership/jegatheeshwar.jpg`.
-  2. **Angel Rubi** — President & Managing Director. Note: founder-provided executive title; statutory appointments separate and not independently verified. Portrait: `/images/leadership/angel-rubi.jpg`.
+  2. **Angel Rubi A** — President & Managing Director. Note: founder-provided executive title; statutory appointments separate and not independently verified. Portrait: `/images/leadership/angel-rubi.jpg`.
   3. **Thanunadhan K** — Director. Portrait: `/images/leadership/thanunadhan-k-portrait.jpg`.
-  4. **Mani Bharathi** — Chief Strategy Officer & Non-Executive Director (founder-confirmed). Portrait: `/images/leadership/mani-bharathi-portrait.jpg`.
-  5. **Jai Surya** — Chief Technology Officer. Typographic portrait plate.
-  6. **Sham Prathick** — Chief Operating Officer. Typographic portrait plate.
+  4. **Mani Bharathi P** — Chief Strategy Officer & Non-Executive Director (founder-confirmed). Portrait: `/images/leadership/mani-bharathi-portrait.jpg`.
+  5. **Jai Surya S** — Chief Technology Officer. Typographic portrait plate.
+  6. **Sham Prathik T** — Chief Operating Officer. Typographic portrait plate.
 - Governance disclosure: leadership names and titles reflect founder confirmation; statutory corporate records are not published on this website; biographies/qualifications are not published without founder approval.
 - No invented biographies, qualifications, or portraits.
 - `Person` JSON-LD is emitted here only, with role/governance notes.

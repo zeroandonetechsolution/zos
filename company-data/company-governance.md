@@ -9,17 +9,17 @@ No statutory governance documents, board charters, committee terms of reference,
 `FOUNDER CONFIRMED` (source: founder brief; `src/content/leadership.ts`, `src/lib/seo.ts`)
 
 - Jegatheeshwar S — Founder & Chief Executive Officer (founder-provided executive title).
-- Angel Rubi — President & Managing Director.
+- Angel Rubi A — President & Managing Director.
 - Thanunadhan K — Director.
-- Mani Bharathi — Chief Strategy Officer & Non-Executive Director (founder-confirmed).
-- Jai Surya — Chief Technology Officer.
-- Sham Prathick — Chief Operating Officer.
+- Mani Bharathi P — Chief Strategy Officer & Non-Executive Director (founder-confirmed).
+- Jai Surya S — Chief Technology Officer.
+- Sham Prathik T — Chief Operating Officer.
 
 ## Governance disclosures in public content
 
 `VERIFIED` (source: public leadership page, footer, structured data)
 
-- Leadership names and titles reflect founder confirmation; Mani Bharathi's role as Chief Strategy Officer & Non-Executive Director is founder-confirmed.
+- Leadership names and titles reflect founder confirmation; Mani Bharathi P's role as Chief Strategy Officer & Non-Executive Director is founder-confirmed.
 - Statutory corporate records are not published on this website.
 - Biographies, qualifications, and prior experience are intentionally omitted pending founder confirmation.
 - No physical office, registration detail, or legal appointment is invented in structured data.
@@ -51,7 +51,7 @@ No statutory governance documents, board charters, committee terms of reference,
 
 1. Confirm legal jurisdiction, CIN/registration number, registered office address, and incorporation date.
 2. Confirm which leadership titles are statutory appointments and provide registry-verifiable director details.
-3. Confirm the status and effective date (if any) of Jai Surya’s proposed Independent Director appointment.
+3. Confirm the status and effective date (if any) of Jai Surya S’s proposed Independent Director appointment.
 4. Provide shareholding/ownership structure if it may be published.
 5. Confirm whether the company has any board committees, auditors, or governance policies to disclose.
 6. Confirm grievance/contact officer details for legal and privacy pages if required by applicable law.

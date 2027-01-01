@@ -465,8 +465,14 @@ export function EditorialRow({
             {children && <div className={headerOutside ? '' : 'mt-4'}>{children}</div>}
           </div>
 
-          <div className="relative flex overflow-hidden border-t border-gold/20 bg-midnight min-[900px]:col-span-3 min-[900px]:border-l min-[900px]:border-t-0">
-            <div className="relative mx-auto aspect-[1/2] w-full max-w-[400px] min-[900px]:aspect-auto min-[900px]:h-auto min-[900px]:max-w-none min-[900px]:flex-1">
+          <div
+            data-editorial-visual
+            className="relative flex overflow-hidden border-t border-gold/20 bg-midnight p-3 sm:p-4 min-[900px]:col-span-3 min-[900px]:border-l min-[900px]:border-t-0"
+          >
+            <div
+              data-editorial-visual-frame
+              className="relative mx-auto aspect-[1/2] w-full max-w-[400px] overflow-hidden rounded-md border border-gold/30 bg-[#04080c] shadow-[0_18px_50px_rgba(0,0,0,0.35)] min-[900px]:aspect-auto min-[900px]:h-auto min-[900px]:max-w-none min-[900px]:flex-1"
+            >
               <Image
                 src={visual.src}
                 alt={visual.alt}
@@ -477,6 +483,10 @@ export function EditorialRow({
               <div
                 aria-hidden="true"
                 className="pointer-events-none absolute inset-0 bg-gradient-to-r from-midnight/30 via-transparent to-transparent"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 rounded-md ring-1 ring-inset ring-white/10"
               />
             </div>
           </div>

@@ -333,7 +333,7 @@ export const LEADERS: GazetteLeader[] = [
   },
   {
     initials: 'AR',
-    name: 'Angel Rubi',
+    name: 'Angel Rubi A',
     role: 'President & Managing Director',
     description:
       'Serves as President & Managing Director, supporting organizational direction and the company’s mission to build technology products. Founder-provided role.',
@@ -347,21 +347,21 @@ export const LEADERS: GazetteLeader[] = [
   },
   {
     initials: 'MB',
-    name: 'Mani Bharathi',
+    name: 'Mani Bharathi P',
     role: 'Chief Strategy Officer & Non-Executive Director',
     description:
       'Serves as Chief Strategy Officer and Non-Executive Director, contributing to strategy, governance and company direction.',
   },
   {
     initials: 'JS',
-    name: 'Jai Surya',
+    name: 'Jai Surya S',
     role: 'Chief Technology Officer',
     description:
       'Serves as Chief Technology Officer, contributing to technology leadership and product engineering.',
   },
   {
     initials: 'SP',
-    name: 'Sham Prathick',
+    name: 'Sham Prathik T',
     role: 'Chief Operating Officer',
     description:
       'Serves as Chief Operating Officer, contributing to operational leadership and company execution.',

@@ -47,7 +47,7 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
   },
   {
     slug: 'angel-rubi',
-    name: 'Angel Rubi',
+    name: 'Angel Rubi A',
     role: 'President & Managing Director',
     governanceNote:
       'Founder-provided executive title. Statutory appointments are separate and have not been independently verified.',
@@ -56,7 +56,7 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
       'Serves as President and Managing Director, contributing to organisational direction and the company’s product mission.',
     portrait: {
       src: '/images/leadership/angel-rubi.jpg',
-      alt: 'Angel Rubi, President & Managing Director of ZERO & ONE',
+      alt: 'Angel Rubi A, President & Managing Director of ZERO & ONE',
     },
   },
   {
@@ -75,7 +75,7 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
   },
   {
     slug: 'mani-bharathi',
-    name: 'Mani Bharathi',
+    name: 'Mani Bharathi P',
     role: 'Chief Strategy Officer & Non-Executive Director',
     governanceNote:
       'Founder-confirmed role as Chief Strategy Officer and Non-Executive Director.',
@@ -84,12 +84,12 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
       'Serves as Chief Strategy Officer and Non-Executive Director, contributing to strategy, governance and company direction.',
     portrait: {
       src: '/images/leadership/mani-bharathi-portrait.jpg',
-      alt: 'Mani Bharathi, Chief Strategy Officer & Non-Executive Director of ZERO & ONE',
+      alt: 'Mani Bharathi P, Chief Strategy Officer & Non-Executive Director of ZERO & ONE',
     },
   },
   {
     slug: 'jai-surya',
-    name: 'Jai Surya',
+    name: 'Jai Surya S',
     role: 'Chief Technology Officer',
     governanceNote:
       'Founder-provided executive title. Statutory appointments are separate and have not been independently verified.',
@@ -100,7 +100,7 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
   },
   {
     slug: 'sham-prathick',
-    name: 'Sham Prathick',
+    name: 'Sham Prathik T',
     role: 'Chief Operating Officer',
     governanceNote:
       'Founder-provided executive title. Statutory appointments are separate and have not been independently verified.',

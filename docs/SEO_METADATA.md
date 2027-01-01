@@ -104,7 +104,7 @@ Centralized builders in `src/lib/seo.ts`; rendered with `components/seo/JsonLd.t
 | `WebSite` (`#website`) | Site-wide | name, url, publisher → `#organization`, inLanguage `en-IN`. |
 | `WebPage` / `CollectionPage` / `ContactPage` | Relevant routes | page name/description, `isPartOf` website, `about` organization, canonical `@id`. |
 | `BreadcrumbList` | Detail and nested pages | route hierarchy via `breadcrumbJsonLd`. |
-| `Person` | `/about/leadership` only | six founder-provided leaders; `jobTitle`, `additionalName`/role notes where applicable, governance/`disambiguatingDescription` caveats; `image` only for approved portraits (`jegatheeshwar.jpg`, `angel-rubi.jpg`); Jai Surya described as proposed Independent Director, not legal appointment. |
+| `Person` | `/about/leadership` only | six founder-provided leaders; `jobTitle`, `additionalName`/role notes where applicable, governance/`disambiguatingDescription` caveats; `image` only for approved portraits (`jegatheeshwar.jpg`, `angel-rubi.jpg`); Jai Surya S described as proposed Independent Director, not legal appointment. |
 | `SoftwareApplication` / creative-work | Product dossier routes | product name, description, lifecycle/status wording; avoids offers/ratings/availability claims for unlaunched directions. |
 | `TechArticle` | Research note detail routes | title, description, author attribution (`ZERO & ONE Applied AI Group` / `ZERO & ONE`), datePublished from content; no journal/peer-review claim. |
 | `NewsArticle` | News detail routes | headline, datePublished, author/publisher organization, description; no launch claim beyond content. |

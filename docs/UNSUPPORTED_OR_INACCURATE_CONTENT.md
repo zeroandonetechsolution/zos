@@ -33,12 +33,12 @@ Every item below was found in the pre-audit site or content repository. “Resol
 
 | # | Pre-audit claim / location | Why unsupported or inaccurate | Resolution |
 | --- | --- | --- | --- |
-| 3.1 | Only five leaders listed; Mani Bharathi missing | Incomplete versus founder-provided team | All six founder-provided leaders published: Jegatheeshwar S, Angel Rubi, Thanunadhan K, Mani Bharathi, Jai Surya, Sham Prathick. |
-| 3.2 | Superseded / incorrect names: “Jegatheeshwar”, “Sham Prathik” | Name spelling inaccurate per founder confirmation | Corrected to **Jegatheeshwar S** and **Sham Prathick**. |
+| 3.1 | Only five leaders listed; Mani Bharathi P missing | Incomplete versus founder-provided team | All six founder-provided leaders published: Jegatheeshwar S, Angel Rubi A, Thanunadhan K, Mani Bharathi P, Jai Surya S, Sham Prathik T. |
+| 3.2 | Superseded / incorrect names: “Jegatheeshwar”, “Sham Prathik” | Name spelling inaccurate per founder confirmation | Corrected to **Jegatheeshwar S** and **Sham Prathik T**. |
 | 3.3 | Incorrect titles: “Chief Technical Officer”, “Managing Director”, “Director” | Did not match founder-provided titles | Corrected to Founder & CEO / Chairman of the Board of Directors; President & Managing Director; Executive Director; Non-Executive Director & Chief Strategy Officer; CTO / proposed Independent Director; COO, Vice Chairman. |
 | 3.4 | “Only verified, officially authorized leadership information is published” | Unsubstantiated self-verification claim | Removed; replaced with a transparency note that leadership roles are founder-provided and not independently verified against statutory corporate records. |
-| 3.5 | No distinction for Jai Surya’s proposed Independent Director role | Could mislead readers into believing a statutory appointment exists | Labelled **Proposed** on leadership pages, fallback content, SEO/JSON-LD notes, and company-data. |
-| 3.6 | Missing biographies, qualifications and portraits | Inventing them would violate source rules | Biographies/qualifications marked `UNKNOWN`; only founder-provided portraits (`jegatheeshwar.jpg`, `angel-rubi.jpg`, `thanunadhan-k-portrait.jpg`, `mani-bharathi-portrait.jpg`) are used; Jai Surya and Sham Prathick use typographic plates. |
+| 3.5 | No distinction for Jai Surya S’s proposed Independent Director role | Could mislead readers into believing a statutory appointment exists | Labelled **Proposed** on leadership pages, fallback content, SEO/JSON-LD notes, and company-data. |
+| 3.6 | Missing biographies, qualifications and portraits | Inventing them would violate source rules | Biographies/qualifications marked `UNKNOWN`; only founder-provided portraits (`jegatheeshwar.jpg`, `angel-rubi.jpg`, `thanunadhan-k-portrait.jpg`, `mani-bharathi-portrait.jpg`) are used; Jai Surya S and Sham Prathik T use typographic plates. |
 
 ## 4. Careers, newsroom, research and legal pages
 

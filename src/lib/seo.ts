@@ -116,7 +116,7 @@ export const LEADERS: Leader[] = [
       'Founder-provided executive title. Statutory appointments are separate and have not been independently verified.',
   },
   {
-    name: 'Angel Rubi',
+    name: 'Angel Rubi A',
     role: 'President & Managing Director',
     roleLong: 'President & Managing Director of ZERO & ONE (founder-provided role)',
     organization: COMPANY.brandName,
@@ -132,7 +132,7 @@ export const LEADERS: Leader[] = [
       'Founder-provided leadership title. This does not assert a statutory board appointment or directorship verified against corporate records.',
   },
   {
-    name: 'Mani Bharathi',
+    name: 'Mani Bharathi P',
     role: 'Chief Strategy Officer & Non-Executive Director',
     roleLong: 'Chief Strategy Officer & Non-Executive Director of ZERO & ONE (founder-confirmed role)',
     organization: COMPANY.brandName,
@@ -140,7 +140,7 @@ export const LEADERS: Leader[] = [
       'Founder-confirmed role as Chief Strategy Officer and Non-Executive Director.',
   },
   {
-    name: 'Jai Surya',
+    name: 'Jai Surya S',
     role: 'Chief Technology Officer',
     roleLong: 'Chief Technology Officer of ZERO & ONE (founder-provided role)',
     organization: COMPANY.brandName,
@@ -148,7 +148,7 @@ export const LEADERS: Leader[] = [
       'Founder-provided executive title. Statutory appointments are separate and have not been independently verified.',
   },
   {
-    name: 'Sham Prathick',
+    name: 'Sham Prathik T',
     role: 'Chief Operating Officer',
     roleLong: 'Chief Operating Officer of ZERO & ONE (founder-provided role)',
     organization: COMPANY.brandName,
@@ -305,11 +305,11 @@ const LEADER_DESCRIPTIONS: Record<string, string> = {
 
 const LEADER_SLUGS: Record<string, string> = {
   'Jegatheeshwar S': 'jegatheeshwar',
-  'Angel Rubi': 'angel-rubi',
+  'Angel Rubi A': 'angel-rubi',
   'Thanunadhan K': 'thanunadhan-k',
-  'Mani Bharathi': 'mani-bharathi',
-  'Jai Surya': 'jai-surya',
-  'Sham Prathick': 'sham-prathick',
+  'Mani Bharathi P': 'mani-bharathi',
+  'Jai Surya S': 'jai-surya',
+  'Sham Prathik T': 'sham-prathick',
 };
 
 export function organizationJsonLd() {

@@ -19,7 +19,7 @@
 - Existing visual language: dark midnight/navy grounds with gold/champagne accents, editorial serif display typography, restrained geometry, and cinematic imagery.
 - The brand mark and slogan are preserved; no new logo or visual identity was invented in this audit.
 - Product artwork: MIRACLE LAMP has an existing product visual at `public/images/miracle-lamp-visual.jpg`. HUMANITY LINK and ZERO & ONE PLANNER & MONITOR currently render typographic plates rather than invented product imagery.
-- Approved leadership portraits exist only for Jegatheeshwar S and Angel Rubi (`public/images/leadership/`). Other leaders use initials/typographic plates until authentic portraits are supplied.
+- Approved leadership portraits exist only for Jegatheeshwar S and Angel Rubi A (`public/images/leadership/`). Other leaders use initials/typographic plates until authentic portraits are supplied.
 
 ## The five pillars
 
@@ -39,7 +39,7 @@
 - Legal documents and legal references use **Zero & One Tech Solution Pvt., Ltd.** exactly, including the period after `Pvt.`.
 - Product names are **MIRACLE LAMP**, **HUMANITY LINK**, and **ZERO & ONE PLANNER & MONITOR**.
 - **PROJECT VOICE** is a capability/component integrated within HUMANITY LINK. It is not presented as a separate product.
-- Legacy misspelling “Sham Prathik” is superseded by the founder-provided spelling **Sham Prathick**.
+- Legacy misspelling “Sham Prathik” is superseded by the founder-provided spelling **Sham Prathik T**.
 - Legacy “Jegatheeshwar” without suffix is superseded by **Jegatheeshwar S**.
 
 ## Tone and positioning rules

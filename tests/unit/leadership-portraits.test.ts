@@ -55,11 +55,11 @@ describe('leadership profiles', () => {
   it('includes all founder-provided profiles with governance notes and no invented credentials', () => {
     expect(LEADERSHIP_PROFILES.map((profile) => profile.name)).toEqual([
       'Jegatheeshwar S',
-      'Angel Rubi',
+      'Angel Rubi A',
       'Thanunadhan K',
-      'Mani Bharathi',
-      'Jai Surya',
-      'Sham Prathick',
+      'Mani Bharathi P',
+      'Jai Surya S',
+      'Sham Prathik T',
     ]);
 
     const bySlug = Object.fromEntries(
@@ -92,9 +92,9 @@ describe('leadership profiles', () => {
   it('publishes approved portraits in Person JSON-LD on the official origin', () => {
     const people = leadershipPersonJsonLd();
     const ceo = people.find((person) => person.name === 'Jegatheeshwar S');
-    const md = people.find((person) => person.name === 'Angel Rubi');
+    const md = people.find((person) => person.name === 'Angel Rubi A');
     const director = people.find((person) => person.name === 'Thanunadhan K');
-    const cs = people.find((person) => person.name === 'Mani Bharathi');
+    const cs = people.find((person) => person.name === 'Mani Bharathi P');
 
     expect(people).toHaveLength(6);
     expect(ceo?.image).toBe(
@@ -116,18 +116,18 @@ describe('leadership profiles', () => {
 
   it('publishes factual Person JSON-LD for the other leaders without invented images', () => {
     const people = leadershipPersonJsonLd();
-    const cto = people.find((person) => person.name === 'Jai Surya');
-    const coo = people.find((person) => person.name === 'Sham Prathick');
-    const cs = people.find((person) => person.name === 'Mani Bharathi');
+    const cto = people.find((person) => person.name === 'Jai Surya S');
+    const coo = people.find((person) => person.name === 'Sham Prathik T');
+    const cs = people.find((person) => person.name === 'Mani Bharathi P');
     const director = people.find((person) => person.name === 'Thanunadhan K');
 
     expect(people.map((person) => person.name)).toEqual([
       'Jegatheeshwar S',
-      'Angel Rubi',
+      'Angel Rubi A',
       'Thanunadhan K',
-      'Mani Bharathi',
-      'Jai Surya',
-      'Sham Prathick',
+      'Mani Bharathi P',
+      'Jai Surya S',
+      'Sham Prathik T',
     ]);
 
     expect(cto).toMatchObject({
@@ -162,11 +162,11 @@ describe('leadership profiles', () => {
       jobTitle: 'Founder & Chief Executive Officer',
     });
     expect(organization.employee.map((person) => person.name)).toEqual([
-      'Angel Rubi',
+      'Angel Rubi A',
       'Thanunadhan K',
-      'Mani Bharathi',
-      'Jai Surya',
-      'Sham Prathick',
+      'Mani Bharathi P',
+      'Jai Surya S',
+      'Sham Prathik T',
     ]);
   });
 });

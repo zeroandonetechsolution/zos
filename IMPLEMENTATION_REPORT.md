@@ -84,7 +84,7 @@ All public frontend routes and components were inspected:
 ## 4. Generic or Misleading Content Removed
 
 - Old legal name "Zero & One Tech Solution Pvt., Ltd." replaced with brand "ZERO & ONE" publicly; proposed legal name qualified only where legally appropriate.
-- Unverified board appointments removed: Chairman of the Board, Executive Director, proposed Independent Director, Vice Chairman. Mani Bharathi's Non-Executive Director role is published as founder-confirmed.
+- Unverified board appointments removed: Chairman of the Board, Executive Director, proposed Independent Director, Vice Chairman. Mani Bharathi P's Non-Executive Director role is published as founder-confirmed.
 - "Independent Multi-Product Technology Company" branding simplified to "Multi-Product Technology Company" (no unverified independence claim).
 - Old hero headline "Engineering the Intelligence for a Better Tomorrow" removed.
 - Old motto "Question. Explore. Discover." replaced with "Begin. Build. Power."
@@ -111,12 +111,12 @@ All public frontend routes and components were inspected:
 
 **Leadership (founder-provided roles only):**
 - Jegatheeshwar S — Founder & Chief Executive Officer
-- Angel Rubi — President & Managing Director
+- Angel Rubi A — President & Managing Director
 - Thanunadhan K — Director
-- Mani Bharathi — Chief Strategy Officer & Non-Executive Director (founder-confirmed)
-- Jai Surya — Chief Technology Officer
-- Sham Prathick — Chief Operating Officer
-- Governance notes on every profile; no bios, qualifications, or achievements invented. Approved portraits are used for Jegatheeshwar S, Angel Rubi, Thanunadhan K, and Mani Bharathi.
+- Mani Bharathi P — Chief Strategy Officer & Non-Executive Director (founder-confirmed)
+- Jai Surya S — Chief Technology Officer
+- Sham Prathik T — Chief Operating Officer
+- Governance notes on every profile; no bios, qualifications, or achievements invented. Approved portraits are used for Jegatheeshwar S, Angel Rubi A, Thanunadhan K, and Mani Bharathi P.
 
 **Product initiatives (transparent lifecycle):**
 - MIRACLE LAMP — AI-Powered Financial Decision Intelligence (in_development; no guaranteed returns/predictions).
@@ -189,8 +189,8 @@ The following items could not be verified and are appropriately flagged or omitt
 
 1. **Phone number:** Master prompt specifies `+91 9514518197` (used throughout). Some prior context referenced `+91 4514518197`; this conflict was resolved in favor of the master prompt value.
 2. **Proposed legal name registration:** `ZERO & ONE Tech Solution Private Limited` is referenced only as "proposed; subject to confirmation" — never asserted as registered.
-3. **Leadership statutory appointments:** Roles are founder-provided; Mani Bharathi's role as Chief Strategy Officer & Non-Executive Director is founder-confirmed. Statutory corporate records are not published on the website and have not been independently verified against registry filings.
-4. **Leadership portraits:** Jegatheeshwar S, Angel Rubi, Thanunadhan K, and Mani Bharathi have approved photographs. Jai Surya and Sham Prathick use typographic portrait plates (no invented/substituted portraits).
+3. **Leadership statutory appointments:** Roles are founder-provided; Mani Bharathi P's role as Chief Strategy Officer & Non-Executive Director is founder-confirmed. Statutory corporate records are not published on the website and have not been independently verified against registry filings.
+4. **Leadership portraits:** Jegatheeshwar S, Angel Rubi A, Thanunadhan K, and Mani Bharathi P have approved photographs. Jai Surya S and Sham Prathik T use typographic portrait plates (no invented/substituted portraits).
 5. **Product release status:** MIRACLE LAMP (in_development), HUMANITY LINK and ZOS PLANNER & MONITOR (planned) — none claimed as launched or commercially available.
 6. **Research publication status:** Only actual published research appears; no peer-review claims made.
 7. **Partnerships/jobs:** No partnerships or job vacancies claimed; careers remain draft (no confirmed vacancies).

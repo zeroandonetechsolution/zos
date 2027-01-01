@@ -39,14 +39,23 @@ test.describe('Contact & Enquiry Form', () => {
 
       const metrics = await card.evaluate((el) => {
         const img = el.querySelector('img');
-        if (!img) return null;
+        const panel = el.querySelector<HTMLElement>('[data-editorial-visual]');
+        const frame = el.querySelector<HTMLElement>('[data-editorial-visual-frame]');
+        if (!img || !panel || !frame) return null;
         const cardRect = el.getBoundingClientRect();
-        const imageRect = img.getBoundingClientRect();
+        const panelRect = panel.getBoundingClientRect();
+        const frameRect = frame.getBoundingClientRect();
+        const frameStyle = getComputedStyle(frame);
         return {
           cardWidth: cardRect.width,
           cardHeight: cardRect.height,
-          imageWidth: imageRect.width,
-          imageHeight: imageRect.height,
+          panelWidth: panelRect.width,
+          panelHeight: panelRect.height,
+          frameWidth: frameRect.width,
+          frameHeight: frameRect.height,
+          frameInsetLeft: frameRect.left - panelRect.left,
+          frameInsetTop: frameRect.top - panelRect.top,
+          borderWidth: parseFloat(frameStyle.borderTopWidth) || 0,
           fit: getComputedStyle(img).objectFit,
         };
       });
@@ -54,6 +63,11 @@ test.describe('Contact & Enquiry Form', () => {
       expect(metrics).not.toBeNull();
       if (!metrics) continue;
       expect(metrics.fit).toBe('cover');
+      expect(metrics.borderWidth).toBeGreaterThanOrEqual(1);
+      expect(metrics.frameInsetLeft).toBeGreaterThanOrEqual(8);
+      expect(metrics.frameInsetTop).toBeGreaterThanOrEqual(8);
+      expect(metrics.frameWidth).toBeLessThan(metrics.panelWidth);
+      expect(metrics.frameHeight).toBeLessThan(metrics.panelHeight);
 
       if (item.route === '/donate') {
         await expect(card).not.toContainText('Independent Long-Horizon Innovation.');
@@ -64,12 +78,12 @@ test.describe('Contact & Enquiry Form', () => {
       }
 
       if (isMobile) {
-        expect(metrics.imageWidth / metrics.cardWidth).toBeGreaterThan(0.95);
+        expect(metrics.panelWidth / metrics.cardWidth).toBeGreaterThan(0.95);
       } else {
-        const widthShare = metrics.imageWidth / metrics.cardWidth;
+        const widthShare = metrics.panelWidth / metrics.cardWidth;
         expect(widthShare).toBeGreaterThan(0.23);
         expect(widthShare).toBeLessThan(0.27);
-        expect(metrics.imageHeight / metrics.cardHeight).toBeGreaterThan(0.95);
+        expect(metrics.panelHeight / metrics.cardHeight).toBeGreaterThan(0.95);
       }
     }
 
@@ -78,17 +92,24 @@ test.describe('Contact & Enquiry Form', () => {
       await page.goto('/donate');
       const halfScreen = await page.locator('div.glass-card').first().evaluate((el) => {
         const img = el.querySelector('img');
-        if (!img) return null;
+        const panel = el.querySelector<HTMLElement>('[data-editorial-visual]');
+        const frame = el.querySelector<HTMLElement>('[data-editorial-visual-frame]');
+        if (!img || !panel || !frame) return null;
         const cardRect = el.getBoundingClientRect();
-        const imageRect = img.getBoundingClientRect();
+        const panelRect = panel.getBoundingClientRect();
+        const frameRect = frame.getBoundingClientRect();
         return {
-          widthShare: imageRect.width / cardRect.width,
-          heightShare: imageRect.height / cardRect.height,
+          widthShare: panelRect.width / cardRect.width,
+          heightShare: panelRect.height / cardRect.height,
+          frameInset: frameRect.left - panelRect.left,
+          borderWidth: parseFloat(getComputedStyle(frame).borderTopWidth) || 0,
           fit: getComputedStyle(img).objectFit,
         };
       });
       expect(halfScreen).not.toBeNull();
       expect(halfScreen?.fit).toBe('cover');
+      expect(halfScreen?.borderWidth ?? 0).toBeGreaterThanOrEqual(1);
+      expect(halfScreen?.frameInset ?? 0).toBeGreaterThanOrEqual(8);
       expect(halfScreen?.widthShare ?? 0).toBeGreaterThan(0.23);
       expect(halfScreen?.widthShare ?? 1).toBeLessThan(0.27);
       expect(halfScreen?.heightShare ?? 0).toBeGreaterThan(0.95);

@@ -175,22 +175,22 @@ describe('homepage and about metadata', () => {
     expect(people).toHaveLength(6);
     expect(people.map((person) => person.name)).toEqual([
       'Jegatheeshwar S',
-      'Angel Rubi',
+      'Angel Rubi A',
       'Thanunadhan K',
-      'Mani Bharathi',
-      'Jai Surya',
-      'Sham Prathick',
+      'Mani Bharathi P',
+      'Jai Surya S',
+      'Sham Prathik T',
     ]);
-    expect(people.find((person) => person.name === 'Jai Surya')?.jobTitle).toBe(
+    expect(people.find((person) => person.name === 'Jai Surya S')?.jobTitle).toBe(
       'Chief Technology Officer',
     );
-    expect(people.find((person) => person.name === 'Sham Prathick')?.jobTitle).toBe(
+    expect(people.find((person) => person.name === 'Sham Prathik T')?.jobTitle).toBe(
       'Chief Operating Officer',
     );
-    expect(people.find((person) => person.name === 'Mani Bharathi')?.jobTitle).toBe(
+    expect(people.find((person) => person.name === 'Mani Bharathi P')?.jobTitle).toBe(
       'Chief Strategy Officer & Non-Executive Director',
     );
-    expect(people.find((person) => person.name === 'Jai Surya')?.description).toMatch(
+    expect(people.find((person) => person.name === 'Jai Surya S')?.description).toMatch(
       /founder-provided role/i,
     );
     expect(Array.isArray(mainEntity)).toBe(true);
