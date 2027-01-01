@@ -31,7 +31,7 @@ Each question notes where the answer would be published and which repository fil
 9. Have the proposed board roles been formally appointed by board/shareholder resolution and statutory filing, including Jai Surya S’s Independent Director role? If appointed, from what date and in what capacity?
 10. Have the founder-provided proposed corporate designations (Chairman, Vice Chairman, Managing Director, Executive Director, Non-Executive Director, Independent Director, Director – Operations, and the C-suite roles) been formally adopted, and which are statutory versus functional/managerial? How should the governance note be worded?
 11. Provide approved biographies (short and long), qualifications, prior experience, and city/country of role for each leader — currently `UNKNOWN` and intentionally omitted.
-12. Provide approved, authentic portraits for Hema Sri M, Jai Surya S and Sham Prathik T (currently placeholder typographic plates; Jegatheeshwar S, Angel Rubi A, Thanunadhan K, and Mani Bharthi P have supplied images).
+12. Provide approved, authentic portraits for Jai Surya S and Sham Prathik T (currently placeholder typographic plates; Jegatheeshwar S, Hema Sri M, Angel Rubi A, Thanunadhan K, and Mani Bharthi P have supplied images).
 13. Which individual is authorised to approve public statements, press releases, and research notes? Who is the media/press contact (currently `press_email: null`)?
 14. Is there a board committee, advisory board, or company secretary? (Currently `UNKNOWN`.)
 

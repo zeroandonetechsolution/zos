@@ -120,7 +120,7 @@ All public frontend routes and components were inspected:
 - Mani Bharthi P — Chief Strategy Officer & Non-Executive Director
 - Jai Surya S — Chief Technical Officer & Independent Director
 - Sham Prathik T — Chief Operating Officer & Director – Operations
-- Governance notes on every profile state that designations are founder-provided proposed designations and that board and statutory appointments are not independently verified; no bios, qualifications, or achievements invented. Approved portraits are used for Jegatheeshwar S, Angel Rubi A, Thanunadhan K, and Mani Bharthi P; Hema Sri M, Jai Surya S and Sham Prathik T use typographic plates.
+- Governance notes on every profile state that designations are founder-provided proposed designations and that board and statutory appointments are not independently verified; no bios, qualifications, or achievements invented. Approved portraits are used for Jegatheeshwar S, Hema Sri M, Angel Rubi A, Thanunadhan K, and Mani Bharthi P; Jai Surya S and Sham Prathik T use typographic plates.
 
 **Product initiatives (transparent lifecycle):**
 - MIRACLE LAMP — AI-Powered Financial Decision Intelligence (in_development; no guaranteed returns/predictions).
@@ -173,7 +173,7 @@ All public frontend routes and components were inspected:
 - `SiteHeader` (layout + shell): New 6-group nav, no Donate, "Contact Us" CTA, removed HeartHandshake/InfinityIcon.
 - `SiteFooter` (layout + shell): 8 groups, proposed legal name qualified, contact + socials.
 - `AboutSectionNav`: Labels updated ("About ZERO & ONE", "Core Values").
-- `CorporatePageView`, `OurStoryPageView`, `LeadershipPageView`: Old legal names and stale titles removed; leadership designations aligned to the founder-provided proposed corporate structure with governance notes. Combined chief titles are fully spelled out (Chief Executive Officer, Chief Financial Officer, Chief Strategy Officer, Chief Technical Officer, Chief Operating Officer); role text uses the Cormorant Garamond display font (bold title case, responsive clamp 1rem–1.65rem) for a stronger brand-matched designation style. Leadership cards are constrained to `max-w-7xl`, use a compact responsive grid (portrait plate 3:4 aligned edge-to-edge, content 5/7 or 4/8 split), keep designations on one line at 768px+, and show an approved brand motto panel on XL screens to fill the full-width card space.
+- `CorporatePageView`, `OurStoryPageView`, `LeadershipPageView`: Old legal names and stale titles removed; leadership designations aligned to the founder-provided proposed corporate structure with governance notes. Combined chief titles are fully spelled out (Chief Executive Officer, Chief Financial Officer, Chief Strategy Officer, Chief Technical Officer, Chief Operating Officer); role text uses the Cormorant Garamond display font (bold title case, responsive clamp 1rem–1.65rem) for a stronger brand-matched designation style. Leadership cards are constrained to `max-w-7xl`, use a compact responsive grid (portrait plate 3:4 aligned edge-to-edge, content 5/7 or 4/8 split), keep designations on one line at 768px+, and show XL slogan panels: founder-provided personal slogans for Jegatheeshwar S and Hema Sri M, with the brand motto panel retained for the other five until their slogans are supplied.
 - `ContactForm`: Added `defaultEnquiryType` prop, `business` and `partnership` enquiry types.
 - `src/app/api/v1/enquiries/route.ts`: Added `business` to enquiryType enum.
 
@@ -183,7 +183,7 @@ All public frontend routes and components were inspected:
 
 **Newsletter/Gazette:** Copy updated (expanded combined proposed designations including Hema Sri M as Co-Founder, Chief Financial Officer & Vice Chairman, `Mani Bharthi P` spelling, lead governance disclosure) with bolder, larger Gazette role labels; downloadable PDF regenerated 1 January 2027 from the production `/newsletter` print stack (10 pages, 792×612 pt, 4,536,329 bytes).
 
-**Tests:** Unit tests (91/91) and E2E tests (54 passed, 2 skipped) updated to match new content; leadership E2E 10/10 including responsive card/plate alignment and single-line designation checks.
+**Tests:** Unit tests (92/92) and E2E tests (56 passed, 2 skipped) updated to match new content; leadership E2E 12/12 including responsive card/plate alignment, single-line designation checks, and founder-provided slogan assertions.
 
 ---
 
@@ -194,7 +194,7 @@ The following items could not be verified and are appropriately flagged or omitt
 1. **Phone number:** Master prompt specifies `+91 9514518197` (used throughout). Some prior context referenced `+91 4514518197`; this conflict was resolved in favor of the master prompt value.
 2. **Proposed legal name registration:** `ZERO & ONE Tech Solution Private Limited` is referenced only as "proposed; subject to confirmation" — never asserted as registered.
 3. **Leadership statutory appointments:** Board and C-suite designations are founder-provided proposed corporate designations; board and statutory appointments have not been independently verified against corporate records or registry filings. Statutory corporate records are not published on the website.
-4. **Leadership portraits:** Jegatheeshwar S, Angel Rubi A, Thanunadhan K, and Mani Bharthi P have approved photographs. Hema Sri M, Jai Surya S and Sham Prathik T use typographic portrait plates (no invented/substituted portraits).
+4. **Leadership portraits:** Jegatheeshwar S, Hema Sri M, Angel Rubi A, Thanunadhan K, and Mani Bharthi P have approved founder-supplied photographs (Hema Sri M added and Angel Rubi A / Thanunadhan K refreshed from founder-supplied source files). Jai Surya S and Sham Prathik T use typographic portrait plates (no invented/substituted portraits).
 5. **Product release status:** MIRACLE LAMP (in_development), HUMANITY LINK and ZOS PLANNER & MONITOR (planned) — none claimed as launched or commercially available.
 6. **Research publication status:** Only actual published research appears; no peer-review claims made.
 7. **Partnerships/jobs:** No partnerships or job vacancies claimed; careers remain draft (no confirmed vacancies).
@@ -219,9 +219,9 @@ The following items could not be verified and are appropriately flagged or omitt
 **Verification Summary:**
 - TypeScript typecheck: ✅ Pass (0 errors)
 - ESLint: ✅ Pass (0 errors, 11 pre-existing warnings)
-- Vitest: ✅ 91/91 tests passed (19 files)
+- Vitest: ✅ 92/92 tests passed (19 files)
 - Next.js build: ✅ Pass (isolated production build)
-- Playwright E2E: ✅ 54 passed, 2 skipped (56 tests); leadership E2E 10/10
+- Playwright E2E: ✅ 56 passed, 2 skipped (58 tests); leadership E2E 12/12
 - Gazette PDF: ✅ 10 pages, 792×612 pt, 4,536,329 bytes, current leadership copy
 - Playwright E2E: ✅ 21 passed, 1 skipped (pre-existing)
 - Server smoke test: ✅ HTTP 200 on all major routes

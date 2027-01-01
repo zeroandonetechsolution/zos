@@ -170,11 +170,18 @@ function LeaderSection({
                 className="h-9 w-px shrink-0 bg-gradient-to-b from-champagne/70 to-transparent"
               />
               <div className="min-w-0">
-                <p className="font-display text-base font-semibold italic leading-snug text-champagne">
-                  Build From Zero, Powered By Innovation.
+                <p
+                  data-leader-slogan-quote
+                  className="font-display text-base font-semibold italic leading-snug text-champagne"
+                >
+                  {profile.slogan?.quote ?? 'Build From Zero, Powered By Innovation.'}
                 </p>
-                <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.18em] text-muted">
-                  ZERO &amp; ONE · Multi-Product Technology Company
+                <p
+                  data-leader-slogan-attribution
+                  className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.18em] text-muted"
+                >
+                  {profile.slogan?.attribution ??
+                    'ZERO & ONE · Multi-Product Technology Company'}
                 </p>
               </div>
             </div>

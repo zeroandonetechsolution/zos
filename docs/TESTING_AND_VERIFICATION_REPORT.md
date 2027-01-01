@@ -14,10 +14,10 @@
 | --- | --- | --- |
 | TypeScript typecheck | `npm run typecheck` | **Pass** — exit 0, no errors |
 | ESLint | `npm run lint` | **Pass** — exit 0, 0 errors, 11 pre-existing warnings |
-| Unit/integration tests (Vitest) | `npm test -- --run` | **Pass** — 19 test files / 91 tests passed (2.57s) |
+| Unit/integration tests (Vitest) | `npm test -- --run` | **Pass** — 19 test files / 92 tests passed (2.31s) |
 | Production build | `npm run build` (isolated copy) | **Pass** — compiled and generated all routes successfully |
-| Leadership E2E (Playwright) | `npx playwright test tests/e2e/leadership.spec.ts` | **Pass** — 10 passed, 0 failed |
-| Full E2E (Playwright) | `npx playwright test` | **Pass** — 56 tests: 54 passed, 2 skipped, 0 failed; exit 0; 38.5s |
+| Leadership E2E (Playwright) | `npx playwright test tests/e2e/leadership.spec.ts` | **Pass** — 12 passed, 0 failed |
+| Full E2E (Playwright) | `npx playwright test` | **Pass** — 58 tests: 56 passed, 2 skipped, 0 failed; exit 0; 38.2s |
 | Gazette PDF artifact | `pdfinfo` / `pdftotext` / page render | **Pass** — 10 pages, 792×612 pt letter landscape, 4,536,329 bytes, current leadership copy |
 | HTTP/runtime smoke checks | `curl` / fetch | **Pass** — 43 sitemap paths 200, newsletter headers, PDF endpoint, leadership content/JSON-LD |
 | Backup integrity | file count | **Pass** — 76 pre-audit files preserved under `backups/2026-12-30-pre-audit/` |
@@ -45,10 +45,10 @@ Command: `PLAYWRIGHT_BASE_URL=http://127.0.0.1:3101 npx playwright test`
 
 Config: `playwright.config.ts` (`baseURL` overridden via `PLAYWRIGHT_BASE_URL`, no `webServer`, projects `desktop-chromium` and `mobile-chromium`).
 
-**Total:** 56 tests — **54 passed, 2 skipped, 0 failed**, exit code 0, duration 38.5s.
+**Total:** 58 tests — **56 passed, 2 skipped, 0 failed**, exit code 0, duration 38.2s.
 
 Passing coverage included:
-- **Leadership (`leadership.spec.ts`, 10/10):** `/about/leadership` renders all seven leaders in order with the combined founder-provided proposed corporate designations fully spelled out (`Founder, Chief Executive Officer & Chairman`, `Co-Founder, Chief Financial Officer & Vice Chairman`, `Chief Strategy Officer & Non-Executive Director`, `Chief Technical Officer & Independent Director`, `Chief Operating Officer & Director – Operations`), governance notes mentioning founder-provided proposed designations, four approved portrait images (`object-fit: cover`, correct alt text and loaded dimensions), three typographic plates for Hema Sri M / Jai Surya S / Sham Prathik T, all profiles visible without opacity/visibility/display hiding, no-JavaScript rendering at a mobile viewport, and computed role typography asserting the Cormorant Garamond display font, bold weight (`>= 700`) and enlarged size (`>= 15px`). A responsive E2E test also verifies, at 768/960/1440/1920px viewports, that each card height matches its portrait plate height within 2.5px and each designation stays on one line.
+- **Leadership (`leadership.spec.ts`, 12/12):** `/about/leadership` renders all seven leaders in order with the combined founder-provided proposed corporate designations fully spelled out (`Founder, Chief Executive Officer & Chairman`, `Co-Founder, Chief Financial Officer & Vice Chairman`, `Chief Strategy Officer & Non-Executive Director`, `Chief Technical Officer & Independent Director`, `Chief Operating Officer & Director – Operations`), governance notes mentioning founder-provided proposed designations, five approved founder-supplied portrait images (`object-fit: cover`, correct alt text and loaded dimensions), two typographic plates for Jai Surya S / Sham Prathik T, founder-provided slogan text/attribution for Jegatheeshwar S and Hema Sri M with brand-motto fallback for the other five, all profiles visible without opacity/visibility/display hiding, no-JavaScript rendering at a mobile viewport, and computed role typography asserting the Cormorant Garamond display font, bold weight (`>= 700`) and enlarged size (`>= 15px`). A responsive E2E test also verifies, at 768/960/1440/1920px viewports, that each card height matches its portrait plate height within 2.5px and each designation stays on one line.
 - **Legacy admin routes (`admin.spec.ts`):** `/admin` is not a CMS entrypoint, `/cms-studio` removed/404 (desktop + mobile).
 - **Homepage (`homepage.spec.ts`):** cinematic hero, official logo, primary navigation, all core corporate sections and footer (desktop + mobile).
 - **Root routing (`root-routing.spec.ts`):** `/` renders Home without redirecting to `/about`; `/about` independent; Home navigation returns from About to Home (desktop + mobile).
@@ -70,11 +70,11 @@ Passing coverage included:
 
 Command: `npm test -- --run` (`vitest run`)
 
-**19 files, 91 tests passed, 0 failed** (2.57s).
+**19 files, 92 tests passed, 0 failed** (2.31s).
 
 Files exercised:
 - SEO/canonical/routing: `page-seo.test.ts`, `seo-helpers.test.ts`, `seo-overrides.test.ts`, `seo-site-url.test.ts`, `sitemap-canonical.test.ts`, `root-routing.test.ts`, `collection-metadata.test.ts`, `company-profile-redirect.test.ts`, `google-verification-file.test.ts`.
-- Leadership/content: `leadership-portraits.test.ts` (seven founder-provided profiles, combined designations, governance-note qualification, Gazette leader parity, exact Person JSON-LD order/content, approved portraits only, no substitutes) and `page-seo.test.ts` (seven-person `ProfilePage.mainEntity` order/roles).
+- Leadership/content: `leadership-portraits.test.ts` (seven founder-provided profiles, combined designations, governance-note qualification, Gazette leader parity, exact Person JSON-LD order/content, five approved founder-supplied portraits including `hema-sri.jpg`, no substitutes) and `page-seo.test.ts` (seven-person `ProfilePage.mainEntity` order/roles).
 - Headers/security: `next-config-headers.test.ts` (including `X-Robots-Tag: noindex, nofollow` handling).
 - Social links: `social-links.test.ts`.
 - ZOS/security: `ai-governance.test.ts`, `control-room-rbac.test.ts`, `control-room-safe-redirect.test.ts`, `sanitize.test.ts`, `totp.test.ts`, `tests/integration/zos-exhaustive-security.test.ts`.
@@ -97,7 +97,7 @@ Files exercised:
 | Check | Observed |
 | --- | --- |
 | `/sitemap.xml` | 43 URLs; every `<loc>` on `zeroandonetechsolution.com`; all 43 pathnames return HTTP 200 |
-| `/about/leadership` | HTTP 200; all seven combined designations present; `Mani Bharthi P` used (16 occurrences), zero `Mani Bharathi`; `ProfilePage.mainEntity` lists all seven Person IDs in order; seven Person JSON-LD entries with expected `jobTitle` and images only for the four approved portraits |
+| `/about/leadership` | HTTP 200; all seven combined designations present; `Mani Bharthi P` used (16 occurrences), zero `Mani Bharathi`; `ProfilePage.mainEntity` lists all seven Person IDs in order; seven Person JSON-LD entries with expected `jobTitle` and images only for the five approved portraits (`jegatheeshwar.jpg`, `hema-sri.jpg`, `angel-rubi.jpg`, `thanunadhan-k-portrait.jpg`, `mani-bharathi-portrait.jpg`) |
 | `/products`, `/products/miracle-lamp`, `/products/humanity-link`, `/products/planner-monitor` | HTTP 200; E2E verifies lifecycle labels and disclaimers |
 | `/newsletter` | HTTP 200; response header `X-Robots-Tag: noindex, nofollow`; meta robots `noindex, nofollow, nocache`; no canonical/OG indexing claim |
 | `/downloads/the-zero-and-one-gazette-vol1-no01.pdf` | HTTP 200; `Content-Type: application/pdf`; `Content-Length: 4536329` |

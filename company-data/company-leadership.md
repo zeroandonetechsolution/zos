@@ -39,12 +39,18 @@ Public pages use the founder-provided combined designations below. Order: Jegath
 | Name | Official proposed designation | Governance note | Portrait asset |
 | --- | --- | --- | --- |
 | Jegatheeshwar S | Founder, Chief Executive Officer & Chairman | Founder-provided proposed designation; board and statutory appointments not independently verified | `public/images/leadership/jegatheeshwar.jpg` — approved portrait |
-| Hema Sri M | Co-Founder, Chief Financial Officer & Vice Chairman | Founder-provided proposed designation; board and statutory appointments not independently verified | None — typographic plate |
+| Hema Sri M | Co-Founder, Chief Financial Officer & Vice Chairman | Founder-provided proposed designation; board and statutory appointments not independently verified | `public/images/leadership/hema-sri.jpg` — approved portrait |
 | Angel Rubi A | Managing Director | Founder-provided proposed designation; board and statutory appointments not independently verified | `public/images/leadership/angel-rubi.jpg` — approved portrait |
 | Thanunadhan K | Executive Director | Founder-provided proposed designation; board and statutory appointments not independently verified | `public/images/leadership/thanunadhan-k-portrait.jpg` — approved portrait |
 | Mani Bharthi P | Chief Strategy Officer & Non-Executive Director | Founder-provided proposed designation; board and statutory appointments not independently verified | `public/images/leadership/mani-bharathi-portrait.jpg` — approved portrait |
 | Jai Surya S | Chief Technical Officer & Independent Director | Founder-provided proposed designation; the Independent Director role and other board or statutory appointments not independently verified | None — typographic plate |
 | Sham Prathik T | Chief Operating Officer & Director – Operations | Founder-provided proposed designation; board and statutory appointments not independently verified | None — typographic plate |
+
+## Founder-provided leader slogans
+
+- **Jegatheeshwar S:** “My Enemies Are Many, My Equals Are None.” — Napoleon Bonaparte - Jegatheeshwar S
+- **Hema Sri M:** “Hustle Like a Queen, Rule Like a Boss.” — Hema Sri
+- **Other five leaders:** brand motto fallback (“Build From Zero, Powered By Innovation.” / “ZERO & ONE · Multi-Product Technology Company”) until founder-provided personal slogans are supplied.
 
 ## Approved summary copy
 
@@ -70,6 +76,6 @@ Source: `src/content/leadership.ts`; leadership page and Gazette copy
 1. Confirm legal names and public spelling for each leader (current public spelling: Jegatheeshwar S, Hema Sri M, Angel Rubi A, Thanunadhan K, Mani Bharthi P, Jai Surya S and Sham Prathik T).
 2. Confirm which proposed designations are statutory appointments and provide registry-verifiable director details and DINs where applicable.
 3. Approved biographies, qualifications, prior experience, and areas of responsibility for each leader.
-4. Authentic portrait photographs for Hema Sri M, Jai Surya S and Sham Prathik T.
+4. Authentic portrait photographs for Jai Surya S and Sham Prathik T.
 5. Whether additional leaders or employees should be listed publicly.
 6. Whether the separate Board of Directors and C-Suite Executive Leadership tables should also be published on the website, or whether the public site should continue to display only the combined corporate designations.

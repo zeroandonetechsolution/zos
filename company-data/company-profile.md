@@ -47,7 +47,7 @@ All names and designations below are founder-provided proposed corporate designa
 | Jai Surya S | Chief Technical Officer & Independent Director | Founder-provided proposed designation; the Independent Director role and other board or statutory appointments not independently verified |
 | Sham Prathik T | Chief Operating Officer & Director – Operations | Founder-provided proposed designation; board and statutory appointments not independently verified |
 
-Biographies, qualifications, prior experience, and ages are `UNKNOWN` and intentionally omitted. Jegatheeshwar S, Angel Rubi A, Thanunadhan K, and Mani Bharthi P have approved portrait assets; Hema Sri M, Jai Surya S, and Sham Prathik T use typographic plates.
+Biographies, qualifications, prior experience, and ages are `UNKNOWN` and intentionally omitted. Jegatheeshwar S, Hema Sri M, Angel Rubi A, Thanunadhan K, and Mani Bharthi P have approved portrait assets; Jai Surya S and Sham Prathik T use typographic plates.
 
 ## Technology domains
 

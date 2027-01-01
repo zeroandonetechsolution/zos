@@ -73,11 +73,11 @@ Top-level keys:
 ## 3. Leadership content (`src/content/leadership.ts`)
 
 `LEADERSHIP_PROFILES[]` fields:
-- `slug`, `name`, `role`, `governanceNote`, `initials`, `summary`, `portrait` (`{src, alt}` or `null`).
+- `slug`, `name`, `role`, `governanceNote`, `initials`, `summary`, `portrait` (`{src, alt}` or `null`), optional `slogan` (`{quote, attribution}`; falls back to the brand motto when omitted).
 
 Seven profiles match `LEADERS` in `src/lib/seo.ts`, published with founder-provided proposed corporate designations and governance notes:
 - Jegatheeshwar S — Founder, Chief Executive Officer & Chairman (portrait supplied)
-- Hema Sri M — Co-Founder, Chief Financial Officer & Vice Chairman (typographic plate)
+- Hema Sri M — Co-Founder, Chief Financial Officer & Vice Chairman (portrait supplied)
 - Angel Rubi A — Managing Director (portrait supplied)
 - Thanunadhan K — Executive Director (portrait supplied)
 - Mani Bharthi P — Chief Strategy Officer & Non-Executive Director (portrait supplied)
@@ -85,7 +85,7 @@ Seven profiles match `LEADERS` in `src/lib/seo.ts`, published with founder-provi
 - Sham Prathik T — Chief Operating Officer & Director – Operations (typographic plate)
 
 Portrait guardrails:
-- Only authentic founder-supplied portraits in `public/images/leadership/` (`jegatheeshwar.jpg`, `angel-rubi.jpg`, `thanunadhan-k-portrait.jpg`, `mani-bharathi-portrait.jpg`).
+- Only authentic founder-supplied portraits in `public/images/leadership/` (`jegatheeshwar.jpg`, `hema-sri.jpg`, `angel-rubi.jpg`, `thanunadhan-k-portrait.jpg`, `mani-bharathi-portrait.jpg`).
 - Never generate, substitute, or stock-fill portraits; `portrait: null` renders an initials plate.
 - Do not add biographies/qualifications without founder approval.
 

@@ -427,13 +427,15 @@ export function leadershipPersonJsonLd() {
     const image =
       slug === 'jegatheeshwar'
         ? absoluteUrl('/images/leadership/jegatheeshwar.jpg')
-        : slug === 'angel-rubi'
-          ? absoluteUrl('/images/leadership/angel-rubi.jpg')
-          : slug === 'thanunadhan-k'
-            ? absoluteUrl('/images/leadership/thanunadhan-k-portrait.jpg')
-            : slug === 'mani-bharathi'
-              ? absoluteUrl('/images/leadership/mani-bharathi-portrait.jpg')
-              : undefined;
+        : slug === 'hema-sri'
+          ? absoluteUrl('/images/leadership/hema-sri.jpg')
+          : slug === 'angel-rubi'
+            ? absoluteUrl('/images/leadership/angel-rubi.jpg')
+            : slug === 'thanunadhan-k'
+              ? absoluteUrl('/images/leadership/thanunadhan-k-portrait.jpg')
+              : slug === 'mani-bharathi'
+                ? absoluteUrl('/images/leadership/mani-bharathi-portrait.jpg')
+                : undefined;
     const description = `${leader.name} is ${leader.role} of ZERO & ONE (founder-provided proposed designation; board and statutory appointments have not been independently verified).`;
     return {
       '@context': 'https://schema.org',

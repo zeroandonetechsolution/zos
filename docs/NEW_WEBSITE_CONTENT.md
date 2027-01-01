@@ -98,14 +98,14 @@
 
 - Hero: **Leadership Driving Product Innovation.**
 - Seven founder-provided profiles, each published with the founder-provided proposed corporate designation, governance note, and only founder-supplied portraits:
-  1. **Jegatheeshwar S** — Founder, Chief Executive Officer & Chairman. Note: founder-provided proposed designation; board and statutory appointments not independently verified. Portrait: `/images/leadership/jegatheeshwar.jpg`.
-  2. **Hema Sri M** — Co-Founder, Chief Financial Officer & Vice Chairman. Note: founder-provided proposed designation; board and statutory appointments not independently verified. Typographic portrait plate.
+  1. **Jegatheeshwar S** — Founder, Chief Executive Officer & Chairman. Note: founder-provided proposed designation; board and statutory appointments not independently verified. Portrait: `/images/leadership/jegatheeshwar.jpg`. Slogan panel: “My Enemies Are Many, My Equals Are None.” — Napoleon Bonaparte - Jegatheeshwar S.
+  2. **Hema Sri M** — Co-Founder, Chief Financial Officer & Vice Chairman. Note: founder-provided proposed designation; board and statutory appointments not independently verified. Portrait: `/images/leadership/hema-sri.jpg`. Slogan panel: “Hustle Like a Queen, Rule Like a Boss.” — Hema Sri.
   3. **Angel Rubi A** — Managing Director. Note: founder-provided proposed designation; board and statutory appointments not independently verified. Portrait: `/images/leadership/angel-rubi.jpg`.
   4. **Thanunadhan K** — Executive Director. Note: founder-provided proposed designation; board and statutory appointments not independently verified. Portrait: `/images/leadership/thanunadhan-k-portrait.jpg`.
   5. **Mani Bharthi P** — Chief Strategy Officer & Non-Executive Director. Note: founder-provided proposed designation; board and statutory appointments not independently verified. Portrait: `/images/leadership/mani-bharathi-portrait.jpg`.
   6. **Jai Surya S** — Chief Technical Officer & Independent Director. Note: founder-provided proposed designation; the Independent Director role and other board or statutory appointments not independently verified. Typographic portrait plate.
   7. **Sham Prathik T** — Chief Operating Officer & Director – Operations. Note: founder-provided proposed designation; board and statutory appointments not independently verified. Typographic portrait plate.
-- Presentation: compact `max-w-7xl` cards with an edge-to-edge 3:4 portrait plate, designations in bold Cormorant Garamond display type, single-line designations from 768px+, and an XL brand motto panel (`Build From Zero, Powered By Innovation.`).
+- Presentation: compact `max-w-7xl` cards with an edge-to-edge 3:4 portrait plate, designations in bold Cormorant Garamond display type, single-line designations from 768px+, and XL slogan panels — founder-provided personal slogans for Jegatheeshwar S and Hema Sri M, with the brand motto (`Build From Zero, Powered By Innovation.` / `ZERO & ONE · Multi-Product Technology Company`) retained for the other five until their slogans are supplied.
 - Governance disclosure: corporate designations are founder-provided proposed designations; board and statutory appointments have not been independently verified against corporate records; statutory corporate records are not published on this website; biographies/qualifications are not published without founder approval.
 - No invented biographies, qualifications, or portraits.
 - `Person` JSON-LD is emitted here only, with the proposed designation and governance notes.

@@ -40,7 +40,7 @@
 
 ### Components
 - `src/components/content/CorporatePageView.tsx` — page rendering copy/fallback updates.
-- `src/components/content/LeadershipPageView.tsx` — founder-provided proposed corporate designations fully spelled out, governance notes, approved portraits/typographic plates, no reveal-hidden wrappers; role text set in the Cormorant Garamond display font (bold title case, responsive clamp 1rem–1.65rem; plate role bold and balanced); cards constrained to `max-w-7xl` with compact responsive grid, aligned 3:4 portrait plates, single-line designations at 768px+, and an XL brand motto panel filling blank space.
+- `src/components/content/LeadershipPageView.tsx` — founder-provided proposed corporate designations fully spelled out, governance notes, approved portraits/typographic plates, no reveal-hidden wrappers; role text set in the Cormorant Garamond display font (bold title case, responsive clamp 1rem–1.65rem; plate role bold and balanced); cards constrained to `max-w-7xl` with compact responsive grid, aligned 3:4 portrait plates, single-line designations at 768px+, and XL slogan panels showing founder-provided personal slogans for Jegatheeshwar S and Hema Sri M with the brand motto fallback for the other five.
 - `src/components/content/OurStoryPageView.tsx` — story copy/fallback updates.
 - `src/components/control-room/CompanyConsole.tsx` — identity/positioning label updates.
 - `src/components/home/WatchStoryButton.tsx` — copy/accessibility updates.
@@ -51,7 +51,8 @@
 
 ### Content and data access
 - `src/content/site-content.json` — site settings, pages, three products/directions, six technologies, two research notes, two insights, two news items, hidden career drafts, categories; lifecycle labels and disclaimers.
-- `src/content/leadership.ts` — seven founder-provided profiles with expanded combined proposed corporate designations (including Hema Sri M as Co-Founder, Chief Financial Officer & Vice Chairman), governance notes, approved portraits only.
+- `public/images/leadership/` — founder-supplied portrait updates: new `hema-sri.jpg`; refreshed full-body 3:4 `angel-rubi.jpg`; clean high-resolution `thanunadhan-k-portrait.jpg`.
+- `src/content/leadership.ts` — seven founder-provided profiles with expanded combined proposed corporate designations (including Hema Sri M as Co-Founder, Chief Financial Officer & Vice Chairman), governance notes, approved founder-supplied portraits for five leaders (Hema Sri M added), optional founder-provided slogan fields for Jegatheeshwar S and Hema Sri M, typographic plates only for Jai Surya S and Sham Prathik T.
 - `src/content/newsletter.ts` — Gazette leadership entries and summaries aligned with expanded proposed corporate designations and the `Mani Bharthi P` spelling.
 - `src/lib/seo.ts` — canonical origin resolution, independent multi-product identity, `LEADERS`, JSON-LD builders (including seven-person ProfilePage `mainEntity`), `knowsAbout`, metadata helpers.
 - `src/lib/productAtmosphere.ts` — fixed signed-shift bug with unsigned `>>>` (resolved `/products` 500 with three products); hashed accent/geometry selection.
@@ -63,8 +64,8 @@
 - `tests/e2e/newsroom-insights.spec.ts` — updated expectations/labels.
 - `tests/e2e/products.spec.ts` — updated heading/detail expectations and product-direction naming; verifies all three directions.
 - `tests/e2e/root-routing.spec.ts` — updated expectations.
-- `tests/e2e/leadership.spec.ts` — seven profiles in order, expanded combined designations, governance notes, role typography (Cormorant Garamond display font, bold weight >=700, size >=15px), responsive alignment checks at 768/960/1440/1920px (plate-to-card height match and single-line roles), portraits/typographic plates, visibility and no-JS rendering.
-- `tests/unit/leadership-portraits.test.ts` — updated for seven profiles, expanded combined designations (no abbreviated chief titles, including CFO), governance qualification, JSON-LD/portrait rules.
+- `tests/e2e/leadership.spec.ts` — seven profiles in order, expanded combined designations, governance notes, role typography (Cormorant Garamond display font, bold weight >=700, size >=15px), responsive alignment checks at 768/960/1440/1920px (plate-to-card height match and single-line roles), founder-provided slogan assertions for Jegatheeshwar S and Hema Sri M with brand-motto fallback for the others, portraits/typographic plates, visibility and no-JS rendering.
+- `tests/unit/leadership-portraits.test.ts` — updated for seven profiles, expanded combined designations (no abbreviated chief titles, including CFO), governance qualification, five approved portraits including Hema Sri M, founder-provided slogan coverage for Jegatheeshwar S and Hema Sri M only, and JSON-LD/portrait rules.
 - `tests/unit/page-seo.test.ts` — updated metadata and seven-person `mainEntity` expectations.
 - `tests/unit/root-routing.test.ts` — updated routing/canonical expectations.
 - `tests/unit/seo-helpers.test.ts` — updated helper expectations.

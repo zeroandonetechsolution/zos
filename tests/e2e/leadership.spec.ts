@@ -14,6 +14,7 @@ const LEADERS = LEADER_PROFILES.map((leader) => leader.name);
 
 const PORTRAIT_LEADERS = [
   'Jegatheeshwar S',
+  'Hema Sri M',
   'Angel Rubi A',
   'Thanunadhan K',
   'Mani Bharthi P',
@@ -92,6 +93,45 @@ test.describe('Leadership & Governance', () => {
 
       await context.close();
     }
+  });
+
+  test('shows founder-provided slogans for Jegatheeshwar S and Hema Sri M and keeps the brand motto for others', async ({
+    browser,
+  }) => {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
+    const page = await context.newPage();
+    await page.goto('/about/leadership');
+
+    const cards = page.locator('article.glass-card');
+    const expected = [
+      {
+        quote: 'My Enemies Are Many, My Equals Are None.',
+        attribution: 'Napoleon Bonaparte - Jegatheeshwar S',
+      },
+      {
+        quote: 'Hustle Like a Queen, Rule Like a Boss.',
+        attribution: 'Hema Sri',
+      },
+    ];
+
+    for (let index = 0; index < expected.length; index += 1) {
+      const quote = cards.nth(index).locator('[data-leader-slogan-quote]');
+      const attribution = cards.nth(index).locator('[data-leader-slogan-attribution]');
+      await expect(quote).toBeVisible();
+      await expect(quote).toHaveText(expected[index].quote);
+      await expect(attribution).toHaveText(expected[index].attribution);
+    }
+
+    for (let index = 2; index < 7; index += 1) {
+      await expect(cards.nth(index).locator('[data-leader-slogan-quote]')).toHaveText(
+        'Build From Zero, Powered By Innovation.',
+      );
+      await expect(cards.nth(index).locator('[data-leader-slogan-attribution]')).toHaveText(
+        'ZERO & ONE · Multi-Product Technology Company',
+      );
+    }
+
+    await context.close();
   });
 
     test('fills every full-bleed portrait plate with the supplied portrait', async ({

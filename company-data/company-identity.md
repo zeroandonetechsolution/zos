@@ -19,7 +19,7 @@
 - Existing visual language: dark midnight/navy grounds with gold/champagne accents, editorial serif display typography, restrained geometry, and cinematic imagery.
 - The brand mark and slogan are preserved; no new logo or visual identity was invented in this audit.
 - Product artwork: MIRACLE LAMP has an existing product visual at `public/images/miracle-lamp-visual.jpg`. HUMANITY LINK and ZERO & ONE PLANNER & MONITOR currently render typographic plates rather than invented product imagery.
-- Approved leadership portraits exist for Jegatheeshwar S, Angel Rubi A, Thanunadhan K, and Mani Bharthi P (`public/images/leadership/`). Hema Sri M, Jai Surya S, and Sham Prathik T use initials/typographic plates until authentic portraits are supplied.
+- Approved leadership portraits exist for Jegatheeshwar S, Hema Sri M, Angel Rubi A, Thanunadhan K, and Mani Bharthi P (`public/images/leadership/`). Jai Surya S and Sham Prathik T use initials/typographic plates until authentic portraits are supplied.
 
 ## The five pillars
 

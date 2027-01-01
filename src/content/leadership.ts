@@ -4,6 +4,13 @@ export interface LeaderPortrait {
   alt: string;
 }
 
+export interface LeaderSlogan {
+  /** Founder-provided personal slogan or quote. */
+  quote: string;
+  /** Attribution line exactly as supplied by the founder. */
+  attribution: string;
+}
+
 export interface LeadershipProfile {
   slug: string;
   name: string;
@@ -14,6 +21,8 @@ export interface LeadershipProfile {
   summary: string;
   /** Governance clarification displayed with the profile. */
   governanceNote?: string;
+  /** Founder-provided personal slogan. Falls back to the brand motto when omitted. */
+  slogan?: LeaderSlogan;
   /**
    * Authentic, approved portrait only.
    *
@@ -40,6 +49,10 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
     initials: 'JS',
     summary:
       'Leads ZERO & ONE as Founder, Chief Executive Officer & Chairman, guiding the company’s product direction and long-term development.',
+    slogan: {
+      quote: 'My Enemies Are Many, My Equals Are None.',
+      attribution: 'Napoleon Bonaparte - Jegatheeshwar S',
+    },
     portrait: {
       src: '/images/leadership/jegatheeshwar.jpg',
       alt: 'Jegatheeshwar S, Founder, Chief Executive Officer & Chairman of ZERO & ONE',
@@ -54,7 +67,14 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
     initials: 'HM',
     summary:
       'Serves as Co-Founder, Chief Financial Officer & Vice Chairman, contributing to company direction and governance.',
-    portrait: null,
+    slogan: {
+      quote: 'Hustle Like a Queen, Rule Like a Boss.',
+      attribution: 'Hema Sri',
+    },
+    portrait: {
+      src: '/images/leadership/hema-sri.jpg',
+      alt: 'Hema Sri M, Co-Founder, Chief Financial Officer & Vice Chairman of ZERO & ONE',
+    },
   },
   {
     slug: 'angel-rubi',
