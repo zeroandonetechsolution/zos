@@ -66,8 +66,8 @@ Additional content modules:
 - Canonical origin: `https://www.zeroandonetechsolution.com`; apex/local/preview hosts normalised in `src/lib/seo.ts`.
 - Open Graph and Twitter titles/descriptions aligned with page metadata.
 - Structured data:
-  - Organization with description, slogan, contacts, social `sameAs`, `knowsAbout` domains, six founder-provided member references, and governance notes on employees; no invented address, registration, or awards.
-  - Leadership Person entities only on `/about/leadership`; images only for approved portraits; Jai Surya S marked proposed Independent Director.
+  - Organization with description, slogan, contacts, social `sameAs`, `knowsAbout` domains, seven founder-provided member references, and governance notes on employees; no invented address, registration, or awards.
+  - Leadership Person entities only on `/about/leadership`; all seven carry founder-provided proposed designations and governance notes; images only for approved portraits.
   - Product pages emit `Product`/`CreativeWork` schema with `developmentStatus`/`creativeWorkStatus` matching In Development / Planned; no offers, prices, or ratings.
   - Research notes use `TechArticle`, not `ScholarlyArticle`; copy labels them exploratory working notes.
   - News uses `NewsArticle`, Insights uses `Article`/editorial schema, Careers emits `JobPosting` only for published roles.
@@ -77,7 +77,7 @@ Additional content modules:
   - “Product Directions” with lifecycle labels; no “Flagship” launch language or “launched” claims.
   - “Careers & speculative enquiries”; no unconfirmed vacancies; draft roles hidden.
   - No “global company” / established international operations claims.
-  - “Founder-provided leadership” disclaimers wherever the six leaders are listed.
+  - “Founder-provided leadership” disclaimers wherever the seven leaders are listed.
 
 ## Content workflow
 

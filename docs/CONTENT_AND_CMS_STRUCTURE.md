@@ -75,13 +75,14 @@ Top-level keys:
 `LEADERSHIP_PROFILES[]` fields:
 - `slug`, `name`, `role`, `governanceNote`, `initials`, `summary`, `portrait` (`{src, alt}` or `null`).
 
-Six profiles match `LEADERS` in `src/lib/seo.ts`:
-- Jegatheeshwar S — Founder & Chief Executive Officer (portrait supplied)
-- Angel Rubi A — President & Managing Director (portrait supplied)
-- Thanunadhan K — Director (portrait supplied)
-- Mani Bharathi P — Chief Strategy Officer & Non-Executive Director (portrait supplied)
-- Jai Surya S — Chief Technology Officer (typographic plate)
-- Sham Prathik T — Chief Operating Officer (typographic plate)
+Seven profiles match `LEADERS` in `src/lib/seo.ts`, published with founder-provided proposed corporate designations and governance notes:
+- Jegatheeshwar S — Founder, Chief Executive Officer & Chairman (portrait supplied)
+- Hema Sri M — Co-Founder, Chief Financial Officer & Vice Chairman (typographic plate)
+- Angel Rubi A — Managing Director (portrait supplied)
+- Thanunadhan K — Executive Director (portrait supplied)
+- Mani Bharthi P — Chief Strategy Officer & Non-Executive Director (portrait supplied)
+- Jai Surya S — Chief Technical Officer & Independent Director (typographic plate)
+- Sham Prathik T — Chief Operating Officer & Director – Operations (typographic plate)
 
 Portrait guardrails:
 - Only authentic founder-supplied portraits in `public/images/leadership/` (`jegatheeshwar.jpg`, `angel-rubi.jpg`, `thanunadhan-k-portrait.jpg`, `mani-bharathi-portrait.jpg`).
@@ -101,7 +102,7 @@ Portrait guardrails:
 - Asset: `public/downloads/the-zero-and-one-gazette-vol1-no01.pdf`.
 - `next.config.ts`: `X-Robots-Tag: noindex, nofollow` for `/newsletter` (and private/noindex sources).
 - Sitemap/robots exclude `/newsletter`.
-- **PDF regeneration:** after changing newsletter text/styles, rebuild, start the production server, and run the Playwright print script against the ten `.gz-sheet` elements to produce a 10-page letter-landscape PDF (last verified: 792×612 pt, 10 pages, 4,358,967 bytes, current copy confirmed via `pdftotext`).
+- **PDF regeneration:** after changing newsletter text/styles, rebuild, start the production server, and run the Playwright print script against the ten `.gz-sheet` elements to produce a 10-page letter-landscape PDF (last verified 1 January 2027: 792×612 pt, 10 pages, 4,536,329 bytes, current leadership copy confirmed via `pdftotext`).
 
 ---
 

@@ -956,9 +956,9 @@ function DirectoratePage({ settings }: { settings: GazetteSettings }) {
             </h2>
           </div>
           <p className="gz-title-aside">
-            ZERO &amp; ONE is led by a leadership team
-            responsible for product vision, company direction, and technology
-            execution.
+            ZERO &amp; ONE is led by a founder-provided leadership team;
+            corporate designations are proposed and board or statutory
+            appointments are not independently verified.
           </p>
         </header>
 

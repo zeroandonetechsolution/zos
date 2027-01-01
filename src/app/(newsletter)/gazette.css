@@ -3551,9 +3551,10 @@ body.gz-body ::selection {
 .gz-leader-id span {
   display: block;
   font-family: var(--gz-type);
-  font-size: 7.3px;
-  letter-spacing: 0.075em;
-  line-height: 1.38;
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
   color: var(--gz-oxblood);
   text-transform: uppercase;
 }

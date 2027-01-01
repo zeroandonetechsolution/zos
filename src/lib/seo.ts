@@ -91,12 +91,13 @@ export const COMPANY = {
 } as const;
 
 export type LeaderRole =
-  | 'Founder & Chief Executive Officer'
-  | 'President & Managing Director'
-  | 'Director'
+  | 'Founder, Chief Executive Officer & Chairman'
+  | 'Co-Founder, Chief Financial Officer & Vice Chairman'
+  | 'Managing Director'
+  | 'Executive Director'
   | 'Chief Strategy Officer & Non-Executive Director'
-  | 'Chief Technology Officer'
-  | 'Chief Operating Officer';
+  | 'Chief Technical Officer & Independent Director'
+  | 'Chief Operating Officer & Director – Operations';
 
 export interface Leader {
   name: string;
@@ -109,51 +110,66 @@ export interface Leader {
 export const LEADERS: Leader[] = [
   {
     name: 'Jegatheeshwar S',
-    role: 'Founder & Chief Executive Officer',
-    roleLong: 'Founder & Chief Executive Officer of ZERO & ONE (founder-provided role)',
+    role: 'Founder, Chief Executive Officer & Chairman',
+    roleLong:
+      'Founder, Chief Executive Officer & Chairman of ZERO & ONE (founder-provided proposed designation; not an independently verified statutory appointment)',
     organization: COMPANY.brandName,
     governanceNote:
-      'Founder-provided executive title. Statutory appointments are separate and have not been independently verified.',
+      'Founder-provided proposed designation; board and statutory appointments have not been independently verified against corporate records.',
+  },
+  {
+    name: 'Hema Sri M',
+    role: 'Co-Founder, Chief Financial Officer & Vice Chairman',
+    roleLong:
+      'Co-Founder, Chief Financial Officer & Vice Chairman of ZERO & ONE (founder-provided proposed designation; not an independently verified statutory appointment)',
+    organization: COMPANY.brandName,
+    governanceNote:
+      'Founder-provided proposed designation; board and statutory appointments have not been independently verified against corporate records.',
   },
   {
     name: 'Angel Rubi A',
-    role: 'President & Managing Director',
-    roleLong: 'President & Managing Director of ZERO & ONE (founder-provided role)',
+    role: 'Managing Director',
+    roleLong:
+      'Managing Director of ZERO & ONE (founder-provided proposed designation; not an independently verified statutory appointment)',
     organization: COMPANY.brandName,
     governanceNote:
-      'Founder-provided executive title. Statutory appointments are separate and have not been independently verified.',
+      'Founder-provided proposed designation; board and statutory appointments have not been independently verified against corporate records.',
   },
   {
     name: 'Thanunadhan K',
-    role: 'Director',
-    roleLong: 'Director of ZERO & ONE (founder-provided leadership title; not a verified statutory appointment)',
+    role: 'Executive Director',
+    roleLong:
+      'Executive Director of ZERO & ONE (founder-provided proposed designation; not an independently verified statutory appointment)',
     organization: COMPANY.brandName,
     governanceNote:
-      'Founder-provided leadership title. This does not assert a statutory board appointment or directorship verified against corporate records.',
+      'Founder-provided proposed designation; board and statutory appointments have not been independently verified against corporate records.',
   },
   {
-    name: 'Mani Bharathi P',
+    name: 'Mani Bharthi P',
     role: 'Chief Strategy Officer & Non-Executive Director',
-    roleLong: 'Chief Strategy Officer & Non-Executive Director of ZERO & ONE (founder-confirmed role)',
+    roleLong:
+      'Chief Strategy Officer & Non-Executive Director of ZERO & ONE (founder-provided proposed designation; not an independently verified statutory appointment)',
     organization: COMPANY.brandName,
     governanceNote:
-      'Founder-confirmed role as Chief Strategy Officer and Non-Executive Director.',
+      'Founder-provided proposed designation; board and statutory appointments have not been independently verified against corporate records.',
   },
   {
     name: 'Jai Surya S',
-    role: 'Chief Technology Officer',
-    roleLong: 'Chief Technology Officer of ZERO & ONE (founder-provided role)',
+    role: 'Chief Technical Officer & Independent Director',
+    roleLong:
+      'Chief Technical Officer & Independent Director of ZERO & ONE (founder-provided proposed designation; Independent Director role not independently verified)',
     organization: COMPANY.brandName,
     governanceNote:
-      'Founder-provided executive title. Statutory appointments are separate and have not been independently verified.',
+      'Founder-provided proposed designation; the Independent Director role and other board or statutory appointments have not been independently verified against corporate records.',
   },
   {
     name: 'Sham Prathik T',
-    role: 'Chief Operating Officer',
-    roleLong: 'Chief Operating Officer of ZERO & ONE (founder-provided role)',
+    role: 'Chief Operating Officer & Director – Operations',
+    roleLong:
+      'Chief Operating Officer & Director – Operations of ZERO & ONE (founder-provided proposed designation; not an independently verified statutory appointment)',
     organization: COMPANY.brandName,
     governanceNote:
-      'Founder-provided executive title. Statutory appointments are separate and have not been independently verified.',
+      'Founder-provided proposed designation; board and statutory appointments have not been independently verified against corporate records.',
   },
 ];
 
@@ -295,19 +311,28 @@ export function jobPostingJsonLd(input: JobPostingInput) {
 }
 
 const LEADER_DESCRIPTIONS: Record<string, string> = {
-  'jegatheeshwar': 'Founder & Chief Executive Officer of ZERO & ONE (founder-provided executive role).',
-  'angel-rubi': 'President & Managing Director of ZERO & ONE (founder-provided executive role).',
-  'thanunadhan-k': 'Director of ZERO & ONE (founder-provided leadership title; not a verified statutory appointment).',
-  'mani-bharathi': 'Chief Strategy Officer & Non-Executive Director of ZERO & ONE (founder-confirmed role).',
-  'jai-surya': 'Chief Technology Officer of ZERO & ONE (founder-provided executive role).',
-  'sham-prathick': 'Chief Operating Officer of ZERO & ONE (founder-provided executive role).',
+  'jegatheeshwar':
+    'Founder, Chief Executive Officer & Chairman of ZERO & ONE (founder-provided proposed designation; board and statutory appointments not independently verified).',
+  'hema-sri':
+    'Co-Founder, Chief Financial Officer & Vice Chairman of ZERO & ONE (founder-provided proposed designation; board and statutory appointments not independently verified).',
+  'angel-rubi':
+    'Managing Director of ZERO & ONE (founder-provided proposed designation; board and statutory appointments not independently verified).',
+  'thanunadhan-k':
+    'Executive Director of ZERO & ONE (founder-provided proposed designation; board and statutory appointments not independently verified).',
+  'mani-bharathi':
+    'Chief Strategy Officer & Non-Executive Director of ZERO & ONE (founder-provided proposed designation; board and statutory appointments not independently verified).',
+  'jai-surya':
+    'Chief Technical Officer & Independent Director of ZERO & ONE (founder-provided proposed designation; the Independent Director role and other board or statutory appointments not independently verified).',
+  'sham-prathick':
+    'Chief Operating Officer & Director – Operations of ZERO & ONE (founder-provided proposed designation; board and statutory appointments not independently verified).',
 };
 
 const LEADER_SLUGS: Record<string, string> = {
   'Jegatheeshwar S': 'jegatheeshwar',
+  'Hema Sri M': 'hema-sri',
   'Angel Rubi A': 'angel-rubi',
   'Thanunadhan K': 'thanunadhan-k',
-  'Mani Bharathi P': 'mani-bharathi',
+  'Mani Bharthi P': 'mani-bharathi',
   'Jai Surya S': 'jai-surya',
   'Sham Prathik T': 'sham-prathick',
 };
@@ -356,7 +381,7 @@ export function organizationJsonLd() {
       '@type': 'Person',
       '@id': `${SITE_URL}/#person-jegatheeshwar`,
       name: 'Jegatheeshwar S',
-      jobTitle: 'Founder & Chief Executive Officer',
+      jobTitle: 'Founder, Chief Executive Officer & Chairman',
       description: LEADER_DESCRIPTIONS['jegatheeshwar'],
       worksFor: { '@id': `${SITE_URL}/#organization` },
     },
@@ -409,10 +434,7 @@ export function leadershipPersonJsonLd() {
             : slug === 'mani-bharathi'
               ? absoluteUrl('/images/leadership/mani-bharathi-portrait.jpg')
               : undefined;
-    const description =
-      slug === 'mani-bharathi'
-        ? `${leader.name} is ${LEADER_DESCRIPTIONS[slug]}`
-        : `${leader.name} is ${leader.role} of ZERO & ONE (founder-provided role; statutory appointments are separate and not independently verified).`;
+    const description = `${leader.name} is ${leader.role} of ZERO & ONE (founder-provided proposed designation; board and statutory appointments have not been independently verified).`;
     return {
       '@context': 'https://schema.org',
       '@type': 'Person',

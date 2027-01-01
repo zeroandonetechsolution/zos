@@ -35,18 +35,19 @@ No product is represented as launched or commercially available. Release dates, 
 
 ## Leadership summary
 
-All names and roles below are `FOUNDER CONFIRMED`; directorship status is not independently verified against statutory records.
+All names and designations below are founder-provided proposed corporate designations; board and statutory appointments have not been independently verified against corporate records.
 
-| Name | Founder-provided role | Governance note |
+| Name | Official proposed designation | Governance note |
 | --- | --- | --- |
-| Jegatheeshwar S | Founder & CEO; Chairman of the Board of Directors | Founder-provided role; directorship status not independently verified |
-| Angel Rubi A | President & Managing Director | Founder-provided role; directorship status not independently verified |
-| Thanunadhan K | Executive Director | Founder-provided role; directorship status not independently verified |
-| Mani Bharathi P | Chief Strategy Officer & Non-Executive Director | Founder-confirmed role |
-| Jai Surya S | Chief Technology Officer; proposed Independent Director | CTO role founder-provided; Independent Director role is `PROPOSED` and not a confirmed legal appointment |
-| Sham Prathik T | Chief Operating Officer; Vice Chairman | Founder-provided roles; board designation not independently verified |
+| Jegatheeshwar S | Founder, Chief Executive Officer & Chairman | Founder-provided proposed designation; board and statutory appointments not independently verified |
+| Hema Sri M | Co-Founder, Chief Financial Officer & Vice Chairman | Founder-provided proposed designation; board and statutory appointments not independently verified |
+| Angel Rubi A | Managing Director | Founder-provided proposed designation; board and statutory appointments not independently verified |
+| Thanunadhan K | Executive Director | Founder-provided proposed designation; board and statutory appointments not independently verified |
+| Mani Bharthi P | Chief Strategy Officer & Non-Executive Director | Founder-provided proposed designation; board and statutory appointments not independently verified |
+| Jai Surya S | Chief Technical Officer & Independent Director | Founder-provided proposed designation; the Independent Director role and other board or statutory appointments not independently verified |
+| Sham Prathik T | Chief Operating Officer & Director – Operations | Founder-provided proposed designation; board and statutory appointments not independently verified |
 
-Biographies, qualifications, prior experience, and ages are `UNKNOWN` and intentionally omitted. Jegatheeshwar S, Angel Rubi A, Thanunadhan K, and Mani Bharathi P have approved portrait assets; Jai Surya S and Sham Prathik T use typographic plates.
+Biographies, qualifications, prior experience, and ages are `UNKNOWN` and intentionally omitted. Jegatheeshwar S, Angel Rubi A, Thanunadhan K, and Mani Bharthi P have approved portrait assets; Hema Sri M, Jai Surya S, and Sham Prathik T use typographic plates.
 
 ## Technology domains
 

@@ -327,44 +327,51 @@ export const LEADERS: GazetteLeader[] = [
   {
     initials: 'JS',
     name: 'Jegatheeshwar S',
-    role: 'Founder & Chief Executive Officer',
+    role: 'Founder, Chief Executive Officer & Chairman',
     description:
-      'Leads ZERO & ONE as Founder and Chief Executive Officer, guiding the company’s product direction and long-term development.',
+      'Leads ZERO & ONE as Founder, Chief Executive Officer & Chairman, guiding the company’s product direction and long-term development.',
+  },
+  {
+    initials: 'HM',
+    name: 'Hema Sri M',
+    role: 'Co-Founder, Chief Financial Officer & Vice Chairman',
+    description:
+      'Serves as Co-Founder, Chief Financial Officer & Vice Chairman, contributing to company direction and governance.',
   },
   {
     initials: 'AR',
     name: 'Angel Rubi A',
-    role: 'President & Managing Director',
+    role: 'Managing Director',
     description:
-      'Serves as President & Managing Director, supporting organizational direction and the company’s mission to build technology products. Founder-provided role.',
+      'Serves as Managing Director, supporting organizational direction and the company’s mission to build technology products.',
   },
   {
     initials: 'TK',
     name: 'Thanunadhan K',
-    role: 'Director',
+    role: 'Executive Director',
     description:
-      'Serves as Director of ZERO & ONE, contributing to company leadership and product initiatives.',
+      'Serves as Executive Director of ZERO & ONE, contributing to company leadership and product initiatives.',
   },
   {
     initials: 'MB',
-    name: 'Mani Bharathi P',
+    name: 'Mani Bharthi P',
     role: 'Chief Strategy Officer & Non-Executive Director',
     description:
-      'Serves as Chief Strategy Officer and Non-Executive Director, contributing to strategy, governance and company direction.',
+      'Serves as Chief Strategy Officer & Non-Executive Director, contributing to strategy, governance and company direction.',
   },
   {
     initials: 'JS',
     name: 'Jai Surya S',
-    role: 'Chief Technology Officer',
+    role: 'Chief Technical Officer & Independent Director',
     description:
-      'Serves as Chief Technology Officer, contributing to technology leadership and product engineering.',
+      'Serves as Chief Technical Officer & Independent Director, contributing to technology leadership and product engineering.',
   },
   {
     initials: 'SP',
     name: 'Sham Prathik T',
-    role: 'Chief Operating Officer',
+    role: 'Chief Operating Officer & Director – Operations',
     description:
-      'Serves as Chief Operating Officer, contributing to operational leadership and company execution.',
+      'Serves as Chief Operating Officer & Director – Operations, contributing to operational leadership and company execution.',
   },
 ];
 

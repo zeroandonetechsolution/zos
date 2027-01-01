@@ -2,44 +2,74 @@
 
 ## Status and governance disclosure
 
-Leadership names and roles below are provided by the founder. Mani Bharathi P's role as Chief Strategy Officer & Non-Executive Director is `FOUNDER CONFIRMED`. Statutory corporate records are not published on this website and have not been independently verified against registry filings.
+The leadership structure below is provided by the founder. All designations are published as founder-provided proposed corporate designations. Board and statutory appointments have not been independently verified against corporate records or registry filings, which are not published on this website.
 
 No biographies, qualifications, prior experience, ages, or achievements have been invented. Where such details are absent they are `UNKNOWN` and omitted from public pages.
 
-## Leadership team
+## Corporate structure (founder-provided)
 
-| Name | Public role | Governance note | Portrait asset |
+### 1. Board of Directors
+
+| No. | Name | Board Position |
+| --- | --- | --- |
+| 1 | Jegatheeshwar S | Chairman |
+| 2 | Hema Sri M | Vice Chairman |
+| 3 | Angel Rubi A | Managing Director |
+| 4 | Thanunadhan K | Executive Director |
+| 5 | Mani Bharthi P | Non-Executive Director |
+| 6 | Jai Surya S | Independent Director |
+| 7 | Sham Prathik T | Director – Operations |
+
+### 2. C-Suite Executive Leadership
+
+| No. | Name | Designation |
+| --- | --- | --- |
+| 1 | Jegatheeshwar S | Founder & Chief Executive Officer |
+| 2 | Hema Sri M | Co-Founder & Chief Financial Officer |
+| 3 | Angel Rubi A | Managing Director |
+| 4 | Thanunadhan K | Executive Director |
+| 5 | Mani Bharthi P | Chief Strategy Officer |
+| 6 | Jai Surya S | Chief Technical Officer |
+| 7 | Sham Prathik T | Chief Operating Officer |
+
+## Combined corporate designations and public profiles
+
+Public pages use the founder-provided combined designations below. Order: Jegatheeshwar S first, Hema Sri M second, then the remaining profiles as listed.
+
+| Name | Official proposed designation | Governance note | Portrait asset |
 | --- | --- | --- | --- |
-| Jegatheeshwar S | Founder & Chief Executive Officer | Founder-provided executive title; statutory appointments separate and not independently verified | `public/images/leadership/jegatheeshwar.jpg` — approved portrait |
-| Angel Rubi A | President & Managing Director | Founder-provided executive title; statutory appointments separate and not independently verified | `public/images/leadership/angel-rubi.jpg` — approved portrait |
-| Thanunadhan K | Director | Founder-provided leadership title; does not assert a verified statutory appointment | `public/images/leadership/thanunadhan-k-portrait.jpg` — approved portrait |
-| Mani Bharathi P | Chief Strategy Officer & Non-Executive Director | `FOUNDER CONFIRMED` role | `public/images/leadership/mani-bharathi-portrait.jpg` — approved portrait |
-| Jai Surya S | Chief Technology Officer | Founder-provided executive title; statutory appointments separate and not independently verified | None — typographic plate |
-| Sham Prathik T | Chief Operating Officer | Founder-provided executive title; statutory appointments separate and not independently verified | None — typographic plate |
+| Jegatheeshwar S | Founder, Chief Executive Officer & Chairman | Founder-provided proposed designation; board and statutory appointments not independently verified | `public/images/leadership/jegatheeshwar.jpg` — approved portrait |
+| Hema Sri M | Co-Founder, Chief Financial Officer & Vice Chairman | Founder-provided proposed designation; board and statutory appointments not independently verified | None — typographic plate |
+| Angel Rubi A | Managing Director | Founder-provided proposed designation; board and statutory appointments not independently verified | `public/images/leadership/angel-rubi.jpg` — approved portrait |
+| Thanunadhan K | Executive Director | Founder-provided proposed designation; board and statutory appointments not independently verified | `public/images/leadership/thanunadhan-k-portrait.jpg` — approved portrait |
+| Mani Bharthi P | Chief Strategy Officer & Non-Executive Director | Founder-provided proposed designation; board and statutory appointments not independently verified | `public/images/leadership/mani-bharathi-portrait.jpg` — approved portrait |
+| Jai Surya S | Chief Technical Officer & Independent Director | Founder-provided proposed designation; the Independent Director role and other board or statutory appointments not independently verified | None — typographic plate |
+| Sham Prathik T | Chief Operating Officer & Director – Operations | Founder-provided proposed designation; board and statutory appointments not independently verified | None — typographic plate |
 
 ## Approved summary copy
 
-`FOUNDER CONFIRMED` (source: `src/content/leadership.ts`; leadership page copy)
+Source: `src/content/leadership.ts`; leadership page and Gazette copy
 
-- **Jegatheeshwar S:** Leads ZERO & ONE as Founder and Chief Executive Officer, guiding the company's product direction and long-term development.
-- **Angel Rubi A:** Serves as President and Managing Director, contributing to organisational direction and the company's product mission.
-- **Thanunadhan K:** Serves as Director of ZERO & ONE, contributing to company leadership and product initiatives.
-- **Mani Bharathi P:** Serves as Chief Strategy Officer and Non-Executive Director, contributing to strategy, governance and company direction.
-- **Jai Surya S:** Serves as Chief Technology Officer, contributing to technology leadership and product engineering.
-- **Sham Prathik T:** Serves as Chief Operating Officer, contributing to operational leadership and company execution.
+- **Jegatheeshwar S:** Leads ZERO & ONE as Founder, Chief Executive Officer & Chairman, guiding the company’s product direction and long-term development.
+- **Hema Sri M:** Serves as Co-Founder, Chief Financial Officer & Vice Chairman, contributing to company direction and governance.
+- **Angel Rubi A:** Serves as Managing Director, contributing to organisational direction and the company’s product mission.
+- **Thanunadhan K:** Serves as Executive Director of ZERO & ONE, contributing to company leadership and product initiatives.
+- **Mani Bharthi P:** Serves as Chief Strategy Officer & Non-Executive Director, contributing to strategy, governance and company direction.
+- **Jai Surya S:** Serves as Chief Technical Officer & Independent Director, contributing to technology leadership and product engineering.
+- **Sham Prathik T:** Serves as Chief Operating Officer & Director – Operations, contributing to operational leadership and company execution.
 
 ## Public presentation rules
 
-- Show founder-provided roles with governance notes; identify Mani Bharathi P's role as founder-confirmed.
+- Show all combined designations with governance notes as founder-provided proposed designations; never imply that board or statutory appointments are independently verified.
 - Do not display generated or stock portraits for leaders without authentic photos.
 - Do not add qualifications, degrees, prior employers, awards, or tenure dates without founder confirmation.
 - Structured data must mirror the governance notes and must not include images for leaders without approved portraits.
 
 ## Unknowns / founder confirmation requested
 
-1. Full legal names (including surnames/initials) for leaders where not yet confirmed (currently Jegatheeshwar S, Angel Rubi A, Thanunadhan K, Mani Bharathi P, Jai Surya S and Sham Prathik T have been provided).
-2. Exact statutory designations and DINs (if any) for each director, verifiable against MCA/statutory records.
+1. Confirm legal names and public spelling for each leader (current public spelling: Jegatheeshwar S, Hema Sri M, Angel Rubi A, Thanunadhan K, Mani Bharthi P, Jai Surya S and Sham Prathik T).
+2. Confirm which proposed designations are statutory appointments and provide registry-verifiable director details and DINs where applicable.
 3. Approved biographies, qualifications, prior experience, and areas of responsibility for each leader.
-4. Authentic portrait photographs for Jai Surya S and Sham Prathik T.
+4. Authentic portrait photographs for Hema Sri M, Jai Surya S and Sham Prathik T.
 5. Whether additional leaders or employees should be listed publicly.
-6. Preferred order of leadership display (current order follows the founder-provided list).
+6. Whether the separate Board of Directors and C-Suite Executive Leadership tables should also be published on the website, or whether the public site should continue to display only the combined corporate designations.

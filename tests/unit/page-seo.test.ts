@@ -172,32 +172,55 @@ describe('homepage and about metadata', () => {
     const mainEntity = profilePage?.mainEntity;
 
     expect(profilePage?.url).toBe(`${CANONICAL_SITE_URL}/about/leadership`);
-    expect(people).toHaveLength(6);
-    expect(people.map((person) => person.name)).toEqual([
-      'Jegatheeshwar S',
-      'Angel Rubi A',
-      'Thanunadhan K',
-      'Mani Bharathi P',
-      'Jai Surya S',
-      'Sham Prathik T',
-    ]);
-    expect(people.find((person) => person.name === 'Jai Surya S')?.jobTitle).toBe(
-      'Chief Technology Officer',
+    expect(people).toHaveLength(7);
+    const expectedLeaders = [
+      {
+        name: 'Jegatheeshwar S',
+        jobTitle: 'Founder, Chief Executive Officer & Chairman',
+      },
+      {
+        name: 'Hema Sri M',
+        jobTitle: 'Co-Founder, Chief Financial Officer & Vice Chairman',
+      },
+      {
+        name: 'Angel Rubi A',
+        jobTitle: 'Managing Director',
+      },
+      {
+        name: 'Thanunadhan K',
+        jobTitle: 'Executive Director',
+      },
+      {
+        name: 'Mani Bharthi P',
+        jobTitle: 'Chief Strategy Officer & Non-Executive Director',
+      },
+      {
+        name: 'Jai Surya S',
+        jobTitle: 'Chief Technical Officer & Independent Director',
+      },
+      {
+        name: 'Sham Prathik T',
+        jobTitle: 'Chief Operating Officer & Director – Operations',
+      },
+    ];
+    expect(people.map((person) => person.name)).toEqual(
+      expectedLeaders.map((leader) => leader.name),
     );
-    expect(people.find((person) => person.name === 'Sham Prathik T')?.jobTitle).toBe(
-      'Chief Operating Officer',
+    expect(people.map((person) => person.jobTitle)).toEqual(
+      expectedLeaders.map((leader) => leader.jobTitle),
     );
-    expect(people.find((person) => person.name === 'Mani Bharathi P')?.jobTitle).toBe(
-      'Chief Strategy Officer & Non-Executive Director',
-    );
+    for (const person of people) {
+      expect(person.description).toMatch(/founder-provided proposed designation/i);
+      expect(person.description).toMatch(/not been independently verified/i);
+    }
     expect(people.find((person) => person.name === 'Jai Surya S')?.description).toMatch(
-      /founder-provided role/i,
+      /Independent Director/i,
     );
     expect(Array.isArray(mainEntity)).toBe(true);
-    const personIds = new Set(people.map((person) => person['@id']));
-    for (const reference of mainEntity as JsonNode[]) {
-      expect(personIds.has(reference['@id'])).toBe(true);
-    }
+    const personIds = people.map((person) => person['@id']);
+    expect((mainEntity as JsonNode[]).map((reference) => reference['@id'])).toEqual(
+      personIds,
+    );
 
     const values = await AboutSectionPage({
       params: Promise.resolve({ section: 'values' }),

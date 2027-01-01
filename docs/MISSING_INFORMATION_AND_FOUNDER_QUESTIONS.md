@@ -1,6 +1,7 @@
 # Missing Information & Founder Questions
 
-**Date:** 30 December 2026  
+**Date:** 1 January 2027
+
 **Status:** Open items requiring founder confirmation before publication. Until answered, the public site either omits the detail or labels the related item `PLANNED` / `PROPOSED` / `UNKNOWN` and avoids making a factual claim.
 
 Each question notes where the answer would be published and which repository file(s) need updating. Legal/statutory answers should be confirmed against official filings rather than paraphrased.
@@ -18,18 +19,19 @@ Each question notes where the answer would be published and which repository fil
 
 ## 2. Leadership, statutory roles and governance
 
-7. For each of the six founder-provided leaders, which roles are statutory appointments recorded with the Registrar of Companies (directorships), with DINs where applicable?
-   - Jegatheeshwar S — Founder & Chief Executive Officer
-   - Angel Rubi A — President & Managing Director
-   - Thanunadhan K — Director
-   - Mani Bharathi P — Chief Strategy Officer & Non-Executive Director (founder-confirmed)
-   - Jai Surya S — Chief Technology Officer
-   - Sham Prathik T — Chief Operating Officer
-8. Confirm exact spelling of each leader’s name as it should appear publicly (currently: Jegatheeshwar S, Angel Rubi A, Thanunadhan K, Mani Bharathi P, Jai Surya S, Sham Prathik T).
-9. Has Jai Surya S’s Independent Director role been formally appointed (board/shareholder resolution and statutory filing) or is it still proposed? If appointed, from what date and in what capacity?
-10. Are the Chairperson, Managing Director, Vice Chairman and Executive Director titles statutory or functional/managerial? How should the governance note be worded?
+7. For each of the seven founder-provided leaders, which proposed corporate designations correspond to statutory appointments recorded with the Registrar of Companies (directorships), with DINs where applicable?
+   - Jegatheeshwar S — Founder, Chief Executive Officer & Chairman (Board: Chairman; C-Suite: Founder & Chief Executive Officer)
+   - Hema Sri M — Co-Founder, Chief Financial Officer & Vice Chairman (Board: Vice Chairman; C-Suite: Co-Founder & Chief Financial Officer)
+   - Angel Rubi A — Managing Director (Board and C-Suite: Managing Director)
+   - Thanunadhan K — Executive Director (Board and C-Suite: Executive Director)
+   - Mani Bharthi P — Chief Strategy Officer & Non-Executive Director (Board: Non-Executive Director; C-Suite: Chief Strategy Officer)
+   - Jai Surya S — Chief Technical Officer & Independent Director (Board: Independent Director; C-Suite: Chief Technical Officer)
+   - Sham Prathik T — Chief Operating Officer & Director – Operations (Board: Director – Operations; C-Suite: Chief Operating Officer)
+8. Confirm exact spelling of each leader’s name as it should appear publicly (currently: Jegatheeshwar S, Hema Sri M, Angel Rubi A, Thanunadhan K, Mani Bharthi P, Jai Surya S, Sham Prathik T).
+9. Have the proposed board roles been formally appointed by board/shareholder resolution and statutory filing, including Jai Surya S’s Independent Director role? If appointed, from what date and in what capacity?
+10. Have the founder-provided proposed corporate designations (Chairman, Vice Chairman, Managing Director, Executive Director, Non-Executive Director, Independent Director, Director – Operations, and the C-suite roles) been formally adopted, and which are statutory versus functional/managerial? How should the governance note be worded?
 11. Provide approved biographies (short and long), qualifications, prior experience, and city/country of role for each leader — currently `UNKNOWN` and intentionally omitted.
-12. Provide approved, authentic portraits for Jai Surya S and Sham Prathik T (currently placeholder typographic plates; Jegatheeshwar, Angel Rubi A, Thanunadhan K, and Mani Bharathi P have supplied images).
+12. Provide approved, authentic portraits for Hema Sri M, Jai Surya S and Sham Prathik T (currently placeholder typographic plates; Jegatheeshwar S, Angel Rubi A, Thanunadhan K, and Mani Bharthi P have supplied images).
 13. Which individual is authorised to approve public statements, press releases, and research notes? Who is the media/press contact (currently `press_email: null`)?
 14. Is there a board committee, advisory board, or company secretary? (Currently `UNKNOWN`.)
 

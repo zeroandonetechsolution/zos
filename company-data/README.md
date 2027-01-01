@@ -28,7 +28,7 @@ The website itself is served from application-managed static content (`src/conte
 - Product directions must carry their lifecycle label. MIRACLE LAMP is **In Development**. HUMANITY LINK and ZERO & ONE PLANNER & MONITOR are **Planned**. None is launched.
 - HUMANITY LINK integrates PROJECT VOICE. PROJECT VOICE is not a separate product.
 - MIRACLE LAMP makes no guarantee of profit or predictive accuracy and is not financial advice.
-- Leadership names and roles are founder-provided. Proposed board roles (including Jai Surya S as proposed Independent Director) are not legally registered appointments. Do not invent biographies, qualifications, prior experience, or portraits.
+- Leadership names and corporate designations are founder-provided proposed designations. Board and statutory appointments (including proposed Independent Director and other director roles) are not independently verified against corporate records. Do not invent biographies, qualifications, prior experience, or portraits.
 - Japan, China, and UAE/Dubai are strategic interests/planned considerations only. No offices, partnerships, or investments are claimed.
 - Where information is unavailable, write `UNKNOWN` and add a founder question in `docs/MISSING_INFORMATION_AND_FOUNDER_QUESTIONS.md`.
 
@@ -59,7 +59,7 @@ The website itself is served from application-managed static content (`src/conte
 - **Brand, legal name, slogan, official contact channels, social profiles:** `VERIFIED` in site content/configuration.
 - **Independent multi-product positioning and six technology domains:** `VERIFIED` in current content; strategic direction `FOUNDER CONFIRMED`.
 - **Three product directions and their lifecycle statuses:** `FOUNDER CONFIRMED` (with `PLANNED` status for HUMANITY LINK and ZERO & ONE PLANNER & MONITOR; MIRACLE LAMP in development).
-- **Founder-provided leadership team (six people):** `FOUNDER CONFIRMED`; directorship/statutory status `UNKNOWN` / not independently verified; Jai Surya S’s Independent Director role `PROPOSED`.
+- **Founder-provided leadership team (seven people):** `FOUNDER CONFIRMED` corporate structure; board and C-suite designations are published as `PROPOSED` founder-provided designations and not independently verified against corporate records; statutory status `UNKNOWN`.
 - **International activity (Japan, China, UAE/Dubai):** `PLANNED` strategic interest only; operational details `UNKNOWN`.
 - **Statutory registrations, registered address, financials, headcount, customers, partnerships, release dates, certifications, awards:** `UNKNOWN`.
 

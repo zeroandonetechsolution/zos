@@ -3,11 +3,6 @@ import Link from 'next/link';
 import { AboutSectionNav } from './AboutSectionNav';
 import type { CorporatePageData } from './CorporatePageView';
 import { LEADERSHIP_PROFILES, type LeadershipProfile } from '@/content/leadership';
-import {
-  FadeReveal,
-  StaggerGroup,
-  StaggerItem,
-} from '@/components/motion/CinematicReveal';
 import { InteractiveCard } from '@/components/motion/InteractiveCard';
 import { PageAtmosphere } from '@/components/atmosphere/PageAtmosphere';
 import { SectionTransition } from '@/components/atmosphere/SectionTransition';
@@ -38,8 +33,9 @@ function PortraitPlate({ profile }: { profile: LeadershipProfile }) {
         src={profile.portrait.src}
         alt={profile.portrait.alt}
         fill
+        quality={86}
         sizes="(min-width: 768px) 42vw, 100vw"
-        className="object-contain object-center transition-[filter] duration-500 ease-out group-hover:brightness-105"
+        className="object-cover object-center transition-[filter] duration-500 ease-out group-hover:brightness-105"
       />
     );
   }
@@ -73,7 +69,7 @@ function PortraitPlate({ profile }: { profile: LeadershipProfile }) {
           {profile.initials}
         </span>
         <span className="mt-8 h-px w-12 bg-gold/45" />
-        <span className="mt-4 font-mono text-[9px] uppercase tracking-[0.24em] text-ivory/45">
+        <span className="mt-4 max-w-[88%] text-center font-display text-sm font-bold leading-tight tracking-[0.01em] text-champagne [text-wrap:balance] sm:text-base">
           {profile.role}
         </span>
       </div>
@@ -94,88 +90,107 @@ function LeaderSection({
   const headingId = `leader-${profile.slug}`;
 
   return (
-    <StaggerItem>
-      <InteractiveCard className="group" intensity={3}>
-        <article
-          aria-labelledby={headingId}
-          className="glass-card grid grid-cols-1 overflow-hidden rounded-lg md:grid-cols-12"
-          style={{ borderColor: atmosphere.accentSoft }}
+    <InteractiveCard className="group" intensity={3}>
+      <article
+        aria-labelledby={headingId}
+        className="glass-card grid grid-cols-1 overflow-hidden rounded-lg md:grid-cols-12"
+        style={{ borderColor: atmosphere.accentSoft }}
+      >
+        <div
+          data-leader-portrait-plate
+          className="relative aspect-[3/4] overflow-hidden border-b border-gold/20 bg-midnight md:col-span-5 md:border-b-0 md:border-r lg:col-span-4"
+          style={
+            profile.portrait
+              ? undefined
+              : {
+                  backgroundImage: `radial-gradient(ellipse at 32% 18%, ${atmosphere.glowColor}, transparent 62%)`,
+                }
+          }
         >
+          <PortraitPlate profile={profile} />
           <div
-            data-leader-portrait-plate
-            className="relative aspect-[3/4] overflow-hidden border-b border-gold/20 bg-midnight md:col-span-5 md:border-b-0 md:border-r"
-            style={
-              profile.portrait
-                ? undefined
-                : {
-                    backgroundImage: `radial-gradient(ellipse at 32% 18%, ${atmosphere.glowColor}, transparent 62%)`,
-                  }
-            }
-          >
-            <PortraitPlate profile={profile} />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/5"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 bottom-0 h-36 bg-gradient-to-t from-midnight/90 via-midnight/30 to-transparent"
-            />
-            <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between px-5 pb-5 sm:px-6">
-              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-ivory/70">
-                ZERO &amp; ONE
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 ring-1 ring-inset ring-white/5"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-midnight/80 via-midnight/20 to-transparent"
+          />
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between px-5 pb-5 sm:px-6">
+            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-ivory/80 [text-shadow:0_1px_8px_rgba(0,0,0,0.85)]">
+              ZERO &amp; ONE
+            </span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold/90 [text-shadow:0_1px_8px_rgba(0,0,0,0.85)]">
+              {String(index + 1).padStart(2, '0')}
+            </span>
+          </div>
+        </div>
+
+        <div
+          data-leader-content
+          className="flex flex-col justify-between p-6 sm:p-7 md:col-span-7 md:p-6 lg:col-span-8 lg:p-9"
+        >
+          <div>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <span className="font-mono text-xs uppercase tracking-[0.2em] text-gold">
+                Leadership
               </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.22em] text-gold/80">
-                {String(index + 1).padStart(2, '0')}
+              <span className="inline-flex items-center rounded-full border border-champagne/40 bg-gold/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-champagne">
+                {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
               </span>
             </div>
-          </div>
 
-          <div className="flex flex-col justify-between p-7 sm:p-9 md:col-span-7 lg:p-12 xl:p-14">
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="font-mono text-xs uppercase tracking-[0.2em] text-gold">
-                  Leadership
-                </span>
-                <span className="inline-flex items-center rounded-full border border-champagne/40 bg-gold/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-champagne">
-                  {String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}
-                </span>
-              </div>
+            <h2
+              id={headingId}
+              className="mt-3 font-display text-3xl leading-none text-ivory sm:text-4xl lg:mt-6 lg:text-5xl"
+            >
+              {profile.name}
+            </h2>
+            <p
+              data-leader-role
+              className="mt-2 font-display text-[clamp(1rem,2.05vw,1.65rem)] font-bold leading-[1.2] tracking-[0.005em] text-champagne text-balance"
+            >
+              {profile.role}
+            </p>
 
-              <h2
-                id={headingId}
-                className="mt-7 font-display text-4xl leading-none text-ivory sm:text-5xl lg:mt-9 xl:text-6xl"
-              >
-                {profile.name}
-              </h2>
-              <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.22em] text-champagne/90">
-                {profile.role}
+            <div aria-hidden="true" className="mt-3 h-px w-16 bg-gold/45 lg:mt-5" />
+
+            <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ivory/85 sm:text-[15px] lg:mt-5 lg:text-base">
+              {profile.summary}
+            </p>
+            {profile.governanceNote && (
+              <p className="mt-2.5 max-w-2xl border-l border-gold/35 pl-4 text-[11px] leading-relaxed text-muted sm:text-xs lg:mt-3">
+                Governance note: {profile.governanceNote}
               </p>
+            )}
 
-              <div aria-hidden="true" className="mt-8 h-px w-16 bg-gold/45" />
-
-              <p className="mt-8 max-w-2xl text-base leading-relaxed text-ivory/85">
-                {profile.summary}
-              </p>
-              {profile.governanceNote && (
-                <p className="mt-4 max-w-2xl border-l border-gold/35 pl-4 text-xs leading-relaxed text-muted">
-                  Governance note: {profile.governanceNote}
+            <div className="mt-4 hidden items-center gap-4 rounded-md border border-gold/15 bg-white/[0.02] px-4 py-2 xl:flex">
+              <span
+                aria-hidden="true"
+                className="h-9 w-px shrink-0 bg-gradient-to-b from-champagne/70 to-transparent"
+              />
+              <div className="min-w-0">
+                <p className="font-display text-base font-semibold italic leading-snug text-champagne">
+                  Build From Zero, Powered By Innovation.
                 </p>
-              )}
-            </div>
-
-            <div className="mt-10 flex items-center justify-between border-t border-gold/20 pt-5">
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
-                ZERO &amp; ONE
-              </span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold/75">
-                Official Leadership
-              </span>
+                <p className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.18em] text-muted">
+                  ZERO &amp; ONE · Multi-Product Technology Company
+                </p>
+              </div>
             </div>
           </div>
-        </article>
-      </InteractiveCard>
-    </StaggerItem>
+
+          <div className="mt-5 flex items-center justify-between border-t border-gold/20 pt-3 lg:mt-6 lg:pt-4">
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">
+              ZERO &amp; ONE
+            </span>
+            <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-gold/75">
+              Official Leadership
+            </span>
+          </div>
+        </div>
+      </article>
+    </InteractiveCard>
   );
 }
 
@@ -189,16 +204,14 @@ export function LeadershipPageView({ page }: { page: CorporatePageData }) {
     <div className="bg-midnight text-ivory" data-page-identity="origin">
       <section className="relative overflow-hidden border-b border-gold/25 bg-gradient-to-b from-navy/60 to-midnight py-20 sm:py-24">
         <PageAtmosphere identity="origin" intensity="subtle" />
-        <div className="relative mx-auto max-w-[1440px] px-4 sm:px-8">
-          <FadeReveal>
-            <div className="max-w-3xl">
-              <div className="kicker-line">{page.kicker || 'Leadership & Governance'}</div>
-              <h1 className="mt-5 font-display text-4xl text-ivory sm:text-6xl">
-                {headline}
-              </h1>
-              <p className="mt-5 text-lg leading-relaxed text-ivory/80">{subheadline}</p>
-            </div>
-          </FadeReveal>
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-8">
+          <div className="max-w-3xl">
+            <div className="kicker-line">{page.kicker || 'Leadership & Governance'}</div>
+            <h1 className="mt-5 font-display text-4xl text-ivory sm:text-6xl">
+              {headline}
+            </h1>
+            <p className="mt-5 text-lg leading-relaxed text-ivory/80">{subheadline}</p>
+          </div>
 
           <AboutSectionNav
             activePath={page.routePath || '/about/leadership'}
@@ -209,8 +222,8 @@ export function LeadershipPageView({ page }: { page: CorporatePageData }) {
 
       <SectionTransition tone="gold" />
 
-      <section className="mx-auto max-w-[1440px] px-4 py-16 sm:px-8">
-        <StaggerGroup staggerDelay={0.08} className="space-y-10">
+      <section className="mx-auto max-w-7xl px-4 py-16 sm:px-8">
+        <div className="space-y-10">
           {LEADERSHIP_PROFILES.map((profile, index) => (
             <LeaderSection
               key={profile.slug}
@@ -219,13 +232,14 @@ export function LeadershipPageView({ page }: { page: CorporatePageData }) {
               total={LEADERSHIP_PROFILES.length}
             />
           ))}
-        </StaggerGroup>
+        </div>
 
         <div className="mt-12 flex flex-col gap-4 border-t border-gold/20 pt-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="max-w-2xl text-xs leading-relaxed text-muted">
-            Leadership names and titles reflect founder confirmation; statutory corporate records
-            are not published on this website. Personal biographies, qualifications, and prior
-            experience are omitted pending founder confirmation.
+            Corporate designations are founder-provided proposed designations; board and statutory
+            appointments have not been independently verified, and corporate records are not
+            published on this website. Personal biographies, qualifications, and prior experience
+            are omitted pending founder confirmation.
           </p>
           <div className="flex flex-wrap gap-6 font-mono text-[10px] uppercase tracking-[0.18em]">
             <Link

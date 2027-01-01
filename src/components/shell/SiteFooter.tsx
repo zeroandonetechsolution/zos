@@ -104,7 +104,7 @@ export function SiteFooter({
               }
             </p>
             <p className="max-w-sm text-xs leading-relaxed text-muted/80">
-              Leadership titles are founder-provided and have not been independently verified against statutory corporate records. Proposed board roles are not confirmed legal appointments. Biographies and qualifications are omitted pending founder confirmation.
+              Corporate designations are founder-provided proposed designations; board and statutory appointments have not been independently verified against corporate records. Biographies and qualifications are omitted pending founder confirmation.
             </p>
             {(settings.contactEmail || settings.contactPhone) && (
               <div className="space-y-1.5 font-mono text-xs text-ivory/80">

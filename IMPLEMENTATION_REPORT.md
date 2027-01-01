@@ -1,8 +1,11 @@
 # ZERO & ONE Official Website — Implementation Report
 
-**Repository:** `/home/rabbit/Desktop/zos/Updated`  
-**Branch:** `main` (HEAD `068f75f`)  
-**Date:** Thu Dec 31 2026  
+**Repository:** `/home/rabbit/Desktop/zos/Updated`
+
+**Branch:** `main` (HEAD `0cda788`)
+
+**Date:** 1 January 2027
+
 **Status:** All changes implemented, typecheck/lint/Vitest/build/Playwright verified. Uncommitted/undeployed.
 
 ---
@@ -13,7 +16,7 @@ A comprehensive audit was performed across the entire public frontend, content l
 
 **Content sources audited:**
 - `src/content/site-content.json` — 9 pages, 3 products, 8 technologies, 2 research, 2 articles, 2 news, 2 draft careers; 8 navigation records (header + 7 footer locations).
-- `src/content/leadership.ts` — 6 leader profiles with stale roles and board claims.
+- `src/content/leadership.ts` — pre-restructure profiles (six at audit) with stale roles and board claims; updated to seven founder-provided proposed corporate designations.
 - `src/lib/seo.ts` — Canonical URL, Organization/WebSite JSON-LD, LEADERS array.
 - `src/lib/site-content.ts` — SiteSettingsDTO typed export layer.
 - `src/lib/zos/content.ts` and `src/lib/zos/storage/content.ts` — Dual static readers (kept in sync).
@@ -61,7 +64,7 @@ All public frontend routes and components were inspected:
 - `/about/our-story` — Founding story anchored on "Every Meaningful Creation Begins Somewhere. Ours Begins at ZERO."
 - `/about/vision-and-mission` — Exact vision and mission wording per brief.
 - `/about/values` — Five principles (Zero, One, Tech, Solution, Mindset).
-- `/about/leadership` — 6 founder-provided roles with governance notes, no board claims.
+- `/about/leadership` — 7 founder-provided profiles with official proposed corporate designations, governance notes, and authentic portraits only.
 - `/about/company-profile` — Brand identity, proposed legal name qualification, 8 domains, contact.
 - `/contact` — Institutional desk, email, phone, socials, ContactForm.
 - `/technology` — 8 technology domains overview.
@@ -84,7 +87,7 @@ All public frontend routes and components were inspected:
 ## 4. Generic or Misleading Content Removed
 
 - Old legal name "Zero & One Tech Solution Pvt., Ltd." replaced with brand "ZERO & ONE" publicly; proposed legal name qualified only where legally appropriate.
-- Unverified board appointments removed: Chairman of the Board, Executive Director, proposed Independent Director, Vice Chairman. Mani Bharathi P's Non-Executive Director role is published as founder-confirmed.
+- Board and statutory titles that were previously unverified were removed; the founder's current company structure is now published as founder-provided proposed corporate designations with governance notes, not as confirmed statutory appointments.
 - "Independent Multi-Product Technology Company" branding simplified to "Multi-Product Technology Company" (no unverified independence claim).
 - Old hero headline "Engineering the Intelligence for a Better Tomorrow" removed.
 - Old motto "Question. Explore. Discover." replaced with "Begin. Build. Power."
@@ -109,14 +112,15 @@ All public frontend routes and components were inspected:
 - Vision: "To establish ZERO & ONE as a recognised multi-product technology company, creating innovative products that contribute to technological advancement and solve meaningful real-world challenges."
 - Mission: "To transform ideas into practical technology products through innovation, engineering, research, and responsible application of emerging technologies."
 
-**Leadership (founder-provided roles only):**
-- Jegatheeshwar S — Founder & Chief Executive Officer
-- Angel Rubi A — President & Managing Director
-- Thanunadhan K — Director
-- Mani Bharathi P — Chief Strategy Officer & Non-Executive Director (founder-confirmed)
-- Jai Surya S — Chief Technology Officer
-- Sham Prathik T — Chief Operating Officer
-- Governance notes on every profile; no bios, qualifications, or achievements invented. Approved portraits are used for Jegatheeshwar S, Angel Rubi A, Thanunadhan K, and Mani Bharathi P.
+**Leadership (founder-provided proposed corporate designations):**
+- Jegatheeshwar S — Founder, Chief Executive Officer & Chairman
+- Hema Sri M — Co-Founder, Chief Financial Officer & Vice Chairman
+- Angel Rubi A — Managing Director
+- Thanunadhan K — Executive Director
+- Mani Bharthi P — Chief Strategy Officer & Non-Executive Director
+- Jai Surya S — Chief Technical Officer & Independent Director
+- Sham Prathik T — Chief Operating Officer & Director – Operations
+- Governance notes on every profile state that designations are founder-provided proposed designations and that board and statutory appointments are not independently verified; no bios, qualifications, or achievements invented. Approved portraits are used for Jegatheeshwar S, Angel Rubi A, Thanunadhan K, and Mani Bharthi P; Hema Sri M, Jai Surya S and Sham Prathik T use typographic plates.
 
 **Product initiatives (transparent lifecycle):**
 - MIRACLE LAMP — AI-Powered Financial Decision Intelligence (in_development; no guaranteed returns/predictions).
@@ -134,7 +138,7 @@ All public frontend routes and components were inspected:
 ## 6. Design Changes
 
 - **Header:** Rewritten both `SiteHeader` implementations (layout + shell) with exact 6-group navigation (Home + Corporate, Technology, Products, Initiatives, Insights, Connect), removed Donate/HeartHandshake from header, new "Contact Us" CTA, removed `reorganizeNavItems` complexity.
-- **Footer:** Rewritten both `SiteFooter` implementations with 8 groups (Corporate, Technology, Products, Research & Insights, Initiatives, Connect, Legal), proposed legal name qualified, contact email + phone, socials, no old board text.
+- **Footer:** Rewritten both `SiteFooter` implementations with 8 groups (Corporate, Technology, Products, Research & Insights, Initiatives, Connect, Legal), proposed legal name qualified, contact email + phone, socials, and governance disclosure for proposed corporate designations.
 - **Layout:** `(frontend)/layout.tsx` updated to fetch all 8 footer navigation groups including `footer_initiatives` and `footer_connect`.
 - **Home page:** New hero, 8-domain ecosystem grid, updated philosophy section (removed InfinityIcon), new closing statement.
 - **BrandLogo:** Alt text updated to "ZERO & ONE" / "ZERO & ONE Emblem".
@@ -145,7 +149,7 @@ All public frontend routes and components were inspected:
 ## 7. SEO Improvements
 
 - **Canonical origin:** Switched to apex `https://zeroandonetechsolution.com`; both www and apex hosts normalized; legacy Vercel aliases mapped to apex.
-- **Structured data:** Organization schema with brand name, proposed legal name (alternateName only), contact, social profiles, knowsAbout (8 domains), founder + employee Person entities; no unverified board roles, no physical address, no registration numbers. WebSite schema with search action.
+- **Structured data:** Organization schema with brand name, proposed legal name (alternateName only), contact, social profiles, knowsAbout (8 domains), founder + employee Person entities carrying founder-provided proposed designations and governance notes; no physical address, no registration numbers, no unverified statutory claims. WebSite schema with search action.
 - **Metadata:** Unique titles/descriptions per page, `withBrandTitle()` helper, `canonicalPath()` normalization, Open Graph and Twitter cards on all pages.
 - **Sitemap:** Updated with 8 technology domains, 4 initiatives, business-enquiries, partnership-enquiries, announcements; 33+ URLs.
 - **Robots.txt:** Updated with apex sitemap reference, disallows for /zos, /api, /admin, etc.
@@ -163,13 +167,13 @@ All public frontend routes and components were inspected:
 - `src/lib/site-content.ts`: `SiteSettingsDTO` added `proposedLegalName` field.
 - `src/lib/zos/content.ts` + `src/lib/zos/storage/content.ts`: DEFAULT_SETTINGS updated, `proposedLegalName` exposed, `mapTech` includes shortTagline/iconKey/overviewMarkdown/researchFocus, `mapProduct` maps relatedTechnology as object, social-link filtering, both readers synchronized.
 - `src/content/site-content.json`: Reconstructed with new settings, navigation (8 groups), rewritten pages/products/technologies/articles/news.
-- `src/content/leadership.ts`: 6 profiles with new roles, governance notes, portrait alts updated to "ZERO & ONE".
+- `src/content/leadership.ts`: 7 profiles with the current founder-provided proposed corporate designations, governance notes, and portrait alts updated to "ZERO & ONE".
 
 **Components:**
 - `SiteHeader` (layout + shell): New 6-group nav, no Donate, "Contact Us" CTA, removed HeartHandshake/InfinityIcon.
 - `SiteFooter` (layout + shell): 8 groups, proposed legal name qualified, contact + socials.
 - `AboutSectionNav`: Labels updated ("About ZERO & ONE", "Core Values").
-- `CorporatePageView`, `OurStoryPageView`, `LeadershipPageView`: Old legal names/board roles removed.
+- `CorporatePageView`, `OurStoryPageView`, `LeadershipPageView`: Old legal names and stale titles removed; leadership designations aligned to the founder-provided proposed corporate structure with governance notes. Combined chief titles are fully spelled out (Chief Executive Officer, Chief Financial Officer, Chief Strategy Officer, Chief Technical Officer, Chief Operating Officer); role text uses the Cormorant Garamond display font (bold title case, responsive clamp 1rem–1.65rem) for a stronger brand-matched designation style. Leadership cards are constrained to `max-w-7xl`, use a compact responsive grid (portrait plate 3:4 aligned edge-to-edge, content 5/7 or 4/8 split), keep designations on one line at 768px+, and show an approved brand motto panel on XL screens to fill the full-width card space.
 - `ContactForm`: Added `defaultEnquiryType` prop, `business` and `partnership` enquiry types.
 - `src/app/api/v1/enquiries/route.ts`: Added `business` to enquiryType enum.
 
@@ -177,9 +181,9 @@ All public frontend routes and components were inspected:
 
 **Sitemap/robots:** Updated static paths and canonical comments.
 
-**Newsletter/Gazette:** Copy updated (new roles, new headlines, proposed legal name qualified); PDF regeneration script absent (manual step).
+**Newsletter/Gazette:** Copy updated (expanded combined proposed designations including Hema Sri M as Co-Founder, Chief Financial Officer & Vice Chairman, `Mani Bharthi P` spelling, lead governance disclosure) with bolder, larger Gazette role labels; downloadable PDF regenerated 1 January 2027 from the production `/newsletter` print stack (10 pages, 792×612 pt, 4,536,329 bytes).
 
-**Tests:** All unit tests (90/90) and E2E tests (21 passed, 1 skipped) updated to match new content.
+**Tests:** Unit tests (91/91) and E2E tests (54 passed, 2 skipped) updated to match new content; leadership E2E 10/10 including responsive card/plate alignment and single-line designation checks.
 
 ---
 
@@ -189,14 +193,14 @@ The following items could not be verified and are appropriately flagged or omitt
 
 1. **Phone number:** Master prompt specifies `+91 9514518197` (used throughout). Some prior context referenced `+91 4514518197`; this conflict was resolved in favor of the master prompt value.
 2. **Proposed legal name registration:** `ZERO & ONE Tech Solution Private Limited` is referenced only as "proposed; subject to confirmation" — never asserted as registered.
-3. **Leadership statutory appointments:** Roles are founder-provided; Mani Bharathi P's role as Chief Strategy Officer & Non-Executive Director is founder-confirmed. Statutory corporate records are not published on the website and have not been independently verified against registry filings.
-4. **Leadership portraits:** Jegatheeshwar S, Angel Rubi A, Thanunadhan K, and Mani Bharathi P have approved photographs. Jai Surya S and Sham Prathik T use typographic portrait plates (no invented/substituted portraits).
+3. **Leadership statutory appointments:** Board and C-suite designations are founder-provided proposed corporate designations; board and statutory appointments have not been independently verified against corporate records or registry filings. Statutory corporate records are not published on the website.
+4. **Leadership portraits:** Jegatheeshwar S, Angel Rubi A, Thanunadhan K, and Mani Bharthi P have approved photographs. Hema Sri M, Jai Surya S and Sham Prathik T use typographic portrait plates (no invented/substituted portraits).
 5. **Product release status:** MIRACLE LAMP (in_development), HUMANITY LINK and ZOS PLANNER & MONITOR (planned) — none claimed as launched or commercially available.
 6. **Research publication status:** Only actual published research appears; no peer-review claims made.
 7. **Partnerships/jobs:** No partnerships or job vacancies claimed; careers remain draft (no confirmed vacancies).
 8. **Japan/international activity:** Presented as future objectives only, not existing relationships.
 9. **Registered office, CIN, incorporation date, GSTIN:** Omitted entirely (not invented).
-10. **Gazette PDF regeneration:** Prior generator script `/tmp/opencode/generate-gazette-pdf.mjs` is absent; PDF needs manual regeneration if changes are required.
+10. **Gazette PDF status:** Regenerated 1 January 2027 from the current production build (10 pages, 792×612 pt, 4,536,329 bytes); re-run the Playwright print against `/newsletter` if newsletter copy/styles change.
 
 ---
 
@@ -206,7 +210,7 @@ The following items could not be verified and are appropriately flagged or omitt
 2. **Deploy to production:** Deploy to hosting platform; verify `NEXT_PUBLIC_SITE_URL` is set to apex or unset (resolves to apex canonical).
 3. **Google/Bing verification:** Set `NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION` and `NEXT_PUBLIC_BING_SITE_VERIFICATION` env vars if verification tokens are available.
 4. **Analytics:** Configure `NEXT_PUBLIC_UMAMI_ID` if Umami analytics is desired.
-5. **Gazette PDF:** Regenerate `public/downloads/the-zero-and-one-gazette-vol1-no01.pdf` if the prior generator is recovered or a new one is created.
+5. **Gazette PDF:** Regenerate `public/downloads/the-zero-and-one-gazette-vol1-no01.pdf` only if newsletter copy or styling changes before release.
 6. **Post-deployment smoke test:** Verify live site at `https://zeroandonetechsolution.com` for canonical tags, sitemap, robots, and all navigation.
 7. **Monitor:** Check Search Console for indexing and any crawl issues.
 
@@ -214,8 +218,10 @@ The following items could not be verified and are appropriately flagged or omitt
 
 **Verification Summary:**
 - TypeScript typecheck: ✅ Pass (0 errors)
-- ESLint: ✅ Pass (0 errors, 10 pre-existing warnings)
-- Vitest: ✅ 90/90 tests passed
-- Next.js build: ✅ Pass
+- ESLint: ✅ Pass (0 errors, 11 pre-existing warnings)
+- Vitest: ✅ 91/91 tests passed (19 files)
+- Next.js build: ✅ Pass (isolated production build)
+- Playwright E2E: ✅ 54 passed, 2 skipped (56 tests); leadership E2E 10/10
+- Gazette PDF: ✅ 10 pages, 792×612 pt, 4,536,329 bytes, current leadership copy
 - Playwright E2E: ✅ 21 passed, 1 skipped (pre-existing)
 - Server smoke test: ✅ HTTP 200 on all major routes

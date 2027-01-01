@@ -7,7 +7,7 @@ export interface LeaderPortrait {
 export interface LeadershipProfile {
   slug: string;
   name: string;
-  /** Founder-provided executive or leadership role. */
+  /** Founder-provided proposed corporate designation. */
   role: string;
   initials: string;
   /** Approved profile copy. Do not add qualifications, achievements or invented claims. */
@@ -24,89 +24,100 @@ export interface LeadershipProfile {
 }
 
 /**
- * Founder-provided leadership profiles.
+ * Founder-provided leadership profiles and proposed corporate designations.
  *
- * Only the names and roles supplied for this reconstruction are published.
- * Executive titles are founder-provided; statutory board appointments and
- * directorships are separate and have not been independently verified.
+ * Only the names, board positions and executive roles supplied by the founder
+ * are published. Board and statutory appointments are proposed founder-provided
+ * designations and have not been independently verified against corporate records.
  */
 export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
   {
     slug: 'jegatheeshwar',
     name: 'Jegatheeshwar S',
-    role: 'Founder & Chief Executive Officer',
+    role: 'Founder, Chief Executive Officer & Chairman',
     governanceNote:
-      'Founder-provided executive title. Statutory appointments are separate and have not been independently verified.',
+      'Founder-provided proposed designation; board and statutory appointments have not been independently verified against corporate records.',
     initials: 'JS',
     summary:
-      'Leads ZERO & ONE as Founder and Chief Executive Officer, guiding the company’s product direction and long-term development.',
+      'Leads ZERO & ONE as Founder, Chief Executive Officer & Chairman, guiding the company’s product direction and long-term development.',
     portrait: {
       src: '/images/leadership/jegatheeshwar.jpg',
-      alt: 'Jegatheeshwar S, Founder & Chief Executive Officer of ZERO & ONE',
+      alt: 'Jegatheeshwar S, Founder, Chief Executive Officer & Chairman of ZERO & ONE',
     },
+  },
+  {
+    slug: 'hema-sri',
+    name: 'Hema Sri M',
+    role: 'Co-Founder, Chief Financial Officer & Vice Chairman',
+    governanceNote:
+      'Founder-provided proposed designation; board and statutory appointments have not been independently verified against corporate records.',
+    initials: 'HM',
+    summary:
+      'Serves as Co-Founder, Chief Financial Officer & Vice Chairman, contributing to company direction and governance.',
+    portrait: null,
   },
   {
     slug: 'angel-rubi',
     name: 'Angel Rubi A',
-    role: 'President & Managing Director',
+    role: 'Managing Director',
     governanceNote:
-      'Founder-provided executive title. Statutory appointments are separate and have not been independently verified.',
+      'Founder-provided proposed designation; board and statutory appointments have not been independently verified against corporate records.',
     initials: 'AR',
     summary:
-      'Serves as President and Managing Director, contributing to organisational direction and the company’s product mission.',
+      'Serves as Managing Director, contributing to organisational direction and the company’s product mission.',
     portrait: {
       src: '/images/leadership/angel-rubi.jpg',
-      alt: 'Angel Rubi A, President & Managing Director of ZERO & ONE',
+      alt: 'Angel Rubi A, Managing Director of ZERO & ONE',
     },
   },
   {
     slug: 'thanunadhan-k',
     name: 'Thanunadhan K',
-    role: 'Director',
+    role: 'Executive Director',
     governanceNote:
-      'Founder-provided leadership title. This does not assert a statutory board appointment or directorship verified against corporate records.',
+      'Founder-provided proposed designation; board and statutory appointments have not been independently verified against corporate records.',
     initials: 'TK',
     summary:
-      'Serves as Director of ZERO & ONE, contributing to company leadership and product initiatives.',
+      'Serves as Executive Director of ZERO & ONE, contributing to company leadership and product initiatives.',
     portrait: {
       src: '/images/leadership/thanunadhan-k-portrait.jpg',
-      alt: 'Thanunadhan K, Director of ZERO & ONE',
+      alt: 'Thanunadhan K, Executive Director of ZERO & ONE',
     },
   },
   {
     slug: 'mani-bharathi',
-    name: 'Mani Bharathi P',
+    name: 'Mani Bharthi P',
     role: 'Chief Strategy Officer & Non-Executive Director',
     governanceNote:
-      'Founder-confirmed role as Chief Strategy Officer and Non-Executive Director.',
+      'Founder-provided proposed designation; board and statutory appointments have not been independently verified against corporate records.',
     initials: 'MB',
     summary:
-      'Serves as Chief Strategy Officer and Non-Executive Director, contributing to strategy, governance and company direction.',
+      'Serves as Chief Strategy Officer & Non-Executive Director, contributing to strategy, governance and company direction.',
     portrait: {
       src: '/images/leadership/mani-bharathi-portrait.jpg',
-      alt: 'Mani Bharathi P, Chief Strategy Officer & Non-Executive Director of ZERO & ONE',
+      alt: 'Mani Bharthi P, Chief Strategy Officer & Non-Executive Director of ZERO & ONE',
     },
   },
   {
     slug: 'jai-surya',
     name: 'Jai Surya S',
-    role: 'Chief Technology Officer',
+    role: 'Chief Technical Officer & Independent Director',
     governanceNote:
-      'Founder-provided executive title. Statutory appointments are separate and have not been independently verified.',
+      'Founder-provided proposed designation; the Independent Director role and other board or statutory appointments have not been independently verified against corporate records.',
     initials: 'JS',
     summary:
-      'Serves as Chief Technology Officer, contributing to technology leadership and product engineering.',
+      'Serves as Chief Technical Officer & Independent Director, contributing to technology leadership and product engineering.',
     portrait: null,
   },
   {
     slug: 'sham-prathick',
     name: 'Sham Prathik T',
-    role: 'Chief Operating Officer',
+    role: 'Chief Operating Officer & Director – Operations',
     governanceNote:
-      'Founder-provided executive title. Statutory appointments are separate and have not been independently verified.',
+      'Founder-provided proposed designation; board and statutory appointments have not been independently verified against corporate records.',
     initials: 'SP',
     summary:
-      'Serves as Chief Operating Officer, contributing to operational leadership and company execution.',
+      'Serves as Chief Operating Officer & Director – Operations, contributing to operational leadership and company execution.',
     portrait: null,
   },
 ];

@@ -4,22 +4,27 @@
 
 No statutory governance documents, board charters, committee terms of reference, shareholding structure, or statutory registers have been provided. Everything below distinguishes public website disclosures from unverified legal facts.
 
-## Founder-provided leadership and board designations
+## Founder-provided leadership and proposed corporate designations
 
-`FOUNDER CONFIRMED` (source: founder brief; `src/content/leadership.ts`, `src/lib/seo.ts`)
+`FOUNDER CONFIRMED` / `PROPOSED` (source: founder brief; `src/content/leadership.ts`, `src/lib/seo.ts`)
 
-- Jegatheeshwar S — Founder & Chief Executive Officer (founder-provided executive title).
-- Angel Rubi A — President & Managing Director.
-- Thanunadhan K — Director.
-- Mani Bharathi P — Chief Strategy Officer & Non-Executive Director (founder-confirmed).
-- Jai Surya S — Chief Technology Officer.
-- Sham Prathik T — Chief Operating Officer.
+| Name | Board position | C-Suite designation | Combined proposed designation |
+| --- | --- | --- | --- |
+| Jegatheeshwar S | Chairman | Founder & Chief Executive Officer | Founder, Chief Executive Officer & Chairman |
+| Hema Sri M | Vice Chairman | Co-Founder & Chief Financial Officer | Co-Founder, Chief Financial Officer & Vice Chairman |
+| Angel Rubi A | Managing Director | Managing Director | Managing Director |
+| Thanunadhan K | Executive Director | Executive Director | Executive Director |
+| Mani Bharthi P | Non-Executive Director | Chief Strategy Officer | Chief Strategy Officer & Non-Executive Director |
+| Jai Surya S | Independent Director | Chief Technical Officer | Chief Technical Officer & Independent Director |
+| Sham Prathik T | Director – Operations | Chief Operating Officer | Chief Operating Officer & Director – Operations |
+
+All board positions and executive designations above are founder-provided proposed designations. They have not been independently verified against corporate records or statutory filings.
 
 ## Governance disclosures in public content
 
 `VERIFIED` (source: public leadership page, footer, structured data)
 
-- Leadership names and titles reflect founder confirmation; Mani Bharathi P's role as Chief Strategy Officer & Non-Executive Director is founder-confirmed.
+- Leadership names and corporate designations are founder-provided proposed designations; board and statutory appointments have not been independently verified against corporate records.
 - Statutory corporate records are not published on this website.
 - Biographies, qualifications, and prior experience are intentionally omitted pending founder confirmation.
 - No physical office, registration detail, or legal appointment is invented in structured data.
@@ -50,8 +55,8 @@ No statutory governance documents, board charters, committee terms of reference,
 ## Founder confirmation requested
 
 1. Confirm legal jurisdiction, CIN/registration number, registered office address, and incorporation date.
-2. Confirm which leadership titles are statutory appointments and provide registry-verifiable director details.
-3. Confirm the status and effective date (if any) of Jai Surya S’s proposed Independent Director appointment.
+2. Confirm which of the proposed corporate designations correspond to statutory appointments and provide registry-verifiable director details and DINs.
+3. Confirm the status and effective date (if any) of the proposed board appointments, including Jai Surya S’s Independent Director role.
 4. Provide shareholding/ownership structure if it may be published.
 5. Confirm whether the company has any board committees, auditors, or governance policies to disclose.
 6. Confirm grievance/contact officer details for legal and privacy pages if required by applicable law.

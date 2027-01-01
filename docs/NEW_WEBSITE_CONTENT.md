@@ -63,7 +63,7 @@
 - Introduction: ZERO & ONE was conceived on the conviction that enduring technology is engineered from zero with rigor, independence, and clarity of purpose.
 - Identity statement with the exact domain list (software, applications, AI products, LLM solutions, automation systems, digital platforms, plus technology R&D).
 - Note that product concepts carry transparent lifecycle labels and are not presented as launched unless verified.
-- **Leadership** summary of the six founder-provided leaders with governance note (founder-provided roles; not independently verified against statutory records; proposed roles are not confirmed legal appointments) and link to `/about/leadership`.
+- **Leadership** summary of the seven founder-provided leaders with governance note (founder-provided roles; not independently verified against statutory records; proposed roles are not confirmed legal appointments) and link to `/about/leadership`.
 - Navigation to About sub-pages: Our Story, Vision & Mission, Core Values, Company Profile.
 
 ---
@@ -97,16 +97,18 @@
 ## 6. Leadership & Governance — `/about/leadership`
 
 - Hero: **Leadership Driving Product Innovation.**
-- Six founder-provided profiles, each with approved role, governance note, and only founder-supplied portraits:
-  1. **Jegatheeshwar S** — Founder & Chief Executive Officer. Note: founder-provided executive title; statutory appointments separate and not independently verified. Portrait: `/images/leadership/jegatheeshwar.jpg`.
-  2. **Angel Rubi A** — President & Managing Director. Note: founder-provided executive title; statutory appointments separate and not independently verified. Portrait: `/images/leadership/angel-rubi.jpg`.
-  3. **Thanunadhan K** — Director. Portrait: `/images/leadership/thanunadhan-k-portrait.jpg`.
-  4. **Mani Bharathi P** — Chief Strategy Officer & Non-Executive Director (founder-confirmed). Portrait: `/images/leadership/mani-bharathi-portrait.jpg`.
-  5. **Jai Surya S** — Chief Technology Officer. Typographic portrait plate.
-  6. **Sham Prathik T** — Chief Operating Officer. Typographic portrait plate.
-- Governance disclosure: leadership names and titles reflect founder confirmation; statutory corporate records are not published on this website; biographies/qualifications are not published without founder approval.
+- Seven founder-provided profiles, each published with the founder-provided proposed corporate designation, governance note, and only founder-supplied portraits:
+  1. **Jegatheeshwar S** — Founder, Chief Executive Officer & Chairman. Note: founder-provided proposed designation; board and statutory appointments not independently verified. Portrait: `/images/leadership/jegatheeshwar.jpg`.
+  2. **Hema Sri M** — Co-Founder, Chief Financial Officer & Vice Chairman. Note: founder-provided proposed designation; board and statutory appointments not independently verified. Typographic portrait plate.
+  3. **Angel Rubi A** — Managing Director. Note: founder-provided proposed designation; board and statutory appointments not independently verified. Portrait: `/images/leadership/angel-rubi.jpg`.
+  4. **Thanunadhan K** — Executive Director. Note: founder-provided proposed designation; board and statutory appointments not independently verified. Portrait: `/images/leadership/thanunadhan-k-portrait.jpg`.
+  5. **Mani Bharthi P** — Chief Strategy Officer & Non-Executive Director. Note: founder-provided proposed designation; board and statutory appointments not independently verified. Portrait: `/images/leadership/mani-bharathi-portrait.jpg`.
+  6. **Jai Surya S** — Chief Technical Officer & Independent Director. Note: founder-provided proposed designation; the Independent Director role and other board or statutory appointments not independently verified. Typographic portrait plate.
+  7. **Sham Prathik T** — Chief Operating Officer & Director – Operations. Note: founder-provided proposed designation; board and statutory appointments not independently verified. Typographic portrait plate.
+- Presentation: compact `max-w-7xl` cards with an edge-to-edge 3:4 portrait plate, designations in bold Cormorant Garamond display type, single-line designations from 768px+, and an XL brand motto panel (`Build From Zero, Powered By Innovation.`).
+- Governance disclosure: corporate designations are founder-provided proposed designations; board and statutory appointments have not been independently verified against corporate records; statutory corporate records are not published on this website; biographies/qualifications are not published without founder approval.
 - No invented biographies, qualifications, or portraits.
-- `Person` JSON-LD is emitted here only, with role/governance notes.
+- `Person` JSON-LD is emitted here only, with the proposed designation and governance notes.
 
 ---
 
@@ -118,8 +120,8 @@
 - Slogan: Build From Zero, Powered By Innovation.
 - Business Identity: Independent Multi-Product Technology Company
 - Core Domains: Software, Applications, AI Products, LLM Solutions, Automation Systems, Digital Platforms, Technology Research & Development
-- Leadership (Founder-Provided): six leaders with roles as above.
-- Governance Status: leadership roles founder-provided, not independently verified against statutory records; proposed board roles not confirmed legal appointments.
+- Leadership (Founder-Provided): seven leaders with proposed corporate designations as above.
+- Governance Status: corporate designations are founder-provided proposed designations; board and statutory appointments not independently verified against corporate records.
 - Product directions summary with lifecycle labels.
 - Unavailable statutory/registration/financial facts are omitted or marked `UNKNOWN` in `company-data/`.
 
