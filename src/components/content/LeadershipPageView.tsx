@@ -98,7 +98,7 @@ function LeaderSection({
       >
         <div
           data-leader-portrait-plate
-          className="relative aspect-[3/4] overflow-hidden border-b border-gold/20 bg-midnight md:col-span-5 md:border-b-0 md:border-r lg:col-span-4"
+          className="relative overflow-hidden border-b border-gold/20 bg-midnight md:col-span-5 md:border-b-0 md:border-r lg:col-span-4"
           style={
             profile.portrait
               ? undefined
@@ -107,6 +107,7 @@ function LeaderSection({
                 }
           }
         >
+          <div aria-hidden="true" className="aspect-[3/4]" />
           <PortraitPlate profile={profile} />
           <div
             aria-hidden="true"
@@ -164,7 +165,7 @@ function LeaderSection({
               </p>
             )}
 
-            <div className="mt-4 hidden items-center gap-4 rounded-md border border-gold/15 bg-white/[0.02] px-4 py-2 xl:flex">
+            <div className="mt-4 flex items-center gap-4 rounded-md border border-gold/15 bg-white/[0.02] px-4 py-2">
               <span
                 aria-hidden="true"
                 className="h-9 w-px shrink-0 bg-gradient-to-b from-champagne/70 to-transparent"

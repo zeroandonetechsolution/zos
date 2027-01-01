@@ -73,7 +73,7 @@ Top-level keys:
 ## 3. Leadership content (`src/content/leadership.ts`)
 
 `LEADERSHIP_PROFILES[]` fields:
-- `slug`, `name`, `role`, `governanceNote`, `initials`, `summary`, `portrait` (`{src, alt}` or `null`), optional `slogan` (`{quote, attribution}`; falls back to the brand motto when omitted).
+- `slug`, `name`, `role`, `governanceNote`, `initials`, `summary`, `portrait` (`{src, alt}` or `null`), optional `slogan` (`{quote, attribution}`; falls back to the brand motto when omitted). Slogan panels are shown on all viewports.
 
 Seven profiles match `LEADERS` in `src/lib/seo.ts`, published with founder-provided proposed corporate designations and governance notes:
 - Jegatheeshwar S — Founder, Chief Executive Officer & Chairman (portrait supplied)

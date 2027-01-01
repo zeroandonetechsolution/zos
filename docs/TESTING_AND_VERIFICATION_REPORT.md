@@ -4,7 +4,7 @@
 
 **Environment:** Fresh local production build in `/tmp/opencode/zos-verify-hema`, served at `http://127.0.0.1:3101` (`next start`); Playwright run with `PLAYWRIGHT_BASE_URL=http://127.0.0.1:3101`. The main workspace dev server on port 3000 was left untouched; no deployment was performed.
 
-**Result:** All required checks passed after the corporate-structure updates, Hema Sri M’s expanded Co-Founder, Chief Financial Officer & Vice Chairman designation, and the final leadership card layout and Cormorant Garamond designation typography. No application code or content edits were made after the final build; only documentation was refreshed after the build, and the downloadable Gazette PDF was regenerated from that build after the role-typography change.
+**Result:** All required checks passed after the corporate-structure updates, Hema Sri M’s expanded Co-Founder, Chief Financial Officer & Vice Chairman designation, founder-provided leadership slogans made visible on mobile/half-screen/desktop with aligned stretched portrait plates, the cropped Angel Rubi A portrait refresh, and the Cormorant Garamond designation typography. No application code or content edits were made after the final build; only documentation was refreshed after the build, and the downloadable Gazette PDF was regenerated from that build after the role-typography change.
 
 ---
 
@@ -17,7 +17,7 @@
 | Unit/integration tests (Vitest) | `npm test -- --run` | **Pass** — 19 test files / 92 tests passed (2.31s) |
 | Production build | `npm run build` (isolated copy) | **Pass** — compiled and generated all routes successfully |
 | Leadership E2E (Playwright) | `npx playwright test tests/e2e/leadership.spec.ts` | **Pass** — 12 passed, 0 failed |
-| Full E2E (Playwright) | `npx playwright test` | **Pass** — 58 tests: 56 passed, 2 skipped, 0 failed; exit 0; 38.2s |
+| Full E2E (Playwright) | `npx playwright test` | **Pass** — 58 tests: 56 passed, 2 skipped, 0 failed; exit 0; 40.5s |
 | Gazette PDF artifact | `pdfinfo` / `pdftotext` / page render | **Pass** — 10 pages, 792×612 pt letter landscape, 4,536,329 bytes, current leadership copy |
 | HTTP/runtime smoke checks | `curl` / fetch | **Pass** — 43 sitemap paths 200, newsletter headers, PDF endpoint, leadership content/JSON-LD |
 | Backup integrity | file count | **Pass** — 76 pre-audit files preserved under `backups/2026-12-30-pre-audit/` |
@@ -45,10 +45,10 @@ Command: `PLAYWRIGHT_BASE_URL=http://127.0.0.1:3101 npx playwright test`
 
 Config: `playwright.config.ts` (`baseURL` overridden via `PLAYWRIGHT_BASE_URL`, no `webServer`, projects `desktop-chromium` and `mobile-chromium`).
 
-**Total:** 58 tests — **56 passed, 2 skipped, 0 failed**, exit code 0, duration 38.2s.
+**Total:** 58 tests — **56 passed, 2 skipped, 0 failed**, exit code 0, duration 40.5s.
 
 Passing coverage included:
-- **Leadership (`leadership.spec.ts`, 12/12):** `/about/leadership` renders all seven leaders in order with the combined founder-provided proposed corporate designations fully spelled out (`Founder, Chief Executive Officer & Chairman`, `Co-Founder, Chief Financial Officer & Vice Chairman`, `Chief Strategy Officer & Non-Executive Director`, `Chief Technical Officer & Independent Director`, `Chief Operating Officer & Director – Operations`), governance notes mentioning founder-provided proposed designations, five approved founder-supplied portrait images (`object-fit: cover`, correct alt text and loaded dimensions), two typographic plates for Jai Surya S / Sham Prathik T, founder-provided slogan text/attribution for Jegatheeshwar S and Hema Sri M with brand-motto fallback for the other five, all profiles visible without opacity/visibility/display hiding, no-JavaScript rendering at a mobile viewport, and computed role typography asserting the Cormorant Garamond display font, bold weight (`>= 700`) and enlarged size (`>= 15px`). A responsive E2E test also verifies, at 768/960/1440/1920px viewports, that each card height matches its portrait plate height within 2.5px and each designation stays on one line.
+- **Leadership (`leadership.spec.ts`, 12/12):** `/about/leadership` renders all seven leaders in order with the combined founder-provided proposed corporate designations fully spelled out (`Founder, Chief Executive Officer & Chairman`, `Co-Founder, Chief Financial Officer & Vice Chairman`, `Chief Strategy Officer & Non-Executive Director`, `Chief Technical Officer & Independent Director`, `Chief Operating Officer & Director – Operations`), governance notes mentioning founder-provided proposed designations, five approved founder-supplied portrait images (`object-fit: cover`, correct alt text and loaded dimensions), two typographic plates for Jai Surya S / Sham Prathik T, founder-provided slogan visibility/text/attribution for Jegatheeshwar S and Hema Sri M at 390/768/960/1440px with brand-motto fallback for the other five, all profiles visible without opacity/visibility/display hiding, no-JavaScript rendering at a mobile viewport, and computed role typography asserting the Cormorant Garamond display font, bold weight (`>= 700`) and enlarged size (`>= 15px`). A responsive E2E test also verifies, at 768/960/1440/1920px viewports, that each card height matches its portrait plate height within 2.5px and each designation stays on one line; the slogan test confirms Jegatheeshwar S and Hema Sri M slogans are visible and exact at 390/768/960/1440px, with brand-motto fallback for the other five.
 - **Legacy admin routes (`admin.spec.ts`):** `/admin` is not a CMS entrypoint, `/cms-studio` removed/404 (desktop + mobile).
 - **Homepage (`homepage.spec.ts`):** cinematic hero, official logo, primary navigation, all core corporate sections and footer (desktop + mobile).
 - **Root routing (`root-routing.spec.ts`):** `/` renders Home without redirecting to `/about`; `/about` independent; Home navigation returns from About to Home (desktop + mobile).
