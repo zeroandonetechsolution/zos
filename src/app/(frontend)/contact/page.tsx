@@ -133,6 +133,10 @@ export default async function ContactPage() {
               title="Institutional Enquiry."
               titleAs="h2"
               align="start"
+              visual={{
+                src: '/images/contact/institutional-connection.jpg',
+                alt: 'Antique-gold armillary signal sphere on a brass pedestal inside a star-filled observatory arch.',
+              }}
               aside={
                 <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-gold/80">
                   Institutional Desk

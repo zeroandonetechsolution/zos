@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { PageAtmosphere } from '@/components/atmosphere/PageAtmosphere';
@@ -394,6 +395,7 @@ export function EditorialRow({
   description,
   children,
   aside,
+  visual,
   align = 'center',
   className = '',
   contentClassName = '',
@@ -410,11 +412,65 @@ export function EditorialRow({
   description?: ReactNode;
   children?: ReactNode;
   aside?: ReactNode;
+  visual?: {
+    src: string;
+    alt: string;
+    sizes?: string;
+    position?: string;
+  };
   align?: 'center' | 'start';
   className?: string;
   contentClassName?: string;
   linkLabel?: string;
 }) {
+  if (visual) {
+    return (
+      <Tag className={`glass-card overflow-hidden rounded-lg ${className}`}>
+        <div className="grid grid-cols-1 min-[900px]:grid-cols-12">
+          <div className={`p-7 sm:p-9 min-[900px]:col-span-9 ${contentClassName}`}>
+            <div className="flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
+              {(index || eyebrow || meta) && (
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-[10px] uppercase tracking-[0.18em] text-gold">
+                  {index && <span className="text-ivory/35">{index}</span>}
+                  {eyebrow && <span className="inline-flex items-center gap-1.5">{eyebrow}</span>}
+                  {meta && <span className="inline-flex items-center gap-1.5 text-muted">{meta}</span>}
+                </div>
+              )}
+              {aside && (
+                <div className="flex items-center justify-between gap-4 min-[900px]:border-l min-[900px]:border-gold/20 min-[900px]:pl-6">
+                  {aside}
+                </div>
+              )}
+            </div>
+            <TitleTag className={titleClassName}>{title}</TitleTag>
+            {description && (
+              <div className="mt-3 max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
+                {description}
+              </div>
+            )}
+            {children && <div className="mt-4">{children}</div>}
+          </div>
+
+          <div className="relative flex overflow-hidden border-t border-gold/20 bg-midnight min-[900px]:col-span-3 min-[900px]:border-l min-[900px]:border-t-0">
+            <div className="relative mx-auto aspect-[1/2] w-full max-w-[400px] min-[900px]:aspect-auto min-[900px]:h-auto min-[900px]:max-w-none min-[900px]:flex-1">
+              <Image
+                src={visual.src}
+                alt={visual.alt}
+                fill
+                sizes={visual.sizes ?? '(min-width: 900px) 25vw, 100vw'}
+                className={`object-cover ${visual.position ?? 'object-center'}`}
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 bg-gradient-to-r from-midnight/30 via-transparent to-transparent"
+              />
+            </div>
+          </div>
+        </div>
+      </Tag>
+    );
+  }
+
   const body = (
     <div
       className={`grid grid-cols-1 gap-6 lg:grid-cols-12 ${

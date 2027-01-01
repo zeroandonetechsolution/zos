@@ -18,6 +18,54 @@ test.describe('Contact & Enquiry Form', () => {
     await expect(validationMessages.first()).toBeVisible();
   });
 
+  test('contact and donation panels pair the 3/4 form with a full-height 1/4 visual', async ({ page, isMobile }) => {
+    const cases = [
+      {
+        route: '/contact',
+        alt: 'Antique-gold armillary signal sphere on a brass pedestal inside a star-filled observatory arch.',
+      },
+      {
+        route: '/donate',
+        alt: 'Golden tree of light rising from a brass ringed foundation toward a radiant sun inside a star-filled arch.',
+      },
+    ];
+
+    for (const item of cases) {
+      await page.goto(item.route);
+      const card = page.locator('div.glass-card').first();
+      const image = card.locator('img').first();
+      await expect(image).toHaveAttribute('alt', item.alt);
+      await expect(image).toBeVisible();
+
+      const metrics = await card.evaluate((el) => {
+        const img = el.querySelector('img');
+        if (!img) return null;
+        const cardRect = el.getBoundingClientRect();
+        const imageRect = img.getBoundingClientRect();
+        return {
+          cardWidth: cardRect.width,
+          cardHeight: cardRect.height,
+          imageWidth: imageRect.width,
+          imageHeight: imageRect.height,
+          fit: getComputedStyle(img).objectFit,
+        };
+      });
+
+      expect(metrics).not.toBeNull();
+      if (!metrics) continue;
+      expect(metrics.fit).toBe('cover');
+
+      if (isMobile) {
+        expect(metrics.imageWidth / metrics.cardWidth).toBeGreaterThan(0.95);
+      } else {
+        const widthShare = metrics.imageWidth / metrics.cardWidth;
+        expect(widthShare).toBeGreaterThan(0.23);
+        expect(widthShare).toBeLessThan(0.27);
+        expect(metrics.imageHeight / metrics.cardHeight).toBeGreaterThan(0.95);
+      }
+    }
+  });
+
   test('contact page displays the official company contact channels and social links', async ({ page }) => {
     await page.goto('/contact');
 

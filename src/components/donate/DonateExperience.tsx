@@ -116,7 +116,7 @@ export function DonateExperience() {
   const labelClass =
     'block font-mono text-[11px] uppercase tracking-[0.18em] text-gold';
   const presetBase =
-    'rounded-md border px-4 py-3 font-mono text-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-midnight active:scale-[0.985]';
+    'rounded-md border px-3 py-3 font-mono text-sm transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-champagne focus-visible:ring-offset-2 focus-visible:ring-offset-midnight active:scale-[0.985] min-[1100px]:px-4';
 
   return (
     <form onSubmit={handleSubmit} className="editorial-surface space-y-6 rounded-lg p-6 sm:p-10">
