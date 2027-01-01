@@ -55,6 +55,14 @@ test.describe('Contact & Enquiry Form', () => {
       if (!metrics) continue;
       expect(metrics.fit).toBe('cover');
 
+      if (item.route === '/donate') {
+        await expect(card).not.toContainText('Independent Long-Horizon Innovation.');
+        await expect(card).not.toContainText('proprietary software, artificial intelligence');
+        await expect(
+          page.getByRole('heading', { name: 'Independent Long-Horizon Innovation.' }),
+        ).toBeVisible();
+      }
+
       if (isMobile) {
         expect(metrics.imageWidth / metrics.cardWidth).toBeGreaterThan(0.95);
       } else {

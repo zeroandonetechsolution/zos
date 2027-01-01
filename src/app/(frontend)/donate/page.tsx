@@ -113,6 +113,7 @@ export default function DonatePage() {
               titleAs="h2"
               description="ZERO & ONE is building proprietary software, artificial intelligence, and decision intelligence platforms from first principles. Voluntary contributions from supporters and well-wishers help accelerate independent research and early-stage product engineering without compromising technical integrity."
               align="start"
+              headerOutside
               visual={{
                 src: '/images/donate/support-and-growth.jpg',
                 alt: 'A cupped golden hand offering a luminous sapling and seed beneath a radiant sun inside a star-filled arch.',
