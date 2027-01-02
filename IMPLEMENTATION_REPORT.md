@@ -2,11 +2,11 @@
 
 **Repository:** `/home/rabbit/Desktop/zos/Updated`
 
-**Branch:** `main` (HEAD `0cda788`)
+**Branch:** `main` (HEAD `9fb13b0`)
 
-**Date:** 1 January 2027
+**Date:** 2 January 2027
 
-**Status:** All changes implemented, typecheck/lint/Vitest/build/Playwright verified. Uncommitted/undeployed.
+**Status:** Latest slogan updates implemented, typecheck/lint/Vitest/build/Playwright verified. Changes remain uncommitted/undeployed.
 
 ---
 
@@ -173,7 +173,7 @@ All public frontend routes and components were inspected:
 - `SiteHeader` (layout + shell): New 6-group nav, no Donate, "Contact Us" CTA, removed HeartHandshake/InfinityIcon.
 - `SiteFooter` (layout + shell): 8 groups, proposed legal name qualified, contact + socials.
 - `AboutSectionNav`: Labels updated ("About ZERO & ONE", "Core Values").
-- `CorporatePageView`, `OurStoryPageView`, `LeadershipPageView`: Old legal names and stale titles removed; leadership designations aligned to the founder-provided proposed corporate structure with governance notes. Combined chief titles are fully spelled out (Chief Executive Officer, Chief Financial Officer, Chief Strategy Officer, Chief Technical Officer, Chief Operating Officer); role text uses the Cormorant Garamond display font (bold title case, responsive clamp 1rem–1.65rem) for a stronger brand-matched designation style. Leadership cards are constrained to `max-w-7xl`, use a compact responsive grid (portrait plate 3:4 aligned edge-to-edge, content 5/7 or 4/8 split), keep designations on one line at 768px+, and show slogan panels at every viewport (mobile, half-screen and desktop): founder-provided personal slogans for Jegatheeshwar S and Hema Sri M, with the brand motto panel retained for the other five until their slogans are supplied. The portrait plate uses an internal 3:4 spacer so it stretches with the content column and stays edge-aligned when the slogan adds height on narrower screens.
+- `CorporatePageView`, `OurStoryPageView`, `LeadershipPageView`: Old legal names and stale titles removed; leadership designations aligned to the founder-provided proposed corporate structure with governance notes. Combined chief titles are fully spelled out (Chief Executive Officer, Chief Financial Officer, Chief Strategy Officer, Chief Technical Officer, Chief Operating Officer); role text uses the Cormorant Garamond display font (bold title case, responsive clamp 1rem–1.65rem) for a stronger brand-matched designation style. Leadership cards are constrained to `max-w-7xl`, use a compact responsive grid (portrait plate 3:4 aligned edge-to-edge, content 5/7 or 4/8 split), keep designations on one line at 768px+, and show slogan panels at every viewport (mobile, half-screen and desktop): founder-provided personal slogans for Jegatheeshwar S, Hema Sri M, Thanunadhan K and Mani Bharthi P, with the brand motto panel retained for Angel Rubi A, Jai Surya S and Sham Prathik T until their slogans are supplied. The portrait plate uses an internal 3:4 spacer so it stretches with the content column and stays edge-aligned when the slogan adds height on narrower screens.
 - `ContactForm`: Added `defaultEnquiryType` prop, `business` and `partnership` enquiry types.
 - `src/app/api/v1/enquiries/route.ts`: Added `business` to enquiryType enum.
 
@@ -183,7 +183,7 @@ All public frontend routes and components were inspected:
 
 **Newsletter/Gazette:** Copy updated (expanded combined proposed designations including Hema Sri M as Co-Founder, Chief Financial Officer & Vice Chairman, `Mani Bharthi P` spelling, lead governance disclosure) with bolder, larger Gazette role labels; downloadable PDF regenerated 1 January 2027 from the production `/newsletter` print stack (10 pages, 792×612 pt, 4,536,329 bytes).
 
-**Tests:** Unit tests (92/92) and E2E tests (56 passed, 2 skipped) updated to match new content; leadership E2E 12/12 including responsive card/plate alignment, single-line designation checks, and founder-provided slogan assertions.
+**Tests:** Unit tests (92/92) and E2E tests (56 passed, 2 skipped, 45.8s) updated to match new content; leadership E2E 12/12 including responsive card/plate alignment, single-line designation checks, and founder-provided slogan assertions for Jegatheeshwar S, Hema Sri M, Thanunadhan K and Mani Bharthi P with brand-motto fallbacks for Angel Rubi A, Jai Surya S and Sham Prathik T. Visual layout audit confirmed zero quote/attribution overflow and ≤2px card/plate height difference from 768px through 1920px.
 
 ---
 
@@ -194,7 +194,7 @@ The following items could not be verified and are appropriately flagged or omitt
 1. **Phone number:** Master prompt specifies `+91 9514518197` (used throughout). Some prior context referenced `+91 4514518197`; this conflict was resolved in favor of the master prompt value.
 2. **Proposed legal name registration:** `ZERO & ONE Tech Solution Private Limited` is referenced only as "proposed; subject to confirmation" — never asserted as registered.
 3. **Leadership statutory appointments:** Board and C-suite designations are founder-provided proposed corporate designations; board and statutory appointments have not been independently verified against corporate records or registry filings. Statutory corporate records are not published on the website.
-4. **Leadership portraits:** Jegatheeshwar S, Hema Sri M, Angel Rubi A, Thanunadhan K, and Mani Bharthi P have approved founder-supplied photographs (Hema Sri M added; Angel Rubi A and Thanunadhan K refreshed from founder-supplied source files, with Angel Rubi A cropped to the previous head-and-torso portrait framing). Jai Surya S and Sham Prathik T use typographic portrait plates (no invented/substituted portraits).
+4. **Leadership portraits and slogans:** Jegatheeshwar S, Hema Sri M, Angel Rubi A, Thanunadhan K, and Mani Bharthi P have approved founder-supplied photographs (Hema Sri M added; Angel Rubi A and Thanunadhan K refreshed from founder-supplied source files, with Angel Rubi A cropped to the previous head-and-torso portrait framing). Jai Surya S and Sham Prathik T use typographic portrait plates (no invented/substituted portraits).
 5. **Product release status:** MIRACLE LAMP (in_development), HUMANITY LINK and ZOS PLANNER & MONITOR (planned) — none claimed as launched or commercially available.
 6. **Research publication status:** Only actual published research appears; no peer-review claims made.
 7. **Partnerships/jobs:** No partnerships or job vacancies claimed; careers remain draft (no confirmed vacancies).

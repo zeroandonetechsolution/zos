@@ -95,37 +95,52 @@ test.describe('Leadership & Governance', () => {
     }
   });
 
-  test('shows founder-provided slogans for Jegatheeshwar S and Hema Sri M at every viewport and keeps the brand motto for others', async ({
+  test('shows founder-provided slogans at every viewport and keeps the brand motto for others', async ({
     browser,
   }) => {
     const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
     const page = await context.newPage();
-    const expected = [
-      {
+    const expectedSlogans: Record<
+      number,
+      { quote: string; attribution: string }
+    > = {
+      0: {
         quote: 'My Enemies Are Many, My Equals Are None.',
         attribution: 'Napoleon Bonaparte - Jegatheeshwar S',
       },
-      {
+      1: {
         quote: 'Hustle Like a Queen, Rule Like a Boss.',
-        attribution: 'Hema Sri',
+        attribution: '-Hema Sri',
       },
-    ];
+      3: {
+        quote: 'Wisdom lies in discerning the true nature of things.',
+        attribution: 'Thiruvalluvar - Thanunadhan K',
+      },
+      4: {
+        quote:
+          'Beloved, let us love one another, for love is from God, and whoever loves has been born of God and knows God.',
+        attribution: 'John 4:7 - Mani Bharthi P',
+      },
+    };
+    const fallbackIndices = [2, 5, 6];
 
     for (const width of [390, 768, 960, 1440]) {
       await page.setViewportSize({ width, height: 1000 });
       await page.goto('/about/leadership');
 
       const cards = page.locator('article.glass-card');
-      for (let index = 0; index < expected.length; index += 1) {
-        const quote = cards.nth(index).locator('[data-leader-slogan-quote]');
-        const attribution = cards.nth(index).locator('[data-leader-slogan-attribution]');
-        await expect(quote, `quote ${index + 1} at ${width}px`).toBeVisible();
-        await expect(quote).toHaveText(expected[index].quote);
+      for (const [index, expected] of Object.entries(expectedSlogans)) {
+        const quote = cards.nth(Number(index)).locator('[data-leader-slogan-quote]');
+        const attribution = cards
+          .nth(Number(index))
+          .locator('[data-leader-slogan-attribution]');
+        await expect(quote, `quote ${Number(index) + 1} at ${width}px`).toBeVisible();
+        await expect(quote).toHaveText(expected.quote);
         await expect(attribution).toBeVisible();
-        await expect(attribution).toHaveText(expected[index].attribution);
+        await expect(attribution).toHaveText(expected.attribution);
       }
 
-      for (let index = 2; index < 7; index += 1) {
+      for (const index of fallbackIndices) {
         await expect(cards.nth(index).locator('[data-leader-slogan-quote]')).toHaveText(
           'Build From Zero, Powered By Innovation.',
         );

@@ -48,9 +48,11 @@ Public pages use the founder-provided combined designations below. Order: Jegath
 
 ## Founder-provided leader slogans
 
-- **Jegatheeshwar S:** “My Enemies Are Many, My Equals Are None.” — Napoleon Bonaparte - Jegatheeshwar S
-- **Hema Sri M:** “Hustle Like a Queen, Rule Like a Boss.” — Hema Sri
-- **Other five leaders:** brand motto fallback (“Build From Zero, Powered By Innovation.” / “ZERO & ONE · Multi-Product Technology Company”) until founder-provided personal slogans are supplied.
+- **Jegatheeshwar S:** “My Enemies Are Many, My Equals Are None.” — attribution: Napoleon Bonaparte - Jegatheeshwar S
+- **Hema Sri M:** “Hustle Like a Queen, Rule Like a Boss.” — attribution: -Hema Sri
+- **Thanunadhan K:** “Wisdom lies in discerning the true nature of things.” — attribution: Thiruvalluvar - Thanunadhan K
+- **Mani Bharthi P:** “Beloved, let us love one another, for love is from God, and whoever loves has been born of God and knows God.” — attribution: John 4:7 - Mani Bharthi P (approved public spelling normalized from the supplied attribution variant; quote wording unchanged)
+- **Angel Rubi A, Jai Surya S and Sham Prathik T:** brand motto fallback (“Build From Zero, Powered By Innovation.” / “ZERO & ONE · Multi-Product Technology Company”) until founder-provided personal slogans are supplied.
 
 ## Approved summary copy
 

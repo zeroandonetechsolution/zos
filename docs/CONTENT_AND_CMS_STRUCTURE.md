@@ -74,6 +74,8 @@ Top-level keys:
 
 `LEADERSHIP_PROFILES[]` fields:
 - `slug`, `name`, `role`, `governanceNote`, `initials`, `summary`, `portrait` (`{src, alt}` or `null`), optional `slogan` (`{quote, attribution}`; falls back to the brand motto when omitted). Slogan panels are shown on all viewports.
+- Founder-provided slogans are present for Jegatheeshwar S, Hema Sri M, Thanunadhan K and Mani Bharthi P; Angel Rubi A, Jai Surya S and Sham Prathik T intentionally fall back to the brand motto. Preserve founder-provided quote wording exactly, and wrap long quotes inside the existing content column without changing the portrait plate aspect spacer.
+- Mani Bharthi P’s attribution is published with the approved public name spelling `Mani Bharthi P`; the founder-supplied quote wording is unchanged.
 
 Seven profiles match `LEADERS` in `src/lib/seo.ts`, published with founder-provided proposed corporate designations and governance notes:
 - Jegatheeshwar S — Founder, Chief Executive Officer & Chairman (portrait supplied)

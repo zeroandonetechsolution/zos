@@ -7,7 +7,7 @@ export interface LeaderPortrait {
 export interface LeaderSlogan {
   /** Founder-provided personal slogan or quote. */
   quote: string;
-  /** Attribution line exactly as supplied by the founder. */
+  /** Attribution line shown beneath the quote. */
   attribution: string;
 }
 
@@ -69,7 +69,7 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
       'Serves as Co-Founder, Chief Financial Officer & Vice Chairman, contributing to company direction and governance.',
     slogan: {
       quote: 'Hustle Like a Queen, Rule Like a Boss.',
-      attribution: 'Hema Sri',
+      attribution: '-Hema Sri',
     },
     portrait: {
       src: '/images/leadership/hema-sri.jpg',
@@ -99,6 +99,10 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
     initials: 'TK',
     summary:
       'Serves as Executive Director of ZERO & ONE, contributing to company leadership and product initiatives.',
+    slogan: {
+      quote: 'Wisdom lies in discerning the true nature of things.',
+      attribution: 'Thiruvalluvar - Thanunadhan K',
+    },
     portrait: {
       src: '/images/leadership/thanunadhan-k-portrait.jpg',
       alt: 'Thanunadhan K, Executive Director of ZERO & ONE',
@@ -113,6 +117,11 @@ export const LEADERSHIP_PROFILES: LeadershipProfile[] = [
     initials: 'MB',
     summary:
       'Serves as Chief Strategy Officer & Non-Executive Director, contributing to strategy, governance and company direction.',
+    slogan: {
+      quote:
+        'Beloved, let us love one another, for love is from God, and whoever loves has been born of God and knows God.',
+      attribution: 'John 4:7 - Mani Bharthi P',
+    },
     portrait: {
       src: '/images/leadership/mani-bharathi-portrait.jpg',
       alt: 'Mani Bharthi P, Chief Strategy Officer & Non-Executive Director of ZERO & ONE',

@@ -97,7 +97,7 @@ describe('leadership profiles', () => {
     }
   });
 
-  it('uses founder-provided slogans for Jegatheeshwar S and Hema Sri M only', () => {
+  it('uses founder-provided slogans for Jegatheeshwar S, Hema Sri M, Thanunadhan K and Mani Bharthi P', () => {
     const bySlug = Object.fromEntries(
       LEADERSHIP_PROFILES.map((profile) => [profile.slug, profile]),
     );
@@ -108,16 +108,19 @@ describe('leadership profiles', () => {
     });
     expect(bySlug['hema-sri']?.slogan).toEqual({
       quote: 'Hustle Like a Queen, Rule Like a Boss.',
-      attribution: 'Hema Sri',
+      attribution: '-Hema Sri',
+    });
+    expect(bySlug['thanunadhan-k']?.slogan).toEqual({
+      quote: 'Wisdom lies in discerning the true nature of things.',
+      attribution: 'Thiruvalluvar - Thanunadhan K',
+    });
+    expect(bySlug['mani-bharathi']?.slogan).toEqual({
+      quote:
+        'Beloved, let us love one another, for love is from God, and whoever loves has been born of God and knows God.',
+      attribution: 'John 4:7 - Mani Bharthi P',
     });
 
-    for (const slug of [
-      'angel-rubi',
-      'thanunadhan-k',
-      'mani-bharathi',
-      'jai-surya',
-      'sham-prathick',
-    ]) {
+    for (const slug of ['angel-rubi', 'jai-surya', 'sham-prathick']) {
       expect(bySlug[slug]?.slogan, slug).toBeUndefined();
     }
   });
