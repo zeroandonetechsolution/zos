@@ -165,21 +165,21 @@ function LeaderSection({
               </p>
             )}
 
-            <div className="mt-4 flex items-center gap-4 rounded-md border border-gold/15 bg-white/[0.02] px-4 py-2">
+            <div className="mt-5 flex items-stretch gap-4 rounded-md border border-gold/35 bg-gold/[0.06] px-4 py-3.5 sm:px-5 sm:py-4">
               <span
                 aria-hidden="true"
-                className="h-9 w-px shrink-0 bg-gradient-to-b from-champagne/70 to-transparent"
+                className="w-0.5 shrink-0 rounded-full bg-gradient-to-b from-champagne via-gold/80 to-gold/25"
               />
               <div className="min-w-0">
                 <p
                   data-leader-slogan-quote
-                  className="font-display text-base font-semibold italic leading-snug text-champagne"
+                  className="font-display text-[1.2rem] font-semibold italic leading-[1.35] text-champagne sm:text-[1.35rem] lg:text-[1.6rem]"
                 >
                   {profile.slogan?.quote ?? 'Build From Zero, Powered By Innovation.'}
                 </p>
                 <p
                   data-leader-slogan-attribution
-                  className="mt-0.5 font-mono text-[9px] uppercase tracking-[0.18em] text-muted"
+                  className="mt-1.5 font-mono text-[11px] uppercase leading-relaxed tracking-[0.14em] text-ivory/70 sm:text-xs lg:text-[13px]"
                 >
                   {profile.slogan?.attribution ??
                     'ZERO & ONE · Multi-Product Technology Company'}

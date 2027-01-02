@@ -4,7 +4,7 @@
 
 **Repository:** `/home/rabbit/Desktop/zos/Updated`
 
-**Branch:** `main` (HEAD `9fb13b0`) — latest changes remain **uncommitted** and **undeployed**.
+**Branch:** `main` (HEAD `610f024`) — latest changes remain **uncommitted** and **undeployed**.
 
 ---
 
@@ -40,7 +40,7 @@
 
 ### Components
 - `src/components/content/CorporatePageView.tsx` — page rendering copy/fallback updates.
-- `src/components/content/LeadershipPageView.tsx` — founder-provided proposed corporate designations fully spelled out, governance notes, approved portraits/typographic plates, no reveal-hidden wrappers; role text set in the Cormorant Garamond display font (bold title case, responsive clamp 1rem–1.65rem; plate role bold and balanced); cards constrained to `max-w-7xl` with compact responsive grid, aligned 3:4 portrait plates, single-line designations at 768px+, and slogan panels visible at every viewport showing founder-provided personal slogans for Jegatheeshwar S, Hema Sri M, Thanunadhan K and Mani Bharthi P with the brand motto fallback for Angel Rubi A, Jai Surya S and Sham Prathik T; the 3:4 spacer inside the portrait plate lets the plate stretch with the content column so image and text stay edge-aligned when slogans increase card height, including the longer Mani Bharthi P quote on narrow viewports.
+- `src/components/content/LeadershipPageView.tsx` — founder-provided proposed corporate designations fully spelled out, governance notes, approved portraits/typographic plates, no reveal-hidden wrappers; role text set in the Cormorant Garamond display font (bold title case, responsive clamp 1rem–1.65rem; plate role bold and balanced); cards constrained to `max-w-7xl` with compact responsive grid, aligned 3:4 portrait plates, single-line designations at 768px+, and prominent slogan panels visible at every viewport showing founder-provided personal slogans for Jegatheeshwar S, Hema Sri M, Thanunadhan K and Mani Bharthi P with the brand motto fallback for Angel Rubi A, Jai Surya S and Sham Prathik T (enlarged quote and attribution typography plus stronger gold panel contrast and accent bar); the 3:4 spacer inside the portrait plate lets the plate stretch with the content column so image and text stay edge-aligned when slogans increase card height, including the longer Mani Bharthi P quote on narrow viewports.
 - `src/components/content/OurStoryPageView.tsx` — story copy/fallback updates.
 - `src/components/control-room/CompanyConsole.tsx` — identity/positioning label updates.
 - `src/components/home/WatchStoryButton.tsx` — copy/accessibility updates.
@@ -64,7 +64,7 @@
 - `tests/e2e/newsroom-insights.spec.ts` — updated expectations/labels.
 - `tests/e2e/products.spec.ts` — updated heading/detail expectations and product-direction naming; verifies all three directions.
 - `tests/e2e/root-routing.spec.ts` — updated expectations.
-- `tests/e2e/leadership.spec.ts` — seven profiles in order, expanded combined designations, governance notes, role typography (Cormorant Garamond display font, bold weight >=700, size >=15px), responsive alignment checks at 768/960/1440/1920px (plate-to-card height match and single-line roles), founder-provided slogan visibility/text assertions for four leaders at 390/768/960/1440px with brand-motto fallback for the remaining three, portraits/typographic plates, visibility and no-JS rendering.
+- `tests/e2e/leadership.spec.ts` — seven profiles in order, expanded combined designations, governance notes, role typography (Cormorant Garamond display font, bold weight >=700, size >=15px), responsive alignment checks at 768/960/1440/1920px (plate-to-card height match and single-line roles), founder-provided slogan visibility/text/typography-size assertions for four leaders at 390/768/960/1440px with brand-motto fallback for the remaining three, portraits/typographic plates, visibility and no-JS rendering.
 - `tests/unit/leadership-portraits.test.ts` — updated for seven profiles, expanded combined designations (no abbreviated chief titles, including CFO), governance qualification, five approved portraits including Hema Sri M, founder-provided slogan coverage for Jegatheeshwar S, Hema Sri M, Thanunadhan K and Mani Bharthi P (with fallback for the other three), and JSON-LD/portrait rules.
 - `tests/unit/page-seo.test.ts` — updated metadata and seven-person `mainEntity` expectations.
 - `tests/unit/root-routing.test.ts` — updated routing/canonical expectations.

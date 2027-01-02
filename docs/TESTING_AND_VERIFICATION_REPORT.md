@@ -4,7 +4,7 @@
 
 **Environment:** Fresh local production build in `/tmp/opencode/zos-verify-slogans`, served at `http://127.0.0.1:3101` (`next start`); Playwright run with `PLAYWRIGHT_BASE_URL=http://127.0.0.1:3101`. The main workspace dev server on port 3000 was left untouched; no deployment was performed.
 
-**Result:** All required checks passed after the latest founder-provided slogan updates: Hema Sri M attribution `-Hema Sri`, new Thanunadhan K and Mani Bharthi P slogans, retained Jegatheeshwar S slogan, and brand-motto fallbacks for Angel Rubi A, Jai Surya S and Sham Prathik T. Slogan panels remain visible on mobile/half-screen/desktop with aligned stretched portrait plates, including the long Mani Bharthi P quote on narrow viewports. No application code or content edits were made after the final build; only documentation was refreshed after the build. The existing Gazette PDF is unchanged because slogans/portraits are not included in it.
+**Result:** All required checks passed after enlarging the leadership slogan quote and attribution typography and strengthening the slogan panel contrast so founder-provided slogans are clearly legible on mobile, half-screen, and full-screen viewports. The founder-provided slogan content remains unchanged (including Hema Sri M attribution `-Hema Sri`, Thanunadhan K and Mani Bharthi P slogans, retained Jegatheeshwar S slogan, and brand-motto fallbacks for Angel Rubi A, Jai Surya S and Sham Prathik T). Slogan panels remain visible on every viewport with aligned stretched portrait plates, including the long Mani Bharthi P quote on narrow viewports. No application code or content edits were made after the final build; only documentation was refreshed after the build. The existing Gazette PDF is unchanged because slogans/portraits are not included in it.
 
 ---
 
@@ -14,10 +14,10 @@
 | --- | --- | --- |
 | TypeScript typecheck | `npm run typecheck` | **Pass** — exit 0, no errors |
 | ESLint | `npm run lint` | **Pass** — exit 0, 0 errors, 11 pre-existing warnings |
-| Unit/integration tests (Vitest) | `npm test -- --run` | **Pass** — 19 test files / 92 tests passed (2.85s) |
+| Unit/integration tests (Vitest) | `npm test -- --run` | **Pass** — 19 test files / 92 tests passed (2.81s) |
 | Production build | `npm run build` (isolated copy) | **Pass** — compiled and generated all routes successfully |
 | Leadership E2E (Playwright) | `npx playwright test tests/e2e/leadership.spec.ts` | **Pass** — 12 passed, 0 failed |
-| Full E2E (Playwright) | `npx playwright test` | **Pass** — 58 tests: 56 passed, 2 skipped, 0 failed; exit 0; 45.8s |
+| Full E2E (Playwright) | `npx playwright test` | **Pass** — 58 tests: 56 passed, 2 skipped, 0 failed; exit 0; 45.3s |
 | Gazette PDF artifact | `pdfinfo` / `pdftotext` / page render | **Pass** — 10 pages, 792×612 pt letter landscape, 4,536,329 bytes, current leadership copy |
 | HTTP/runtime smoke checks | `curl` / fetch | **Pass** — 43 sitemap paths 200, newsletter headers, PDF endpoint, leadership content/JSON-LD |
 | Backup integrity | file count | **Pass** — 76 pre-audit files preserved under `backups/2026-12-30-pre-audit/` |
@@ -45,11 +45,11 @@ Command: `PLAYWRIGHT_BASE_URL=http://127.0.0.1:3101 npx playwright test`
 
 Config: `playwright.config.ts` (`baseURL` overridden via `PLAYWRIGHT_BASE_URL`, no `webServer`, projects `desktop-chromium` and `mobile-chromium`).
 
-**Total:** 58 tests — **56 passed, 2 skipped, 0 failed**, exit code 0, duration 45.8s.
+**Total:** 58 tests — **56 passed, 2 skipped, 0 failed**, exit code 0, duration 45.3s.
 
 Passing coverage included:
-- **Leadership (`leadership.spec.ts`, 12/12):** `/about/leadership` renders all seven leaders in order with the combined founder-provided proposed corporate designations fully spelled out (`Founder, Chief Executive Officer & Chairman`, `Co-Founder, Chief Financial Officer & Vice Chairman`, `Chief Strategy Officer & Non-Executive Director`, `Chief Technical Officer & Independent Director`, `Chief Operating Officer & Director – Operations`), governance notes mentioning founder-provided proposed designations, five approved founder-supplied portrait images (`object-fit: cover`, correct alt text and loaded dimensions), two typographic plates for Jai Surya S / Sham Prathik T, founder-provided slogan visibility/text/attribution for Jegatheeshwar S, Hema Sri M, Thanunadhan K and Mani Bharthi P at 390/768/960/1440px with brand-motto fallback for Angel Rubi A, Jai Surya S and Sham Prathik T, all profiles visible without opacity/visibility/display hiding, no-JavaScript rendering at a mobile viewport, and computed role typography asserting the Cormorant Garamond display font, bold weight (`>= 700`) and enlarged size (`>= 15px`). A responsive E2E test also verifies, at 768/960/1440/1920px viewports, that each card height matches its portrait plate height within 2.5px and each designation stays on one line; the slogan test confirms the four founder-provided slogans are visible and exact at 390/768/960/1440px, with brand-motto fallback for the other three.
-- **Slogan layout audit:** at 390/768/960/1440/1920px, all seven cards show visible quote/attribution panels inside card bounds with zero horizontal overflow; portrait plate/card height difference is ≤2px from 768px up (Mani Bharthi P card: 480.3px tall at 768px, 497.3px at 960px, 540.2px at 1440/1920px). Mobile 390px cards stack plate above content as designed. Screenshot spot checks at 390/960/1440px confirm the long Mani quote wraps cleanly without clipping or breaking alignment.
+- **Leadership (`leadership.spec.ts`, 12/12):** `/about/leadership` renders all seven leaders in order with the combined founder-provided proposed corporate designations fully spelled out (`Founder, Chief Executive Officer & Chairman`, `Co-Founder, Chief Financial Officer & Vice Chairman`, `Chief Strategy Officer & Non-Executive Director`, `Chief Technical Officer & Independent Director`, `Chief Operating Officer & Director – Operations`), governance notes mentioning founder-provided proposed designations, five approved founder-supplied portrait images (`object-fit: cover`, correct alt text and loaded dimensions), two typographic plates for Jai Surya S / Sham Prathik T, founder-provided slogan visibility/text/attribution for Jegatheeshwar S, Hema Sri M, Thanunadhan K and Mani Bharthi P at 390/768/960/1440px with brand-motto fallback for Angel Rubi A, Jai Surya S and Sham Prathik T, computed slogan typography assertions (quote `>=18px` mobile and `>=24px` desktop; attribution `>=10px` mobile and `>=12px` desktop), all profiles visible without opacity/visibility/display hiding, no-JavaScript rendering at a mobile viewport, and computed role typography asserting the Cormorant Garamond display font, bold weight (`>= 700`) and enlarged size (`>= 15px`). A responsive E2E test also verifies, at 768/960/1440/1920px viewports, that each card height matches its portrait plate height within 2.5px and each designation stays on one line; the slogan test confirms the four founder-provided slogans are visible and exact at 390/768/960/1440px, with brand-motto fallback for the other three.
+- **Slogan layout audit:** at 360/390/768/960/1440/1920px, all seven cards show visible quote/attribution panels inside card bounds with zero horizontal overflow. Enlarged quote typography is `1.2rem` (`19.2px`) mobile, `1.35rem` (`21.6px`) tablet, and `1.6rem` (`25.6px`) desktop; attribution is `11px` mobile, `12px` tablet, and `13px` desktop. Portrait plate/card height difference is ≤2px from 768px up (Mani Bharthi P card: 531.7px tall at 768px, 497.3px at 960px, 560.9px at 1440/1920px). Mobile cards stack plate above content as designed. Screenshot spot checks at 390/768/960/1440px confirm the long Mani quote wraps cleanly and remains clearly legible without clipping or breaking alignment.
 - **Legacy admin routes (`admin.spec.ts`):** `/admin` is not a CMS entrypoint, `/cms-studio` removed/404 (desktop + mobile).
 - **Homepage (`homepage.spec.ts`):** cinematic hero, official logo, primary navigation, all core corporate sections and footer (desktop + mobile).
 - **Root routing (`root-routing.spec.ts`):** `/` renders Home without redirecting to `/about`; `/about` independent; Home navigation returns from About to Home (desktop + mobile).
@@ -71,7 +71,7 @@ Passing coverage included:
 
 Command: `npm test -- --run` (`vitest run`)
 
-**19 files, 92 tests passed, 0 failed** (2.85s).
+**19 files, 92 tests passed, 0 failed** (2.81s).
 
 Files exercised:
 - SEO/canonical/routing: `page-seo.test.ts`, `seo-helpers.test.ts`, `seo-overrides.test.ts`, `seo-site-url.test.ts`, `sitemap-canonical.test.ts`, `root-routing.test.ts`, `collection-metadata.test.ts`, `company-profile-redirect.test.ts`, `google-verification-file.test.ts`.
@@ -139,7 +139,7 @@ Titles, descriptions, robots directives, and canonical URLs were read from rende
 
 ## 8. Constraints verification
 
-- **Not committed / pushed / deployed:** latest slogan/test/documentation changes remain uncommitted on top of `main` HEAD `9fb13b0`.
+- **Not committed / pushed / deployed:** latest slogan-size/test/documentation changes remain uncommitted on top of `main` HEAD `610f024`.
 - **No `.env`/`.env.production` exposure:** not opened, printed, copied, or included in backups/docs.
 - **Backup before edits:** `backups/2026-12-30-pre-audit/` (76 files) preserved; excluded from TypeScript/ESLint/Vitest.
 - **Existing stack preserved:** Next.js 15.4.11, React 19, TypeScript, Tailwind 4; authentication, database/migrations, store/API routes, ZOS Studio, control-center controls retained.

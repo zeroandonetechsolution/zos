@@ -148,6 +148,24 @@ test.describe('Leadership & Governance', () => {
           'ZERO & ONE · Multi-Product Technology Company',
         );
       }
+
+      const sloganTypography = await cards.nth(0).evaluate((el) => {
+        const quote = el.querySelector<HTMLElement>('[data-leader-slogan-quote]');
+        const attribution = el.querySelector<HTMLElement>(
+          '[data-leader-slogan-attribution]',
+        );
+        if (!quote || !attribution) return null;
+        return {
+          quoteSize: Number.parseFloat(getComputedStyle(quote).fontSize),
+          attributionSize: Number.parseFloat(getComputedStyle(attribution).fontSize),
+        };
+      });
+      expect(sloganTypography, `slogan typography at ${width}px`).not.toBeNull();
+      if (!sloganTypography) continue;
+      expect(sloganTypography.quoteSize).toBeGreaterThanOrEqual(width >= 1024 ? 24 : 18);
+      expect(sloganTypography.attributionSize).toBeGreaterThanOrEqual(
+        width >= 1024 ? 12 : 10,
+      );
     }
 
     await context.close();
